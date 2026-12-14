@@ -241,7 +241,6 @@ def test_risks_step_through_api(server, tmp_path):
     assert "Штрафы для работника" in full and "Правовая ссылка: ст. 192 ТК РФ" in full and "Можно ли убрать штраф?" in full
     brief = client.get(f"/api/documents/{doc['id']}/export?view=brief&format=docx")
     assert brief.status_code == 200 and "Штрафы для работника" in docx_text(brief.content)
-    assert client.get("/classic").status_code == 200
     # Трасса: корень jobs.risks и спаны групп с токенами, без текста договора.
     rows = [r for r in read_spans(tmp_path / "d0" / "logs") if r.get("run_id") == doc["analysis"]["run_id"]]
     root = next(r for r in rows if r["name"] == "jobs.risks" and r["parent_span_id"] is None)

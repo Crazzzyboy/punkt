@@ -1,4 +1,6 @@
 /* Пункт. No remote assets, no HTML rendering of document or model text. */
+// ОТКЛЮЧЕНО 14.12.2026: это «Расширенный режим», сервер его больше не показывает (punkt_v2/api.py, маршрут classic).
+// Код и тесты (scripts/test-frontend.cjs и др.) оставлены, чтобы режим можно было вернуть.
 'use strict';
 
 const $ = (id) => document.getElementById(id);

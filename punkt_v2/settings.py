@@ -30,9 +30,9 @@ class Settings:
 
     provider:
       ollama     по умолчанию; продукт, модель только на этом компьютере (loopback);
-      dev_cloud  только для разработки: OpenAI-совместимый облачный сервер
-                 (AITunnel или Neural Deep, PUNKT_V2_CLOUD) и только для документов
-                 из открытых наборов и локального списка владельца.
+      dev_cloud  на время разработки вместо локальной модели: OpenAI-совместимый облачный
+                 сервер (AITunnel или Neural Deep, PUNKT_V2_CLOUD); получает любой документ,
+                 а с PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1 только открытые наборы и список владельца.
     model: имя модели у провайдера (PUNKT_V2_MODEL); для dev_cloud обязательно.
     model_method: метод структурированного ответа; None = по проверке (models.CLOUD_METHODS).
     """
@@ -46,6 +46,9 @@ class Settings:
     model_method: Literal["function_calling", "json_schema"] | None = None
     # Список хэшей, разрешённых облаку владельцем (model_boundary.read_allowlist).
     cloud_allowlist: Path | None = None
+    # Решение 14.12.2026: пока облако заменяет локальную модель, в него уходит любой документ.
+    # PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1 возвращает строгий режим: только открытые наборы и cloud_allowlist.
+    cloud_open_data_only: bool = False
     # Каталог данных v2 (база, исходные файлы, журнал). None: каталог по умолчанию,
     # см. default_data_dir().
     data_dir: Path | None = None
@@ -74,8 +77,9 @@ class Settings:
             # Имя по умолчанию для Ollama (qwen3.5:9b) в облаке не существует: только явно.
             raise ValueError("Для dev_cloud задайте PUNKT_V2_MODEL (например, qwen3.5-9b).")
         method = env.get("PUNKT_V2_MODEL_METHOD") or None
-        for flag in ("PUNKT_V2_FIELDS_MODEL", "PUNKT_V2_RISKS_MODEL"):
-            if env.get(flag, "1") not in ("0", "1"):
+        for flag, default in (("PUNKT_V2_FIELDS_MODEL", "1"), ("PUNKT_V2_RISKS_MODEL", "1"),
+                              ("PUNKT_V2_CLOUD_OPEN_DATA_ONLY", "0")):
+            if env.get(flag, default) not in ("0", "1"):
                 raise ValueError(f"{flag} должен быть 0 или 1.")
         if method not in (None, "function_calling", "json_schema"):
             raise ValueError("PUNKT_V2_MODEL_METHOD должен быть function_calling или json_schema.")
@@ -92,6 +96,7 @@ class Settings:
             cloud=cloud,
             model_method=method,
             cloud_allowlist=default_allowlist_path(env),
+            cloud_open_data_only=env.get("PUNKT_V2_CLOUD_OPEN_DATA_ONLY", "0") == "1",
             data_dir=Path(env["PUNKT_V2_DATA_DIR"]).expanduser().resolve() if env.get("PUNKT_V2_DATA_DIR") else None,
             retriever=retriever_from_env(env),
             fields_model=env.get("PUNKT_V2_FIELDS_MODEL", "1") == "1",

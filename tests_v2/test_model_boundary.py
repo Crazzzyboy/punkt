@@ -41,6 +41,13 @@ def test_cloud_accepts_open_document_and_ollama_accepts_any():
     open_data_gate("ollama", ["private"], registry)
 
 
+@pytest.mark.parametrize("hashes", [[], ["unknown"], ["known", "unknown"]])
+def test_cloud_any_document_mode_lets_everything_through(hashes):
+    open_data_gate("dev_cloud", hashes, OpenDataRegistry(frozenset({"known"}), any_document=True))
+    with pytest.raises(CloudNotAllowed):  # неизвестный провайдер не пропускается и в этом режиме
+        open_data_gate("other", hashes, OpenDataRegistry(frozenset(), any_document=True))
+
+
 def reply(raw, parsed=Reply(answer="ok"), error=None):
     return {"raw": raw, "parsed": parsed, "parsing_error": error}
 

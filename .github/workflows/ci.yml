@@ -76,7 +76,7 @@ jobs:
           assert "site-packages" in punkt_v2.__file__, punkt_v2.__file__
           assert (RESOURCE_DIR / "samples" / "employment.docx").is_file(), RESOURCE_DIR
           client = TestClient(create_app(Settings.from_env()), base_url="http://127.0.0.1")
-          for path in ("/api/health", "/", "/classic", "/static/app.js", "/ui/simple.js", "/static/favicon.svg"):
+          for path in ("/api/health", "/", "/ui/simple.js", "/static/favicon.svg"):
               response = client.get(path)
               assert response.status_code == 200, (path, response.status_code)
           print("wheel ok:", punkt_v2.__file__)

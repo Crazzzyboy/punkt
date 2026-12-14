@@ -1,8 +1,9 @@
 """Помощник для кнопок из папки «запуск» (.cmd на Windows, .command на macOS).
-Запускается окружением проекта (.venv).
+Запускается окружением проекта (.venv), а install — системным Python 3.12 или 3.13, пока .venv нет.
 
+    helper.py install       установка: окружение .venv, пакеты, по желанию поиск по смыслу e5
     helper.py serve local   Пункт без модели
-    helper.py serve cloud   Пункт с облачной моделью qwen (только открытые договоры и разрешённые вами)
+    helper.py serve cloud   Пункт с облачной моделью qwen (договор уходит в облако AITunnel)
     helper.py tests         тесты Пункта и интерфейса, итог одной строкой
 
 Ключ облака сюда не пишется и на экран не выводится: сервер сам берёт его из .env проекта.
@@ -29,6 +30,9 @@ PORT = int(os.environ.get("PUNKT_V2_PORT") or 8790)
 URL = f"http://127.0.0.1:{PORT}/"
 CLOUD_ENV = {"PUNKT_V2_PROVIDER": "dev_cloud", "PUNKT_V2_MODEL": "qwen3.5-9b", "PUNKT_V2_CLOUD": "aitunnel"}
 LOCAL_ENV = {"PUNKT_V2_PROVIDER": "ollama", "PUNKT_V2_MODEL": "qwen3.5:9b"}
+NOT_INSTALLED = ("Не найдено окружение .venv в папке punkt. Пункт не установлен на этом компьютере.\n"
+                 "Сначала нажмите кнопку «0 Установить Пункт (один раз)».")
+E5_MODEL = "intfloat/multilingual-e5-small"  # тот же, что в README, шаг «Поиск по смыслу (e5)»
 
 
 def health(timeout: float = 15.0) -> dict | None:
@@ -111,12 +115,15 @@ def serve(mode: str) -> None:
             return
         stop_with_pause(f"Порт {PORT} занят другой программой, это не Пункт. Закройте её или перезагрузите компьютер.")
     if not PYTHON.is_file():
-        stop_with_pause("Не найдено окружение .venv в папке punkt. Пункт не установлен на этом компьютере.")
+        stop_with_pause(NOT_INSTALLED)
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", **(CLOUD_ENV if cloud else LOCAL_ENV)}
     if cloud:
         print("Режим: с облачной моделью qwen (платит копейки за вопрос).")
-        print("В облако уходят только открытые договоры и разрешённые вами "
-              f"(список в {allowlist_path()}).")
+        if os.environ.get("PUNKT_V2_CLOUD_OPEN_DATA_ONLY") == "1":
+            print("В облако уходят только открытые договоры и разрешённые вами "
+                  f"(список в {allowlist_path()}).")
+        else:
+            print("Любой загруженный договор целиком уходит в облачную модель (AITunnel).")
     else:
         print("Режим: без модели. Всё считается на этом компьютере, ничего никуда не отправляется.")
     print("Запускаю Пункт, подождите несколько секунд...\n")
@@ -150,7 +157,7 @@ def serve(mode: str) -> None:
 
 def tests() -> None:
     if not PYTHON.is_file():
-        stop_with_pause("Не найдено окружение .venv в папке punkt.")
+        stop_with_pause(NOT_INSTALLED)
     problems: list[str] = []
     passed = 0
     print("1/2. Проверяю Пункт (около двух минут)...")
@@ -188,8 +195,63 @@ def tests() -> None:
     pause()
 
 
+def ask(question: str) -> bool:
+    """Вопрос да/нет: «нет» только при явном «н» или «n», Enter и всё остальное значат «да»."""
+    try:
+        answer = input(f"{question} [Д/н]: ").strip().lower()
+    except EOFError:  # запуск без терминала: берём ответ по умолчанию
+        return True
+    return not answer.startswith(("н", "n"))
+
+
+def pip_install(*args: str) -> None:
+    run = subprocess.run([str(PYTHON), "-m", "pip", "install", "--disable-pip-version-check", *args], cwd=ROOT)
+    if run.returncode:
+        stop_with_pause("Пакеты не установились (причина написана выше). Проверьте интернет и нажмите кнопку 0 снова.")
+
+
+def install() -> None:
+    """Шаги 1–2 из README («Запуск для разработчика»); повторный запуск доустанавливает недостающее."""
+    if sys.version_info[:2] not in ((3, 12), (3, 13)):
+        stop_with_pause(f"Нужен Python 3.12 или 3.13, а запущен {sys.version.split()[0]}.")
+    print(f"Устанавливаю Пункт в папку {ROOT}\n")
+    if PYTHON.is_file():
+        print("1/3. Окружение .venv уже есть.")
+    else:
+        print("1/3. Создаю окружение .venv...")
+        if subprocess.run([sys.executable, "-m", "venv", str(ROOT / ".venv")], cwd=ROOT).returncode:
+            stop_with_pause("Окружение .venv не создалось (причина написана выше).")
+    print("2/3. Ставлю пакеты, это несколько минут...")
+    # requirements.lock рассчитан на установку с хэшами, но pytest на Windows нужен colorama, которого в нём нет,
+    # поэтому версии берутся из lock без хэшей (как в README).
+    lock = (ROOT / "requirements.lock").read_text(encoding="utf-8").splitlines()
+    pins = [line.split()[0] for line in lock if re.match(r"[A-Za-z0-9_.\-]+==", line)]
+    if os.name == "nt":
+        pins.append("colorama==0.4.6")
+    pip_install(*pins)
+    pip_install("-r", "requirements-v2.txt")
+    print("\n3/3. Поиск по смыслу (e5) находит нужный пункт, даже если в вопросе другие слова.")
+    if ask("Поставить его? Это около 1,5 ГБ; без него работает поиск по словам"):
+        pip_install("-r", "requirements-v2-e5.txt")
+        print(f"Скачиваю веса {E5_MODEL} (около 470 МБ)...")
+        code = subprocess.run([str(PYTHON), "-c", f"from huggingface_hub import snapshot_download; "
+                               f"snapshot_download({E5_MODEL!r})"], cwd=ROOT).returncode
+        if code:
+            stop_with_pause("Веса e5 не скачались (причина написана выше). Нажмите кнопку 0 снова.")
+    print("\n" + "=" * 60)
+    print("Пункт установлен. Теперь нажмите кнопку «1 Открыть Пункт (без модели)».")
+    if not shutil.which("tesseract"):
+        print("Сканы и фото без Tesseract не прочитаются, остальное работает. Как поставить: README, шаг про Tesseract.")
+    if not (ROOT / ".env").is_file():
+        print("Для кнопки 2 (модель в облаке) нужен ключ: скопируйте .env.example в .env и впишите AITUNNEL_KEY.")
+    print("=" * 60)
+    pause()
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["serve"] and sys.argv[2:3] in (["local"], ["cloud"]):
+    if sys.argv[1:2] == ["install"]:
+        install()
+    elif sys.argv[1:2] == ["serve"] and sys.argv[2:3] in (["local"], ["cloud"]):
         serve(sys.argv[2])
     elif sys.argv[1:2] == ["tests"]:
         tests()

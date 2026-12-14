@@ -214,7 +214,6 @@ def test_parse_shows_rules_then_model_conditions(servers, tmp_path):
     assert full.status_code == 200 and "Оклад: " + BLANK_VALUE in docx_text(full.content)
     brief = client.get(f"/api/documents/{doc['id']}/export?view=brief&format=docx")
     assert brief.status_code == 200 and BLANK_VALUE in docx_text(brief.content)
-    assert client.get("/classic").status_code == 200 and client.get("/static/app.js").status_code == 200
     assert client.get("/api/health").json()["fields_model"] is True
 
     # Трасса: корень jobs.fields и спаны групп с токенами, без текста договора.
@@ -238,9 +237,21 @@ def test_flag_off_and_no_model_keep_rules(servers, tmp_path):
     assert fallback == ["model_steps_disabled"]
 
 
-def test_cloud_gate_skips_private_document(servers, tmp_path):
+def test_cloud_by_default_takes_any_document(servers, tmp_path):
+    """Решение 14.12.2026: пока облако заменяет локальную модель, ему уходит и свой договор."""
     model = FormModel(blank={"salary"}, provider="dev_cloud")
     client = servers(model, provider="dev_cloud", model="stub-cloud", cloud_allowlist=tmp_path / "нет.txt")
+    private = settled(client, upload(client, data=FORM)["id"])
+    assert private["analysis"]["fields_model"]["state"] == "done" and model.prompts
+    assert client.get("/api/health").json()["cloud_any_document"] is True
+
+
+def test_cloud_gate_skips_private_document(servers, tmp_path):
+    """Строгий режим PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1: облаку только открытые наборы и список владельца."""
+    model = FormModel(blank={"salary"}, provider="dev_cloud")
+    client = servers(model, provider="dev_cloud", model="stub-cloud", cloud_allowlist=tmp_path / "нет.txt",
+                     cloud_open_data_only=True)
+    assert client.get("/api/health").json()["cloud_any_document"] is False
     private = settled(client, upload(client, data=FORM)["id"])
     assert model.prompts == []
     assert private["analysis"]["fields_model"] == {"state": "skipped", "reason": "cloud_not_allowed"}

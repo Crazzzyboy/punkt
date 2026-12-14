@@ -2,11 +2,13 @@
 
 Здесь три защиты, через которые проходит любой вызов модели в v2:
 
-1. open_data_gate: облачный провайдер dev_cloud получает документ, только если
-   КАЖДЫЙ его файл побайтно совпадает с файлом из открытых наборов репозитория
-   (data/samples, data/goszakupki, data/labor) или из локального списка
-   разрешённых владельцем (cloud_allowlist.txt вне репозитория). Сверка по SHA-256
-   содержимого, а не по имени или пути: переименованный договор не пройдёт.
+1. open_data_gate: что облачный провайдер dev_cloud может получить. С 14.12.2026 по
+   умолчанию любой документ (облако заменяет локальную модель на время разработки,
+   OpenDataRegistry.any_document). Строгий режим (PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1):
+   документ уходит, только если КАЖДЫЙ его файл побайтно совпадает с файлом из
+   открытых наборов репозитория (data/samples, data/goszakupki, data/labor) или из
+   локального списка разрешённых владельцем (cloud_allowlist.txt вне репозитория).
+   Сверка по SHA-256 содержимого, а не по имени или пути: переименованный договор не пройдёт.
 2. accept_structured_reply: ответ модели принимается, только если он не обрезан,
    не пуст, не отказ, без лишних вызовов инструментов и разобран по схеме.
    Иначе ModelBoundaryError, и граф уходит в извлечение без модели.
@@ -96,34 +98,38 @@ class OpenDataRegistry:
     """Хэши файлов, которые можно отдавать облачной модели. Собирается один раз при старте.
 
     hashes: открытые наборы репозитория + локальный список владельца;
-    allowlisted: сколько хэшей пришло из локального списка (для /api/health).
+    allowlisted: сколько хэшей пришло из локального списка (для /api/health);
+    any_document: облаку можно любой документ, hashes не сверяются (Settings.cloud_open_data_only=False).
     """
 
     hashes: frozenset[str]
     allowlisted: int = 0
+    any_document: bool = False
 
     @classmethod
     def from_dirs(cls, directories: Iterable[Path] = OPEN_DATA_DIRS,
-                  allowlist: Path | None = None) -> "OpenDataRegistry":
+                  allowlist: Path | None = None, any_document: bool = False) -> "OpenDataRegistry":
         found = set()
         for directory in directories:
             if directory.is_dir():
                 found.update(sha256_file(path) for path in directory.rglob("*") if path.is_file())
         allowed = read_allowlist(allowlist)
-        return cls(frozenset(found | allowed), len(allowed))
+        return cls(frozenset(found | allowed), len(allowed), any_document)
 
 
 def open_data_gate(provider: Provider, file_hashes: Sequence[str], registry: OpenDataRegistry) -> None:
     """Пропустить документ к провайдеру или поднять CloudNotAllowed.
 
     ollama: локальная модель, пропускаем любой документ.
-    dev_cloud: пропускаем, только если у документа есть файлы и каждый из них
-    есть в открытых наборах. Пустой список файлов тоже отказ.
+    dev_cloud: с registry.any_document пропускаем любой; иначе только если у документа
+    есть файлы и каждый из них есть в открытых наборах. Пустой список файлов тоже отказ.
     """
     if provider == "ollama":
         return
     if provider != "dev_cloud":
         raise CloudNotAllowed("unknown_provider")
+    if registry.any_document:
+        return
     if not file_hashes or any(value not in registry.hashes for value in file_hashes):
         raise CloudNotAllowed("document_not_in_open_datasets")
 

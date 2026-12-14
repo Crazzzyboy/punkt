@@ -24,7 +24,7 @@ from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.concurrency import run_in_threadpool
@@ -197,9 +197,10 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
                 if settings.retriever == "e5" else None)
     app.state.semantic = semantic
     # Граф собирается при старте: ошибка в графе видна сразу, а не на первом вопросе.
-    # Облачной модели нужен реестр открытых наборов и списка владельца (open_data_gate):
-    # без него граф откажет облаку для любого документа.
-    registry = (OpenDataRegistry.from_dirs(allowlist=settings.cloud_allowlist)
+    # Облачной модели нужен реестр (open_data_gate): без него граф откажет облаку для любого
+    # документа. По умолчанию реестр пропускает любой документ, строгий режим сверяет хэши.
+    registry = (OpenDataRegistry.from_dirs(allowlist=settings.cloud_allowlist,
+                                           any_document=not settings.cloud_open_data_only)
                 if model is not None and model.provider == "dev_cloud" else None)
     app.state.qa_graph = build_qa_graph(model, registry=registry, retriever=semantic)
     app.state.model = model
@@ -326,6 +327,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             "local_only": settings.provider == "ollama",
             # Сколько документов владелец разрешил облаку локальным списком (только число).
             "cloud_allowlisted": registry.allowlisted if registry else 0,
+            # Облачная модель получает любой документ (по умолчанию) или только открытые и разрешённые.
+            "cloud_any_document": bool(registry and registry.any_document),
             "csrf_token": app.state.csrf,
         }
 
@@ -823,8 +826,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
 
     # --- Интерфейс ---------------------------------------------------------------
 
-    # Главная: простой интерфейс punkt_v2/static; подробный интерфейс app/static на /classic
-    # («Расширенный режим»), его файлы из /static.
+    # Главная: простой интерфейс punkt_v2/static. Из /static (app/static) берётся значок favicon.svg.
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     app.mount("/ui", StaticFiles(directory=SIMPLE_DIR), name="ui")
 
@@ -832,8 +834,12 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     def index():
         return FileResponse(SIMPLE_DIR / "index.html", media_type="text/html")
 
+    # ОТКЛЮЧЕНО 14.12.2026: подробный интерфейс app/static («Расширенный режим») сбивал пользователей.
+    # Ссылки на него в простом интерфейсе нет, старый адрес ведёт на главную. Код app/static и его тесты
+    # оставлены (README, «Оставлено на всякий случай»). Вернуть: отдавать здесь
+    # FileResponse(STATIC_DIR / "index.html") и вернуть ссылку в подвал punkt_v2/static/index.html.
     @app.get("/classic", include_in_schema=False)
     def classic():
-        return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
+        return RedirectResponse("/", status_code=307)
 
     return app

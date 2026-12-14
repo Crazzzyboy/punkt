@@ -61,16 +61,16 @@ def docx_text(content: bytes) -> str:
     return "\n".join(p.text for p in Document(io.BytesIO(content)).paragraphs)
 
 
-def test_simple_ui_is_home_and_classic_stays(server):
-    """Главная: простой интерфейс punkt_v2/static; подробный доступен на /classic со своими файлами."""
+def test_simple_ui_is_home_and_classic_is_off(server):
+    """Главная: простой интерфейс punkt_v2/static. Расширенный режим отключён: ссылки нет, /classic ведёт на главную."""
     home = server.get("/")
     assert home.status_code == 200 and "text/html" in home.headers["content-type"]
-    assert "/ui/simple.js" in home.text and "Расширенный режим" in home.text
+    assert "/ui/simple.js" in home.text and "Расширенный режим" not in home.text and "/classic" not in home.text
     assert server.get("/ui/simple.js").status_code == 200
     assert server.get("/ui/simple.css").status_code == 200
-    classic = server.get("/classic")
-    assert classic.status_code == 200 and "/static/app.js" in classic.text
-    assert server.get("/static/app.js").status_code == 200
+    classic = server.get("/classic", follow_redirects=False)
+    assert classic.status_code == 307 and classic.headers["location"] == "/"
+    assert server.get("/static/favicon.svg").status_code == 200
 
 
 def test_ui_start_does_not_break(server):

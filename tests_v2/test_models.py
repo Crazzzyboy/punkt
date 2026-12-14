@@ -290,6 +290,13 @@ def test_settings_reject_bad_model_values(env):
         Settings.from_env(env)
 
 
+def test_settings_cloud_open_data_only():
+    assert Settings.from_env({}).cloud_open_data_only is False  # по умолчанию облаку любой документ
+    assert Settings.from_env({"PUNKT_V2_CLOUD_OPEN_DATA_ONLY": "1"}).cloud_open_data_only is True
+    with pytest.raises(ValueError):
+        Settings.from_env({"PUNKT_V2_CLOUD_OPEN_DATA_ONLY": "yes"})
+
+
 def test_settings_dev_cloud():
     s = Settings.from_env({"PUNKT_V2_PROVIDER": "dev_cloud", "PUNKT_V2_MODEL": "qwen3.5-9b",
                            "PUNKT_V2_CLOUD": "neuraldeep", "PUNKT_V2_MODEL_METHOD": "json_schema"})
@@ -306,6 +313,7 @@ def test_health_reports_model_check(tmp_path):
     assert (health["mode"], health["model"], health["model_available"], health["model_check"]) == \
         ("llm", "test-model", True, "ok")
     assert health["provider"] == "dev_cloud" and health["local_only"] is False and health["cloud_allowlisted"] == 0
+    assert health["cloud_any_document"] is True
     client.get("/api/health")
     assert len(server.requests) == 1  # повторный health в течение минуты берёт проверку из кэша
 
