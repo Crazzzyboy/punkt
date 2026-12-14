@@ -1,0 +1,9 @@
+# Wheel builder, separate from application/runtime dependencies.
+# Official release files and SHA256 checked on 2026-10-22:
+# https://pypi.org/pypi/setuptools/84.2.1/json
+# Install before building: python -m pip install --require-hashes -r build-requirements.lock
+# Build the wheel: python -m pip wheel --no-build-isolation --no-deps --no-index . --wheel-dir dist
+# Set SOURCE_DATE_EPOCH=315532800 for byte-reproducible wheel timestamps.
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2 \
+    --hash=sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc

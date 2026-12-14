@@ -1,0 +1,26 @@
+# Зависимости «Пункта» v2 (пакет punkt_v2). Проверено на Windows 11, Python 3.12.10, 08.12.2026.
+#
+# Порядок установки в .venv:
+#   1) зависимости модуля app/ (чтение файлов, правила, экспорт:
+#      app/parsing.py, app/exporting.py): версии из requirements.lock;
+#      на Windows lock без хэшей + colorama, см. docs/V2_DESIGN.md, раздел «Windows»;
+#   2) этот файл: pip install -r requirements-v2.txt
+#
+# Версии сверены 08.12.2026 по PyPI и Context7; курс (ДЗ 2, семинар 4) шёл на
+# langgraph 1.1.6 / langchain-core 1.2.29 / langchain-openai 1.1.13, семинар 11
+# на langgraph 1.2.24 / langchain-openai 1.8.5. Используемые API (StateGraph,
+# add_conditional_edges, with_structured_output(include_raw=True)) в 1.x не менялись.
+
+langgraph==1.2.25
+langchain-core==1.9.2
+langchain-ollama==1.2.0
+langchain-openai==1.8.8
+
+# zoneinfo на Windows не содержит базы часовых поясов: без tzdata
+# ZoneInfo("Europe/Moscow") в app/tk_corpus.py (обновление снимка ТК РФ) падает.
+tzdata==2026.6
+
+# Подготовка скана и фото к распознаванию (punkt_v2/scan_prep.py): поиск листа,
+# перспектива, наклон, тень, изгиб строк. Лицензия Apache-2.0, около 126 МБ в установке.
+# Проверено 13.12.2026 с numpy 2.5.5 из requirements.lock.
+opencv-python-headless==5.1.0.95

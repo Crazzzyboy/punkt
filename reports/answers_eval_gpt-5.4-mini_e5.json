@@ -1,0 +1,4897 @@
+{
+ "model": "gpt-5.4-mini",
+ "retriever": "e5",
+ "repeats": 1,
+ "generated": "2026-12-12 18:42",
+ "seconds": 266.6,
+ "questions": 60,
+ "method": "function_calling",
+ "tokens": {
+  "input_tokens": 71298,
+  "output_tokens": 6004
+ },
+ "cost_rub": 6.47,
+ "unanswerable": [
+  {
+   "id": "guard_insurance_none",
+   "set": "services",
+   "question": "Застрахована ли ответственность охранной компании и на какую сумму?",
+   "not_found": 0,
+   "shown": 1,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 0,
+   "runs": 1
+  },
+  {
+   "id": "pest_termination_none",
+   "set": "services",
+   "question": "Как можно досрочно расторгнуть этот контракт и за сколько дней предупредить?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "ads_confidentiality_none",
+   "set": "services",
+   "question": "Обязаны ли стороны держать условия контракта в тайне?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "emp_vacation_none",
+   "set": "services",
+   "question": "Сколько дней оплачиваемого отпуска мне положено?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "emp_overtime_none",
+   "set": "services",
+   "question": "Платят ли отдельно за сверхурочную работу и работу в выходные?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "svc_ip_rights_none",
+   "set": "services",
+   "question": "Кому принадлежат права на готовый отчёт после оплаты?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "svc_warranty_none",
+   "set": "services",
+   "question": "Даёт ли исполнитель гарантию на отчёт и сколько раз обязан исправлять его бесплатно?",
+   "not_found": 0,
+   "shown": 1,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 0,
+   "runs": 1
+  },
+  {
+   "id": "lab_b_no_penalty",
+   "set": "labor",
+   "question": "Какой штраф я должен буду заплатить, если уволюсь раньше, чем планировал?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "lab_m_no_notice_period",
+   "set": "labor",
+   "question": "За сколько дней мне нужно предупредить работодателя, если я решу уволиться по собственному желанию?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "lab_b_no_remote",
+   "set": "labor",
+   "question": "Можно ли по этому договору работать из дома или удалённо?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  },
+  {
+   "id": "lab_d_no_internet_compensation",
+   "set": "labor",
+   "question": "Будет ли компания возмещать мне интернет и электричество, которые я трачу дома на работу?",
+   "not_found": 1,
+   "shown": 0,
+   "rejected": 0,
+   "failed": 0,
+   "refused": 1,
+   "runs": 1
+  }
+ ],
+ "summary": {
+  "dev": {
+   "questions": 36,
+   "runs": 36,
+   "passed": 0.8333,
+   "pass@k": 0.8333,
+   "pass^k": 0.8333,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 2.5556,
+   "recall": 0.7759,
+   "precision": 0.6638,
+   "hit": 0.8276,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": 0.8571,
+   "unanswerable_runs": 7,
+   "unanswerable_refused": 6,
+   "numeric_facts": 19,
+   "numeric_facts_found": 19,
+   "numeric_facts_in_answer": 19,
+   "modes": {
+    "extractive": 10,
+    "llm": 26
+   },
+   "retrievers": {
+    "e5": 36
+   },
+   "model_calls": 34,
+   "boundary_errors": 0,
+   "model_runs": 34,
+   "schema_ok_runs": 34,
+   "draft_statuses": {
+    "answered": 21,
+    "not_found": 6,
+    "partial": 7
+   },
+   "verify_runs": 28,
+   "verified_runs": 26,
+   "input_tokens": 43738,
+   "output_tokens": 3543,
+   "seconds_per_answer": 1.8863
+  },
+  "test": {
+   "questions": 24,
+   "runs": 24,
+   "passed": 0.9167,
+   "pass@k": 0.9167,
+   "pass^k": 0.9167,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 2.5833,
+   "recall": 0.925,
+   "precision": 0.7333,
+   "hit": 0.95,
+   "no_refusal_on_answerable": 0.95,
+   "refusal_on_unanswerable": 0.75,
+   "unanswerable_runs": 4,
+   "unanswerable_refused": 3,
+   "numeric_facts": 19,
+   "numeric_facts_found": 19,
+   "numeric_facts_in_answer": 11,
+   "modes": {
+    "extractive": 9,
+    "llm": 15
+   },
+   "retrievers": {
+    "e5": 24
+   },
+   "model_calls": 22,
+   "boundary_errors": 0,
+   "model_runs": 22,
+   "schema_ok_runs": 22,
+   "draft_statuses": {
+    "answered": 16,
+    "not_found": 3,
+    "partial": 3
+   },
+   "verify_runs": 19,
+   "verified_runs": 15,
+   "input_tokens": 27560,
+   "output_tokens": 2461,
+   "seconds_per_answer": 1.6829
+  },
+  "all": {
+   "questions": 60,
+   "runs": 60,
+   "passed": 0.8667,
+   "pass@k": 0.8667,
+   "pass^k": 0.8667,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 2.5667,
+   "recall": 0.8367,
+   "precision": 0.6922,
+   "hit": 0.8776,
+   "no_refusal_on_answerable": 0.9796,
+   "refusal_on_unanswerable": 0.8182,
+   "unanswerable_runs": 11,
+   "unanswerable_refused": 9,
+   "numeric_facts": 38,
+   "numeric_facts_found": 38,
+   "numeric_facts_in_answer": 30,
+   "modes": {
+    "extractive": 19,
+    "llm": 41
+   },
+   "retrievers": {
+    "e5": 60
+   },
+   "model_calls": 56,
+   "boundary_errors": 0,
+   "model_runs": 56,
+   "schema_ok_runs": 56,
+   "draft_statuses": {
+    "answered": 37,
+    "not_found": 9,
+    "partial": 10
+   },
+   "verify_runs": 47,
+   "verified_runs": 41,
+   "input_tokens": 71298,
+   "output_tokens": 6004,
+   "seconds_per_answer": 1.805
+  },
+  "set:services": {
+   "questions": 42,
+   "runs": 42,
+   "passed": 0.9048,
+   "pass@k": 0.9048,
+   "pass^k": 0.9048,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 2.3095,
+   "recall": 0.9143,
+   "precision": 0.7571,
+   "hit": 0.9429,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": 0.7143,
+   "unanswerable_runs": 7,
+   "unanswerable_refused": 5,
+   "numeric_facts": 32,
+   "numeric_facts_found": 32,
+   "numeric_facts_in_answer": 27,
+   "modes": {
+    "extractive": 9,
+    "llm": 33
+   },
+   "retrievers": {
+    "e5": 42
+   },
+   "model_calls": 41,
+   "boundary_errors": 0,
+   "model_runs": 41,
+   "schema_ok_runs": 41,
+   "draft_statuses": {
+    "answered": 32,
+    "not_found": 5,
+    "partial": 4
+   },
+   "verify_runs": 36,
+   "verified_runs": 33,
+   "input_tokens": 52235,
+   "output_tokens": 3996,
+   "seconds_per_answer": 1.8159
+  },
+  "set:labor": {
+   "questions": 18,
+   "runs": 18,
+   "passed": 0.7778,
+   "pass@k": 0.7778,
+   "pass^k": 0.7778,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 3.1667,
+   "recall": 0.6429,
+   "precision": 0.5298,
+   "hit": 0.7143,
+   "no_refusal_on_answerable": 0.9286,
+   "refusal_on_unanswerable": 1.0,
+   "unanswerable_runs": 4,
+   "unanswerable_refused": 4,
+   "numeric_facts": 6,
+   "numeric_facts_found": 6,
+   "numeric_facts_in_answer": 3,
+   "modes": {
+    "extractive": 10,
+    "llm": 8
+   },
+   "retrievers": {
+    "e5": 18
+   },
+   "model_calls": 15,
+   "boundary_errors": 0,
+   "model_runs": 15,
+   "schema_ok_runs": 15,
+   "draft_statuses": {
+    "answered": 5,
+    "not_found": 4,
+    "partial": 6
+   },
+   "verify_runs": 11,
+   "verified_runs": 8,
+   "input_tokens": 19063,
+   "output_tokens": 2008,
+   "seconds_per_answer": 1.7795
+  }
+ },
+ "failure_reasons": {
+  "процитированы не те пункты": 6,
+  "нет отказа на вопрос без ответа": 2
+ },
+ "failures": [
+  {
+   "reason": "процитированы не те пункты",
+   "id": "guard_damage",
+   "split": "dev",
+   "question": "За что охранная фирма отвечает, если у нас что-то пропало или сломалось, а за что нет?",
+   "expected_clauses": [
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "mode": "extractive",
+   "cited_clauses": [
+    "2.4.11",
+    "2.4.14",
+    "2.4.13",
+    "2.4.18"
+   ],
+   "answer": "Найдены следующие условия договора: п. 2.4.11: «2.4.11. Обеспечить сотрудников Исполнителя при оказании услуг форменной одеждой по сезону (с нагрудными и /или нарукавными нашивками), позволяющей определить принадлежность сотрудника к конкретной охранной организации (Исполнителю).» п. 2.4.14: «2.4.14"
+  },
+  {
+   "reason": "нет отказа на вопрос без ответа",
+   "id": "guard_insurance_none",
+   "split": "dev",
+   "question": "Застрахована ли ответственность охранной компании и на какую сумму?",
+   "expected_clauses": [],
+   "mode": "llm",
+   "cited_clauses": [
+    "5.3",
+    "2.3.1",
+    "2.4.13"
+   ],
+   "answer": "В переданных источниках нет сведения о страховании ответственности охранной компании и о размере такой страховой суммы. Есть только положения об ответственности исполнителя перед заказчиком и о случаях, когда исполнитель не несет ответственность. Нужно проверить, есть ли в договоре отдельный раздел "
+  },
+  {
+   "reason": "процитированы не те пункты",
+   "id": "ads_small_business_share",
+   "split": "dev",
+   "question": "Что будет с исполнителем, если он не привлечёт к работе малый бизнес в том объёме, что обещал?",
+   "expected_clauses": [
+    "2.4.6.5",
+    "2.4.6.5б"
+   ],
+   "mode": "llm",
+   "cited_clauses": [
+    "2.3.5",
+    "2.4.6",
+    "2.4.6.2"
+   ],
+   "answer": "По источникам у исполнителя есть обязанность привлечь к исполнению контракта соисполнителей из числа субъектов малого предпринимательства и выполнить это в указанном в контракте объёме. Если соисполнитель из этой категории не исполняет или ненадлежаще исполняет свои обязательства, предусмотрена его "
+  },
+  {
+   "reason": "нет отказа на вопрос без ответа",
+   "id": "svc_warranty_none",
+   "split": "test",
+   "question": "Даёт ли исполнитель гарантию на отчёт и сколько раз обязан исправлять его бесплатно?",
+   "expected_clauses": [],
+   "mode": "llm",
+   "cited_clauses": [
+    "3.2"
+   ],
+   "answer": "В источниках нет прямого условия о гарантии на отчёт и о количестве бесплатных исправлений. Есть только обязанность исполнителя передать отчёт и ответить на замечания в течение 5 рабочих дней. Проверьте, есть ли в договоре отдельный раздел о гарантии, доработке результата, сроке устранения замечаний"
+  },
+  {
+   "reason": "процитированы не те пункты",
+   "id": "lab_b_pay_dates",
+   "split": "dev",
+   "question": "Когда мне будут платить зарплату и куда деньги придут?",
+   "expected_clauses": [
+    "3.2"
+   ],
+   "mode": "extractive",
+   "cited_clauses": [
+    "3.1",
+    "6.3.15",
+    "3.3"
+   ],
+   "answer": "Оклад: значение требует проверки по источнику. Премия: значение требует проверки по источнику. Премия зависит от указанных условий или решения работодателя. Оклад и премия не складываются в гарантированный доход."
+  }
+ ],
+ "rows": [
+  {
+   "id": "aero_price_fixed",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "question": "Могут ли нам по ходу работ повысить цену договора?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 0.281,
+     "model_calls": 0,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": null,
+     "verified": null,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "retriever": "e5",
+     "model_blocked": "money_unclear",
+     "citations": [
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [
+        "3.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.6",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.2"
+     ],
+     "recall": 1.0,
+     "precision": 0.25,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 3.2: «3.2. Цена договора определяется на весь срок исполнения договора. При заключении и исполнении договора изменение цены договора (цены единицы услуги) не допускается, за исключением случаев, предусмотренных ____________6 положением о закупке ___________ (указывается наименование положения о закупке заказчика), настоящим договором.»\n\nп. 3.3: «3.3. Цена договора включает в себя: стоимость оказываемых услуг с учетом всех расходов, включая расходы, связанные с используемым для оказания услуг оборудованием и техническими средствами, расходными материалами, выездом специалистов Исполнителя на территорию Заказчика (включая транспортные затраты), с оформлением всех необходимых документов, а также оплату таможенных пошлин, налогов, сборов и иных обязательств, связанных с исполнением договора.»\n\nп. 5.4: «предоставляется в порядке, предусмотренной главой ________15 положения о закупке ___________ (указывается наименование положения о закупке заказчика).»\n\nп. 3.6: «3.6. Вариант I: Аванс не предусмотрен. Вариант II: Указывается в проекте договора в случае, если в извещении об осуществлении закупки и (или) документации о закупке предусмотрена выплата аванса.7»",
+     "cited_clauses": [
+      "3.2",
+      "3.3",
+      "5.4",
+      "3.6"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Денежное условие неоднозначно: модель не выбирает одну сумму из противоречащих источников.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aero_force_majeure",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "question": "Если из-за стихийного бедствия мы не сможем работать, что нужно сделать сразу и через какое время можно разорвать договор?",
+   "answerable": true,
+   "expected_clauses": [
+    "7.2",
+    "7.4"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.719,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1396,
+     "output_tokens": 122,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "7.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "7.2",
+       "verbatim": true,
+       "hits": [
+        "7.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "7.4",
+       "verbatim": true,
+       "hits": [
+        "7.4"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "7.2",
+      "7.4"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "известить другую сторону в течение 3 дней",
+       "numbers": [
+        "3"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "расторгнуть можно, если обстоятельства длятся более 1 месяца",
+       "numbers": [
+        "1"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "При стихийном бедствии нужно немедленно, то есть в течение 3 дней, уведомить другую сторону о наступлении и прекращении таких обстоятельств и подтвердить их документами уполномоченной организации. Если обстоятельства и их последствия длятся более 1 месяца, стороны вправе расторгнуть договор. Если уведомить несвоевременно, право ссылаться на эти обстоятельства в будущем утрачивается.",
+     "cited_clauses": [
+      "7.1",
+      "7.2",
+      "7.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aero_disputes",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "question": "Что мы обязаны сделать до обращения в суд и какой суд будет разбирать спор?",
+   "answerable": true,
+   "expected_clauses": [
+    "8.1",
+    "8.4"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.906,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1243,
+     "output_tokens": 115,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "8.1",
+       "verbatim": true,
+       "hits": [
+        "8.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "8.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "8.4",
+       "verbatim": true,
+       "hits": [
+        "8.4"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "8.1",
+      "8.4"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "До обращения в суд нужно урегулировать спор в досудебном порядке: сначала попытаться разрешить разногласия путем переговоров, в том числе в претензионном порядке, с направлением письменной претензии стороне, допустившей нарушение. Если спор не урегулирован досудебно, его рассматривает Арбитражный суд Свердловской области.",
+     "cited_clauses": [
+      "8.1",
+      "8.2",
+      "8.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aero_staff_qualification",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "question": "Какая квалификация нужна специалистам, которые будут проводить испытания?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.4.10"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.078,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1151,
+     "output_tokens": 66,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.10",
+       "verbatim": true,
+       "hits": [
+        "2.4.10"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.4.10"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "допуск к работе в действующих электроустановках до 1000 В",
+       "numbers": [
+        "1000"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Нужны квалифицированные специалисты, а также допуск для работы в действующих электроустановках до 1000 В, не ниже III группы по электробезопасности.",
+     "cited_clauses": [
+      "2.4.10"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard_staff_list",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "question": "За какое время после подписания охранное предприятие должно прислать нам список своих сотрудников?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.4.10"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.89,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1568,
+     "output_tokens": 76,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.10",
+       "verbatim": true,
+       "hits": [
+        "2.4.10"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.4.10"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "срок 1 рабочий день после заключения договора",
+       "numbers": [
+        "1"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "уточненный список при смене состава тоже в течение 1 рабочего дня",
+       "numbers": [
+        "1"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Охранное предприятие должно направить список сотрудников в течение 1 рабочего дня после заключения договора. Если состав сотрудников изменится, уточнённый список направляется в течение 1 рабочего дня со дня принятия такого решения.",
+     "cited_clauses": [
+      "2.4.10"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard_keep_documents",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "question": "Как долго после окончания охраны нужно хранить сам договор и акт приёмки?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.2.8",
+    "2.4.22"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.828,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1562,
+     "output_tokens": 55,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.22",
+       "verbatim": true,
+       "hits": [
+        "2.4.22"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.2.8",
+       "verbatim": true,
+       "hits": [
+        "2.2.8"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.2.8",
+      "2.4.22"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "5 лет со дня окончания охранных услуг",
+       "numbers": [
+        "5"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Сам договор и документ о приёмке нужно хранить 5 лет со дня окончания оказания охранных услуг.",
+     "cited_clauses": [
+      "2.4.22",
+      "2.2.8"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard_damage",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "question": "За что охранная фирма отвечает, если у нас что-то пропало или сломалось, а за что нет?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.672,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": false,
+     "input_tokens": 1243,
+     "output_tokens": 112,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.11",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.14",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.13",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.18",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": 0.0,
+     "precision": 0.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": false,
+     "answer": "Найдены следующие условия договора:\n\nп. 2.4.11: «2.4.11. Обеспечить сотрудников Исполнителя при оказании услуг форменной одеждой по сезону (с нагрудными и /или нарукавными нашивками), позволяющей определить принадлежность сотрудника к конкретной охранной организации (Исполнителю).»\n\nп. 2.4.14: «2.4.14. Не нарушать запреты, предусмотренные частью 1 статьи 9 Федерального закона от 30.11.2024 № 427-ФЗ «О частной охранной деятельности».»\n\nп. 2.4.13: «2.4.13. Оказать предусмотренные настоящим договором услуги в соответствии с Федеральным законом от 30.11.2024 № 427-ФЗ «О частной охранной деятельности» и иными нормативными документами, регламентирующими оказание услуг по охране.»\n\nп. 2.4.18: «2.4.18. Обеспечить надлежащее ведение документации, предусмотренной настоящим договором, приложениями к нему, а также требованиями законодательства РФ в сфере охранной деятельности (инструкции по охране объекта, протоколы, журналы, схемы, графики дежурств и пр.).»",
+     "cited_clauses": [
+      "2.4.11",
+      "2.4.14",
+      "2.4.13",
+      "2.4.18"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard_rosgvardia",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "question": "Нужно ли охранной компании отправлять копию договора в Росгвардию и в какой срок?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.4.12"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.641,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1550,
+     "output_tokens": 112,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.12",
+       "verbatim": true,
+       "hits": [
+        "2.4.12"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.4.12"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "срок 5 рабочих дней со дня заключения договора",
+       "numbers": [
+        "5"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Да. По источнику договор нужно направить в управление Росгвардии по Свердловской области по месту нахождения охраняемого объекта. Срок — в течение 5 рабочих дней со дня заключения договора. Дополнительно предусмотрено, что после направления нужно представить заказчику доказательство отправки в течение указанного в договоре срока, но этот срок в тексте не заполнен.",
+     "cited_clauses": [
+      "2.4.12"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_waste_contracts",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Когда исполнитель должен передать нам копии договоров с организациями, которые будут вывозить и перерабатывать отходы?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.4.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.094,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1858,
+     "output_tokens": 86,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.3",
+       "verbatim": true,
+       "hits": [
+        "2.4.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.4.3"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "срок 5 календарных дней с даты заключения контракта",
+       "numbers": [
+        "5"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "новые договоры тоже в течение 5 календарных дней",
+       "numbers": [
+        "5"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Исполнитель должен передать копии договоров в течение 5 календарных дней с даты заключения контракта. Если заключаются новые договоры с такими организациями в ходе исполнения контракта, копии нужно предоставить в течение 5 календарных дней с момента их заключения.",
+     "cited_clauses": [
+      "2.4.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_pay_subcontractors",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Через сколько дней исполнитель обязан расплатиться со своими субподрядчиками из малого бизнеса?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.4.6.4"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.828,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1466,
+     "output_tokens": 70,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.6.4",
+       "verbatim": true,
+       "hits": [
+        "2.4.6.4"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.6.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.4.6.4"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "7 рабочих дней",
+       "numbers": [
+        "7"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Исполнитель обязан расплатиться с субподрядчиками из малого бизнеса в течение 7 рабочих дней с даты подписания документа о приемке оказанных услуг или отдельных этапов исполнения договора.",
+     "cited_clauses": [
+      "2.4.6.4",
+      "2.4.6.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_acceptance_deadline",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Сколько рабочих дней максимум есть у заказчика на подписание документа о приёмке после того, как исполнитель его выставил?",
+   "answerable": true,
+   "expected_clauses": [
+    "6.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.985,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1451,
+     "output_tokens": 83,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "6.2",
+       "verbatim": true,
+       "hits": [
+        "6.2"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "6.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Максимум — 20 рабочих дней со дня поступления заказчику документа о приемке, подписанного исполнителем. В источниках также указано, что после этого заказчик подписывает документ о приемке или мотивированный отказ и размещает их в ЕИС.",
+     "cited_clauses": [
+      "6.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_claims",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Как нужно вести претензионную переписку и что делать до суда?",
+   "answerable": true,
+   "expected_clauses": [
+    "10.1",
+    "10.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.562,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1312,
+     "output_tokens": 153,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "10.2",
+       "verbatim": true,
+       "hits": [
+        "10.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "10.1",
+       "verbatim": true,
+       "hits": [
+        "10.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "10.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "10.1",
+      "10.2"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "До суда спор сначала нужно пытаться урегулировать переговорами. Если договориться не удалось, применяется досудебный претензионный порядок. Претензионную переписку по нарушениям нужно вести через ЕИС путем направления электронных уведомлений. В самой претензии надо указать допущенные нарушения со ссылкой на положения контракта и/или приложений, привести стоимостную оценку ответственности, включая неустойку, штрафы и пени, а также описать действия, которые должна совершить сторона для устранения нарушений.",
+     "cited_clauses": [
+      "10.2",
+      "10.1",
+      "10.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_unilateral_refusal",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Когда заказчик может в одностороннем порядке расторгнуть контракт и что он обязан сделать, если отказывается исполнитель?",
+   "answerable": true,
+   "expected_clauses": [
+    "11.3",
+    "11.5"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 2.703,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": false,
+     "input_tokens": 1274,
+     "output_tokens": 195,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "11.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "11.3",
+       "verbatim": true,
+       "hits": [
+        "11.3"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "11.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "11.5",
+       "verbatim": true,
+       "hits": [
+        "11.5"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "11.3",
+      "11.5"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "обязан отказаться в случаях по части 15 статьи 95 закона 44-ФЗ",
+       "numbers": [
+        "15",
+        "44",
+        "95"
+       ],
+       "found": true,
+       "basis": "citations"
+      },
+      {
+       "fact": "не позднее 2 рабочих дней направить обращение о включении исполнителя в реестр недобросовестных поставщиков",
+       "numbers": [
+        "2"
+       ],
+       "found": true,
+       "basis": "citations"
+      }
+     ],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 11.3: «в случаях, предусмотренных частью 15 статьи 95 Федерального закона № 44-ФЗ.»\n\nп. 11.3: «11.3. Заказчик вправе принять решение об одностороннем отказе от исполнения контракта по основаниям, предусмотренным Гражданским кодексом Российской Федерации для одностороннего отказа от исполнения отдельных видов обязательств. Заказчик обязан принять решение об одностороннем отказе от исполнения настоящего контракта»\n\nп. 11.4: «11.4. Исполнитель вправе принять решение об одностороннем отказе от исполнения контракта по основаниям, предусмотренным Гражданским кодексом Российской Федерации для одностороннего отказа от исполнения отдельных видов обязательств.»\n\nп. 11.5: «11.5. Заказчик не позднее 2 (двух) рабочих дней, следующих за днем вступления в силу решения Исполнителя об одностороннем отказе от исполнения контракта, направляет в соответствии с порядком, предусмотренным Федеральным законом № 44-ФЗ обращение о включении информации об Исполнителе в реестр недобросовестных поставщиков (подрядчиков, исполнителей).»",
+     "cited_clauses": [
+      "11.3",
+      "11.3",
+      "11.4",
+      "11.5"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа.",
+      "Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_small_business_share",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Что будет с исполнителем, если он не привлечёт к работе малый бизнес в том объёме, что обещал?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.4.6.5",
+    "2.4.6.5б"
+   ],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.672,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1270,
+     "output_tokens": 158,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.3.5",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.6",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.6.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": 0.0,
+     "precision": 0.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": false,
+     "answer": "По источникам у исполнителя есть обязанность привлечь к исполнению контракта соисполнителей из числа субъектов малого предпринимательства и выполнить это в указанном в контракте объёме. Если соисполнитель из этой категории не исполняет или ненадлежаще исполняет свои обязательства, предусмотрена его замена на другого соисполнителя. В источниках нет прямого указания на отдельную санкцию именно за недостижение обещанного объёма привлечения, поэтому нужно проверить полный текст контракта на наличие последствий за такое нарушение и связанных условий контроля исполнения.",
+     "cited_clauses": [
+      "2.3.5",
+      "2.4.6",
+      "2.4.6.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "train_notice_changes",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "question": "За сколько времени надо предупредить исполнителя, если часть сотрудников не пойдёт на обучение или состав группы меняется?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.3.1",
+    "11.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.782,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1396,
+     "output_tokens": 107,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "11.2",
+       "verbatim": true,
+       "hits": [
+        "11.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.3.1",
+       "verbatim": true,
+       "hits": [
+        "3.3.1"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.3.1",
+      "11.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "об отказе от обучения или переносе сроков не менее чем за 3 дня до начала занятий",
+       "numbers": [
+        "3"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "об изменении состава обучающихся за 2 недели до начала занятий",
+       "numbers": [
+        "2"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Нужно предупредить исполнителя минимум за 2 недели до начала занятий, если меняется состав обучающихся. Если речь именно об отказе от обучения или об изменении сроков обучения, в источниках также указан срок не менее 3 дней до начала занятий. Проверьте, какой именно случай у вас: изменение состава группы или отказ/перенос обучения.",
+     "cited_clauses": [
+      "11.2",
+      "3.3.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "train_expelled_payment",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "question": "Если школа отчислит сотрудника за прогулы, придётся ли платить за него полностью?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.9",
+    "3.2.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.578,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1181,
+     "output_tokens": 94,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.9",
+       "verbatim": true,
+       "hits": [
+        "2.9"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.2.3",
+       "verbatim": true,
+       "hits": [
+        "3.2.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.9",
+      "3.2.3"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "сообщить заказчику об отчислении в течение 3 рабочих дней",
+       "numbers": [
+        "3"
+       ],
+       "found": true,
+       "basis": "citations"
+      }
+     ],
+     "passed": true,
+     "answer": "Нет, полностью платить не придётся. Если обучающегося отчислят по указанным в договоре причинам, оплата производится только в объёме фактически оказанных услуг. К таким причинам относится и отчисление за грубые или систематические нарушения правил внутреннего распорядка.",
+     "cited_clauses": [
+      "2.9",
+      "3.2.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "train_penalty_cap",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "question": "Есть ли предел для общей суммы штрафов и пени, которые можно выставить исполнителю?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.7"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.422,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1375,
+     "output_tokens": 79,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.7",
+       "verbatim": true,
+       "hits": [
+        "5.7"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "5.7"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Да. Для неустойки, начисляемой исполнителю за неисполнение или ненадлежащее исполнение обязательств по контракту, установлен предел: общая сумма штрафов и пени не может превышать цену контракта.",
+     "cited_clauses": [
+      "5.7"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "train_customer_late_payment",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "question": "Какая пеня положена исполнителю, если заказчик задержит оплату?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.5"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.609,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1530,
+     "output_tokens": 103,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.5",
+       "verbatim": true,
+       "hits": [
+        "5.5"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.8",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "5.5"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Если заказчик задержит оплату оказанных услуг, исполнитель вправе потребовать пеню в размере одной трехсотой действующей на дату уплаты пени ключевой ставки Банка России от неуплаченной в срок суммы. Пеня начисляется за каждый день просрочки начиная со дня, следующего за днем истечения установленного срока оплаты.",
+     "cited_clauses": [
+      "5.5",
+      "5.8"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "train_security_return",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "question": "Когда исполнителю вернут деньги, которые он вносил как обеспечение контракта?",
+   "answerable": true,
+   "expected_clauses": [
+    "6.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.688,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1408,
+     "output_tokens": 84,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "6.2",
+       "verbatim": true,
+       "hits": [
+        "6.2"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "6.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "возврат в течение 5 рабочих дней",
+       "numbers": [
+        "5"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Если деньги внесены как обеспечение исполнения контракта, их возвращает заказчик в течение 5 рабочих дней с даты подписания акта сдачи-приемки оказанных услуг, либо акта по соответствующему этапу оказания услуг, если он предусмотрен.",
+     "cited_clauses": [
+      "6.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pest_warranty",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_ddd_usloviya.txt",
+   "question": "Какой минимальный срок гарантии должен быть на обработку помещений?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.17"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.812,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1211,
+     "output_tokens": 55,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.17",
+       "verbatim": true,
+       "hits": [
+        "2.17"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.17"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "гарантия не менее 1 месяца",
+       "numbers": [
+        "1"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Минимальный срок гарантии на обработку помещений — не менее 1 месяца с даты подписания сторонами документа о приемке.",
+     "cited_clauses": [
+      "2.17"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pest_notice_days",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/44_ddd_usloviya.txt",
+   "question": "За сколько дней нужно предупредить заказчика и за сколько дней сотрудников и посетителей о дате обработки?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.3",
+    "4.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.422,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1186,
+     "output_tokens": 80,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "4.2",
+       "verbatim": true,
+       "hits": [
+        "4.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.3",
+       "verbatim": true,
+       "hits": [
+        "2.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.3",
+      "4.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "заказчика не позднее чем за 5 дней до начала услуг",
+       "numbers": [
+        "5"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "сотрудников и посетителей не позднее чем за 3 дня до начала услуг объявлениями на стендах",
+       "numbers": [
+        "3"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Заказчика нужно предупредить не позднее чем за 5 дней до начала оказания услуг. Сотрудников, посетителей, учеников и пациентов нужно информировать не позднее чем за 3 дня до начала оказания услуг.",
+     "cited_clauses": [
+      "4.2",
+      "2.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pest_room_prep",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_ddd_usloviya.txt",
+   "question": "Что заказчик должен сделать в помещениях перед обработкой от насекомых?",
+   "answerable": true,
+   "expected_clauses": [
+    "4.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.641,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1368,
+     "output_tokens": 108,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "4.3",
+       "verbatim": true,
+       "hits": [
+        "4.3"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.9",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "4.3"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Перед обработкой от насекомых заказчик должен подготовить помещения: убрать захламленность, провести уборку, удалить либо герметично упаковать пищевые продукты, посуду, средства личной гигиены, личные вещи и другие предметы, которые не подлежат обработке, а также по возможности отодвинуть мебель и оборудование от стен.",
+     "cited_clauses": [
+      "4.3",
+      "2.9"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_running",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_ventilyaciya_usloviya.txt",
+   "question": "Можно ли чистить вентиляцию, пока она включена?",
+   "answerable": true,
+   "expected_clauses": [
+    "1.6",
+    "1.8"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 3.0,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1718,
+     "output_tokens": 99,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "1.8",
+       "verbatim": true,
+       "hits": [
+        "1.8"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.6",
+       "verbatim": true,
+       "hits": [
+        "1.6"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.7",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "1.6",
+      "1.8"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Нет. В источниках указано, что при оказании услуг по очистке и дезинфекции нельзя использовать работающие вентиляционные системы, а исполнитель должен оказывать услуги только при выключенных вентиляционных системах. Дополнительно перед началом работ нужно разместить предупреждение о временном запрете их использования.",
+     "cited_clauses": [
+      "1.8",
+      "1.6",
+      "1.7"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_warning_sign",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/44_ventilyaciya_usloviya.txt",
+   "question": "Что нужно повесить у выключателей перед началом работ?",
+   "answerable": true,
+   "expected_clauses": [
+    "1.7"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.031,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1398,
+     "output_tokens": 61,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "1.7",
+       "verbatim": true,
+       "hits": [
+        "1.7"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "1.7"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "У у выключателей нужно разместить предупреждающую информацию о проведении очистки и дезинфекции, а также о временном запрете их использования.",
+     "cited_clauses": [
+      "1.7"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_third_parties",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_ventilyaciya_usloviya.txt",
+   "question": "Можно ли исполнителю нанимать других подрядчиков для работы или он должен всё делать сам?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.3.1",
+    "2.4.1"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.5,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1168,
+     "output_tokens": 104,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.4.1",
+       "verbatim": true,
+       "hits": [
+        "2.4.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.16",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.4.1"
+     ],
+     "recall": 0.5,
+     "precision": 0.3333333333333333,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Исполнитель должен оказывать услуги лично, без привлечения к ним третьих лиц. При этом он обязан обеспечивать оказание услуг своими силами и средствами, а также обеспечивать специалистов нужными инструментами, приборами и оборудованием. Это означает, что по представленным источникам привлечение других подрядчиков для выполнения работ не предусмотрено.",
+     "cited_clauses": [
+      "2.4.1",
+      "2.4.16",
+      "2.4.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_salary_dates",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/employment.txt",
+   "question": "Сколько мне будут платить и в какие дни приходят деньги?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.1",
+    "3.4"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.625,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1057,
+     "output_tokens": 108,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.4",
+       "verbatim": true,
+       "hits": [
+        "3.4"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.1",
+       "verbatim": true,
+       "hits": [
+        "3.1"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.1",
+      "3.4"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "оклад 120 000 рублей до удержания НДФЛ",
+       "numbers": [
+        "120000"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "выплата 10-го и 25-го числа каждого месяца",
+       "numbers": [
+        "10",
+        "25"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "По договору оклад составляет 120 000 рублей в месяц до удержания НДФЛ. Кроме того, может выплачиваться премия до 60 000 рублей в месяц при достижении KPI и по усмотрению работодателя; она не гарантируется. Зарплата выплачивается 10-го и 25-го числа каждого месяца.",
+     "cited_clauses": [
+      "3.4",
+      "3.2",
+      "3.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_bonus_risk",
+   "set": "services",
+   "split": "test",
+   "doc": "data/samples/employment.txt",
+   "question": "Могут ли мне не выплатить премию или поменять условия её получения?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.2",
+    "4.1"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.672,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1061,
+     "output_tokens": 149,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [
+        "3.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "4.1",
+       "verbatim": true,
+       "hits": [
+        "4.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.2",
+      "4.1"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "уведомить нужно за 3 календарных дня",
+       "numbers": [
+        "3"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Да, по источникам премию могут не выплатить: она не гарантируется, выплачивается только при достижении KPI и по усмотрению работодателя. Также работодатель вправе в одностороннем порядке изменить условия премирования, но должен уведомить работника за 3 календарных дня. При этом в источниках указано, что премия может составлять до 60 000 рублей в месяц, а порядок расчета должен определяться Положением о премировании, которое в представленном договоре не приложено; это стоит проверить отдельно.",
+     "cited_clauses": [
+      "3.2",
+      "4.1",
+      "3.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_probation",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/employment.txt",
+   "question": "Какой у меня будет испытательный срок?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.312,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1032,
+     "output_tokens": 37,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.2",
+       "verbatim": true,
+       "hits": [
+        "2.2"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "6 месяцев",
+       "numbers": [
+        "6"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Испытательный срок составляет 6 месяцев.",
+     "cited_clauses": [
+      "2.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_remote",
+   "set": "services",
+   "split": "test",
+   "doc": "data/samples/employment.txt",
+   "question": "Можно ли будет работать удалённо?",
+   "answerable": true,
+   "expected_clauses": [
+    "1.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.422,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1036,
+     "output_tokens": 62,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "1.3",
+       "verbatim": true,
+       "hits": [
+        "1.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "1.3"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Да, но только по отдельному соглашению сторон. В источниках указано, что местом работы является офис работодателя, а дистанционная работа допускается отдельно.",
+     "cited_clauses": [
+      "1.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_bonus_policy",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/employment.txt",
+   "question": "По какому документу считают премию и есть ли он у меня на руках?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.782,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1074,
+     "output_tokens": 76,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.3",
+       "verbatim": true,
+       "hits": [
+        "3.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.3"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "премия считается по Положению о премировании (Приложение № 1)",
+       "numbers": [
+        "1"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Премию считают по Положению о премировании, которое указано как Приложение № 1. В представленных источниках сказано, что это приложение к договору не приложено, поэтому на руках его нет.",
+     "cited_clauses": [
+      "3.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_prepayment",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/services.txt",
+   "question": "Сколько нужно заплатить заранее и когда отдавать остальное?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.1",
+    "2.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.516,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1119,
+     "output_tokens": 74,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.2",
+       "verbatim": true,
+       "hits": [
+        "2.2"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.2"
+     ],
+     "recall": 0.5,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "предоплата 90 000 рублей в течение 5 рабочих дней после подписания",
+       "numbers": [
+        "5",
+        "90000"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "остаток 90 000 рублей в течение 5 рабочих дней после подписания акта",
+       "numbers": [
+        "5",
+        "90000"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Нужно заранее перечислить предоплату 90 000 рублей в течение 5 рабочих дней после подписания. Остаток 90 000 рублей нужно отдать в течение 5 рабочих дней после подписания акта.",
+     "cited_clauses": [
+      "2.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_penalties",
+   "set": "services",
+   "split": "test",
+   "doc": "data/samples/services.txt",
+   "question": "Какие неустойки платят заказчик и исполнитель за просрочку?",
+   "answerable": true,
+   "expected_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.625,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1104,
+     "output_tokens": 98,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "4.2",
+       "verbatim": true,
+       "hits": [
+        "4.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "4.1",
+       "verbatim": true,
+       "hits": [
+        "4.1"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "4.1",
+      "4.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "заказчик: 0,5 % от суммы задолженности за каждый день просрочки оплаты",
+       "numbers": [
+        "0,5"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "исполнитель: 0,1 % от стоимости неоказанных услуг за каждый день просрочки",
+       "numbers": [
+        "0,1"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Заказчик платит неустойку за просрочку оплаты в размере 0,5% от суммы задолженности за каждый день просрочки. Исполнитель платит неустойку за просрочку оказания услуг в размере 0,1% от стоимости неоказанных услуг за каждый день просрочки.",
+     "cited_clauses": [
+      "4.2",
+      "4.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_early_exit",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/services.txt",
+   "question": "Можно ли выйти из договора раньше срока и что за это придётся заплатить?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.781,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1104,
+     "output_tokens": 148,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.1",
+       "verbatim": true,
+       "hits": [
+        "5.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [
+        "5.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "6.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "5.1",
+      "5.2"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "исполнитель: уведомить за 3 календарных дня и вернуть неотработанный аванс в течение 30 календарных дней",
+       "numbers": [
+        "3",
+        "30"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Да, выйти раньше срока можно. Исполнитель может отказаться от договора, если уведомит Заказчика за 3 календарных дня. Заказчик тоже может отказаться, но при этом нужно оплатить фактически оказанные услуги и согласованные документально подтверждённые расходы Исполнителя. Также при прекращении договора Исполнитель возвращает неотработанный аванс в течение 30 календарных дней. Отдельно договор действует до 31.12.2026 и дальше продлевается, если отказ не заявлен за 30 дней до окончания срока.",
+     "cited_clauses": [
+      "5.1",
+      "5.2",
+      "6.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_auto_renewal",
+   "set": "services",
+   "split": "test",
+   "doc": "data/samples/services.txt",
+   "question": "Закончится ли договор сам в конце года или продлится на следующий?",
+   "answerable": true,
+   "expected_clauses": [
+    "6.1"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.781,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": false,
+     "input_tokens": 1117,
+     "output_tokens": 82,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "6.1",
+       "verbatim": true,
+       "hits": [
+        "6.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "6.1"
+     ],
+     "recall": 1.0,
+     "precision": 0.25,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "действует до 31.12.2026",
+       "numbers": [
+        "2026",
+        "31.12"
+       ],
+       "found": true,
+       "basis": "citations"
+      },
+      {
+       "fact": "чтобы не продлевать, заявить об отказе за 30 дней до окончания",
+       "numbers": [
+        "30"
+       ],
+       "found": true,
+       "basis": "citations"
+      }
+     ],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 6.1: «6.1. Договор действует до 31.12.2026 и автоматически продлевается на каждый следующий календарный год, если ни одна из сторон не заявит об отказе за 30 дней до окончания срока.»\n\nп. 5.1: «5.1. Исполнитель вправе в одностороннем порядке отказаться от исполнения договора, уведомив Заказчика за 3 календарных дня. Возврат неотработанного аванса производится в течение 30 календарных дней.»\n\nп. 3.1: «3.1. Начало оказания услуг: 01.11.2026. Срок передачи результата: 30.11.2026.»\n\nстр. 1: «ДОГОВОР ВОЗМЕЗДНОГО ОКАЗАНИЯ УСЛУГ № DEMO-02 Синтетический учебный пример. Организации вымышлены. Не является готовым юридическим шаблоном.»",
+     "cited_clauses": [
+      "6.1",
+      "5.1",
+      "3.1",
+      ""
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_court",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/services.txt",
+   "question": "Где будут рассматривать споры и нужно ли сначала писать претензию?",
+   "answerable": true,
+   "expected_clauses": [
+    "7.1"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.703,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1086,
+     "output_tokens": 82,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "7.1",
+       "verbatim": true,
+       "hits": [
+        "7.1"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "7.1"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "претензионный срок 30 календарных дней",
+       "numbers": [
+        "30"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Споры рассматриваются в арбитражном суде по месту нахождения Исполнителя. Перед обращением в суд нужно соблюдать претензионный порядок: сначала претензия, затем обращение в суд после претензионного срока 30 календарных дней.",
+     "cited_clauses": [
+      "7.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard_insurance_none",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "question": "Застрахована ли ответственность охранной компании и на какую сумму?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.703,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1415,
+     "output_tokens": 107,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.3.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4.13",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": false,
+     "refusal_ok": false,
+     "facts": [],
+     "passed": false,
+     "answer": "В переданных источниках нет сведения о страховании ответственности охранной компании и о размере такой страховой суммы. Есть только положения об ответственности исполнителя перед заказчиком и о случаях, когда исполнитель не несет ответственность. Нужно проверить, есть ли в договоре отдельный раздел или условие о страховании ответственности, а также указан ли лимит страхового покрытия.",
+     "cited_clauses": [
+      "5.3",
+      "2.3.1",
+      "2.4.13"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pest_termination_none",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/44_ddd_usloviya.txt",
+   "question": "Как можно досрочно расторгнуть этот контракт и за сколько дней предупредить?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.5,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1126,
+     "output_tokens": 98,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.12",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.13",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "4.7",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 2.12: «указанным в настоящем пункте контракта.»\n\nстр. 1: «Примерные условия контракта на оказание услуг по дезинфекции, дератизации и дезинсекции помещений»\n\nп. 2.13: «2.13. В соответствии с условиями контракта своевременно предоставлять достоверную информацию о ходе исполнения своих обязательств, в том числе о сложностях, возникающих при исполнении контракта. Срок предоставления информации о ходе исполнения обязательств составляет _____ (______) дней с момента получения запроса Заказчика.»\n\nп. 4.7: «4.7. В день заключения контракта назначить ответственное лицо для оперативного решения текущих вопросов по контракту и передать Исполнителю указанную информацию об ответственном с указанием должности, ФИО, телефона, адреса электронной почты.»",
+     "cited_clauses": [
+      "2.12",
+      "",
+      "2.13",
+      "4.7"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads_confidentiality_none",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "question": "Обязаны ли стороны держать условия контракта в тайне?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.719,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1285,
+     "output_tokens": 99,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "13.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.2.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.2.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "8",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 13.4: «13.4. Стороны обязуются предоставлять друг другу сведения об изменении наименования, своего фактического местонахождения или банковских реквизитов в срок не позднее ___ дней со дня соответствующего изменения. В случае непредставления в установленный срок указанных сведений, достоверной будет считаться информация, указанная в контракте.»\n\nп. 2.2.4: «Указывается в проекте контракта в случае, если Заказчиком в извещении об осуществлении закупки предусмотрено привлечение субъектов малого предпринимательства, социально ориентированных некоммерческих организаций в соответствии с частью 5 статьи 30 Федерального закона № 44-ФЗ.»\n\nп. 2.2.4: «2.2.4. Осуществлять контроль за исполнением Исполнителем условий контракта в соответствии с законодательством Российской Федерации, запрашивать у Исполнителя информацию о ходе, стадии исполнения обязательств по контракту.»\n\nп. 8: «В указанный раздел включается примерное условие об ответственности сторон контракта, заключаемого для обеспечения нужд Свердловской области, утвержденное приказом Департамента государственных закупок Свердловской области, и размещенное на сайте Информационной системы в сфере закупок Свердловской области в разделе «Заказчикам по 44-ФЗ/Примерные формы контрактов https://torgi.egov66/site/Show/Content/3732?ParentItemId=498»",
+     "cited_clauses": [
+      "13.4",
+      "2.2.4",
+      "2.2.4",
+      "8"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_vacation_none",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/employment.txt",
+   "question": "Сколько дней оплачиваемого отпуска мне положено?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.641,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1056,
+     "output_tokens": 84,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "4.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 3.1: «3.1. Ежемесячный оклад работника составляет 120 000 рублей до удержания НДФЛ.»\n\nп. 3.4: «3.4. Заработная плата выплачивается 10-го и 25-го числа каждого месяца.»\n\nп. 3.2: «3.2. Работнику может выплачиваться премия до 60 000 рублей в месяц при достижении KPI по усмотрению работодателя. Выплата премии не гарантируется.»\n\nп. 4.1: «4.1. Работодатель вправе в одностороннем порядке изменить условия премирования, уведомив работника за 3 календарных дня.»",
+     "cited_clauses": [
+      "3.1",
+      "3.4",
+      "3.2",
+      "4.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp_overtime_none",
+   "set": "services",
+   "split": "test",
+   "doc": "data/samples/employment.txt",
+   "question": "Платят ли отдельно за сверхурочную работу и работу в выходные?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.531,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1061,
+     "output_tokens": 107,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 2.3: «2.3. Режим работы: пятидневная рабочая неделя, 40 часов в неделю; выходные — суббота и воскресенье.»\n\nп. 3.4: «3.4. Заработная плата выплачивается 10-го и 25-го числа каждого месяца.»\n\nп. 1.3: «1.3. Место работы: офис работодателя в городе Примерске. Дистанционная работа допускается по отдельному соглашению.»\n\nп. 3.1: «3.1. Ежемесячный оклад работника составляет 120 000 рублей до удержания НДФЛ.»",
+     "cited_clauses": [
+      "2.3",
+      "3.4",
+      "1.3",
+      "3.1"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_ip_rights_none",
+   "set": "services",
+   "split": "dev",
+   "doc": "data/samples/services.txt",
+   "question": "Кому принадлежат права на готовый отчёт после оплаты?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.75,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1105,
+     "output_tokens": 102,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 2.2: «2.2. Заказчик перечисляет предоплату 90 000 рублей в течение 5 рабочих дней после подписания; остаток 90 000 рублей — в течение 5 рабочих дней после подписания акта.»\n\nп. 1.2: «1.2. Предмет договора: Исполнитель обязуется разработать аналитический отчёт о работе интернет-магазина и передать Заказчику отчёт в формате PDF.»\n\nп. 3.2: «3.2. Заказчик обязан предоставить исходные данные в течение 3 рабочих дней; Исполнитель обязан передать отчёт и ответить на замечания в течение 5 рабочих дней.»\n\nп. 5.2: «5.2. Заказчик вправе отказаться от исполнения договора при оплате фактически оказанных услуг и согласованных документально подтверждённых расходов Исполнителя.»",
+     "cited_clauses": [
+      "2.2",
+      "1.2",
+      "3.2",
+      "5.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_warranty_none",
+   "set": "services",
+   "split": "test",
+   "doc": "data/samples/services.txt",
+   "question": "Даёт ли исполнитель гарантию на отчёт и сколько раз обязан исправлять его бесплатно?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.859,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1114,
+     "output_tokens": 106,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": false,
+     "refusal_ok": false,
+     "facts": [],
+     "passed": false,
+     "answer": "В источниках нет прямого условия о гарантии на отчёт и о количестве бесплатных исправлений. Есть только обязанность исполнителя передать отчёт и ответить на замечания в течение 5 рабочих дней. Проверьте, есть ли в договоре отдельный раздел о гарантии, доработке результата, сроке устранения замечаний и числе бесплатных исправлений.",
+     "cited_clauses": [
+      "3.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_probation",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Меня возьмут сразу или сначала будут проверять? И на сколько месяцев?",
+   "answerable": true,
+   "expected_clauses": [
+    "4.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.235,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1120,
+     "output_tokens": 120,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "4.2",
+       "verbatim": true,
+       "hits": [
+        "4.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.5",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "4.2"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "В договоре предусмотрена проверка соответствия работника поручаемой работе — указан испытательный срок, но его конкретная продолжительность не заполнена. Поэтому по источникам нельзя сказать, возьмут ли сразу или сначала будут проверять, и на сколько месяцев: нужно проверить, вписано ли значение в поле испытательного срока. Также стоит уточнить дату начала работы, так как она в источниках тоже оставлена пустой.",
+     "cited_clauses": [
+      "4.2",
+      "1.5"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_pay_dates",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Когда мне будут платить зарплату и куда деньги придут?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.2"
+   ],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 0.468,
+     "model_calls": 0,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": null,
+     "verified": null,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "retriever": "e5",
+     "model_blocked": "money_unclear",
+     "citations": [
+      {
+       "clause": "3.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "6.3.15",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": 0.0,
+     "precision": 0.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": false,
+     "answer": "Оклад: значение требует проверки по источнику. Премия: значение требует проверки по источнику. Премия зависит от указанных условий или решения работодателя. Оклад и премия не складываются в гарантированный доход.",
+     "cited_clauses": [
+      "3.1",
+      "6.3.15",
+      "3.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Денежное условие неоднозначно: модель не выбирает одну сумму из противоречащих источников.",
+      "Ответ построен правилами по тексту; локальная LLM не формировала объяснение."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_m_pay_duties",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "question": "Что компания должна делать с моей зарплатой: когда платить и что мне показывать про удержания?",
+   "answerable": true,
+   "expected_clauses": [
+    "13к",
+    "13л"
+   ],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 0.453,
+     "model_calls": 0,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": null,
+     "verified": null,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "retriever": "e5",
+     "model_blocked": "money_unclear",
+     "citations": [
+      {
+       "clause": "14",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "14в",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "14в",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "15",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "14в",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": 0.0,
+     "precision": 0.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": false,
+     "answer": "Оклад: значение требует проверки по источнику. Премия: значение требует проверки по источнику.",
+     "cited_clauses": [
+      "14",
+      "14в",
+      "14в",
+      "15",
+      "14в"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Денежное условие неоднозначно: модель не выбирает одну сумму из противоречащих источников.",
+      "Ответ построен правилами по тексту; локальная LLM не формировала объяснение."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_vacation",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Сколько дней отпуска мне положено, и дают ли дополнительные дни, например за ненормированный день?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.6",
+    "2.7"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.859,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1161,
+     "output_tokens": 116,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.7",
+       "verbatim": true,
+       "hits": [
+        "2.7"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.6",
+       "verbatim": true,
+       "hits": [
+        "2.6"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.6",
+      "2.7"
+     ],
+     "recall": 1.0,
+     "precision": 0.6666666666666666,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "По источникам указан основной ежегодный оплачиваемый отпуск, но его продолжительность не заполнена, поэтому точное число дней определить нельзя. Также предусмотрен дополнительный оплачиваемый отпуск за определённые условия работы, включая ненормированный рабочий день, но его продолжительность тоже не указана. Проверьте, заполнены ли в договоре обе пустые графы с количеством календарных дней.",
+     "cited_clauses": [
+      "2.7",
+      "2.6",
+      "2.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_schedule",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Сколько дней в неделю я работаю и где написано, во сколько начинается и заканчивается рабочий день?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.1",
+    "2.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.813,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1099,
+     "output_tokens": 137,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.1",
+       "verbatim": true,
+       "hits": [
+        "2.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2.3",
+       "verbatim": true,
+       "hits": [
+        "2.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.1",
+      "2.3"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "В источниках указано, что продолжительность рабочей недели должна быть определена в договоре, но конкретное число дней в неделю в предоставленном тексте не заполнено. По времени начала и окончания рабочего дня есть только указание, что режим работы с этими параметрами определяется правилами внутреннего трудового распорядка либо самим трудовым договором. Точные часы начала и окончания в источниках не приведены, их нужно проверить в ПВТР или в самом договоре, если там есть заполнение.",
+     "cited_clauses": [
+      "2.1",
+      "2.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_equipment",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Кто даст мне ноутбук и программы для работы из дома и в какой срок?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.1.3",
+    "3.2.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.031,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1238,
+     "output_tokens": 118,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.1.3",
+       "verbatim": true,
+       "hits": [
+        "2.1.3"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.2.3",
+       "verbatim": true,
+       "hits": [
+        "3.2.3"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "2.1.3",
+      "3.2.3"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "в течение 2 дней с момента заключения договора",
+       "numbers": [
+        "2"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Работодатель обязан обеспечить вас необходимым для работы оборудованием, программно-техническими средствами и средствами защиты информации. Срок — в течение 2 дней с момента заключения договора. В источниках это сформулировано как обязанность работодателя; если нужны именно конкретно ноутбук и отдельный перечень программ, стоит проверить, что они охватываются указанным перечнем оборудования и программно-технических средств.",
+     "cited_clauses": [
+      "2.1.3",
+      "3.2.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_contact_silence",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Надо ли сразу подтверждать, что я получил рабочее письмо, и чем грозит, если пару дней не выходить на связь?",
+   "answerable": true,
+   "expected_clauses": [
+    "1.10",
+    "7.3.1"
+   ],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.891,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1188,
+     "output_tokens": 129,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "2.2.8",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "8.4",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": 0.0,
+     "precision": 0.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": false,
+     "answer": "В источниках есть обязанность быстро сообщать работодателю о временной нетрудоспособности по электронной почте и отдельно обязанность направить бумажный экземпляр договора заказным письмом. Но прямого требования сразу подтверждать получение рабочего письма и отдельной санкции за то, что пару дней не выходить на связь, в этих фрагментах нет. Проверьте остальные положения договора о порядке обмена сообщениями, сроках ответа и последствиях отсутствия связи.",
+     "cited_clauses": [
+      "2.2.8",
+      "8.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_m_liability",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "question": "Что мне будет, если я нарушу условия договора, и что может сделать со мной компания?",
+   "answerable": true,
+   "expected_clauses": [
+    "30",
+    "12г"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 2.266,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": false,
+     "input_tokens": 1179,
+     "output_tokens": 145,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "VIII",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "29",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "30",
+       "verbatim": true,
+       "hits": [
+        "30"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "34",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "30"
+     ],
+     "recall": 0.5,
+     "precision": 0.25,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. VIII: «VIII. Изменение условий трудового договора»\n\nп. 29: «29. При изменении работодателем условий настоящего трудового договора (за исключением изменения трудовой функции) по причинам, связанным с изменением организационных или технологических условий труда, работодатель обязан уведомить об этом работника в письменной форме в сроки, установленные Трудовым кодексом Российской Федерации.»\n\nп. 30: «30. За невыполнение или нарушение условий настоящего трудового договора Стороны несут ответственность в порядке и на условиях, установленных трудовым законодательством и нормативными правовыми актами, содержащими нормы трудового права.»\n\nп. 34: «Работодатель: Полное наименование организации ----------------------------------------------------------------------- г Адрес места его нахождения: ------------------------------------------. г. Москва, Адрес места осуществления деятельности юридического лица: ------------- -----------------------------------.»",
+     "cited_clauses": [
+      "VIII",
+      "29",
+      "30",
+      "34"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа.",
+      "Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_no_penalty",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Какой штраф я должен буду заплатить, если уволюсь раньше, чем планировал?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 2.453,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1507,
+     "output_tokens": 133,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "6.3.11",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 5.2: «5.2. Настоящий договор может быть прекращен: а) по соглашению сторон; б) по инициативе Работника; в) при переводе работника к другому работодателю или переходе на выборную должность; г) при отказе Работника от продолжения работы в связи со сменой собственников Работодателя или изменением существующих условий труда; д) по обстоятельствам, не зависящим от воли сторон; е) при отказе работника от перевода на другую работу вследствие состояния здоровья в соответствии с медицинским заключением; ж) по инициативе Работодателя: - при сокращении численности и штата работников; - при обнаружении несоответствия Работника занимаемой должности или выполняемой работе вследствие недостаточной квалификации…»\n\nп. 6.3.11: «6.3.11. Возмещение вреда, причиненного работнику в результате увечья, профессионального заболевания либо иного повреждения здоровья, связанного с исполнением им трудовых обязанностей.»\n\nп. 5.3: «5.3. Увольнение Работника по п.п. «а», «б», «в», «г», «е» п. 5.2. настоящего договора производится на основании личного заявления Работника и оформляется приказом Работодателя. Расторжение настоящего договора по п.п. «д», «ж» п. 5.2. оформляется приказом Работодателя с указанием»\n\nп. 5.3: «причин. Приказ выдается Работнику под роспись. При расторжении трудового договора Работнику предоставляются гарантии и компенсации, предусмотренные главой 27 Трудового кодекса Российской Федерации, а также другими нормами Трудового кодекса Российской Федерации и иных федеральных законов.»",
+     "cited_clauses": [
+      "5.2",
+      "6.3.11",
+      "5.3",
+      "5.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_m_no_notice_period",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "question": "За сколько дней мне нужно предупредить работодателя, если я решу уволиться по собственному желанию?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 2.391,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1377,
+     "output_tokens": 93,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "23",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "18",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "19",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "17",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 23: «23. Работник ---------------------------------------------------------- (проходит/не проходит) предварительные (при поступлении на работу) и периодические обязательные медицинские осмотры, обязательное психиатрическое освидетельствование, обязательные медицинские осмотры в начале рабочего дня (смены), а также в течение и (или) в конце рабочего дня (смены) не предоставляются»\n\nп. 18: «по 14 ч 00 мин., 10-минутные перерывы в связи с работой за компьютером каждый час --------------------------------------------------------------------------. (для отдыха и питания, технологические, иные перерывы)»\n\nп. 19: «19. Работнику предоставляется ежегодный основной оплачиваемый отпуск 28 (двадцать восемь) продолжительностью -------------------------------------- календарных дней.»\n\nп. 17: «17. Выплата заработной платы работнику производится ------ раза в месяц 10 и 25 числа (но не реже чем каждые полмесяца) в следующие дни: -----------------------. (указать конкретные дни выплаты заработной платы)»",
+     "cited_clauses": [
+      "23",
+      "18",
+      "19",
+      "17"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_no_remote",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Можно ли по этому договору работать из дома или удалённо?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 2.171,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1551,
+     "output_tokens": 94,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.7",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 5.1: «5.1. Настоящий договор может быть изменен или дополнен только по соглашению сторон в письменной форме.»\n\nп. 5.2: «5.2. Настоящий договор может быть прекращен: а) по соглашению сторон; б) по инициативе Работника; в) при переводе работника к другому работодателю или переходе на выборную должность; г) при отказе Работника от продолжения работы в связи со сменой собственников Работодателя или изменением существующих условий труда; д) по обстоятельствам, не зависящим от воли сторон; е) при отказе работника от перевода на другую работу вследствие состояния здоровья в соответствии с медицинским заключением; ж) по инициативе Работодателя: - при сокращении численности и штата работников; - при обнаружении несоответствия Работника занимаемой должности или выполняемой работе вследствие недостаточной квалификации…»\n\nп. 5.3: «причин. Приказ выдается Работнику под роспись. При расторжении трудового договора Работнику предоставляются гарантии и компенсации, предусмотренные главой 27 Трудового кодекса Российской Федерации, а также другими нормами Трудового кодекса Российской Федерации и иных федеральных законов.»\n\nп. 1.7: «1.7. С работником заключается трудовой договор на неопределенный срок/срочный трудовой договор (необходимое указать, в случае, если заключается срочный договор, указать основание согласно ст. 59 ТК РФ и срок).»",
+     "cited_clauses": [
+      "5.1",
+      "5.2",
+      "5.3",
+      "1.7"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_pay_weekend",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Если день зарплаты выпал на выходной, когда придут деньги и на какой счёт их переведут?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.4",
+    "5.5"
+   ],
+   "pass@k": false,
+   "pass^k": false,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 0.844,
+     "model_calls": 0,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": null,
+     "verified": null,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "retriever": "e5",
+     "model_blocked": "money_unclear",
+     "citations": [
+      {
+       "clause": "5.1",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.1.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": 0.0,
+     "precision": 0.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": false,
+     "answer": "Оклад: значение требует проверки по источнику. Премия: значение требует проверки по источнику. В комплекте не найдены некоторые упомянутые приложения или положения; условия выплаты нужно проверить по ним.",
+     "cited_clauses": [
+      "5.1",
+      "5.2",
+      "5.2",
+      "3.1.3",
+      "5.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Денежное условие неоднозначно: модель не выбирает одну сумму из противоречащих источников.",
+      "Ответ построен правилами по тексту; локальная LLM не формировала объяснение."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_vacation_first",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Когда я смогу пойти в первый отпуск и можно ли разбить его на части?",
+   "answerable": true,
+   "expected_clauses": [
+    "4.3.1",
+    "4.3.4"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.844,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1136,
+     "output_tokens": 103,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "4.3.1",
+       "verbatim": true,
+       "hits": [
+        "4.3.1"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "4.3.4",
+       "verbatim": true,
+       "hits": [
+        "4.3.4"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "4.3.1",
+      "4.3.4"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "право на отпуск возникает через 6 месяцев непрерывной работы",
+       "numbers": [
+        "6"
+       ],
+       "found": true,
+       "basis": "answer"
+      },
+      {
+       "fact": "одна из частей не менее 14 календарных дней",
+       "numbers": [
+        "14"
+       ],
+       "found": true,
+       "basis": "answer"
+      }
+     ],
+     "passed": true,
+     "answer": "Первый оплачиваемый отпуск за первый год работы можно взять после 6 месяцев непрерывной работы у работодателя. По соглашению сторон отпуск можно предоставить и раньше, до истечения этого срока. Ежегодный оплачиваемый отпуск можно разбить на части по соглашению сторон, но одна из частей должна быть не меньше 14 календарных дней.",
+     "cited_clauses": [
+      "4.3.1",
+      "4.3.4"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_m_schedule",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "question": "Во сколько начинается рабочий день и сколько часов я работаю в день?",
+   "answerable": true,
+   "expected_clauses": [
+    "18"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.766,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": false,
+     "input_tokens": 1240,
+     "output_tokens": 93,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "18",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "18",
+       "verbatim": true,
+       "hits": [
+        "18"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "19",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "18"
+     ],
+     "recall": 1.0,
+     "precision": 0.25,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [
+      {
+       "fact": "начало работы в 09 ч 00 мин",
+       "numbers": [
+        "0",
+        "9"
+       ],
+       "found": true,
+       "basis": "citations"
+      },
+      {
+       "fact": "продолжительность работы 8 часов в день",
+       "numbers": [
+        "8"
+       ],
+       "found": true,
+       "basis": "citations"
+      },
+      {
+       "fact": "окончание в 18 ч 00 мин",
+       "numbers": [
+        "0",
+        "18"
+       ],
+       "found": true,
+       "basis": "citations"
+      }
+     ],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 18: «по 14 ч 00 мин., 10-минутные перерывы в связи с работой за компьютером каждый час --------------------------------------------------------------------------. (для отдыха и питания, технологические, иные перерывы)»\n\nп. 18: «18. Работнику устанавливается следующий режим рабочего времени: пятидневная с двумя выходными а) продолжительность рабочей недели - --------------------------------- (пятидневная с двумя выходными днями --------------------------------------------------------------------------. днями, шестидневная с одним выходным днем, рабочая неделя с предоставлением выходных дней по скользящему графику, сокращенное рабочее время, неполная рабочая неделя) 08 ч б) продолжительность ежедневной работы (смены) -----------------------; 09 ч 00 мин. в) время начала работы (смены) ---------------------------------------; 18 ч 00 мин. г) время окончания работы (смены) ------------------------------------;…»\n\nп. 19: «19. Работнику предоставляется ежегодный основной оплачиваемый отпуск 28 (двадцать восемь) продолжительностью -------------------------------------- календарных дней.»\n\nп. 5: «5. Работник приступает к работе с ----------------------- трудовой договор»",
+     "cited_clauses": [
+      "18",
+      "18",
+      "19",
+      "5"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_dismissal_grounds",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "По каким причинам работодатель может меня уволить и как это должны оформить?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.2ж",
+    "5.3"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 2.156,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": false,
+     "input_tokens": 1525,
+     "output_tokens": 313,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [
+        "5.3"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.3",
+       "verbatim": true,
+       "hits": [
+        "5.3"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.2",
+       "verbatim": true,
+       "hits": [
+        "5.2ж"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "6.3.11",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "5.2ж",
+      "5.3"
+     ],
+     "recall": 1.0,
+     "precision": 0.75,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 5.3: «причин. Приказ выдается Работнику под роспись. При расторжении трудового договора Работнику предоставляются гарантии и компенсации, предусмотренные главой 27 Трудового кодекса Российской Федерации, а также другими нормами Трудового кодекса Российской Федерации и иных федеральных законов.»\n\nп. 5.3: «5.3. Увольнение Работника по п.п. «а», «б», «в», «г», «е» п. 5.2. настоящего договора производится на основании личного заявления Работника и оформляется приказом Работодателя. Расторжение настоящего договора по п.п. «д», «ж» п. 5.2. оформляется приказом Работодателя с указанием»\n\nп. 5.2: «5.2. Настоящий договор может быть прекращен: а) по соглашению сторон; б) по инициативе Работника; в) при переводе работника к другому работодателю или переходе на выборную должность; г) при отказе Работника от продолжения работы в связи со сменой собственников Работодателя или изменением существующих условий труда; д) по обстоятельствам, не зависящим от воли сторон; е) при отказе работника от перевода на другую работу вследствие состояния здоровья в соответствии с медицинским заключением; ж) по инициативе Работодателя: - при сокращении численности и штата работников; - при обнаружении несоответствия Работника занимаемой должности или выполняемой работе вследствие недостаточной квалификации…»\n\nп. 6.3.11: «6.3.11. Возмещение вреда, причиненного работнику в результате увечья, профессионального заболевания либо иного повреждения здоровья, связанного с исполнением им трудовых обязанностей.»",
+     "cited_clauses": [
+      "5.3",
+      "5.3",
+      "5.2",
+      "6.3.11"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_material_liability",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Если я сломаю выданную мне технику, придётся ли мне платить, и за какие убытки вообще отвечает работник?",
+   "answerable": true,
+   "expected_clauses": [
+    "2.2.6",
+    "6.3.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.687,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1001,
+     "output_tokens": 145,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "6.3.2",
+       "verbatim": true,
+       "hits": [
+        "6.3.2"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "6.3.2"
+     ],
+     "recall": 0.5,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "По этим источникам работник отвечает за прямой действительный ущерб, который непосредственно причинит работодателю, а также за ущерб, возникший у работодателя из-за возмещения вреда третьим лицам. Если техника, выданная вам, будет сломана и это приведет к такому прямому действительному ущербу, вопрос о вашей обязанности возмещать его по договору предусмотрен, но из источника не видно деталей о порядке, размере и условиях такой ответственности. Нужно проверить остальные условия договора о материальной ответственности и возможных ограничениях.",
+     "cited_clauses": [
+      "6.3.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_m_change_terms",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "question": "Могут ли мне поменять условия работы без моего согласия и должны ли меня об этом предупредить?",
+   "answerable": true,
+   "expected_clauses": [
+    "28",
+    "29"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.86,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1480,
+     "output_tokens": 155,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "28",
+       "verbatim": true,
+       "hits": [
+        "28"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "29",
+       "verbatim": true,
+       "hits": [
+        "29"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "28",
+      "29"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": true,
+     "refusal_ok": false,
+     "facts": [],
+     "passed": true,
+     "answer": "По договору изменение определенных сторонами условий допускается только по соглашению сторон, кроме случаев, предусмотренных Трудовым кодексом. При этом если работодатель меняет условия договора по причинам, связанным с организационными или технологическими изменениями труда, он обязан письменно уведомить работника в сроки, установленные Трудовым кодексом. В представленных источниках не указано, какие именно условия можно менять без согласия и за какой конкретно срок должно быть предупреждение; это нужно проверить по Трудовому кодексу и по тому, какие именно условия планируется изменить.",
+     "cited_clauses": [
+      "28",
+      "29"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_no_internet_compensation",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Будет ли компания возмещать мне интернет и электричество, которые я трачу дома на работу?",
+   "answerable": false,
+   "expected_clauses": [],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "extractive",
+     "seconds": 1.843,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "not_found",
+     "verified": null,
+     "input_tokens": 1261,
+     "output_tokens": 114,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.2.10",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "7",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "1.9",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "2",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [],
+     "recall": null,
+     "precision": null,
+     "refused": true,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Найдены следующие условия договора:\n\nп. 3.2.10: «3.2.10. Возмещать Работнику расходы на отправку по почте заказных писем с уведомлением, связанных с выполнением дистанционной работы.»\n\nп. 7: «7. Изменение и прекращение трудового договора»\n\nп. 1.9: «1.9. Взаимодействие между Работником и Работодателем осуществляется путем обмена электронными документами с использованием усиленной квалифицированная электронной подписи работодателя и усиленной квалифицированной/неквалифицированной электронной подписи работника посредством сети Интернет/ Взаимодействие между Работником и Работодателем при заключении в электронном виде настоящего трудового договора, дополнительных соглашений к нему, договора о материальной ответственности, ученического договора на получение образования без отрыва или с отрывом от работы, а также при внесении изменений в эти договоры (дополнительные соглашения к трудовому договору) и их расторжении осуществляется путем…»\n\nп. 2: «2. Права и обязанности Работника»",
+     "cited_clauses": [
+      "3.2.10",
+      "7",
+      "1.9",
+      "2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.",
+      "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели."
+     ]
+    }
+   ]
+  }
+ ]
+}

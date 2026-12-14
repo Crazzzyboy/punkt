@@ -1,0 +1,476 @@
+{
+ "model": "qwen3.5-9b",
+ "retriever": "e5",
+ "repeats": 1,
+ "generated": "2026-12-12 22:06",
+ "seconds": 57.6,
+ "questions": 4,
+ "method": "function_calling",
+ "tokens": {
+  "input_tokens": 6894,
+  "output_tokens": 716
+ },
+ "cost_rub": 0.14,
+ "unanswerable": [],
+ "summary": {
+  "dev": {
+   "questions": 2,
+   "runs": 2,
+   "passed": 1.0,
+   "pass@k": 1.0,
+   "pass^k": 1.0,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 2.0,
+   "recall": 1.0,
+   "precision": 0.5,
+   "hit": 1.0,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": null,
+   "unanswerable_runs": 0,
+   "unanswerable_refused": 0,
+   "numeric_facts": 0,
+   "numeric_facts_found": 0,
+   "numeric_facts_in_answer": 0,
+   "modes": {
+    "llm": 2
+   },
+   "retrievers": {
+    "e5": 2
+   },
+   "model_calls": 2,
+   "boundary_errors": 0,
+   "model_runs": 2,
+   "schema_ok_runs": 2,
+   "draft_statuses": {
+    "answered": 1,
+    "partial": 1
+   },
+   "verify_runs": 2,
+   "verified_runs": 2,
+   "input_tokens": 3988,
+   "output_tokens": 288,
+   "seconds_per_answer": 2.1255
+  },
+  "test": {
+   "questions": 2,
+   "runs": 2,
+   "passed": 1.0,
+   "pass@k": 1.0,
+   "pass^k": 1.0,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 1.5,
+   "recall": 1.0,
+   "precision": 1.0,
+   "hit": 1.0,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": null,
+   "unanswerable_runs": 0,
+   "unanswerable_refused": 0,
+   "numeric_facts": 0,
+   "numeric_facts_found": 0,
+   "numeric_facts_in_answer": 0,
+   "modes": {
+    "llm": 2
+   },
+   "retrievers": {
+    "e5": 2
+   },
+   "model_calls": 2,
+   "boundary_errors": 0,
+   "model_runs": 2,
+   "schema_ok_runs": 2,
+   "draft_statuses": {
+    "answered": 2
+   },
+   "verify_runs": 2,
+   "verified_runs": 2,
+   "input_tokens": 2906,
+   "output_tokens": 428,
+   "seconds_per_answer": 2.8905
+  },
+  "all": {
+   "questions": 4,
+   "runs": 4,
+   "passed": 1.0,
+   "pass@k": 1.0,
+   "pass^k": 1.0,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 1.75,
+   "recall": 1.0,
+   "precision": 0.75,
+   "hit": 1.0,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": null,
+   "unanswerable_runs": 0,
+   "unanswerable_refused": 0,
+   "numeric_facts": 0,
+   "numeric_facts_found": 0,
+   "numeric_facts_in_answer": 0,
+   "modes": {
+    "llm": 4
+   },
+   "retrievers": {
+    "e5": 4
+   },
+   "model_calls": 4,
+   "boundary_errors": 0,
+   "model_runs": 4,
+   "schema_ok_runs": 4,
+   "draft_statuses": {
+    "answered": 3,
+    "partial": 1
+   },
+   "verify_runs": 4,
+   "verified_runs": 4,
+   "input_tokens": 6894,
+   "output_tokens": 716,
+   "seconds_per_answer": 2.508
+  },
+  "set:services": {
+   "questions": 1,
+   "runs": 1,
+   "passed": 1.0,
+   "pass@k": 1.0,
+   "pass^k": 1.0,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 1.0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "hit": 1.0,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": null,
+   "unanswerable_runs": 0,
+   "unanswerable_refused": 0,
+   "numeric_facts": 0,
+   "numeric_facts_found": 0,
+   "numeric_facts_in_answer": 0,
+   "modes": {
+    "llm": 1
+   },
+   "retrievers": {
+    "e5": 1
+   },
+   "model_calls": 1,
+   "boundary_errors": 0,
+   "model_runs": 1,
+   "schema_ok_runs": 1,
+   "draft_statuses": {
+    "answered": 1
+   },
+   "verify_runs": 1,
+   "verified_runs": 1,
+   "input_tokens": 1534,
+   "output_tokens": 83,
+   "seconds_per_answer": 2.437
+  },
+  "set:labor": {
+   "questions": 3,
+   "runs": 3,
+   "passed": 1.0,
+   "pass@k": 1.0,
+   "pass^k": 1.0,
+   "citations_ok": 1.0,
+   "citations_verbatim": 1.0,
+   "clause_conflicts": 0,
+   "citations_per_answer": 2.0,
+   "recall": 1.0,
+   "precision": 0.6667,
+   "hit": 1.0,
+   "no_refusal_on_answerable": 1.0,
+   "refusal_on_unanswerable": null,
+   "unanswerable_runs": 0,
+   "unanswerable_refused": 0,
+   "numeric_facts": 0,
+   "numeric_facts_found": 0,
+   "numeric_facts_in_answer": 0,
+   "modes": {
+    "llm": 3
+   },
+   "retrievers": {
+    "e5": 3
+   },
+   "model_calls": 3,
+   "boundary_errors": 0,
+   "model_runs": 3,
+   "schema_ok_runs": 3,
+   "draft_statuses": {
+    "answered": 2,
+    "partial": 1
+   },
+   "verify_runs": 3,
+   "verified_runs": 3,
+   "input_tokens": 5360,
+   "output_tokens": 633,
+   "seconds_per_answer": 2.5317
+  }
+ },
+ "failure_reasons": {},
+ "failures": [],
+ "rows": [
+  {
+   "id": "aero_price_fixed",
+   "set": "services",
+   "split": "test",
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "question": "Могут ли нам по ходу работ повысить цену договора?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.437,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1534,
+     "output_tokens": 83,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [
+        "3.2"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.2"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Повышение цены договора по ходу работ не допускается, за исключением случаев, предусмотренных положением о закупке заказчика и самим договором.",
+     "cited_clauses": [
+      "3.2"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_b_pay_dates",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "question": "Когда мне будут платить зарплату и куда деньги придут?",
+   "answerable": true,
+   "expected_clauses": [
+    "3.2"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 1.907,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "partial",
+     "verified": true,
+     "input_tokens": 1425,
+     "output_tokens": 134,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "3.2",
+       "verbatim": true,
+       "hits": [
+        "3.2"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "3.3",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "3.2"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Заработная плата выплачивается дважды в месяц, в конкретные числа, которые не указаны в тексте договора. Выплата производится путем перечисления на банковскую карту работника или получения в кассе работодателя, что нужно выбрать. Премия выплачивается в один из дней, установленных для выплаты зарплаты, но порядок, сроки и размеры премии определяются локальным актом работодателя.",
+     "cited_clauses": [
+      "3.2",
+      "3.3"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+      "Модель отметила недостаточность данных для полного ответа."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_m_pay_duties",
+   "set": "labor",
+   "split": "dev",
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "question": "Что компания должна делать с моей зарплатой: когда платить и что мне показывать про удержания?",
+   "answerable": true,
+   "expected_clauses": [
+    "13к",
+    "13л"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 2.344,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 2563,
+     "output_tokens": 154,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "13",
+       "verbatim": true,
+       "hits": [
+        "13к",
+        "13л"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "17",
+       "verbatim": true,
+       "hits": [],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "13к",
+      "13л"
+     ],
+     "recall": 1.0,
+     "precision": 0.5,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Работодатель обязан выплачивать заработную плату в полном размере в порядке и сроки, установленные договором. Выплата производится не реже чем каждые полмесяца в конкретные дни, которые нужно указать в договоре. Работодатель также обязан извещать работника в письменной форме о составных частях зарплаты, размерах начисленных сумм, размерах и основаниях произведенных удержаний, а также об общей сумме, подлежащей выплате.",
+     "cited_clauses": [
+      "13",
+      "17"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab_d_pay_weekend",
+   "set": "labor",
+   "split": "test",
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "question": "Если день зарплаты выпал на выходной, когда придут деньги и на какой счёт их переведут?",
+   "answerable": true,
+   "expected_clauses": [
+    "5.4",
+    "5.5"
+   ],
+   "pass@k": true,
+   "pass^k": true,
+   "runs": [
+    {
+     "mode": "llm",
+     "seconds": 3.344,
+     "model_calls": 1,
+     "boundary_errors": [],
+     "final_model_error": null,
+     "draft_status": "answered",
+     "verified": true,
+     "input_tokens": 1372,
+     "output_tokens": 345,
+     "retriever": "e5",
+     "model_blocked": null,
+     "citations": [
+      {
+       "clause": "5.4",
+       "verbatim": true,
+       "hits": [
+        "5.4"
+       ],
+       "clause_conflicts": []
+      },
+      {
+       "clause": "5.5",
+       "verbatim": true,
+       "hits": [
+        "5.5"
+       ],
+       "clause_conflicts": []
+      }
+     ],
+     "citations_verbatim": true,
+     "clause_conflicts": 0,
+     "citations_ok": true,
+     "expected_cited": [
+      "5.4",
+      "5.5"
+     ],
+     "recall": 1.0,
+     "precision": 1.0,
+     "refused": false,
+     "refusal_ok": true,
+     "facts": [],
+     "passed": true,
+     "answer": "Если день выплаты зарплаты выпадает на выходной или нерабочий праздничный день, зарплата выплачивается накануне этого дня. Деньги переводятся на расчетный счет работника, который он указал в заявлении с реквизитами банковского счета, переданном в бухгалтерию работодателя.",
+     "cited_clauses": [
+      "5.4",
+      "5.5"
+     ],
+     "limitations": [
+      "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."
+     ]
+    }
+   ]
+  }
+ ]
+}

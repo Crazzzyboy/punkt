@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-10-22",
+  "origin": "Authored specifically for this project by an AI assistant; no real contracts or personal data",
+  "synthetic": true,
+  "license": "MIT for authored synthetic fixture text and annotations; format libraries and embedded fonts retain their own licenses",
+  "legal_review": "none; not legal templates",
+  "annotation_method": "Single AI-authored expected labels, manually expressed; not independent human/legal review",
+  "evaluation_limitations": "10 synthetic scenario cases; dev/test families differ, but all cases are visible to implementers. This is a regression/smoke evaluation, not an independent held-out quality claim. OCR variants derive only from employment_demo dev family; no real-world corpus has been evaluated.",
+  "files": [
+    {
+      "path": "employment.docx",
+      "sha256": "f49b768f4d927271c2773d3261dc2437376747475e2e8c808d9a775d44d168b8",
+      "source_family": "employment_demo",
+      "derivative": true
+    },
+    {
+      "path": "employment.pdf",
+      "sha256": "3b0dfbe8d400332b49a292f18f90ac7f7c79d3d9ad2e6c59aecb24f2cdee22c1",
+      "source_family": "employment_demo",
+      "derivative": true
+    },
+    {
+      "path": "employment.txt",
+      "sha256": "b9a169a0ef2eb3210d9370e82b167e10ee84a361f2c3e1c1c20630b76a7a7d76",
+      "source_family": "employment_demo",
+      "derivative": false
+    },
+    {
+      "path": "employment_risky_a.txt",
+      "sha256": "b239fd720443353a0de8df4e2f4b04c30a071ae25349c2fc6fd1be12c70451fd",
+      "source_family": "employment_risky",
+      "derivative": false
+    },
+    {
+      "path": "employment_risky_b.txt",
+      "sha256": "a7bfbeb4e84e24f19470157cdf9660dd28b1b39d346ce11ecaaf2804726cdfd6",
+      "source_family": "employment_risky",
+      "derivative": false
+    },
+    {
+      "path": "employment_scan.pdf",
+      "sha256": "5e240b8e52f96a373776f50dbe381cd70c10749ad77f3640c0ad6d8c6fe59486",
+      "source_family": "employment_demo",
+      "derivative": true
+    },
+    {
+      "path": "employment_scan.png",
+      "sha256": "f00e3f46c09e5fad2e29be9e6bb0c745fb28b0f1756abf5f6452155dbc3cd0e6",
+      "source_family": "employment_demo",
+      "derivative": true
+    },
+    {
+      "path": "services.docx",
+      "sha256": "841f71b67dff085767ee9e64fd8cf431b305e5d59796f4f9dc48ad30efb342e8",
+      "source_family": "services_demo",
+      "derivative": true
+    },
+    {
+      "path": "services.pdf",
+      "sha256": "dbbacdf861d33823e5edf3f396fd01e23d2373bce25f703f664fdfca4f45ec4b",
+      "source_family": "services_demo",
+      "derivative": true
+    },
+    {
+      "path": "services.txt",
+      "sha256": "fb86d39d7378c7378b3394a75687e2a4a77718b053b94297f78d1df4f53e7a6d",
+      "source_family": "services_demo",
+      "derivative": false
+    }
+  ],
+  "scan_note": "employment_scan contains only the first page of the synthetic employment PDF. Its purpose is OCR format coverage, not full-contract extraction accuracy.",
+  "risky_note": "employment_risky_a.txt и employment_risky_b.txt (13.12.2026, generate_risky.py): синтетические трудовые договоры с заложенными нарушениями и условиями-ловушками для оценки рисков (data/eval/risks_v2.json); написаны ИИ-исполнителем, юристом не проверены."
+}

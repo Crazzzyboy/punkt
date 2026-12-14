@@ -1,0 +1,5353 @@
+{
+ "model": "stub",
+ "retriever": "e5",
+ "summary": {
+  "overall": {
+   "n": 134,
+   "status4": [
+    78,
+    134
+   ],
+   "found": [
+    117,
+    134
+   ],
+   "absent_ok": [
+    0,
+    17
+   ],
+   "blank_ok": [
+    13,
+    46
+   ],
+   "clause": [
+    36,
+    117
+   ],
+   "clause_precise": [
+    36,
+    117
+   ],
+   "value": [
+    3,
+    33
+   ],
+   "candidates": [
+    109,
+    117
+   ],
+   "llm": 134
+  },
+  "by_key": {
+   "parties": {
+    "n": 11,
+    "status4": [
+     5,
+     11
+    ],
+    "found": [
+     9,
+     11
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     3,
+     7
+    ],
+    "clause": [
+     7,
+     9
+    ],
+    "clause_precise": [
+     7,
+     9
+    ],
+    "value": [
+     0,
+     0
+    ],
+    "candidates": [
+     8,
+     9
+    ],
+    "llm": 11
+   },
+   "subject": {
+    "n": 11,
+    "status4": [
+     9,
+     11
+    ],
+    "found": [
+     11,
+     11
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     2
+    ],
+    "clause": [
+     7,
+     11
+    ],
+    "clause_precise": [
+     7,
+     11
+    ],
+    "value": [
+     1,
+     7
+    ],
+    "candidates": [
+     9,
+     11
+    ],
+    "llm": 11
+   },
+   "price": {
+    "n": 7,
+    "status4": [
+     1,
+     7
+    ],
+    "found": [
+     5,
+     7
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     0,
+     4
+    ],
+    "clause": [
+     0,
+     5
+    ],
+    "clause_precise": [
+     0,
+     5
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     5,
+     5
+    ],
+    "llm": 7
+   },
+   "payments": {
+    "n": 11,
+    "status4": [
+     3,
+     11
+    ],
+    "found": [
+     9,
+     11
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     0,
+     6
+    ],
+    "clause": [
+     2,
+     9
+    ],
+    "clause_precise": [
+     2,
+     9
+    ],
+    "value": [
+     0,
+     3
+    ],
+    "candidates": [
+     9,
+     9
+    ],
+    "llm": 11
+   },
+   "start_date": {
+    "n": 11,
+    "status4": [
+     6,
+     11
+    ],
+    "found": [
+     9,
+     11
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     2,
+     3
+    ],
+    "clause": [
+     5,
+     9
+    ],
+    "clause_precise": [
+     5,
+     9
+    ],
+    "value": [
+     1,
+     4
+    ],
+    "candidates": [
+     8,
+     9
+    ],
+    "llm": 11
+   },
+   "term": {
+    "n": 11,
+    "status4": [
+     5,
+     11
+    ],
+    "found": [
+     9,
+     11
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     3,
+     7
+    ],
+    "clause": [
+     5,
+     9
+    ],
+    "clause_precise": [
+     5,
+     9
+    ],
+    "value": [
+     0,
+     2
+    ],
+    "candidates": [
+     9,
+     9
+    ],
+    "llm": 11
+   },
+   "obligations": {
+    "n": 11,
+    "status4": [
+     11,
+     11
+    ],
+    "found": [
+     11,
+     11
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     0,
+     11
+    ],
+    "clause_precise": [
+     0,
+     11
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     10,
+     11
+    ],
+    "llm": 11
+   },
+   "liability": {
+    "n": 11,
+    "status4": [
+     8,
+     11
+    ],
+    "found": [
+     10,
+     11
+    ],
+    "absent_ok": [
+     0,
+     1
+    ],
+    "blank_ok": [
+     0,
+     2
+    ],
+    "clause": [
+     2,
+     10
+    ],
+    "clause_precise": [
+     2,
+     10
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     8,
+     10
+    ],
+    "llm": 11
+   },
+   "termination": {
+    "n": 11,
+    "status4": [
+     6,
+     11
+    ],
+    "found": [
+     9,
+     11
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     1,
+     9
+    ],
+    "clause_precise": [
+     1,
+     9
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     9,
+     9
+    ],
+    "llm": 11
+   },
+   "jurisdiction": {
+    "n": 11,
+    "status4": [
+     7,
+     11
+    ],
+    "found": [
+     7,
+     11
+    ],
+    "absent_ok": [
+     0,
+     4
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     7
+    ],
+    "clause_precise": [
+     2,
+     7
+    ],
+    "value": [
+     0,
+     5
+    ],
+    "candidates": [
+     7,
+     7
+    ],
+    "llm": 11
+   },
+   "salary": {
+    "n": 4,
+    "status4": [
+     1,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     3
+    ],
+    "clause": [
+     1,
+     4
+    ],
+    "clause_precise": [
+     1,
+     4
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4
+   },
+   "bonus": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     1
+    ],
+    "clause": [
+     1,
+     4
+    ],
+    "clause_precise": [
+     1,
+     4
+    ],
+    "value": [
+     0,
+     2
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4
+   },
+   "job_title": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     2,
+     3
+    ],
+    "clause": [
+     1,
+     4
+    ],
+    "clause_precise": [
+     1,
+     4
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4
+   },
+   "workplace": {
+    "n": 4,
+    "status4": [
+     2,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     1,
+     3
+    ],
+    "clause": [
+     1,
+     4
+    ],
+    "clause_precise": [
+     1,
+     4
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4
+   },
+   "probation": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     2,
+     3
+    ],
+    "clause": [
+     0,
+     4
+    ],
+    "clause_precise": [
+     0,
+     4
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4
+   },
+   "work_schedule": {
+    "n": 4,
+    "status4": [
+     2,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     2
+    ],
+    "clause": [
+     1,
+     4
+    ],
+    "clause_precise": [
+     1,
+     4
+    ],
+    "value": [
+     0,
+     2
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4
+   },
+   "local_acts": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     0,
+     4
+    ],
+    "clause_precise": [
+     0,
+     4
+    ],
+    "value": [
+     0,
+     0
+    ],
+    "candidates": [
+     3,
+     4
+    ],
+    "llm": 4
+   }
+  },
+  "by_type": {
+   "services": {
+    "n": 70,
+    "status4": [
+     38,
+     70
+    ],
+    "found": [
+     56,
+     70
+    ],
+    "absent_ok": [
+     0,
+     14
+    ],
+    "blank_ok": [
+     4,
+     18
+    ],
+    "clause": [
+     20,
+     56
+    ],
+    "clause_precise": [
+     20,
+     56
+    ],
+    "value": [
+     1,
+     20
+    ],
+    "candidates": [
+     49,
+     56
+    ],
+    "llm": 70
+   },
+   "employment": {
+    "n": 64,
+    "status4": [
+     40,
+     64
+    ],
+    "found": [
+     61,
+     64
+    ],
+    "absent_ok": [
+     0,
+     3
+    ],
+    "blank_ok": [
+     9,
+     28
+    ],
+    "clause": [
+     16,
+     61
+    ],
+    "clause_precise": [
+     16,
+     61
+    ],
+    "value": [
+     2,
+     13
+    ],
+    "candidates": [
+     60,
+     61
+    ],
+    "llm": 64
+   }
+  },
+  "matrix": {
+   "present": {
+    "present": 65,
+    "blank": 6
+   },
+   "blank": {
+    "blank": 13,
+    "present": 33
+   },
+   "absent": {
+    "present": 17
+   },
+   "conflict": {}
+  },
+  "reasons": {}
+ },
+ "usage": {
+  "calls": 44,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_seconds": 0.0,
+  "prompt_version": "fields-v2.1"
+ },
+ "docs": [
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 25727,
+   "errors": [],
+   "seconds": 3.8
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 25718,
+   "errors": [],
+   "seconds": 0.6
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 27761,
+   "errors": [],
+   "seconds": 2.2
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 28598,
+   "errors": [],
+   "seconds": 0.5
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 17974,
+   "errors": [],
+   "seconds": 1.2
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 24875,
+   "errors": [],
+   "seconds": 2.1
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "profile": "employment",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 18199,
+   "errors": [],
+   "seconds": 2.2
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 16265,
+   "errors": [],
+   "seconds": 0.4
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "profile": "employment",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 30615,
+   "errors": [],
+   "seconds": 0.8
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "profile": "employment",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 47205,
+   "errors": [],
+   "seconds": 0.8
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "profile": "employment",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 28132,
+   "errors": [],
+   "seconds": 0.7
+  }
+ ],
+ "rows": [
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1.1",
+    "2.2.4",
+    "2.3.2",
+    "2.4.2",
+    "2.4.22"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "услуги по аэродинамическим испытаниям эффективности работы вентиляционных систем",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. ПРЕДМЕТ ДОГОВОРА",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.4",
+    "2.4.5",
+    "2.4.8",
+    "2.4.24"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.3.5. По согласованию с Заказчиком Исполнитель вправе осуще",
+   "note": "",
+   "clauses": [
+    "2.3.5"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.3.5",
+    "3",
+    "3.1",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.2.1. Принять и оплатить оказанные услуги в соответствии с",
+   "note": "",
+   "clauses": [
+    "2.2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.1",
+    "3",
+    "3.6",
+    "3.7",
+    "3.7",
+    "4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.1",
+    "1.3"
+   ],
+   "gold_value": "с момента заключения договора",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.3",
+    "1.4",
+    "2.4.7",
+    "5.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3",
+    "11.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.2. Объем и содержание услуг определяется Заданием Заказчик",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "1.3",
+    "1.3",
+    "1.4",
+    "2.1.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4.5",
+    "2.2.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Вариант I: Исполнитель обязуется по Заданию Заказчика (",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.1",
+    "2",
+    "2.2.1",
+    "2.4.4",
+    "2.4.6",
+    "2.4.8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.4.17",
+    "2.1.5"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1.5. В случае просрочки исполнения Исполнителем обязательс",
+   "note": "",
+   "clauses": [
+    "2.1.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1.5",
+    "2.3",
+    "2.3.1",
+    "2.4.3",
+    "2.4.23",
+    "6"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.4",
+    "4.2"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1",
+    "4.2",
+    "7.2",
+    "7.4",
+    "9"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.4",
+    "8.1"
+   ],
+   "gold_value": "Арбитражный суд Свердловской области после претензионного порядка",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "8. ПОРЯДОК РАЗРЕШЕНИЯ СПОРОВ",
+   "note": "",
+   "clauses": [
+    "8"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "8",
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1.1",
+    "2.3.2",
+    "2.4.17",
+    "2.4.21",
+    "3.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. ПРЕДМЕТ ДОГОВОРА",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2.4.5",
+    "2.4.6",
+    "2.4.16",
+    "2.4.17"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.3.5. По согласованию с Заказчиком Исполнитель вправе осуще",
+   "note": "",
+   "clauses": [
+    "2.3.5"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.3.5",
+    "3",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.7"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7",
+    "3.6"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3. ЦЕНА ДОГОВОРА И ПОРЯДОК РАСЧЕТА",
+   "note": "",
+   "clauses": [
+    "3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "3.6",
+    "3.7",
+    "3.7",
+    "3.9",
+    "4",
+    "3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.1",
+    "1.3"
+   ],
+   "gold_value": "с момента заключения",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.3",
+    "1.4",
+    "2.2.7",
+    "6.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3",
+    "12.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.3",
+    "1.4",
+    "2.1.3",
+    "2.4.22"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.1",
+    "2.4.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Вариант I: Исполнитель обязуется по Заданию Заказчика (",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.1",
+    "2",
+    "2.2.2",
+    "2.4.5",
+    "2.4.7",
+    "2.4.17"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1.5. В случае просрочки исполнения Исполнителем обязательс",
+   "note": "",
+   "clauses": [
+    "2.1.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1.5",
+    "2.3.1",
+    "2.4.3",
+    "5.2",
+    "6.8",
+    "7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.4",
+    "4.2"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1",
+    "4.2",
+    "8.2",
+    "10",
+    "10"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "9.4",
+    "9.1"
+   ],
+   "gold_value": "Арбитражный суд Свердловской области, досудебный претензионный порядок",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1. Заказчик вправе:",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "5.8",
+    "9",
+    "9.1",
+    "9.2",
+    "9.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "3",
+    "2.3.1",
+    "2.3.4",
+    "2.4.6.4",
+    "2.4.7",
+    "4.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "оказание услуг по уничтожению демонтированных рекламных конструкций по заявкам Заказчика",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Вариант I: 1.1. По условиям настоящего контракта Исполнитель",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.1",
+    "2.3.1",
+    "2.3.2",
+    "2.4.6.3",
+    "2.4.6.4",
+    "4.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.4.5. Предоставить Заказчику информацию обо всех соисполнит",
+   "note": "",
+   "clauses": [
+    "2.4.5"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.4.5",
+    "3.1",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.4.6.4. Оплачивать оказанные услуги, отдельные этапы исполн",
+   "note": "",
+   "clauses": [
+    "2.4.6.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4.6.4",
+    "3",
+    "3.7",
+    "3.7",
+    "4",
+    "5"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13.1"
+   ],
+   "gold_value": "с момента заключения контракта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Указывается в проекте контракта в случае, если начальная (ма",
+   "note": "",
+   "clauses": [
+    "2.4.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4.4",
+    "2.4.6.4",
+    "4",
+    "4.2",
+    "7.1.1",
+    "7.2",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "13.1",
+    "4.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.2.2. В случае выявления обстоятельств, которые могут приве",
+   "note": "",
+   "clauses": [
+    "2.2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.2",
+    "2.3.4",
+    "2.4.2",
+    "2.4.6.1",
+    "4",
+    "4.2",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4.1",
+    "2.2.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Вариант I: 1.1. По условиям настоящего контракта Исполнитель",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.1",
+    "2",
+    "2.2",
+    "2.2.1",
+    "2.4",
+    "2.4.8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "13.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.2.3. В случае просрочки исполнения Исполнителем обязательс",
+   "note": "",
+   "clauses": [
+    "2.2.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.3",
+    "2.4.1",
+    "2.4.6.5",
+    "7.6",
+    "8",
+    "10.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.2",
+    "11.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.2.2. В случае выявления обстоятельств, которые могут приве",
+   "note": "",
+   "clauses": [
+    "2.2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.2",
+    "9.2",
+    "11",
+    "11.2",
+    "11.3",
+    "11.3",
+    "11.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.5",
+    "10.1"
+   ],
+   "gold_value": "Арбитражный суд Свердловской области после досудебного претензионного порядка",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "10. ПОРЯДОК РАЗРЕШЕНИЯ СПОРОВ",
+   "note": "",
+   "clauses": [
+    "10"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "10",
+    "10.1",
+    "10.3",
+    "10.4",
+    "10.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Типовой контракт на оказание услуг по обучению работодателей",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "",
+    "2.4",
+    "3.1.4",
+    "3.1.12",
+    "13"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "услуги по обучению работодателей и работников вопросам охраны труда",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Типовой контракт на оказание услуг по обучению работодателей",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "3.1.1",
+    "3.1.13",
+    "3.1.14"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": false
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.2",
+    "2.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1. Цена Контракта устанавливается в российских рублях.",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "2.2",
+    "2.5",
+    "3.1.16",
+    "3.1.17",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.6",
+    "2.7"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2. ЦЕНА КОНТРАКТА И ПОРЯДОК РАСЧЕТОВ",
+   "note": "",
+   "clauses": [
+    "2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.10",
+    "3.1.14",
+    "4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.5"
+   ],
+   "gold_value": "с момента заключения Контракта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.5. Сроки оказания Услуг: \nначало оказания Услуг - с момент",
+   "note": "",
+   "clauses": [
+    "1.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.5",
+    "3.1.3",
+    "3.1.20",
+    "3.3.1",
+    "4",
+    "4.7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.5",
+    "10.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.5. Сроки оказания Услуг: \nначало оказания Услуг - с момент",
+   "note": "",
+   "clauses": [
+    "1.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.5",
+    "1.8",
+    "2.3",
+    "4",
+    "",
+    "10"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1.2",
+    "3.3.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Заказчик поручает, а Исполнитель принимает  на себя обя",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.4",
+    "2.8",
+    "3.1.4",
+    "3.4.1",
+    "3.4.2",
+    "13"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2",
+    "5.5"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3.1.15.  нести гражданско-правовую ответственность перед Зак",
+   "note": "",
+   "clauses": [
+    "3.1.15"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1.15",
+    "3.1.17",
+    "3.2.4",
+    "5",
+    "5.7",
+    "5.8",
+    "5.9"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "7. КОНФИДЕНЦИАЛЬНОСТЬ",
+   "note": "",
+   "clauses": [
+    "7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "7",
+    "8",
+    "9.2",
+    "10.1",
+    "10.2",
+    "11.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.5"
+   ],
+   "gold_value": "сначала переговоры, затем рассмотрение по законодательству РФ",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "4. ПОРЯДОК СДАЧИ И ПРИЕМКИ ОКАЗАННЫХ УСЛУГ",
+   "note": "",
+   "clauses": [
+    "4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4",
+    "7",
+    "10.2",
+    "11.5",
+    "13"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "1",
+    "1.1",
+    "2.16"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.5"
+   ],
+   "gold_value": "услуги по дезинфекции, дезинсекции и дератизации помещений",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ПРАВА И ОБЯЗАННОСТИ ИСПОЛНИТЕЛЯ И ЗАКАЗЧИКА",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "1",
+    "2.2",
+    "2.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": false
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "price",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "3",
+    "3.2",
+    "4.1"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "1.2",
+    "4",
+    "4.1"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.3",
+    "2.8",
+    "2.12",
+    "4.2"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "term",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "1.2",
+    "2.2",
+    "2.12",
+    "2.13",
+    "4.2"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2",
+    "4"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ПРАВА И ОБЯЗАННОСТИ ИСПОЛНИТЕЛЯ И ЗАКАЗЧИКА",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2",
+    "2.1",
+    "2.15",
+    "4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.5",
+    "2.18"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "1",
+    "2.18",
+    "4.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "",
+    "2.6",
+    "2.12"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерные условия контракта на оказание услуг по дезинфекции",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "",
+    "2.6",
+    "4"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1.1. Требовать от Исполнителя надлежащего исполнения обяза",
+   "note": "",
+   "clauses": [
+    "2.1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1.1",
+    "2.2.3",
+    "2.2.4",
+    "2.4",
+    "2.4.9",
+    "2.4.11"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "услуги по дезинфекции (очистка и дезинфекция вентиляционных систем)",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Исполнитель обязуется оказать услуги в соответствии с п",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.4.1",
+    "2.4.4",
+    "2.4.8",
+    "2.4.14"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "price",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерное условие контракта на оказание услуг по очистке и д",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "1",
+    "1.1",
+    "2.4.3"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. ПОРЯДОК ОКАЗАНИЯ УСЛУГ",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.5",
+    "2.2.1",
+    "2.2.3",
+    "2.2.3",
+    "2.3.3"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. ПОРЯДОК ОКАЗАНИЯ УСЛУГ",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "2.4.9"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "term",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерное условие контракта на оказание услуг по очистке и д",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1",
+    "1.1",
+    "1.2",
+    "2.1.2",
+    "2.1.3",
+    "2.2.5"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4.4",
+    "2.2.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Исполнитель обязуется оказать услуги в соответствии с п",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "1.4",
+    "2.4.4",
+    "2.4.14",
+    "2.4.15",
+    "2.4.17"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.3",
+    "2.3.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерное условие контракта на оказание услуг по очистке и д",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2",
+    "2.1.2",
+    "2.2.3",
+    "2.3.1",
+    "2.4.15"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерное условие контракта на оказание услуг по очистке и д",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "1",
+    "2",
+    "2.2.3"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Примерное условие контракта на оказание услуг по очистке и д",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "1",
+    "2",
+    "2.1"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР № DEMO-01\nСинтетический учебный пример. Име",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.1",
+    "2.1",
+    "5.1",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "подготовка аналитических отчётов и проверка качества данных",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР № DEMO-01\nСинтетический учебный пример. Име",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.2",
+    "1.3",
+    "2.1",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.4"
+   ],
+   "gold_value": "10-го и 25-го числа каждого месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.3. Режим работы: пятидневная рабочая неделя, 40 часов в не",
+   "note": "",
+   "clauses": [
+    "2.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.3",
+    "3.1",
+    "3.2",
+    "3.4",
+    "4.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "01.11.2026",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1. Дата начала работы: 01.11.2026. Договор заключён на нео",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "2.3",
+    "3.3",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "неопределённый срок",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1. Дата начала работы: 01.11.2026. Договор заключён на нео",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "3.4",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.3. Место работы: офис работодателя в городе Примерске. Дис",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "4.1",
+    "4.2",
+    "5.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1. Дата начала работы: 01.11.2026. Договор заключён на нео",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "5.1",
+    "6.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР № DEMO-01\nСинтетический учебный пример. Име",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1",
+    "5.1",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.3. Место работы: офис работодателя в городе Примерске. Дис",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "5.1",
+    "6.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "salary",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "120000 RUB в месяц до удержания НДФЛ",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3.1. Ежемесячный оклад работника составляет 120 000 рублей д",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1",
+    "3.2",
+    "3.4",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "bonus",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "gold_value": "до 60000 RUB в месяц, при достижении KPI, не гарантируется",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3.2. Работнику может выплачиваться премия до 60 000 рублей в",
+   "note": "",
+   "clauses": [
+    "3.2"
+   ],
+   "rules_status": "needs_attachment",
+   "candidate_clauses": [
+    "3.2",
+    "3.3",
+    "3.4",
+    "4.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "job_title",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "аналитик данных",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.2. Работник принимается на должность аналитика данных. Тру",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "3.4",
+    "4.2",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "workplace",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "офис работодателя в городе Примерске",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Работодатель — ООО «Демонстрационный работодатель», раб",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.3",
+    "2.3",
+    "4.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "probation",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "gold_value": "6 месяцев",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.3. Место работы: офис работодателя в городе Примерске. Дис",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "work_schedule",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.3"
+   ],
+   "gold_value": "пятидневная рабочая неделя, 40 часов в неделю, выходные суббота и воскресенье",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.3. Место работы: офис работодателя в городе Примерске. Дис",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "2.3",
+    "3.4",
+    "4.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "local_acts",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3",
+    "4.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.3. Режим работы: пятидневная рабочая неделя, 40 часов в не",
+   "note": "",
+   "clauses": [
+    "2.3"
+   ],
+   "rules_status": "needs_attachment",
+   "candidate_clauses": [
+    "2.3",
+    "3.3",
+    "4.1",
+    "4.2",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Заказчик — ООО «Пример заказчика», Исполнитель — ООО «П",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "3.2",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "аналитический отчёт о работе интернет-магазина в формате PDF",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Заказчик — ООО «Пример заказчика», Исполнитель — ООО «П",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "180000 RUB, НДС не облагается",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.2. Предмет договора: Исполнитель обязуется разработать ана",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "2.1",
+    "2.2",
+    "4.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "gold_value": "предоплата 90000 RUB в течение 5 рабочих дней после подписания, остаток 90000 RUB в течение 5 рабочих дней после подписания акта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.2. Предмет договора: Исполнитель обязуется разработать ана",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "2.2",
+    "3.1",
+    "3.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "01.11.2026",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.2. Предмет договора: Исполнитель обязуется разработать ана",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "3.1",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1",
+    "6.1"
+   ],
+   "gold_value": "результат до 30.11.2026; договор действует до 31.12.2026 с автопродлением на год",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3.1. Начало оказания услуг: 01.11.2026. Срок передачи резуль",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1",
+    "5.1",
+    "5.2",
+    "6.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "gold_value": "Заказчик: исходные данные в течение 3 рабочих дней; Исполнитель: отчёт и ответы на замечания в течение 5 рабочих дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. Заказчик — ООО «Пример заказчика», Исполнитель — ООО «П",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "3.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "gold_value": "Заказчик: 0,5% от задолженности в день; Исполнитель: 0,1% от стоимости неоказанных услуг в день",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "4.1. За просрочку оплаты Заказчик уплачивает неустойку 0,5%",
+   "note": "",
+   "clauses": [
+    "4.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.1",
+    "4.2",
+    "5.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "gold_value": "Исполнитель: отказ с уведомлением за 3 календарных дня, возврат аванса в течение 30 календарных дней; Заказчик: отказ с оплатой фактических услуг и расходов",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3.1. Начало оказания услуг: 01.11.2026. Срок передачи резуль",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1",
+    "5.1",
+    "5.2",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "арбитражный суд по месту нахождения Исполнителя, претензионный срок 30 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.2. Предмет договора: Исполнитель обязуется разработать ана",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "3.1",
+    "5.2",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Документ обязателен к применению \nв соответствии с ч. 1 и ч.",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.1",
+    "5.4",
+    "6",
+    "6.6"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. По настоящему трудовому договору Работодатель предостав",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "4.1",
+    "5.4",
+    "6",
+    "6.6"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.6. Работнику предоставляется ежегодный оплачиваемый отпуск",
+   "note": "",
+   "clauses": [
+    "2.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.6",
+    "3",
+    "3.2",
+    "3.3",
+    "5.2",
+    "6"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "start_date",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.5"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "1.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.5",
+    "2.3",
+    "5",
+    "6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.7"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.7. С работником заключается трудовой договор на неопределе",
+   "note": "",
+   "clauses": [
+    "1.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.7",
+    "2.3",
+    "3.3",
+    "5",
+    "5.2"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.3",
+    "6.5"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.1. По настоящему трудовому договору Работодатель предостав",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.6",
+    "3.3",
+    "4.3",
+    "6",
+    "6.3.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "liability",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "5. Изменение, расторжение и прекращение \n трудового договора",
+   "note": "",
+   "clauses": [
+    "5"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "5",
+    "6",
+    "6.3.1",
+    "6.3.11"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "5. Изменение, расторжение и прекращение \n трудового договора",
+   "note": "",
+   "clauses": [
+    "5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "jurisdiction",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. Общие положения",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1",
+    "5",
+    "5.2",
+    "6"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "salary",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.6. Работнику предоставляется ежегодный оплачиваемый отпуск",
+   "note": "",
+   "clauses": [
+    "2.6"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.6",
+    "3.1",
+    "3.2",
+    "3.3",
+    "6.3.15"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "bonus",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3.1. Ежемесячная заработная плата Работнику состоит из:\n- до",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "3.1",
+    "3.3",
+    "4.5",
+    "5",
+    "6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "job_title",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Документ обязателен к применению \nв соответствии с ч. 1 и ч.",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.1",
+    "3.1",
+    "6",
+    "6.3.3",
+    "6.5.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "workplace",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "1.3",
+    "2.4",
+    "4.1",
+    "6",
+    "6.3.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "probation",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "4.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.2. Работнику устанавливается следующая продолжительность р",
+   "note": "",
+   "clauses": [
+    "2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2",
+    "4.2",
+    "5.2",
+    "6.3.7"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "work_schedule",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.1",
+    "2.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2. Рабочее время и время отдыха",
+   "note": "",
+   "clauses": [
+    "2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "local_acts",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.3",
+    "3.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. Общие положения",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2.3",
+    "3.1",
+    "6.5",
+    "6.5.1",
+    "6.5.2",
+    "6.5.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Документ обязателен к применению \nв соответствии со ст. 309.",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "2",
+    "IX",
+    "30",
+    "32"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1",
+    "11"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "(наименование должности, профессии или специальности с указа",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2",
+    "5",
+    "11",
+    "29",
+    "33"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "17",
+    "16"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "- выполнять работу по ведению бухгалтерского учета имущества",
+   "note": "",
+   "clauses": [
+    "11"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "11",
+    "III",
+    "13",
+    "IV",
+    "14в",
+    "17"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "start_date",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "4",
+    "5",
+    "18",
+    "23",
+    "32"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "6"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "6",
+    "7",
+    "13",
+    "V",
+    "32"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11",
+    "13"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "(наименование должности, профессии или специальности с указа",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "4",
+    "II",
+    "11",
+    "11",
+    "11",
+    "13"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "30"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "- выполнять работу по ведению бухгалтерского учета имущества",
+   "note": "",
+   "clauses": [
+    "11"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "11",
+    "11",
+    "III",
+    "12",
+    "IV",
+    "IX",
+    "30"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12",
+    "10"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "10",
+    "VIII",
+    "IX",
+    "34"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "jurisdiction",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "III. Права и обязанности работодателя",
+   "note": "",
+   "clauses": [
+    "III"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "III",
+    "VI",
+    "VII",
+    "IX"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "salary",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "14"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "IV. Оплата труда работника",
+   "note": "",
+   "clauses": [
+    "IV"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "IV",
+    "14",
+    "14в",
+    "14в",
+    "14в"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "bonus",
+   "gold_status": "present",
+   "gold_clauses": [
+    "14"
+   ],
+   "gold_value": "вознаграждение по итогам работы за год, один раз в год, 1 оклад",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "IV. Оплата труда работника",
+   "note": "",
+   "clauses": [
+    "IV"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "IV",
+    "14в",
+    "14в",
+    "14в"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "job_title",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1",
+    "1",
+    "II",
+    "11",
+    "11"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "workplace",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. Работодатель предоставляет работнику работу:",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2",
+    "3",
+    "9"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "probation",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "7"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6",
+    "7",
+    "18",
+    "22",
+    "23"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "work_schedule",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "18",
+    "19"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "10. Работник имеет право на:\nа) предоставление работы, обусл",
+   "note": "",
+   "clauses": [
+    "10"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "10",
+    "11",
+    "13",
+    "IV",
+    "V",
+    "18",
+    "18"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "local_acts",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11",
+    "34"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "I",
+    "1",
+    "3",
+    "II",
+    "12",
+    "31"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР О ДИСТАНЦИОННОЙ РАБОТЕ",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "2",
+    "3",
+    "6.3",
+    "8.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2",
+    "2.2.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. Общие положения. Предмет договора",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "1.2",
+    "1.5",
+    "1.7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.4"
+   ],
+   "gold_value": "не реже чем каждые полмесяца: 20-го числа за первую половину месяца и 5-го числа следующего месяца окончательный расчет",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1.6. Отдых, то есть соблюдение ежедневной продолжительност",
+   "note": "",
+   "clauses": [
+    "2.1.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1.6",
+    "3",
+    "4.3.3",
+    "5",
+    "5.2",
+    "5.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "start_date",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.7"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР О ДИСТАНЦИОННОЙ РАБОТЕ",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "1.7",
+    "4.2",
+    "5.4",
+    "7"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.6"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.3",
+    "1.6",
+    "1.8",
+    "4",
+    "7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.1",
+    "3.2.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.10. Каждая из Сторон обязана подтверждать получение электр",
+   "note": "",
+   "clauses": [
+    "1.10"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.10",
+    "2",
+    "2.1.3",
+    "2.2",
+    "3",
+    "3.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1",
+    "6.3.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1.9. Взаимодействие между Работником и Работодателем осущест",
+   "note": "",
+   "clauses": [
+    "1.9"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.9",
+    "3",
+    "3.1.6",
+    "6",
+    "6.1",
+    "6.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2",
+    "7.3.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР О ДИСТАНЦИОННОЙ РАБОТЕ",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.9",
+    "2.1.1",
+    "7",
+    "7.3",
+    "8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.1",
+    "8.1.1"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3. Права и обязанности Работодателя",
+   "note": "",
+   "clauses": [
+    "3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "5",
+    "6",
+    "8.1",
+    "8.1.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "salary",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.2"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "5.1. Заработная плата Работника в соответствии с действующей",
+   "note": "",
+   "clauses": [
+    "5.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "5.1",
+    "5.2",
+    "5.2",
+    "5.6"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "bonus",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "3. Права и обязанности Работодателя",
+   "note": "",
+   "clauses": [
+    "3"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "3",
+    "3.1.3",
+    "5",
+    "5.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "job_title",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.1",
+    "1.2",
+    "2",
+    "2.1",
+    "2.2",
+    "3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "workplace",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.4"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ТРУДОВОЙ ДОГОВОР О ДИСТАНЦИОННОЙ РАБОТЕ",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "2.2.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "probation",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.8"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.3",
+    "1.8",
+    "1.8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "work_schedule",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2",
+    "4.1"
+   ],
+   "gold_value": "пятидневная неделя, суббота и воскресенье выходные",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "2.1.6. Отдых, то есть соблюдение ежедневной продолжительност",
+   "note": "",
+   "clauses": [
+    "2.1.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1.6",
+    "3.2.5",
+    "4",
+    "4.1",
+    "4.2",
+    "4.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "local_acts",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.3",
+    "8.4"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1. Общие положения. Предмет договора",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "needs_attachment",
+   "candidate_clauses": [
+    "1",
+    "1.2",
+    "2.1.8",
+    "3",
+    "3.2.1",
+    "3.2.7",
+    "8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  }
+ ]
+}

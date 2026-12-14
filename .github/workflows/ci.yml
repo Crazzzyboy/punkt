@@ -1,0 +1,84 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      # Без модели и без облака: поиск по словам, ответы извлечением.
+      PUNKT_V2_RETRIEVER: legacy
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      # Tag -> commit verified with the official GitHub API on 2026-10-22.
+      - name: Checkout public source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set data directory
+        run: echo "PUNKT_V2_DATA_DIR=${RUNNER_TEMP}/punkt-ci" >> "${GITHUB_ENV}"
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install local OCR and reading-copy font
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng fonts-dejavu-core
+          tesseract --version
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements.lock
+          python -m pip install --disable-pip-version-check -r requirements-v2.txt
+      - name: Require actual Russian and English OCR
+        run: |
+          python - <<'PY'
+          from app.parsing import ocr_status
+          status = ocr_status()
+          print(status)
+          assert status["available"], "OCR tests must not silently skip: install rus and eng"
+          PY
+      - name: Interface checks
+        run: |
+          node --version
+          npm run check
+          npm run test:ux
+      - name: Python tests
+        run: python -m pytest -q tests_v2 tests --junitxml="${RUNNER_TEMP}/punkt-tests.xml"
+      - name: Build and smoke-test the wheel
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r build-requirements.lock
+          SOURCE_DATE_EPOCH=315532800 python -m pip wheel --no-build-isolation --no-deps --no-index . --wheel-dir "${RUNNER_TEMP}/punkt-wheels"
+          python -m pip install --disable-pip-version-check --no-deps --force-reinstall "${RUNNER_TEMP}"/punkt-wheels/punkt_local-*.whl
+          cd "${RUNNER_TEMP}"
+          python - <<'PY'
+          from fastapi.testclient import TestClient
+          import punkt_v2
+          from app.config import RESOURCE_DIR
+          from punkt_v2.api import create_app
+          from punkt_v2.settings import Settings
+          assert "site-packages" in punkt_v2.__file__, punkt_v2.__file__
+          assert (RESOURCE_DIR / "samples" / "employment.docx").is_file(), RESOURCE_DIR
+          client = TestClient(create_app(Settings.from_env()), base_url="http://127.0.0.1")
+          for path in ("/api/health", "/", "/classic", "/static/app.js", "/ui/simple.js", "/static/favicon.svg"):
+              response = client.get(path)
+              assert response.status_code == 200, (path, response.status_code)
+          print("wheel ok:", punkt_v2.__file__)
+          PY
+      # Source-only checks: no model download, deployment, release upload or publication.

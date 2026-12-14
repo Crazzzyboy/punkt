@@ -1,0 +1,10 @@
+{
+  "name": "punkt-local-ui",
+  "private": true,
+  "version": "2.0.0-dev.0",
+  "description": "Local browser UI served by the Python application; no npm dependencies",
+  "scripts": {
+    "check": "node --check app/static/app.js && node --check app/static/ux.js && node --check app/static/drafts.js && node --check punkt_v2/static/simple.js",
+    "test:ux": "node scripts/test-drafts.cjs && node scripts/test-frontend.cjs && node scripts/test-quality-ui.cjs && node scripts/test-simple-ui.cjs"
+  }
+}

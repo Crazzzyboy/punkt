@@ -1,0 +1,466 @@
+[
+  {
+    "id": "lab2_e_probation",
+    "split": "dev",
+    "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+    "question": "Будет ли у меня испытательный срок и для чего он нужен?",
+    "answerable": true,
+    "expected_clauses": [
+      "8"
+    ],
+    "expected_quotes": [
+      "с целью проверки соответствия работника поручаемой работе"
+    ],
+    "topic": "испытательный срок",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_e_bonus",
+    "split": "dev",
+    "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+    "question": "Есть ли в договоре премии и надбавки за хорошую работу?",
+    "answerable": true,
+    "expected_clauses": [
+      "13в"
+    ],
+    "expected_quotes": [
+      "работнику производятся выплаты стимулирующего характера"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_e_change_notice",
+    "split": "dev",
+    "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+    "question": "Если учреждение решит поменять мне условия работы, за сколько меня должны предупредить?",
+    "answerable": true,
+    "expected_clauses": [
+      "30"
+    ],
+    "expected_quotes": [
+      "работодатель обязан уведомить об этом работника в письменной форме не позднее чем за 2 месяца"
+    ],
+    "topic": "изменение условий",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_e_secret",
+    "split": "test",
+    "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+    "question": "Запрещено ли мне рассказывать посторонним о том, что я узнал на работе?",
+    "answerable": true,
+    "expected_clauses": [
+      "25"
+    ],
+    "expected_quotes": [
+      "Работник обязуется не разглашать охраняемую законом тайну (государственную, коммерческую, служебную и иную тайну)"
+    ],
+    "topic": "конфиденциальность",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_e_vacation",
+    "split": "test",
+    "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+    "question": "Какой основной отпуск мне положен по договору?",
+    "answerable": true,
+    "expected_clauses": [
+      "19"
+    ],
+    "expected_quotes": [
+      "Работнику предоставляется ежегодный основной оплачиваемый отпуск продолжительностью"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_e_no_remote",
+    "split": "test",
+    "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+    "question": "Можно ли мне по этому договору работать из дома?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "место работы",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_r_resign",
+    "split": "dev",
+    "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+    "question": "Если я сам захочу уйти с должности директора, за сколько нужно предупредить?",
+    "answerable": true,
+    "expected_clauses": [
+      "30"
+    ],
+    "expected_quotes": [
+      "Руководитель имеет право досрочно расторгнуть настоящий трудовой договор, предупредив об этом работодателя в письменной форме не позднее чем за один месяц"
+    ],
+    "topic": "расторжение",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_r_liability",
+    "split": "dev",
+    "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+    "question": "Отвечаю ли я как директор деньгами за ущерб, который причинил учреждению?",
+    "answerable": true,
+    "expected_clauses": [
+      "26"
+    ],
+    "expected_quotes": [
+      "Руководитель несет полную материальную ответственность за прямой действительный ущерб, причиненный учреждению"
+    ],
+    "topic": "материальная ответственность",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_r_side_job",
+    "split": "dev",
+    "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+    "question": "Можно ли директору подрабатывать в другой организации?",
+    "answerable": true,
+    "expected_clauses": [
+      "36"
+    ],
+    "expected_quotes": [
+      "руководитель вправе выполнять работу по совместительству у другого работодателя только с разрешения работодателя"
+    ],
+    "topic": "совместительство",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_r_pay_dates",
+    "split": "test",
+    "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+    "question": "Когда директору выплачивают зарплату?",
+    "answerable": true,
+    "expected_clauses": [
+      "21"
+    ],
+    "expected_quotes": [
+      "Заработная плата выплачивается руководителю в сроки, установленные для выплаты (перечисления) заработной платы работникам учреждения"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_r_extra_vacation",
+    "split": "test",
+    "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+    "question": "Дают ли директору дополнительные дни отпуска за ненормированный рабочий день?",
+    "answerable": true,
+    "expected_clauses": [
+      "14а"
+    ],
+    "expected_quotes": [
+      "ежегодный дополнительный оплачиваемый отпуск за ненормированный рабочий день"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_r_no_car",
+    "split": "test",
+    "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+    "question": "Положен ли директору служебный автомобиль?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "социальные гарантии",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_p_term",
+    "split": "dev",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_prepodavatel_vuza.txt",
+    "question": "Этот договор бессрочный или на время? Где указан срок?",
+    "answerable": true,
+    "expected_clauses": [
+      "1.3"
+    ],
+    "expected_quotes": [
+      "Срок действия трудового договора: начало работы"
+    ],
+    "topic": "срок договора",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_p_vacation",
+    "split": "dev",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_prepodavatel_vuza.txt",
+    "question": "Какой отпуск у преподавателя по этому договору?",
+    "answerable": true,
+    "expected_clauses": [
+      "7.3"
+    ],
+    "expected_quotes": [
+      "ежегодный основной удлиненный оплачиваемый отпуск продолжительностью 56 календарных дней"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_p_hours",
+    "split": "dev",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_prepodavatel_vuza.txt",
+    "question": "Сколько часов в неделю преподаватель должен работать?",
+    "answerable": true,
+    "expected_clauses": [
+      "7.2"
+    ],
+    "expected_quotes": [
+      "Продолжительность рабочего времени преподавателя устанавливается индивидуальным планом и не может превышать 36 часов в неделю"
+    ],
+    "topic": "режим работы",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_p_pay_dates",
+    "split": "test",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_prepodavatel_vuza.txt",
+    "question": "Как часто и в какие сроки платят зарплату?",
+    "answerable": true,
+    "expected_clauses": [
+      "6.5"
+    ],
+    "expected_quotes": [
+      "Заработная плата выплачивается два раза в месяц в сроки, определяемые коллективным договором"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_p_severance",
+    "split": "test",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_prepodavatel_vuza.txt",
+    "question": "Заплатят ли мне что-нибудь сверх положенного, если договор прекратится по уважительной причине?",
+    "answerable": true,
+    "expected_clauses": [
+      "6.4"
+    ],
+    "expected_quotes": [
+      "преподавателю может быть выплачено единовременное пособие в размере"
+    ],
+    "topic": "расторжение",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_n_authorship",
+    "split": "dev",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza.txt",
+    "question": "Буду ли я считаться автором своих научных результатов и изобретений?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.2"
+    ],
+    "expected_quotes": [
+      "Имеет право на признание его автором научных и(или) научно-технических результатов"
+    ],
+    "topic": "права работника",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_n_vacation",
+    "split": "dev",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza.txt",
+    "question": "Сколько дней основного отпуска у научного сотрудника?",
+    "answerable": true,
+    "expected_clauses": [
+      "7.3"
+    ],
+    "expected_quotes": [
+      "ежегодный основной оплачиваемый отпуск продолжительностью 28 календарных дней"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_n_hours",
+    "split": "test",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza.txt",
+    "question": "Какой у меня может быть максимум рабочих часов в неделю?",
+    "answerable": true,
+    "expected_clauses": [
+      "7.2"
+    ],
+    "expected_quotes": [
+      "(не более 40 часов в неделю)"
+    ],
+    "topic": "режим работы",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_n_secret",
+    "split": "test",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza.txt",
+    "question": "Что нужно сделать, если работа связана с государственной тайной?",
+    "answerable": true,
+    "expected_clauses": [
+      "4.7"
+    ],
+    "expected_quotes": [
+      "научный работник должен заключить договор с работодателем об оформлении допуска к государственной тайне"
+    ],
+    "topic": "конфиденциальность",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_n_no_relocation",
+    "split": "test",
+    "doc": "data/labor/txt/minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza.txt",
+    "question": "Оплатит ли работодатель переезд в другой город?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "социальные гарантии",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_h_probation",
+    "split": "dev",
+    "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+    "question": "Сколько длится испытательный срок?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.1"
+    ],
+    "expected_quotes": [
+      "Работнику устанавливается испытание продолжительностью 3 (три) месяца"
+    ],
+    "topic": "испытательный срок",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_h_quit_probation",
+    "split": "dev",
+    "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+    "question": "Если на испытательном сроке я пойму, что работа мне не подходит, за сколько дней надо предупредить?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.6"
+    ],
+    "expected_quotes": [
+      "он имеет право расторгнуть настоящий Договор по собственному желанию, предупредив об этом Работодателя в письменной форме за 3 (три) дня"
+    ],
+    "topic": "расторжение",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_h_pay_dates",
+    "split": "dev",
+    "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+    "question": "По каким числам выплачивают зарплату?",
+    "answerable": true,
+    "expected_clauses": [
+      "5.2"
+    ],
+    "expected_quotes": [
+      "первая часть - 15 число текущего (расчетного) месяца, вторая часть - 1 число следующего месяца"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_h_vacation_split",
+    "split": "test",
+    "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+    "question": "Можно ли разделить отпуск на части и какой должна быть самая длинная часть?",
+    "answerable": true,
+    "expected_clauses": [
+      "4.3"
+    ],
+    "expected_quotes": [
+      "хотя бы одна из частей этого отпуска должна быть не менее 14 календарных дней"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_h_secret_after",
+    "split": "test",
+    "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+    "question": "Можно ли после увольнения рассказывать о делах бывшего работодателя?",
+    "answerable": true,
+    "expected_clauses": [
+      "3.2.9"
+    ],
+    "expected_quotes": [
+      "после прекращения трудовых отношений с Работодателем не разглашать известную ему конфиденциальную информацию (коммерческую тайну) Работодателя"
+    ],
+    "topic": "конфиденциальность",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_h_no_overtime",
+    "split": "test",
+    "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+    "question": "Сколько доплачивают за сверхурочную работу?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_v_pay",
+    "split": "dev",
+    "doc": "data/labor/txt/vladimir_td_rabotodatel_fizlico_pp1057.txt",
+    "question": "Сколько раз в месяц мне будут платить?",
+    "answerable": true,
+    "expected_clauses": [
+      "7.2"
+    ],
+    "expected_quotes": [
+      "Заработная плата выплачивается работнику два раза в месяц"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_v_probation",
+    "split": "dev",
+    "doc": "data/labor/txt/vladimir_td_rabotodatel_fizlico_pp1057.txt",
+    "question": "Каким может быть испытательный срок по этому договору?",
+    "answerable": true,
+    "expected_clauses": [
+      "6"
+    ],
+    "expected_quotes": [
+      "с испытанием (не более 3 месяцев)"
+    ],
+    "topic": "испытательный срок",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_v_vacation",
+    "split": "test",
+    "doc": "data/labor/txt/vladimir_td_rabotodatel_fizlico_pp1057.txt",
+    "question": "Сколько дней отпуска должен дать работодатель-предприниматель?",
+    "answerable": true,
+    "expected_clauses": [
+      "9.1"
+    ],
+    "expected_quotes": [
+      "(не менее 28 календарных дней)"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab2_v_insurance",
+    "split": "test",
+    "doc": "data/labor/txt/vladimir_td_rabotodatel_fizlico_pp1057.txt",
+    "question": "Обязан ли работодатель-предприниматель платить за меня страховые взносы?",
+    "answerable": true,
+    "expected_clauses": [
+      "11.4"
+    ],
+    "expected_quotes": [
+      "уплачивать страховые взносы и другие обязательные платежи в размерах, которые определяются федеральными законами"
+    ],
+    "topic": "социальное страхование",
+    "checked_by_human": false
+  }
+]

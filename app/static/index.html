@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Пункт — локальное рабочее пространство для проверки договоров с точными источниками.">
+  <title>Пункт · Договор понятен</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/ux.css">
+  <script src="/static/drafts.js" defer></script>
+  <script src="/static/ux.js" defer></script>
+  <script src="/static/app.js" defer></script>
+  <link rel="stylesheet" href="/static/review.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Документы">
+      <button type="button" class="icon-button sidebar-close" id="close-sidebar" aria-label="Закрыть список документов"><span data-icon="close"></span></button>
+      <div class="sidebar-top">
+      <a class="brand" href="/" id="home-link" aria-label="Пункт — главная">
+        <span class="brand-mark" aria-hidden="true">п<span></span></span>
+        <span>пункт<span class="brand-dot">.</span></span>
+      </a>
+      <div id="current-contract" class="current-contract" hidden><button type="button" id="document-switcher" class="document-switcher" aria-controls="document-library" aria-expanded="false" aria-label="Сменить договор"><span id="document-title" role="heading" aria-level="1" tabindex="-1"></span><span data-icon="chevron-down"></span></button><div id="document-context-summary" class="document-context-summary"></div><div id="document-state-summary" class="document-state-summary" role="status"></div></div>
+      </div>
+      <div id="sidebar-body" class="sidebar-body">
+      <div class="sidebar-caption">Договор понятен. Решение за вами.</div>
+      <button type="button" class="button primary new-document" id="new-document"><span data-icon="plus"></span> Новый разбор <kbd>⌘ O</kbd></button>
+      <section id="sidebar-workspace" class="sidebar-workspace" hidden aria-label="Текущий договор">
+        <header class="document-header compact-document-header">
+        <nav class="task-tabs" id="task-tabs" aria-label="Работа с договором"></nav>
+        <div class="analysis-tabs report-source-nav" id="analysis-tabs" aria-label="Раздел замечаний"></div>
+        <div id="sidebar-pane-tools" class="sidebar-pane-tools"></div>
+          <div class="eyebrow" id="document-breadcrumb" hidden></div>
+          <div class="header-actions"><button type="button" id="context-toggle" class="button secondary context-toggle" aria-expanded="false" aria-controls="context-bar">О договоре</button><button class="button dark" id="personal-summary" type="button"><span data-icon="check"></span> Мой итог</button><button class="button secondary" id="document-menu" type="button" aria-label="Действия с документом"><span data-icon="more"></span> Действия</button></div>
+        </header>
+        <div class="context-bar document-details" id="context-bar" hidden>
+          <p class="document-full-title" id="document-full-title"></p><div class="document-meta" id="document-meta"></div>
+          <p id="context-value"></p><label><span>Тип договора</span><select id="profile-select" aria-label="Тип договора"></select></label><span class="context-separator"></span><label><span>Моя сторона</span><select id="party-select" aria-label="Ваша сторона договора"></select></label><span class="context-hint" id="context-hint"></span>
+          <div class="document-detail-actions"><button class="button secondary" id="add-files" type="button"><span data-icon="paperclip"></span> Добавить файлы</button><button class="button secondary" id="reanalyze-document" type="button" data-reanalyze><span data-icon="repeat"></span> Повторить анализ</button><button class="button secondary" id="export-document" type="button"><span data-icon="download"></span> Экспорт</button><button class="button secondary" id="rename-document" type="button"><span data-icon="edit"></span> Переименовать</button></div>
+        </div>
+        <div id="progress-region" class="progress-region" aria-live="polite"></div>
+        <nav class="workspace-switch" id="workspace-switch" aria-label="Что показать">
+          <button type="button" id="show-analysis" class="workspace-switch-button active" aria-pressed="true" aria-controls="analysis-pane"><span data-icon="list"></span><span>Разбор</span></button>
+          <button type="button" id="show-document" class="workspace-switch-button" aria-pressed="false" aria-controls="document-pane"><span data-icon="file"></span><span>Документ</span></button>
+        </nav>
+      </section>
+      <section id="document-library" class="document-library" aria-labelledby="library-title"><button type="button" id="library-back" class="button ghost library-back" hidden><span data-icon="arrow-left"></span> К текущему договору</button><h2 id="library-title">Мои документы</h2>
+      <label class="search-wrap"><span data-icon="search"></span><input id="document-search" type="search" placeholder="Найти документ" aria-label="Найти документ"><kbd>⌘ K</kbd></label>
+      <div class="sidebar-section-label"><span>МОИ ДОКУМЕНТЫ</span><span id="document-count">0</span></div>
+      <nav id="document-list" class="document-list" aria-label="Список договоров"><p class="sidebar-empty">Подключаем локальный сервис…</p></nav>
+      </section>
+      </div>
+      <div class="sidebar-bottom">
+        <button type="button" class="button ghost help-button" id="help-button"><span data-icon="info"></span> Помощь</button>
+        <button type="button" class="local-status" id="health-button" aria-label="Настройки приложения" aria-describedby="health-title health-subtitle"><span class="status-orb" id="health-orb"></span><span><strong>Настройки</strong><small id="health-title" class="sr-only">Подключение</small><small id="health-subtitle" class="sr-only">Проверяем доступность сервиса</small></span><span data-icon="settings"></span></button>
+        <div class="privacy-caption" id="privacy-caption"><span data-icon="lock"></span> Проверяем среду обработки</div>
+      </div>
+    </aside>
+    <button type="button" id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Закрыть список документов" tabindex="-1" hidden></button>
+    <main id="main" class="main" tabindex="-1">
+      <div class="mobile-bar"><button class="icon-button" id="toggle-sidebar" type="button" aria-label="Показать документы" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button><span id="mobile-demo-marker" class="mobile-demo-marker" hidden></span><span class="mobile-brand">пункт.</span><button class="icon-button" id="mobile-settings" type="button" aria-label="Настройки приложения"><span data-icon="settings"></span></button></div>
+      <section id="welcome" class="welcome" aria-labelledby="welcome-title"></section>
+      <section id="workspace" class="workspace" hidden aria-label="Проверка договора">
+        <div id="connection-region" class="connection-region" hidden></div>
+        <div class="workspace-grid">
+          <section class="document-pane" id="document-pane" aria-label="Документ и источники">
+            <button id="close-source-peek" type="button" class="button secondary small">Вернуться к разбору</button><div class="viewer-toolbar"><button type="button" id="show-document-actions" class="workspace-switch-button" aria-label="Перейти к названию и действиям договора" aria-controls="document-title" hidden><span data-icon="more"></span><span>Действия</span></button><div class="viewer-file"><span data-icon="file"></span><select id="viewer-file" aria-label="Файл в комплекте"></select></div><div class="viewer-controls"><select id="viewer-zoom" class="viewer-zoom" aria-label="Масштаб страницы" title="Масштаб относительно ширины области"><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select><button type="button" class="icon-button" id="fit-page" aria-label="Вписать страницу по ширине" title="По ширине"><span data-icon="fit"></span></button><button type="button" class="icon-button" id="previous-page" aria-label="Предыдущая страница"><span data-icon="chevron-left"></span></button><label class="viewer-local-page">Стр. файла <input id="viewer-page-input" type="number" min="1" step="1" aria-label="Страница в выбранном файле"></label><span id="page-counter" class="page-counter" aria-label="Страница в договоре" aria-live="polite" aria-atomic="true">—</span><button type="button" class="icon-button" id="next-page" aria-label="Следующая страница"><span data-icon="chevron-right"></span></button><a id="download-original" class="icon-button" aria-label="Скачать исходный файл" title="Скачать исходный файл"><span data-icon="download"></span></a></div></div>
+            <div id="viewer-notice" class="viewer-notice" hidden></div>
+            <div id="viewer-page-location" class="viewer-page-location"></div>
+            <div class="viewer-mode-bar"><button type="button" class="viewer-mode-button active" id="viewer-mode-text" aria-pressed="true">Текст</button><button type="button" class="viewer-mode-button" id="viewer-mode-original" aria-pressed="false">Оригинал</button><span id="viewer-mode-hint">Выделите фразу и задайте вопрос</span></div>
+            <div class="viewer-scroll" id="viewer-scroll"><div id="page-view" class="page-view"></div></div>
+            <div id="selection-tools" class="selection-tools" hidden><span id="selection-caption"></span><button type="button" class="button primary small" id="ask-selection">Спросить о фрагменте</button></div>
+            <div class="source-panel" id="source-panel"></div>
+          </section>
+          <section class="analysis-pane" id="analysis-pane" aria-label="Результаты анализа">
+            <div class="inspector" id="inspector" role="tabpanel" tabindex="0"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
+  <input type="file" id="quick-upload-input" accept=".pdf,.docx,.png,.jpg,.jpeg,.tif,.tiff,.txt,.odt,.rtf,.doc,.pages" multiple hidden>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-relevant="additions"></div>
+  <div id="sr-announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+[
+ {
+  "model": "qwen3.5-9b",
+  "method": "function_calling",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "answered": 4,
+   "not_found": 1
+  },
+  "verify_runs": 4,
+  "verified": 4,
+  "passed": 5,
+  "unanswerable_not_found": 1,
+  "errors": [],
+  "seconds_per_answer": 2.1534,
+  "seconds": 53.5,
+  "tokens": {
+   "input_tokens": 6782,
+   "output_tokens": 527
+  },
+  "cost_rub": 0.13
+ },
+ {
+  "model": "qwen3.5-9b",
+  "method": "json_schema",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "not_found": 1,
+   "partial": 4
+  },
+  "verify_runs": 4,
+  "verified": 2,
+  "passed": 4,
+  "unanswerable_not_found": 1,
+  "errors": [],
+  "seconds_per_answer": 1.8812,
+  "seconds": 10.1,
+  "tokens": {
+   "input_tokens": 4637,
+   "output_tokens": 506
+  },
+  "cost_rub": 0.09
+ },
+ {
+  "model": "gpt-oss-20b",
+  "method": "function_calling",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "answered": 3,
+   "not_found": 1,
+   "partial": 1
+  },
+  "verify_runs": 4,
+  "verified": 3,
+  "passed": 5,
+  "unanswerable_not_found": 1,
+  "errors": [],
+  "seconds_per_answer": 1.6658,
+  "seconds": 9.1,
+  "tokens": {
+   "input_tokens": 5713,
+   "output_tokens": 1117
+  },
+  "cost_rub": 0.06
+ },
+ {
+  "model": "gpt-oss-20b",
+  "method": "json_schema",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "answered": 3,
+   "not_found": 1,
+   "partial": 1
+  },
+  "verify_runs": 4,
+  "verified": 3,
+  "passed": 5,
+  "unanswerable_not_found": 1,
+  "errors": [],
+  "seconds_per_answer": 3.3626,
+  "seconds": 17.2,
+  "tokens": {
+   "input_tokens": 6113,
+   "output_tokens": 1304
+  },
+  "cost_rub": 0.07
+ },
+ {
+  "model": "mistral-nemo",
+  "method": "function_calling",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "answered": 5
+  },
+  "verify_runs": 5,
+  "verified": 1,
+  "passed": 3,
+  "unanswerable_not_found": 0,
+  "errors": [],
+  "seconds_per_answer": 3.1218,
+  "seconds": 16.3,
+  "tokens": {
+   "input_tokens": 6422,
+   "output_tokens": 292
+  },
+  "cost_rub": 0.04
+ },
+ {
+  "model": "mistral-nemo",
+  "method": "json_schema",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "partial": 5
+  },
+  "verify_runs": 5,
+  "verified": 3,
+  "passed": 3,
+  "unanswerable_not_found": 0,
+  "errors": [],
+  "seconds_per_answer": 4.1782,
+  "seconds": 21.6,
+  "tokens": {
+   "input_tokens": 5175,
+   "output_tokens": 321
+  },
+  "cost_rub": 0.03
+ },
+ {
+  "model": "llama-3.2-3b-instruct",
+  "method": "function_calling",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 0,
+  "statuses": {},
+  "verify_runs": 0,
+  "verified": 0,
+  "passed": 3,
+  "unanswerable_not_found": 0,
+  "errors": [
+   "model_http_404"
+  ],
+  "seconds_per_answer": 0.8436,
+  "seconds": 4.6,
+  "tokens": {
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "cost_rub": 0.0
+ },
+ {
+  "model": "llama-3.2-3b-instruct",
+  "method": "json_schema",
+  "class": "local",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "partial": 5
+  },
+  "verify_runs": 5,
+  "verified": 2,
+  "passed": 3,
+  "unanswerable_not_found": 0,
+  "errors": [],
+  "seconds_per_answer": 3.7782,
+  "seconds": 19.6,
+  "tokens": {
+   "input_tokens": 5187,
+   "output_tokens": 450
+  },
+  "cost_rub": 0.08
+ },
+ {
+  "model": "qwen3.7-plus",
+  "method": "function_calling",
+  "class": "reference",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 2,
+  "statuses": {
+   "not_found": 1,
+   "partial": 1
+  },
+  "verify_runs": 1,
+  "verified": 1,
+  "passed": 4,
+  "unanswerable_not_found": 1,
+  "errors": [
+   "model_unexpected_tool_call"
+  ],
+  "seconds_per_answer": 12.653,
+  "seconds": 63.9,
+  "tokens": {
+   "input_tokens": 6772,
+   "output_tokens": 3090
+  },
+  "cost_rub": 0.6
+ },
+ {
+  "model": "qwen3.7-plus",
+  "method": "json_schema",
+  "class": "reference",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 3,
+  "statuses": {
+   "not_found": 2,
+   "partial": 1
+  },
+  "verify_runs": 1,
+  "verified": 1,
+  "passed": 4,
+  "unanswerable_not_found": 1,
+  "errors": [
+   "model_output_truncated"
+  ],
+  "seconds_per_answer": 25.9688,
+  "seconds": 130.2,
+  "tokens": {
+   "input_tokens": 2600,
+   "output_tokens": 3289
+  },
+  "cost_rub": 0.6
+ },
+ {
+  "model": "gpt-5.4-mini",
+  "method": "function_calling",
+  "class": "reference",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "answered": 3,
+   "not_found": 1,
+   "partial": 1
+  },
+  "verify_runs": 4,
+  "verified": 4,
+  "passed": 5,
+  "unanswerable_not_found": 1,
+  "errors": [],
+  "seconds_per_answer": 1.825,
+  "seconds": 9.8,
+  "tokens": {
+   "input_tokens": 5803,
+   "output_tokens": 467
+  },
+  "cost_rub": 0.51
+ },
+ {
+  "model": "gpt-5.4-mini",
+  "method": "json_schema",
+  "class": "reference",
+  "questions": 5,
+  "model_runs": 5,
+  "model_calls": 5,
+  "schema_ok": 5,
+  "statuses": {
+   "answered": 3,
+   "not_found": 1,
+   "partial": 1
+  },
+  "verify_runs": 4,
+  "verified": 4,
+  "passed": 5,
+  "unanswerable_not_found": 1,
+  "errors": [],
+  "seconds_per_answer": 2.078,
+  "seconds": 10.9,
+  "tokens": {
+   "input_tokens": 8308,
+   "output_tokens": 366
+  },
+  "cost_rub": 0.45
+ }
+]

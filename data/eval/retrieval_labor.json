@@ -1,0 +1,278 @@
+[
+  {
+    "id": "lab_b_probation",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "Меня возьмут сразу или сначала будут проверять? И на сколько месяцев?",
+    "answerable": true,
+    "expected_clauses": [
+      "4.2"
+    ],
+    "expected_quotes": [
+      "В целях проверки соответствия Работника поручаемой работе устанавливается испытательный срок"
+    ],
+    "topic": "испытательный срок",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_b_pay_dates",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "Когда мне будут платить зарплату и куда деньги придут?",
+    "answerable": true,
+    "expected_clauses": [
+      "3.2"
+    ],
+    "expected_quotes": [
+      "Заработная плата выплачивается ____ и ____ числа каждого месяца путем перечисления денежных средств на банковскую карту Работника"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_m_pay_duties",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+    "question": "Что компания должна делать с моей зарплатой: когда платить и что мне показывать про удержания?",
+    "answerable": true,
+    "expected_clauses": [
+      "13к",
+      "13л"
+    ],
+    "expected_quotes": [
+      "выплачивать в полном размере причитающуюся работнику заработную плату в порядке и в сроки, которые установлены настоящим трудовым договором",
+      "извещать в письменной форме о составных частях заработной платы, причитающейся работнику за соответствующий период"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_b_vacation",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "Сколько дней отпуска мне положено, и дают ли дополнительные дни, например за ненормированный день?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.6",
+      "2.7"
+    ],
+    "expected_quotes": [
+      "Работнику предоставляется ежегодный оплачиваемый отпуск продолжительностью",
+      "работнику предоставляется ежегодный дополнительный оплачиваемый отпуск продолжительностью"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_b_schedule",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "Сколько дней в неделю я работаю и где написано, во сколько начинается и заканчивается рабочий день?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.1",
+      "2.3"
+    ],
+    "expected_quotes": [
+      "Работнику устанавливается следующая продолжительность рабочей недели",
+      "Режим работы (рабочие и выходные дни, время начала и окончания работы) определяется Правилами внутреннего трудового распорядка либо настоящим трудовым договором"
+    ],
+    "topic": "режим работы",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_d_equipment",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+    "question": "Кто даст мне ноутбук и программы для работы из дома и в какой срок?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.1.3",
+      "3.2.3"
+    ],
+    "expected_quotes": [
+      "и иными средствами в течение 2 дней с момента заключения настоящего договора",
+      "Обеспечить Работника необходимыми для исполнения трудовых обязанностей оборудованием, программно-техническими средствами, средствами защиты информации"
+    ],
+    "topic": "дистанционная работа",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_d_contact_silence",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+    "question": "Надо ли сразу подтверждать, что я получил рабочее письмо, и чем грозит, если пару дней не выходить на связь?",
+    "answerable": true,
+    "expected_clauses": [
+      "1.10",
+      "7.3.1"
+    ],
+    "expected_quotes": [
+      "Каждая из Сторон обязана подтверждать получение электронного документа от другой Стороны в день получения такого документа",
+      "Работник без уважительной причины не взаимодействует с Работодателем по вопросам, связанным с выполнением трудовой функции, более двух рабочих дней подряд"
+    ],
+    "topic": "дистанционная работа",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_m_liability",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+    "question": "Что мне будет, если я нарушу условия договора, и что может сделать со мной компания?",
+    "answerable": true,
+    "expected_clauses": [
+      "30",
+      "12г"
+    ],
+    "expected_quotes": [
+      "За невыполнение или нарушение условий настоящего трудового договора Стороны несут ответственность в порядке и на условиях, установленных трудовым законодательством",
+      "привлекать работника к дисциплинарной и материальной ответственности в порядке, установленном Трудовым кодексом Российской Федерации"
+    ],
+    "topic": "материальная ответственность",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_b_no_penalty",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "Какой штраф я должен буду заплатить, если уволюсь раньше, чем планировал?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "расторжение",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_m_no_notice_period",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+    "question": "За сколько дней мне нужно предупредить работодателя, если я решу уволиться по собственному желанию?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "расторжение",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_b_no_remote",
+    "split": "dev",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "Можно ли по этому договору работать из дома или удалённо?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "режим работы",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_d_pay_weekend",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+    "question": "Если день зарплаты выпал на выходной, когда придут деньги и на какой счёт их переведут?",
+    "answerable": true,
+    "expected_clauses": [
+      "5.4",
+      "5.5"
+    ],
+    "expected_quotes": [
+      "При совпадении дня выплаты с выходным или нерабочим праздничным днем заработная плата выплачивается накануне этого дня",
+      "путем ее перечисления на расчетный счет Работника, указанный им для этой цели"
+    ],
+    "topic": "оплата",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_d_vacation_first",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+    "question": "Когда я смогу пойти в первый отпуск и можно ли разбить его на части?",
+    "answerable": true,
+    "expected_clauses": [
+      "4.3.1",
+      "4.3.4"
+    ],
+    "expected_quotes": [
+      "Право на использование отпуска за первый год работы возникает у Работника по истечении 6 месяцев непрерывной работы",
+      "хотя бы одна часть отпуска должна быть не менее 14 календарных дней"
+    ],
+    "topic": "отпуск",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_m_schedule",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+    "question": "Во сколько начинается рабочий день и сколько часов я работаю в день?",
+    "answerable": true,
+    "expected_clauses": [
+      "18"
+    ],
+    "expected_quotes": [
+      "Работнику устанавливается следующий режим рабочего времени"
+    ],
+    "topic": "режим работы",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_b_dismissal_grounds",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+    "question": "По каким причинам работодатель может меня уволить и как это должны оформить?",
+    "answerable": true,
+    "expected_clauses": [
+      "5.2ж",
+      "5.3"
+    ],
+    "expected_quotes": [
+      "при неоднократном неисполнении Работником без уважительных причин обязанностей, возложенных на него трудовым договором",
+      "оформляется приказом Работодателя с указанием причин. Приказ выдается Работнику под роспись"
+    ],
+    "topic": "расторжение",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_d_material_liability",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+    "question": "Если я сломаю выданную мне технику, придётся ли мне платить, и за какие убытки вообще отвечает работник?",
+    "answerable": true,
+    "expected_clauses": [
+      "2.2.6",
+      "6.3.2"
+    ],
+    "expected_quotes": [
+      "Бережно относиться к имуществу Работодателя, переданному Работнику для исполнения трудовых обязанностей",
+      "Работник несет материальную ответственность как за прямой действительный ущерб, непосредственно причиненный им Работодателю"
+    ],
+    "topic": "материальная ответственность",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_m_change_terms",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+    "question": "Могут ли мне поменять условия работы без моего согласия и должны ли меня об этом предупредить?",
+    "answerable": true,
+    "expected_clauses": [
+      "28",
+      "29"
+    ],
+    "expected_quotes": [
+      "допускается только по соглашению Сторон, за исключением случаев, предусмотренных Трудовым кодексом Российской Федерации",
+      "работодатель обязан уведомить об этом работника в письменной форме в сроки, установленные Трудовым кодексом Российской Федерации"
+    ],
+    "topic": "изменение условий",
+    "checked_by_human": false
+  },
+  {
+    "id": "lab_d_no_internet_compensation",
+    "split": "test",
+    "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+    "question": "Будет ли компания возмещать мне интернет и электричество, которые я трачу дома на работу?",
+    "answerable": false,
+    "expected_clauses": [],
+    "expected_quotes": [],
+    "topic": "дистанционная работа",
+    "checked_by_human": false
+  }
+]

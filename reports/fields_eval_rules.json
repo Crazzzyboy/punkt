@@ -1,0 +1,2607 @@
+{
+ "summary": {
+  "overall": {
+   "n": 134,
+   "status_ok": 125,
+   "gold_found": 117,
+   "found_ok": 116,
+   "gold_absent": 17,
+   "absent_ok": 9,
+   "both_found": 116,
+   "clause_ok": 102
+  },
+  "by_key": {
+   "parties": {
+    "n": 11,
+    "status_ok": 9,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 2,
+    "absent_ok": 0,
+    "both_found": 9,
+    "clause_ok": 8
+   },
+   "subject": {
+    "n": 11,
+    "status_ok": 10,
+    "gold_found": 11,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 7
+   },
+   "price": {
+    "n": 7,
+    "status_ok": 7,
+    "gold_found": 5,
+    "found_ok": 5,
+    "gold_absent": 2,
+    "absent_ok": 2,
+    "both_found": 5,
+    "clause_ok": 4
+   },
+   "payments": {
+    "n": 11,
+    "status_ok": 9,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 2,
+    "absent_ok": 0,
+    "both_found": 9,
+    "clause_ok": 9
+   },
+   "start_date": {
+    "n": 11,
+    "status_ok": 9,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 2,
+    "absent_ok": 0,
+    "both_found": 9,
+    "clause_ok": 9
+   },
+   "term": {
+    "n": 11,
+    "status_ok": 9,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 2,
+    "absent_ok": 0,
+    "both_found": 9,
+    "clause_ok": 8
+   },
+   "obligations": {
+    "n": 11,
+    "status_ok": 11,
+    "gold_found": 11,
+    "found_ok": 11,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 11,
+    "clause_ok": 8
+   },
+   "liability": {
+    "n": 11,
+    "status_ok": 11,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 1,
+    "absent_ok": 1,
+    "both_found": 10,
+    "clause_ok": 8
+   },
+   "termination": {
+    "n": 11,
+    "status_ok": 11,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 2,
+    "absent_ok": 2,
+    "both_found": 9,
+    "clause_ok": 9
+   },
+   "jurisdiction": {
+    "n": 11,
+    "status_ok": 11,
+    "gold_found": 7,
+    "found_ok": 7,
+    "gold_absent": 4,
+    "absent_ok": 4,
+    "both_found": 7,
+    "clause_ok": 7
+   },
+   "salary": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "bonus": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "job_title": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "workplace": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "probation": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "work_schedule": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 3
+   },
+   "local_acts": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 2
+   }
+  },
+  "by_type": {
+   "services": {
+    "n": 70,
+    "status_ok": 61,
+    "gold_found": 56,
+    "found_ok": 55,
+    "gold_absent": 14,
+    "absent_ok": 6,
+    "both_found": 55,
+    "clause_ok": 49
+   },
+   "employment": {
+    "n": 64,
+    "status_ok": 64,
+    "gold_found": 61,
+    "found_ok": 61,
+    "gold_absent": 3,
+    "absent_ok": 3,
+    "both_found": 61,
+    "clause_ok": 53
+   }
+  },
+  "by_doc": {
+   "223_aerodinamika": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 10
+   },
+   "223_ohrana": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 10
+   },
+   "44_reklama_v4": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 6
+   },
+   "fed_obuchenie_ot": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 9
+   },
+   "44_ddd_usloviya": {
+    "n": 10,
+    "status_ok": 5,
+    "gold_found": 3,
+    "found_ok": 2,
+    "gold_absent": 7,
+    "absent_ok": 3,
+    "both_found": 2,
+    "clause_ok": 2
+   },
+   "44_ventilyaciya_usloviya": {
+    "n": 10,
+    "status_ok": 6,
+    "gold_found": 3,
+    "found_ok": 3,
+    "gold_absent": 7,
+    "absent_ok": 3,
+    "both_found": 3,
+    "clause_ok": 2
+   },
+   "employment": {
+    "n": 16,
+    "status_ok": 16,
+    "gold_found": 16,
+    "found_ok": 16,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 16,
+    "clause_ok": 16
+   },
+   "services": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 10
+   },
+   "rostrud_td_bessrochnyj": {
+    "n": 16,
+    "status_ok": 16,
+    "gold_found": 14,
+    "found_ok": 14,
+    "gold_absent": 2,
+    "absent_ok": 2,
+    "both_found": 14,
+    "clause_ok": 12
+   },
+   "rostrud_td_mikropredpriyatie_pp858": {
+    "n": 16,
+    "status_ok": 16,
+    "gold_found": 15,
+    "found_ok": 15,
+    "gold_absent": 1,
+    "absent_ok": 1,
+    "both_found": 15,
+    "clause_ok": 10
+   },
+   "rostrud_td_distancionnyj": {
+    "n": 16,
+    "status_ok": 16,
+    "gold_found": 16,
+    "found_ok": 16,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 16,
+    "clause_ok": 15
+   }
+  }
+ },
+ "profiles": [
+  {
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_ddd_usloviya.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_ventilyaciya_usloviya.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/samples/employment.txt",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true
+  },
+  {
+   "doc": "data/samples/services.txt",
+   "expected": "services",
+   "got": "services",
+   "ok": true
+  },
+  {
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true
+  },
+  {
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true
+  },
+  {
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true
+  }
+ ],
+ "rows": [
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2.2.4",
+    "2.4.22",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "price",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.3.5",
+    "3",
+    "3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.6",
+    "3.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "present",
+   "grules_clauses": [
+    "11.1",
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.4.7",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.3",
+    "11.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.1.3",
+    "2.3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.4.5",
+    "2.2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2",
+    "2.1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "2.4.17",
+    "2.1.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1.5",
+    "2.3.1",
+    "2.4.17",
+    "2.4.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "7.4",
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.2",
+    "7.2",
+    "9"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_aerodinamika",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "8.4",
+    "8.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "8",
+    "8.1",
+    "8.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2.4.21",
+    "3.4",
+    "6.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "price",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.3.5",
+    "3",
+    "3.1",
+    "3.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.7",
+    "3.6"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.6",
+    "3.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "present",
+   "grules_clauses": [
+    "12.1",
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.2.7",
+    "2.4.9"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.3",
+    "12.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.1.3",
+    "2.2.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.2.1",
+    "2.4.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2",
+    "2.1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1.5",
+    "2.3.1",
+    "2.4.3",
+    "5.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "8.4",
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10",
+    "4.2",
+    "8.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_ohrana",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "9.4",
+    "9.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.8",
+    "9",
+    "9.1",
+    "9.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.7",
+    "3",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2.4.6.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "price",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.4.5"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.6.3",
+    "2.4.6.4",
+    "3.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "present",
+   "grules_clauses": [
+    "13.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "13.1",
+    "2.4.4",
+    "7.1.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "13.1",
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.2",
+    "2.4.2",
+    "2.4.6.1",
+    "2.4.6.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.4.1",
+    "2.2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2",
+    "2.1.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "13.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.3",
+    "2.4.1",
+    "2.4.6.5",
+    "7.5"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "11.2",
+    "11.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "11",
+    "11.2",
+    "2.2.2",
+    "9.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_reklama_v4",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "10.5",
+    "10.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10",
+    "10.1",
+    "10.5",
+    "11.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2.4",
+    "5.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1.13"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "price",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "2.2",
+    "2.3"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.2",
+    "3.1.16",
+    "3.1.17",
+    "5.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "2.6",
+    "2.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.6",
+    "2.7",
+    "3.1.13",
+    "3.1.14"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.5",
+    "3.1.3",
+    "3.3.1",
+    "6.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.5",
+    "10.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.5",
+    "1.8",
+    "2.3",
+    "3.1.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.1.2",
+    "3.3.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2.4",
+    "2.8",
+    "3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "5.2",
+    "5.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1.15",
+    "3.1.17",
+    "3.2.4",
+    "5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "10.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.1",
+    "10.2",
+    "11.5",
+    "9.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_obuchenie_ot",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "11.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.2",
+    "11.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.16"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.5"
+   ],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "price",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "4.1"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.3",
+    "2.8",
+    "4.2"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "term",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "2.13",
+    "2.2",
+    "3.2"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2",
+    "4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2",
+    "2.1",
+    "2.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "4.5",
+    "2.18"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.18",
+    "4.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ddd_usloviya",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.4",
+    "2.4.11"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "price",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.5",
+    "2.2.1",
+    "2.3.3"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "1.4",
+    "1.5"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "term",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2.1.3",
+    "2.2.5",
+    "2.3.3"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.4.4",
+    "2.2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "1.2",
+    "1.4",
+    "1.7"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.2.3",
+    "2.3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.3",
+    "2.3.1",
+    "2.4.15"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "44_ventilyaciya_usloviya",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "parties",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "payments",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.2",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "start_date",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "term",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1",
+    "2.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "6.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "6.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "salary",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "bonus",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.2"
+   ],
+   "rules_status": "needs_attachment",
+   "rules_clauses": [
+    "3.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "job_title",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "workplace",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "probation",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "work_schedule",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "employment",
+   "type": "employment",
+   "key": "local_acts",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.3",
+    "4.2"
+   ],
+   "rules_status": "needs_attachment",
+   "rules_clauses": [
+    "3.3",
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "parties",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "price",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "payments",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2",
+    "4.1",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "start_date",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "term",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.1",
+    "6.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1",
+    "6.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "3.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "services",
+   "type": "services",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "subject",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.1"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "payments",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.6",
+    "2.7",
+    "3.2",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "start_date",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.5",
+    "2.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.7",
+    "2.3",
+    "3.3",
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "6.3",
+    "6.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "3.3",
+    "4.3",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "liability",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "5.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5",
+    "5.2",
+    "5.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "jurisdiction",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "salary",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "3.1",
+    "6.3.15"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "bonus",
+   "grules_status": "present",
+   "grules_clauses": [
+    "3.3"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "3.1",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "job_title",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.1",
+    "3.1",
+    "4.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "workplace",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "1.3",
+    "6",
+    "6.3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "probation",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "work_schedule",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "2.1",
+    "2.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_bessrochnyj",
+   "type": "employment",
+   "key": "local_acts",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.3",
+    "3.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "2.3",
+    "3.1",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2",
+    "34"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "subject",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1",
+    "11"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2",
+    "29"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "payments",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "17",
+    "16"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10",
+    "11",
+    "13",
+    "17"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "start_date",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "18",
+    "23",
+    "32",
+    "5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "6"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "13",
+    "18",
+    "6",
+    "7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "11",
+    "13"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "10",
+    "4",
+    "II"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "30"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "11",
+    "12",
+    "IX"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "12",
+    "10"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10",
+    "34"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "jurisdiction",
+   "grules_status": "absent",
+   "grules_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "salary",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "14"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "14",
+    "14в",
+    "15"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "bonus",
+   "grules_status": "present",
+   "grules_clauses": [
+    "14"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "14в"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "job_title",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1",
+    "2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "workplace",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10",
+    "2",
+    "3",
+    "9"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "probation",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "22",
+    "7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "work_schedule",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "18",
+    "19"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10",
+    "11",
+    "13",
+    "14в"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_mikropredpriyatie_pp858",
+   "type": "employment",
+   "key": "local_acts",
+   "grules_status": "present",
+   "grules_clauses": [
+    "11",
+    "34"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "12",
+    "3",
+    "I",
+    "X"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "parties",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    ""
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "subject",
+   "grules_status": "present",
+   "grules_clauses": [
+    "1.2",
+    "2.2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "payments",
+   "grules_status": "present",
+   "grules_clauses": [
+    "5.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1.6",
+    "4.3",
+    "4.3.3",
+    "5.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "start_date",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.7",
+    "4.2",
+    "5.4",
+    "7.3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "term",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.6"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "1.6",
+    "1.8",
+    "2.2.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "obligations",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.2.1",
+    "3.2.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.10",
+    "2",
+    "2.1.3",
+    "2.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "liability",
+   "grules_status": "present",
+   "grules_clauses": [
+    "6.1",
+    "6.3.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.9",
+    "3.1.6",
+    "6",
+    "6.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "termination",
+   "grules_status": "present",
+   "grules_clauses": [
+    "7.2",
+    "7.3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.9",
+    "2.1.1",
+    "7",
+    "7.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "jurisdiction",
+   "grules_status": "present",
+   "grules_clauses": [
+    "8.1",
+    "8.1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "8.1",
+    "8.1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "salary",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "5.2"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "bonus",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "5.3"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "3.1.3",
+    "5.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "job_title",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "workplace",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.2",
+    "1.3",
+    "1.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "probation",
+   "grules_status": "blank",
+   "grules_clauses": [
+    "1.8"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.8"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "work_schedule",
+   "grules_status": "present",
+   "grules_clauses": [
+    "4.2",
+    "4.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1.6",
+    "3.2.5",
+    "4",
+    "4.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "rostrud_td_distancionnyj",
+   "type": "employment",
+   "key": "local_acts",
+   "grules_status": "present",
+   "grules_clauses": [
+    "2.2.3",
+    "8.4"
+   ],
+   "rules_status": "needs_attachment",
+   "rules_clauses": [
+    "1",
+    "1.2",
+    "2.1.8",
+    "2.2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  }
+ ]
+}

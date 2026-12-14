@@ -1,0 +1,29 @@
+# Поиск по смыслу (e5) для «Пункта» v2: PUNKT_V2_RETRIEVER=e5. Необязательно:
+# без этих пакетов v2 работает с поиском по словам (legacy).
+# Версии как в окружении опыта поиска (%LOCALAPPDATA%\punkt-exp\.venv),
+# проверено на Windows 11, Python 3.12.10, 08.12.2026.
+#
+# Установка в .venv поверх requirements-v2.txt:
+#   .venv\Scripts\python -m pip install -r requirements-v2-e5.txt   (macOS, Linux: .venv/bin/python)
+#
+# torch ставится CPU-сборкой (около 200 МБ вместо 2+ ГБ сборки с CUDA): она лежит
+# только в индексе PyTorch. Здесь --extra-index-url, а не --index-url: с --index-url
+# pip искал бы и sentence-transformers только в индексе PyTorch, а его там нет.
+# Сборку +cpu pip найдёт только в индексе PyTorch, остальные пакеты закреплены версиями.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# macOS: в индексе PyTorch нет сборок с меткой +cpu, там обычная torch 2.15.0, и только
+# для Apple Silicon (arm64, macOS 14+). На Mac с Intel torch 2.15 нет: e5 не встанет,
+# работает поиск по словам (legacy).
+torch==2.15.0+cpu; sys_platform != "darwin"
+torch==2.15.0; sys_platform == "darwin"
+sentence-transformers==6.3.0
+transformers==5.27.0
+tokenizers==0.23.3
+huggingface_hub==2.6.0
+safetensors==0.8.0
+numpy==2.5.5
+
+# Веса модели (около 470 МБ) pip не ставит. Сервер их не качает сам: без весов
+# в кэше Hugging Face он пишет команду ниже и работает на поиске по словам.
+#   .venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('intfloat/multilingual-e5-small')"

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пункт: разбор договора на вашем компьютере. Ответ всегда с цитатой из договора.">
+  <title>Пункт</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui/simple.css">
+  <script src="/ui/simple.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="top">
+    <a class="wordmark" href="#" aria-label="Пункт, на главную">Пункт</a>
+    <p class="mode" id="mode" role="status">Проверяем…</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Главная: загрузка и недавние договоры -->
+    <section id="home" aria-labelledby="home-title">
+      <h1 id="home-title" tabindex="-1">Загрузите договор и спросите, что в&nbsp;нём написано</h1>
+      <p class="lede">Каждый ответ с цитатой: номер пункта и страница.</p>
+
+      <div class="drop" id="drop">
+        <p class="drop-title">Перетащите договор сюда</p>
+        <p class="drop-or">или <button type="button" class="button primary" id="pick">Выберите файл</button></p>
+        <p class="drop-formats" id="formats">PDF, DOCX, скан или фото (PNG, JPG, TIFF), Pages, ODT, RTF, DOC, TXT. Один договор может быть из нескольких файлов.</p>
+        <input type="file" id="file" multiple hidden
+               accept=".pdf,.docx,.doc,.odt,.rtf,.pages,.txt,.png,.jpg,.jpeg,.tif,.tiff">
+        <p class="drop-status" id="upload-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="recent" id="recent" aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title">Недавние договоры</h2>
+        <ul class="recent-list" id="recent-list"></ul>
+        <button type="button" class="link" id="recent-more" hidden></button>
+      </section>
+    </section>
+
+    <!-- Открытый договор -->
+    <section id="doc" aria-labelledby="doc-title" hidden>
+      <a class="back" href="#">← Другой договор</a>
+      <div class="doc-head">
+        <div>
+          <h1 id="doc-title" tabindex="-1"></h1>
+          <p class="doc-meta" id="doc-meta"></p>
+        </div>
+        <div class="downloads" id="downloads" hidden>
+          <a class="button primary" id="download-brief" download aria-describedby="downloads-note">Скачать «Мой итог»</a>
+          <a class="link" id="download-full" download aria-describedby="downloads-note">Полный отчёт</a>
+        </div>
+      </div>
+      <p class="downloads-note" id="downloads-note" hidden>«Мой итог»: главные условия, замечания, ваши решения и заметки. Полный отчёт: ещё и ответы на вопросы с цитатами. Оба в формате Word (DOCX).</p>
+      <p class="context-error" id="downloads-error" role="alert"></p>
+
+      <!-- Чью сторону читаем и тип договора: от них зависят замечания и вопросы контрагенту -->
+      <section class="context" id="context" aria-labelledby="sides-label" hidden>
+        <div class="sides">
+          <span class="sides-label" id="sides-label">Я читаю как</span>
+          <div class="side-options" id="side-options" role="group" aria-labelledby="sides-label"></div>
+        </div>
+        <p class="context-note" id="context-note"></p>
+        <details class="type-pick" id="type-pick">
+          <summary id="type-summary">Тип договора</summary>
+          <div class="type-row">
+            <label for="profile">Тип договора</label>
+            <select id="profile"></select>
+            <button type="button" class="button" id="profile-apply">Разобрать заново</button>
+          </div>
+        </details>
+        <p class="context-error" id="context-error" role="alert"></p>
+      </section>
+
+      <div id="progress" role="status" aria-live="polite"></div>
+
+      <!-- Скан: строка-предупреждение и место под кнопку «Я проверил распознанный текст» -->
+      <div class="ocr" id="ocr" hidden>
+        <p id="ocr-text"></p>
+        <div id="ocr-review-slot"></div>
+      </div>
+
+      <details class="summary" id="summary" hidden>
+        <summary>Главное в договоре</summary>
+        <div id="summary-body"></div>
+      </details>
+
+      <details class="summary" id="attention" hidden>
+        <summary id="attention-title">На что обратить внимание</summary>
+        <div id="attention-body"></div>
+      </details>
+
+      <details class="summary" id="notes-box" hidden>
+        <summary id="notes-title">Мои заметки к договору</summary>
+        <div class="notes-body">
+          <label for="notes">Что важно для вас в этом договоре. Заметки попадут в «Мой итог».</label>
+          <textarea id="notes" maxlength="12000" rows="4"></textarea>
+          <div class="note-actions">
+            <button type="button" class="button" id="notes-save">Сохранить заметки</button>
+            <span class="save-state" data-save-state="notes" role="status"></span>
+          </div>
+        </div>
+      </details>
+
+      <form class="ask" id="ask" novalidate>
+        <label for="question">Ваш вопрос по договору</label>
+        <div class="ask-row">
+          <input type="text" id="question" name="question" maxlength="2400" autocomplete="off"
+                 placeholder="Например: когда платят зарплату">
+          <button type="submit" class="button primary" id="ask-button">Спросить</button>
+        </div>
+        <p class="ask-error" id="ask-error" role="alert"></p>
+        <div class="hints" id="hints" aria-label="Подсказки"></div>
+      </form>
+
+      <p class="visually-hidden" id="answer-live" role="status" aria-live="polite"></p>
+      <section class="answers" id="answers" aria-label="Вопросы и ответы"></section>
+    </section>
+  </main>
+
+  <!-- Место в договоре: полный текст пункта и страница с подсветкой -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h2 id="viewer-title">Место в договоре</h2>
+      <button type="button" class="button" id="viewer-close">Закрыть</button>
+    </div>
+    <p class="viewer-file" id="viewer-file"></p>
+    <div class="viewer-places" id="viewer-places" role="group" aria-label="Другие места"></div>
+    <p class="viewer-text" id="viewer-text"></p>
+    <p class="viewer-note" id="viewer-note"></p>
+    <div class="viewer-page" id="viewer-page"></div>
+    <a class="link" id="viewer-original" download>Скачать исходный файл</a>
+  </dialog>
+
+  <footer class="foot">
+    <p>Пункт показывает, что написано в договоре. Решение за вами.</p>
+    <a href="/classic">Расширенный режим</a>
+  </footer>
+</body>
+</html>
