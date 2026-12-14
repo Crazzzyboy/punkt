@@ -6,7 +6,7 @@
    умолчанию любой документ (облако заменяет локальную модель на время разработки,
    OpenDataRegistry.any_document). Строгий режим (PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1):
    документ уходит, только если КАЖДЫЙ его файл побайтно совпадает с файлом из
-   открытых наборов репозитория (data/samples, data/goszakupki, data/labor) или из
+   открытых наборов репозитория (data/samples, data/goszakupki, data/labor, data/real) или из
    локального списка разрешённых владельцем (cloud_allowlist.txt вне репозитория).
    Сверка по SHA-256 содержимого, а не по имени или пути: переименованный договор не пройдёт.
 2. accept_structured_reply: ответ модели принимается, только если он не обрезан,
@@ -31,7 +31,7 @@ from pydantic import BaseModel
 from .settings import Provider
 
 ROOT = Path(__file__).resolve().parents[1]
-OPEN_DATA_DIRS = (ROOT / "data" / "samples", ROOT / "data" / "goszakupki", ROOT / "data" / "labor")
+OPEN_DATA_DIRS = (ROOT / "data" / "samples", ROOT / "data" / "goszakupki", ROOT / "data" / "labor", ROOT / "data" / "real")
 
 
 class ModelBoundaryError(RuntimeError):
