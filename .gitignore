@@ -24,11 +24,9 @@ reports/private/
 /*.tar.gz
 /*.tgz
 
-# Owner contracts and local data stay outside git (%LOCALAPPDATA%\punkt-private, data dir).
+# Local data stays outside git (%LOCALAPPDATA%\punkt-private, data dir).
 punkt-private/
 cloud_allowlist.txt
-*.pages
-PREDMET*
 *.sqlite
 *.sqlite3
 *.db
