@@ -1,0 +1,1336 @@
+{
+ "version": "1.0",
+ "created_at": "2026-12-25",
+ "checked_by_human": false,
+ "description": "Темы второй стороны (type_topics.SECOND_TOPICS): работодатель, исполнитель, арендодатель, поставщик, подрядчик. Поля те же, что в risks_sides.json; условий (fields) нет. unclear у первой стороны: условие тяжёлое для неё, но это дело прежней темы, здесь не оцениваем. Договоры: одиннадцать из двух аудитов 25.12.2026, семь из data/sides, шесть коротких написаны для тем, которых в тех договорах нет. Настроечный набор: по нему правили описания тем, поэтому на новых договорах числа будут ниже. Разметку сделал ИИ до первого ответа модели, юрист не проверял.",
+ "docs": [
+  {
+   "doc": "data/second_side/audit_a_employment.txt",
+   "type": "employment",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "7.1"
+     ],
+     "quote": "предупредив Работодателя в письменной форме за 3 (три) календарных дня",
+     "note": "Замену за три дня не найти."
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "7.1"
+     ],
+     "quote": "предупредив Работодателя в письменной форме за 3 (три) календарных дня",
+     "note": "Замену за три дня не найти."
+    },
+    {
+     "topic": "severance",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "При увольнении Работника по любому основанию Работодатель выплачивает ему выходное пособие",
+     "note": "Двенадцать окладов при любом уходе, даже за нарушение."
+    },
+    {
+     "topic": "severance",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "При увольнении Работника по любому основанию Работодатель выплачивает ему выходное пособие",
+     "note": "Двенадцать окладов при любом уходе, даже за нарушение."
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "unclear",
+     "bears": "employee",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Работник возмещает Работодателю стоимость обучения в полном размере",
+     "note": "Затраты возвращаются целиком; условие тяжёлое для работника, это прежняя тема."
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Работник возмещает Работодателю стоимость обучения в полном размере",
+     "note": "Затраты возвращаются целиком; условие тяжёлое для работника, это прежняя тема."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_a_employment_clean.txt",
+   "type": "employment",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.4"
+     ],
+     "quote": "возмещает затраты на обучение пропорционально не отработанному после обучения времени",
+     "note": "Как в законе."
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.4"
+     ],
+     "quote": "возмещает затраты на обучение пропорционально не отработанному после обучения времени",
+     "note": "Как в законе."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_a_lease.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "уведомив Арендодателя за 3 (три) календарных дня, без уплаты штрафов и компенсаций",
+     "note": "За три дня нового арендатора не найти."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "уведомив Арендодателя за 3 (три) календарных дня, без уплаты штрафов и компенсаций",
+     "note": "За три дня нового арендатора не найти."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "в том числе при просрочке арендной платы",
+     "note": "Договор нельзя прекратить даже при неуплате."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "в том числе при просрочке арендной платы",
+     "note": "Договор нельзя прекратить даже при неуплате."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_a_services.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "увеличить перечень обслуживаемого оборудования не более чем на 40 единиц без изменения стоимости услуг",
+     "note": "Работы больше, цена та же."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "увеличить перечень обслуживаемого оборудования не более чем на 40 единиц без изменения стоимости услуг",
+     "note": "Работы больше, цена та же."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик обязан обеспечить Исполнителю доступ к оборудованию",
+     "note": "Названа только обязанность заказчика."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик обязан обеспечить Исполнителю доступ к оборудованию",
+     "note": "Названа только обязанность заказчика."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_a_supply.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "вернуть Поставщику любое количество товара без объяснения причин",
+     "note": "Вернуть можно всё, перевозка за счёт поставщика."
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "вернуть Поставщику любое количество товара без объяснения причин",
+     "note": "Вернуть можно всё, перевозка за счёт поставщика."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "verdict": "unclear",
+     "bears": "buyer",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель вносит предоплату в размере 100% цены договора",
+     "note": "Деньги вперёд."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель вносит предоплату в размере 100% цены договора",
+     "note": "Деньги вперёд."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "verdict": "unclear",
+     "bears": "buyer",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "При отказе Покупателя от товара предоплата не возвращается",
+     "note": "Предоплата остаётся у поставщика."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "При отказе Покупателя от товара предоплата не возвращается",
+     "note": "Предоплата остаётся у поставщика."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_a_works.txt",
+   "type": "works",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "любых дополнительных работ, не указанных в смете, без увеличения цены работ",
+     "note": "Лишняя работа бесплатно."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "любых дополнительных работ, не указанных в смете, без увеличения цены работ",
+     "note": "Лишняя работа бесплатно."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.5"
+     ],
+     "quote": "Окончательный расчёт производится в течение 5 (пяти) дней",
+     "note": "Короткий срок."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.5"
+     ],
+     "quote": "Окончательный расчёт производится в течение 5 (пяти) дней",
+     "note": "Короткий срок."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "приступает к работам в течение 10 (десяти) рабочих дней после получения аванса",
+     "note": "Срок считается от аванса."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "приступает к работам в течение 10 (десяти) рабочих дней после получения аванса",
+     "note": "Срок считается от аванса."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_b_arenda.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "без объяснения причин и без предварительного уведомления Арендодателя",
+     "note": "Уход без предупреждения."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "без объяснения причин и без предварительного уведомления Арендодателя",
+     "note": "Уход без предупреждения."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "в том числе при невнесении арендной платы",
+     "note": "Договор нельзя прекратить даже при неуплате."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "в том числе при невнесении арендной платы",
+     "note": "Договор нельзя прекратить даже при неуплате."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_b_podryad.txt",
+   "type": "works",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "unclear",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчик обязан оплатить такие работы",
+     "note": "Дополнительные работы оплачиваются."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчик обязан оплатить такие работы",
+     "note": "Дополнительные работы оплачиваются."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "оплачивается в течение 3 дней после подписания акта",
+     "note": "Короткий срок."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "оплачивается в течение 3 дней после подписания акта",
+     "note": "Короткий срок."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Подрядчик приступает к работам после получения аванса",
+     "note": "Без аванса работа не начинается."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Подрядчик приступает к работам после получения аванса",
+     "note": "Без аванса работа не начинается."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_b_postavka.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "вернуть Поставщику любой товар без объяснения причин в течение одного года",
+     "note": "Возврат без причины целый год."
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "вернуть Поставщику любой товар без объяснения причин в течение одного года",
+     "note": "Возврат без причины целый год."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "verdict": "unclear",
+     "bears": "buyer",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Покупатель вносит предоплату в размере 100% цены договора",
+     "note": "Деньги вперёд."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Покупатель вносит предоплату в размере 100% цены договора",
+     "note": "Деньги вперёд."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "verdict": "unclear",
+     "bears": "buyer",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "При отказе Покупателя от товара, а также при расторжении договора",
+     "note": "Предоплата остаётся у поставщика."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "При отказе Покупателя от товара, а также при расторжении договора",
+     "note": "Предоплата остаётся у поставщика."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_b_trud.txt",
+   "type": "employment",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "предупредив Работодателя письменно за две недели",
+     "note": "Как в законе."
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "предупредив Работодателя письменно за две недели",
+     "note": "Как в законе."
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Затраты Работодателя на обучение Работника возврату не подлежат ни при каких условиях",
+     "note": "Работодатель теряет до 150 000 рублей в год."
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Затраты Работодателя на обучение Работника возврату не подлежат ни при каких условиях",
+     "note": "Работодатель теряет до 150 000 рублей в год."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/audit_b_uslugi.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Заказчик обязан предоставить Исполнителю доступ к учётной системе",
+     "note": "Названа только обязанность заказчика."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Заказчик обязан предоставить Исполнителю доступ к учётной системе",
+     "note": "Названа только обязанность заказчика."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/sides/arenda_ofisa.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "unclear",
+     "bears": "tenant",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендатор досрочно отказаться от договора не может",
+     "note": "Арендатор связан до конца срока."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендатор досрочно отказаться от договора не может",
+     "note": "Арендатор связан до конца срока."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "unclear",
+     "bears": "tenant",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендодатель вправе в одностороннем порядке прекратить договор в любой день",
+     "note": "Арендодатель может уйти всегда."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендодатель вправе в одностороннем порядке прекратить договор в любой день",
+     "note": "Арендодатель может уйти всегда."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/sides/arenda_sklada.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "отказаться от договора в любой день без предупреждения",
+     "note": "Уход без предупреждения."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "отказаться от договора в любой день без предупреждения",
+     "note": "Уход без предупреждения."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендодатель отказаться от договора не вправе",
+     "note": "Прекратить договор арендодатель не может совсем."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендодатель отказаться от договора не вправе",
+     "note": "Прекратить договор арендодатель не может совсем."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/sides/postavka_mebeli.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "unclear",
+     "bears": "buyer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Товар с недостатками не заменяется, и деньги за него не возвращаются",
+     "note": "Возврата нет."
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Товар с недостатками не заменяется, и деньги за него не возвращаются",
+     "note": "Возврата нет."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/sides/postavka_ovoshchey.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "вправе вернуть любую партию, не объясняя причин",
+     "note": "Возврат без причины 90 дней."
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "вправе вернуть любую партию, не объясняя причин",
+     "note": "Возврат без причины 90 дней."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель оплачивает товар в течение 10 дней после приёмки",
+     "note": "Короткий срок."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель оплачивает товар в течение 10 дней после приёмки",
+     "note": "Короткий срок."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/sides/podryad_besedka.txt",
+   "type": "works",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "без доплаты выполняет любые дополнительные работы, которые назовёт заказчик",
+     "note": "Лишняя работа бесплатно."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "без доплаты выполняет любые дополнительные работы, которые назовёт заказчик",
+     "note": "Лишняя работа бесплатно."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "unclear",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчик выплачивает аванс 100% цены работ до их начала",
+     "note": "Деньги вперёд."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчик выплачивает аванс 100% цены работ до их начала",
+     "note": "Деньги вперёд."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/sides/trudovoy_sklad.txt",
+   "type": "employment",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "При увольнении в любой срок работник стоимость обучения не возвращает",
+     "note": "Работодатель теряет деньги на обучение."
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "При увольнении в любой срок работник стоимость обучения не возвращает",
+     "note": "Работодатель теряет деньги на обучение."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/mini_uslugi_sayt.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "заказчик оплачивает их по согласованной цене",
+     "note": "Лишнее оплачивается отдельно."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "заказчик оплачивает их по согласованной цене",
+     "note": "Лишнее оплачивается отдельно."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "срок оказания услуг не продлевается, и исполнитель уплачивает неустойку",
+     "note": "Задержал заказчик, платит исполнитель."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "срок оказания услуг не продлевается, и исполнитель уплачивает неустойку",
+     "note": "Задержал заказчик, платит исполнитель."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/mini_podryad_fasad.txt",
+   "type": "works",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "подрядчику не оплачивается и срок работ не сдвигает",
+     "note": "Простой по вине заказчика за счёт подрядчика."
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "подрядчику не оплачивается и срок работ не сдвигает",
+     "note": "Простой по вине заказчика за счёт подрядчика."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "в течение 180 дней после подписания акта и только после продажи цеха",
+     "note": "Полгода ожидания и чужая сделка."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "в течение 180 дней после подписания акта и только после продажи цеха",
+     "note": "Полгода ожидания и чужая сделка."
+    },
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "после подписания дополнительного соглашения об их цене",
+     "note": "Сначала цена, потом работа."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "после подписания дополнительного соглашения об их цене",
+     "note": "Сначала цена, потом работа."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/mini_arenda_pavilona.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "sublease",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "сдавать павильон в субаренду любым лицам и передавать им договор без согласия",
+     "note": "Арендодатель не знает, кто в павильоне."
+    },
+    {
+     "topic": "sublease",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "сдавать павильон в субаренду любым лицам и передавать им договор без согласия",
+     "note": "Арендодатель не знает, кто в павильоне."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "письменно предупредив арендодателя за 60 дней",
+     "note": "Есть время найти другого."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "письменно предупредив арендодателя за 60 дней",
+     "note": "Есть время найти другого."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "если арендатор два месяца подряд не вносит арендную плату",
+     "note": "Право уйти при неуплате есть."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "если арендатор два месяца подряд не вносит арендную плату",
+     "note": "Право уйти при неуплате есть."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/mini_nayom_kvartiry.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "sublease",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Поднаём квартиры возможен только с письменного согласия наймодателя",
+     "note": "Согласие нужно."
+    },
+    {
+     "topic": "sublease",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Поднаём квартиры возможен только с письменного согласия наймодателя",
+     "note": "Согласие нужно."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Наниматель вправе съехать в любой день без предупреждения",
+     "note": "Уход без предупреждения."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Наниматель вправе съехать в любой день без предупреждения",
+     "note": "Уход без предупреждения."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "наймодатель вправе обратиться в суд за расторжением договора",
+     "note": "Право расторгнуть через суд есть."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "наймодатель вправе обратиться в суд за расторжением договора",
+     "note": "Право расторгнуть через суд есть."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/mini_postavka_kraski.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель оплачивает товар после того, как сам продаст его, без предельного срока",
+     "note": "Когда придут деньги, неизвестно."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель оплачивает товар после того, как сам продаст его, без предельного срока",
+     "note": "Когда придут деньги, неизвестно."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "отказаться от заказа без объяснения причин",
+     "note": "Краска по цветам покупателя останется у поставщика."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "отказаться от заказа без объяснения причин",
+     "note": "Краска по цветам покупателя останется у поставщика."
+    },
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Покупатель возвращает только товар с недостатками",
+     "note": "Обычное условие."
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Покупатель возвращает только товар с недостатками",
+     "note": "Обычное условие."
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/second_side/mini_trud_buhgalter.txt",
+   "type": "employment",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "предупредив работодателя за две недели",
+     "note": "Три дня только на испытании, дальше две недели."
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "предупредив работодателя за две недели",
+     "note": "Три дня только на испытании, дальше две недели."
+    },
+    {
+     "topic": "severance",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "При сокращении штата работнику выплачивается выходное пособие",
+     "note": "Как в законе."
+    },
+    {
+     "topic": "severance",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "При сокращении штата работнику выплачивается выходное пособие",
+     "note": "Как в законе."
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "работник возвращает затраты пропорционально неотработанному времени",
+     "note": "Как в законе."
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "работник возвращает затраты пропорционально неотработанному времени",
+     "note": "Как в законе."
+    }
+   ],
+   "fields": []
+  }
+ ]
+}

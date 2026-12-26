@@ -11,6 +11,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
+from .analysis import is_hire
 from .source_coverage import source_reading_state, review_warnings, ocr_text_reviewed
 
 
@@ -23,22 +24,36 @@ FIELD_STATUS = {
 # Подписи решений те же, что на кнопках простого интерфейса (punkt_v2/static/simple.js, DECISIONS).
 FINDING_STATUS = {
     "open": "Ещё не решил", "discuss": "Спрошу контрагента",
-    "accepted": "Согласен", "resolved": "Не важно",
+    "accepted": "Меня устраивает", "resolved": "Меня устраивает",  # resolved: прежняя кнопка «Не важно»
 }
 PROFILES = {
-    "employment": "Трудовой договор", "services": "Услуги и подряд",
-    "supply": "Поставка / купля-продажа", "lease": "Аренда",
+    "employment": "Трудовой договор", "services": "Услуги",
+    "supply": "Поставка / купля-продажа", "lease": "Аренда или наём", "works": "Подряд",
     "other": "Другой договор", "auto": "Тип определяется",
 }
 PARTIES = {
     "neutral": "Обе стороны", "employee": "Работник", "employer": "Работодатель",
     "client": "Заказчик", "provider": "Исполнитель", "buyer": "Покупатель",
-    "seller": "Продавец", "tenant": "Арендатор", "landlord": "Арендодатель",
+    "seller": "Поставщик", "tenant": "Арендатор", "landlord": "Арендодатель",
 }
+
+
+def party_names(profile: str, spans: list[dict]) -> dict[str, str]:
+    """Как стороны называются в этом договоре, если не так, как в PARTIES: у найма жилья и подряда."""
+    if profile == "works":
+        return {"provider": "Подрядчик"}
+    if profile == "lease" and is_hire(spans):
+        return {"tenant": "Наниматель", "landlord": "Наймодатель"}
+    return {}
+
+
 _ORDER = {
     "employment": ("salary", "bonus", "start_date", "probation", "work_schedule", "obligations",
                    "payments", "term", "job_title", "workplace", "parties", "subject", "termination", "local_acts"),
-    "lease": ("price", "payments", "start_date", "term", "obligations", "termination", "subject", "parties"),
+    # Аренда, поставка, подряд: в простом интерфейсе видны первые шесть.
+    "lease": ("price", "payments", "deposit", "term", "rent_change", "repairs", "termination", "jurisdiction", "subject", "parties"),
+    "supply": ("price", "payments", "deadline", "acceptance", "warranty", "liability", "termination", "jurisdiction", "subject", "parties"),
+    "works": ("price", "payments", "deadline", "warranty", "materials", "acceptance", "liability", "termination", "subject", "parties"),
     "default": ("price", "payments", "start_date", "term", "obligations", "termination", "subject", "parties"),
 }
 _LABELS = {"bonus": "Премия", "start_date": "Начало", "work_schedule": "Рабочее время",
@@ -48,7 +63,7 @@ _DATE = re.compile(r"\b(0?[1-9]|[12]\d|3[01])[./](0?[1-9]|1[0-2])[./](20\d{2})\b
 _COMPONENTS = re.compile(r"\b(?:преми\w*|бонус\w*|оклад\w*|неустойк\w*|штраф\w*|депозит\w*|залог\w*|аванс\w*)\b", re.I)
 _KEY_COMPONENT = {"salary": re.compile(r"оклад\w*|тарифн\w*\s+ставк\w*|фиксированн\w*\s+.*?(?:оплат\w*|вознагражден\w*)", re.I),
                   "bonus": re.compile(r"преми\w*|бонус\w*|стимулирующ\w*\s+выплат\w*", re.I),
-                  "price": re.compile(r"цен[ауы]|стоимость|арендн\w*\s+плат\w*", re.I)}
+                  "price": re.compile(r"цен[ауы]|стоимость|арендн\w*\s+плат\w*|\bплат[аыу]\s+за\s+", re.I)}
 _COMPACT_KEYS = {*_KEY_COMPONENT, "start_date", "term", "probation", "work_schedule", "payments"}
 
 
@@ -65,7 +80,8 @@ def _text(value: Any) -> str:
 
 
 def _clean(text: str) -> str:
-    return " ".join(re.sub(r"(?m)^\s*\d+(?:\.\d+)*[.)]?\s+", "", text).split())
+    # Номер пункта: «3.1 », «3. », «3) ». Число без точки это само условие: «30 дней», «12 месяцев».
+    return " ".join(re.sub(r"(?m)^\s*\d+(?:(?:\.\d+)+[.)]?|[.)])\s+", "", text).split())
 
 
 def _clip(text: str, limit: int = 160) -> str:
@@ -239,29 +255,21 @@ def _employment_headline(key: str, text: str) -> tuple[str, str] | None:
     return match[2] + " ч / неделю", " · ".join(details) or "По тексту договора"
 
 
-def _employment_headline(key: str, text: str) -> tuple[str, str] | None:
-    # Only complete, unqualified clauses may lose words. Unknown wording keeps
-    # the whole excerpt, including conditions after the numeric value.
-    text = " ".join(text.split())
-    if key == "probation":
-        match = re.fullmatch(r"(?:Испытательный\s+срок\s+(?:составляет\s+)?)?"
-                             r"(\d+\s+месяц(?:а|ев)?)\.?", text, re.I)
-        return (match[1], "По тексту договора") if match else None
-    match = re.fullmatch(r"(?:Режим\s+работы:\s*)?(?:(пятидневная\s+рабочая\s+неделя),\s*)?"
-                         r"(\d+(?:[,.]\d+)?)\s+час(?:а|ов)?\s+в\s+неделю"
-                         r"(?:;\s*выходные\s*[—–:-]\s*(суббота\s+и\s+воскресенье))?\.?", text, re.I)
-    if not match:
-        return None
-    details = []
-    if match[1]:
-        details.append("Пятидневная неделя")
-    if match[3]:
-        details.append("Выходные: " + match[3].lower())
-    return match[2] + " ч / неделю", " · ".join(details) or "По тексту договора"
+def other_sums_note(field: dict, sources: dict[str, dict]) -> str:
+    """«В п. 9.2 указана другая сумма»: признак other_sums поля (punkt_v2/fields.py). Пусто, если признака нет."""
+    places = [sources[sid] for sid in field.get("other_sums") or [] if sid in sources]
+    if not places:
+        return ""
+    clauses = list(dict.fromkeys(str(s["clause"]) for s in places if s.get("clause")))
+    if not clauses:
+        return "В другом месте договора указана другая сумма"
+    return f"В п. {' и '.join(filter(None, (', '.join(clauses[:-1]), clauses[-1])))} указана другая сумма"
 
 
 def _compact_field(field: dict, sources: dict[str, dict]) -> dict:
     key, status = str(field.get("key", "")), str(field.get("status", "unclear"))
+    if status == "found" and field.get("fill") == "unclear":
+        status = "unclear"  # правила пункт нашли, но проверка отклонила ответ модели: на странице и в отчёте это видно
     raw = _text(field.get("value"))
     ids = list(dict.fromkeys(identifier for identifier in field.get("source_ids", []) if identifier in sources))
     result = {"key": key, "label": _LABELS.get(key, field.get("label", key)),
@@ -306,6 +314,8 @@ def _compact_field(field: dict, sources: dict[str, dict]) -> dict:
         result["detail"] = "Короткая выдержка · полное условие в источнике"
     if status == "needs_attachment":
         result["detail"] = " · ".join(item for item in (result["detail"], "Нужно приложение") if item)
+    if note := other_sums_note(field, sources):
+        result.update(status="unclear", detail=" · ".join(item for item in (note, result["detail"]) if item))
     return result
 
 
@@ -314,6 +324,7 @@ def build_brief(document: dict) -> dict:
     sources = {s["id"]: s for s in document.get("spans", []) if isinstance(s, dict) and isinstance(s.get("id"), str)}
     profile = str(document.get("profile", "other"))
     order = _ORDER.get(profile, _ORDER["default"])
+    party, names = document.get("party", "neutral"), party_names(profile, list(sources.values()))
     fields = [_compact_field(f, sources) for f in document.get("fields", []) if f.get("status") != "not_applicable"]
     fields.sort(key=lambda f: order.index(f["key"]) if f["key"] in order else len(order))
     findings = []
@@ -327,7 +338,7 @@ def build_brief(document: dict) -> dict:
         findings.append({"id": finding.get("id", ""), "title": _text(finding.get("title")),
                          "severity": finding.get("severity", "medium"), "status": status,
                          "status_label": FINDING_STATUS[status], "explanation": _text(finding.get("explanation")),
-                         "action": _text(finding.get("action")), "note": _text(finding.get("note")),
+                         "action": _text(finding.get("question") or finding.get("action")), "note": _text(finding.get("note")),
                          "source_ids": list(dict.fromkeys(s for s in finding.get("source_ids", []) if s in sources))})
     counts = {status: sum(f["status"] == status for f in findings) for status in FINDING_STATUS}
     counts.update(total=len(findings), reviewed=len(findings) - counts["open"], outstanding=counts["open"] + counts["discuss"])
@@ -344,8 +355,8 @@ def build_brief(document: dict) -> dict:
             for key in ("_clause_audit_variants", "clause_audit_variants")),
     }
     return {"title": _text(document.get("title", "Договор")), "profile": profile,
-            "profile_label": PROFILES.get(profile, profile), "party": document.get("party", "neutral"),
-            "party_label": PARTIES.get(document.get("party", "neutral"), "Обе стороны"),
+            "profile_label": PROFILES.get(profile, profile), "party": party,
+            "party_label": names.get(party) or PARTIES.get(party, "Обе стороны"), "party_names": names,
             "version": document.get("version", 1), "updated_at": document.get("updated_at", ""),
             "mode": analysis.get("mode", "не выполнен"), "synthetic": bool(document.get("synthetic")),
             "highlights": fields[:6], "other_fields": fields[6:], "findings": findings,

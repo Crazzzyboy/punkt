@@ -24,8 +24,6 @@ PARTIAL_MIN знаков. Если поиск дал фрагменту номе
 from __future__ import annotations
 
 import json
-import os
-import re
 import statistics
 import sys
 import tempfile
@@ -42,6 +40,7 @@ PARTIAL_MIN = 25    # минимум знаков цитаты у фрагмен
 OLD_ANSWER_LIMIT = 6  # answer_question: retrieve_spans(..., limit=6, max_chars=18000)
 
 sys.path.insert(0, str(ROOT))
+from punkt_v2.settings import ensure_reading_font  # noqa: E402
 
 
 def norm(text: str) -> str:
@@ -81,7 +80,7 @@ def old_answer_context(doc_path: str, question: str) -> list[tuple[str, str]]:
 SEARCHES = {"words_raw": old_search}
 
 # Варианты поиска v2 (опыт, scripts/retrieval_exp.py). Тяжёлые пакеты грузятся при первом вызове.
-from retrieval_exp import SEARCHES as EXP_SEARCHES, TUNING as EXP_TUNING  # noqa: E402
+from retrieval_exp import SEARCHES as EXP_SEARCHES  # noqa: E402
 SEARCHES.update(EXP_SEARCHES)
 
 
@@ -246,13 +245,8 @@ def write_md(report: dict) -> None:
     REPORT_MD.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
-def set_reading_font() -> None:
-    os.environ.setdefault("PUNKT_READING_FONT", next(
-        (p for p in ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/DejaVuSans.ttf") if Path(p).is_file()), ""))
-
-
 def main() -> None:
-    set_reading_font()
+    ensure_reading_font()
     items = json.loads(DATASET.read_text(encoding="utf-8"))
     name = "words_raw"
     started = time.monotonic()

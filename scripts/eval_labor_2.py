@@ -21,13 +21,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import eval_retrieval as ev  # noqa: E402
 from retrieval_exp import THRESHOLD_VARIANTS, doc_chunks  # noqa: E402
 
+from punkt_v2.settings import ensure_reading_font  # noqa: E402
+
 DATASET = ROOT / "data" / "eval" / "retrieval_labor_2.json"
 OUT_JSON = ROOT / "reports" / "labor_2_eval.json"
 VARIANTS = ("words_raw", "e5", "e5_rerank")  # BM25 и RRF требуют rank_bm25
 
 
 def main() -> None:
-    ev.set_reading_font()
+    ensure_reading_font()
     items = json.loads(DATASET.read_text(encoding="utf-8"))
     thresholds_src = json.loads((ROOT / "reports" / "retrieval_exp_v2.json").read_text(encoding="utf-8"))["thresholds"]
     results, thresholds = {}, {}

@@ -1,7 +1,7 @@
 """Прогон всех открытых договоров через разбор v2: где он ломается или теряет текст.
 
 Через HTTP API сервера v2 (punkt_v2) по одному файлу: загрузка → ожидание
-разбора → один вопрос. Модель не вызывается, сеть не нужна.
+разбора → один вопрос. Свой сервер запускается без модели, сеть не нужна.
 
     python scripts/smoke_v2_documents.py --data-dir <каталог данных прогона>
 
@@ -9,11 +9,12 @@
 и в конце останавливает. С --base-url работает с уже запущенным сервером;
 --data-dir тогда нужен, чтобы прочитать трассы (logs/events.jsonl).
 
-Что делает с форматами. v2 принимает PDF, DOCX, PNG, JPEG, TIFF, TXT. Для .doc,
-.odt, .rtf и .zip сервер отвечает 415: это записывается как результат, а затем
-загружается текстовый двойник из data/goszakupki/interim/txt или data/labor/txt
-(строка «txt-двойник»), чтобы проверить разбор содержимого. Из zip берутся только
-PDF (DOCX из архивов лежат отдельными файлами). Сканы-картинки не грузятся.
+Что делает с форматами. PDF, DOCX и TXT v2 читает сам, .doc, .odt и .rtf через
+LibreOffice (без него сервер отвечает 503), .zip отклоняет (415). Отказ записывается
+как результат. Для .doc, .odt и .rtf загружается ещё и текстовый двойник из
+data/goszakupki/interim/txt или data/labor/txt (строка «txt-двойник»): видно, что
+потеряла конвертация. Из zip берутся только PDF (DOCX из архивов лежат отдельными
+файлами). Сканы-картинки не грузятся.
 
 Результат: reports/smoke_v2_documents.json (и таблица в .md, её собирает
 render_markdown). Ручной разбор причин дописан в .md после прогона; повторный
@@ -30,7 +31,7 @@ import sys
 import tempfile
 import time
 import zipfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -93,7 +94,7 @@ def collect_cases(tmp: Path) -> list[dict]:
                         add(target, "goszakupki", member_expect, "zip_member", origin=f"{path.name}::{member}")
             cases.append({"path": path, "group": "goszakupki", "expect": "contract", "kind": "file",
                           "origin": str(path.relative_to(ROOT)).replace("\\", "/"), "question": Q_SERVICES})
-        else:  # .doc, .odt, .rtf: v2 не принимает, проверяем отказ и txt-двойник
+        else:  # .doc, .odt, .rtf: через LibreOffice, рядом txt-двойник для сравнения
             add(path, "goszakupki", expect)
             twin = twin_dir / (path.stem + ".txt")
             if twin.exists():
@@ -178,7 +179,8 @@ def run_case(client: httpx.Client, case: dict, timeout: float) -> dict:
             seen = True
         elif seen:
             inheritable += 1
-    generic = ("Выполнены детерминированные", "Нет проверенного применимого", "Модель в v2 пока не подключена")
+    generic = ("Выполнены детерминированные", "Нет проверенного применимого", "Модель в v2 пока не подключена",
+               "Условия и замечания найдены правилами")
     file_warnings = list(file.get("warnings", []))
     row.update(
         status=doc["status"], error_code=doc.get("error_code"), error_message=doc.get("stage") if doc["status"] == "error" else None,
@@ -389,7 +391,10 @@ def main() -> int:
     args.data_dir.mkdir(parents=True, exist_ok=True)
     server, base = None, args.base_url
     if not base:
-        env = {**os.environ, "PUNKT_V2_DATA_DIR": str(args.data_dir), "PUNKT_V2_PORT": str(args.port), "PYTHONIOENCODING": "utf-8"}
+        # Без модели: шаги условий и рисков выключены, по адресу Ollama никто не отвечает (вопрос идёт извлечением).
+        env = {**os.environ, "PUNKT_V2_DATA_DIR": str(args.data_dir), "PUNKT_V2_PORT": str(args.port), "PYTHONIOENCODING": "utf-8",
+               "PUNKT_V2_PROVIDER": "ollama", "PUNKT_V2_OLLAMA_URL": "http://127.0.0.1:9",
+               "PUNKT_V2_FIELDS_MODEL": "0", "PUNKT_V2_RISKS_MODEL": "0"}
         server = subprocess.Popen([sys.executable, "-m", "punkt_v2"], cwd=ROOT, env=env,
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         base = f"http://127.0.0.1:{args.port}"
@@ -423,7 +428,7 @@ def main() -> int:
         row["run_s"] = round(trace["jobs.run"] / 1000, 1) if "jobs.run" in trace else None
         row["problems"] = classify(row)
     payload = {"meta": {"date": time.strftime("%Y-%m-%d"), "engine": health.get("engine"), "version": health.get("version"),
-                        "mode": health.get("mode"), "python": sys.version.split()[0],
+                        "mode": "без модели" if server else health.get("mode"), "python": sys.version.split()[0],
                         "elapsed_min": round((time.monotonic() - started) / 60, 1)},
                "summary": summarize(rows), "rows": rows}
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")

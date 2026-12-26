@@ -28,19 +28,24 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
-from app.analysis import (_INJECTION, _LABELS, SYSTEM, _extract_fields,
-                          _monetary_claims_supported, _profile, _safe_model_text)
+from app.analysis import (_INJECTION, _LABELS, _PROFILE_LABELS, SYSTEM, _clip, _extract_fields,
+                          _monetary_claims_supported, _profile, bare_title, folded)
 from app.retrieval import normalise
+from app.source_coverage import confirmed_view
 from .legal_words import legal_words_supported
-from .model_boundary import CloudNotAllowed, ModelBoundaryError, OpenDataRegistry, StructuredModel, open_data_gate
+from .model_boundary import CloudNotAllowed, ModelBoundaryError, OpenDataRegistry, StructuredModel, open_data_gate, retry_note, told_limit
+from .number_check import answer_text_safe, numbers_disagree, numbers_supported
+from .other_sums import other_sums
 from .retrieval import Retriever, legacy_search
+from .source_marks import drop_marked_sentences, strip_source_marks
 
 # Версия промпта и схемы условий: пишется в результат, чтобы сравнивать прогоны оценки.
+CHECK_VERSION = 1  # проверка ответа кодом: сменилась, и сохранённый разбор демо устарел (demo.py)
 PROMPT_VERSION = "fields-v2.2"  # v2.2: подпись без регулярки; v2.1: один Literal на группу
 MAX_MODEL_ATTEMPTS = 2      # первый вызов + один повтор при ошибке схемы, как в qa_graph
 SEARCH_LIMIT = 4            # фрагментов от поиска на одно условие
 RULES_LIMIT = 3             # фрагментов от правил на одно условие
-MAX_SOURCES = 4             # сколько фрагментов модель может назвать опорой одного условия
+MAX_SOURCES = 4             # сколько фрагментов просим назвать опорой одного условия (больше: не ошибка, told_limit)
 SHOWN_CHARS = 1500          # сколько текста фрагмента видит модель (проверка идёт по полному тексту)
 
 Status = Literal["present", "blank", "absent", "conflict"]
@@ -85,6 +90,53 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("ответственность и споры", ("liability", "termination", "jurisdiction", "local_acts")),
 )
 
+# Аренда и наём, поставка, подряд (docs/NEW_TYPES.md): свой список условий, свои описания и группы.
+# Описания трудовых и услуг выше не меняются. Ключа нет у типа: берётся общее описание из DESCRIPTIONS.
+TYPE_DESCRIPTIONS: dict[str, dict[str, str]] = {
+    "lease": {
+        "parties": "Стороны договора: арендодатель и арендатор или наймодатель и наниматель, кто подписывает и на каком основании",
+        "subject": "Предмет договора: какое помещение или квартиру передают в аренду или внаём, адрес, площадь, назначение",
+        "price": "Плата за аренду или наём: размер в месяц или в год, сумма в рублях, НДС",
+        "payments": "Порядок внесения платы: до какого числа, за какой период, куда перечислять, кто платит за коммунальные услуги",
+        "term": "Срок договора: на сколько сдают помещение, даты начала и окончания, продление на новый срок",
+        "deposit": "Обеспечительный платёж или депозит: сумма, когда вносят, в какой срок и за вычетом чего возвращают",
+        "repairs": "Кто и за чей счёт делает текущий и капитальный ремонт помещения",
+        "rent_change": "Как и как часто меняется плата за аренду или наём, индексация, уведомление",
+        "termination": "Расторжение договора: досрочное прекращение, отказ от договора, основания, срок предупреждения",
+        "jurisdiction": "Разрешение споров: претензионный порядок, подсудность, в каком суде",
+    },
+    "supply": {
+        "parties": "Стороны договора: поставщик и покупатель или заказчик, кто подписывает и на каком основании",
+        "subject": "Предмет договора: какой товар поставщик обязуется поставить, количество, спецификация",
+        "price": "Цена договора или товара: общая сумма в рублях, НДС",
+        "payments": "Порядок оплаты товара: срок и способ оплаты, аванс или предоплата, оплата после приёмки",
+        "deadline": "Срок поставки товара: дата, число дней от события, график поставки",
+        "acceptance": "Приёмка товара: порядок и срок проверки, документ о приёмке, мотивированный отказ",
+        "warranty": "Гарантийный срок на товар, срок годности, устранение недостатков, замена товара",
+    },
+    "works": {
+        "parties": "Стороны договора: заказчик и подрядчик, кто подписывает и на каком основании",
+        "subject": "Предмет договора: какие работы подрядчик обязуется выполнить и на каком объекте",
+        "price": "Цена работ: общая стоимость, смета, сумма в рублях, НДС",
+        "payments": "Порядок оплаты работ: срок и способ оплаты, аванс, оплата после приёмки, этапы",
+        "deadline": "Начало и окончание работ: даты, число дней от события, график выполнения работ",
+        "acceptance": "Приёмка работ: порядок и срок, акт, мотивированный отказ",
+        "warranty": "Гарантийный срок на работы, устранение недостатков и дефектов",
+        "materials": "Из чьих материалов выполняются работы и кто отвечает за их качество",
+    },
+}
+TYPE_GROUPS: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
+    "lease": (("стороны и помещение", ("parties", "subject", "repairs")),
+              ("деньги", ("price", "payments", "deposit", "rent_change")),
+              ("срок и споры", ("term", "termination", "jurisdiction"))),
+    "supply": (("стороны и деньги", ("parties", "subject", "price", "payments")),
+               ("поставка", ("deadline", "acceptance", "warranty")),
+               ("ответственность и споры", ("liability", "termination", "jurisdiction"))),
+    "works": (("стороны и деньги", ("parties", "subject", "price", "payments")),
+              ("работы", ("deadline", "acceptance", "materials", "warranty")),
+              ("ответственность и расторжение", ("liability", "termination"))),
+}
+
 PROMPT = (
     "Найди в договоре ключевые условия из списка conditions. Для каждого условия заполни поля по порядку.\n"
     "1. source_ids: ID фрагментов, где условие сформулировано. Сначала смотри candidates этого условия, "
@@ -107,9 +159,13 @@ LIMIT_RULES = "Модель не подтвердила условие; пока
 
 # --- Схема ---------------------------------------------------------------------
 
-def condition_label(key: str) -> str:
+def condition_label(key: str, profile: str = "") -> str:
     """Подпись условия: в app.analysis._LABELS[key] лежит кортеж (подпись, регулярка правил)."""
-    return _LABELS[key][0]
+    return _PROFILE_LABELS.get((profile, key)) or _LABELS[key][0]
+
+
+def description(key: str, profile: str = "") -> str:
+    return TYPE_DESCRIPTIONS.get(profile, {}).get(key) or DESCRIPTIONS.get(key, "")
 
 
 def make_condition_schema(key: str, aliases: Sequence[str]) -> type[BaseModel]:
@@ -125,15 +181,15 @@ def make_condition_schema(key: str, aliases: Sequence[str]) -> type[BaseModel]:
         f"Condition_{key}",
         __config__=ConfigDict(extra="forbid"),
         source_ids=(list[alias], Field(
-            max_length=MAX_SOURCES,
+            **told_limit(maxItems=MAX_SOURCES),
             description="ID фрагментов, где сформулировано условие; для absent пусто.")),
         status=(Status, Field(description="present | blank (пропуск в шаблоне) | absent (нет) | conflict")),
-        value=(str, Field(max_length=300, description="Коротко, дословно или нормализованно; для blank и absent пусто.")),
-        note=(str, Field(max_length=400, description="Вопрос контрагенту или оговорка; иначе пусто.")),
+        value=(str, Field(**told_limit(maxLength=300), description="Коротко, дословно или нормализованно; для blank и absent пусто.")),
+        note=(str, Field(**told_limit(maxLength=400), description="Вопрос контрагенту или оговорка; иначе пусто.")),
     )
 
 
-def make_group_schema(keys: Sequence[str], aliases: Sequence[str]) -> type[BaseModel]:
+def make_group_schema(keys: Sequence[str], aliases: Sequence[str], profile: str = "") -> type[BaseModel]:
     """Схема ответа на группу: по полю на условие, у всех один Literal из ID фрагментов группы.
 
     Почему не свой Literal у каждого условия: в режиме function_calling enum не
@@ -142,7 +198,7 @@ def make_group_schema(keys: Sequence[str], aliases: Sequence[str]) -> type[BaseM
     Ссылка на фрагмент группы безопасна: цитату берёт код, значение проверяет код.
     Кандидаты каждого условия остаются подсказкой в промпте (поле candidates).
     """
-    fields = {key: (make_condition_schema(key, aliases), Field(description=f"{condition_label(key)}: {DESCRIPTIONS[key]}"))
+    fields = {key: (make_condition_schema(key, aliases), Field(description=f"{condition_label(key, profile)}: {description(key, profile)}"))
               for key in keys}
     return create_model("ContractConditions", __config__=ConfigDict(extra="forbid"), **fields)
 
@@ -150,7 +206,7 @@ def make_group_schema(keys: Sequence[str], aliases: Sequence[str]) -> type[BaseM
 # --- Кандидаты -----------------------------------------------------------------
 
 def build_candidates(keys: Sequence[str], permitted: list[dict], rules: dict[str, dict],
-                     document: dict, retriever: Retriever) -> dict[str, list[dict]]:
+                     document: dict, retriever: Retriever, profile: str = "") -> dict[str, list[dict]]:
     """Кандидаты на каждое условие: поиск по описанию условия + фрагменты правил.
 
     Фрагменты с текстом-инструкцией для ИИ не попадают никуда (как в qa_graph.retrieve).
@@ -160,7 +216,7 @@ def build_candidates(keys: Sequence[str], permitted: list[dict], rules: dict[str
     position = {s["id"]: n for n, s in enumerate(clean)}
     result = {}
     for key in keys:
-        found = retriever(DESCRIPTIONS[key], clean, SEARCH_LIMIT, document).spans
+        found = retriever(description(key, profile), clean, SEARCH_LIMIT, document).spans
         by_rules = [i for i in rules.get(key, {}).get("source_ids", []) if i in position][:RULES_LIMIT]
         ids = dict.fromkeys([s["id"] for s in found if s["id"] in position] + by_rules)
         result[key] = sorted((clean[position[i]] for i in ids), key=lambda s: position[s["id"]])
@@ -180,6 +236,9 @@ class Checked:
     reason: str | None = None
 
 
+_PER_PERIOD = re.compile(r"\s*/\s*(мес|год)(?:яц)?\b\.?", re.I)  # «95 000 руб/мес»
+
+
 def _value_supported(value: str, support: str) -> bool:
     """Значение дословно лежит в опоре, или это пересказ, где все числа, суммы и
     номера пунктов есть в опоре (защиты ответов из app/analysis.py).
@@ -187,23 +246,92 @@ def _value_supported(value: str, support: str) -> bool:
     Правовые слова проверяет legal_words_supported (та же проверка, что у ответов):
     слово из процитированного пункта повторить можно, правовую оценку нельзя. Она идёт и
     для дословного значения: обрезка «соответствует закону» из «не соответствует закону»
-    лежит в опоре подстрокой, но смысл меняет."""
+    лежит в опоре подстрокой, но смысл меняет. Так же с числами: «6 дней» лежит в «16 дней»."""
     if not value:
         return True
-    if not legal_words_supported(value, support):
+    value = _PER_PERIOD.sub(lambda m: " в месяц" if m[1] == "мес" else " в год", value)
+    if not legal_words_supported(value, support) or not numbers_supported(value, support):
         return False
     if normalise(value) in normalise(support):
         return True
-    return _safe_model_text(value, support, has_law=True) and _monetary_claims_supported(value, support)
+    return answer_text_safe(value, support) and _monetary_claims_supported(value, support)
 
 
-def check_condition(draft: dict, cited: list[dict], rules_field: dict | None) -> Checked:
+# «Дата начала не указана», «требуется уточнение»: слова модели о том, чего она не нашла.
+_SAYS_MISSING = re.compile(r"\bне\s+(указан|назван|заполнен|найден|определ|установлен|прописан)\w*|\bотсутству\w+"
+                           r"|(?:требуется|нужно|необходимо)\s+(?:уточн|указа)\w+", re.I)
+_START = re.compile(r"\bсо?\s+(?:\d|дня|даты|момента)|начал|начина|вступа", re.I)
+
+
+# Узкие условия: о них ли процитированный пункт. Слово нужно в самом пункте, заголовок «4. Качество и приёмка» не в счёт.
+_ABOUT = {
+    "local_acts": re.compile(r"локальн|положени|правил\w*\s+внутр|распоряд|приложени|инструкци|регламент|политик", re.I),
+    "acceptance": re.compile(r"при[её]м|принят|принима|\bакт\w*|накладн|провер|осмотр|мотивирован|возражени", re.I),
+    "warranty": re.compile(r"гаранти|годности|недостат|дефект|брак|качеств", re.I),
+    "deposit": re.compile(r"депозит|обеспеч|залог", re.I),
+}
+
+
+# Отклонено только значение: пункт модель назвала, и он о том же условии.
+VALUE_REASONS = frozenset({"value_unsupported", "present_without_value"})
+
+
+def _on_topic(key: str, cited: list[dict]) -> bool:
+    return key not in _ABOUT or any(_ABOUT[key].search(s["text"]) and not bare_title(s["text"]) for s in cited)
+
+
+_SIDE = re.compile(r"арендодател|арендатор|наймодател|нанимател|заказчик|исполнител|подрядчик|покупател|поставщик"
+                   r"|работодател|работник", re.I)
+
+
+def _contradict(key: str, cited: list[dict]) -> bool:
+    """Спорят ли пункты друг с другом. Разные права сторон, фиксированная цена и право её поднять не противоречие.
+
+    Числом подтверждается всё, кроме места работы («офис» и «дистанционно»): его берём со слов модели. Обязанности
+    числами не измеряются: разные суммы в них это спор об окладе, он отмечен у оклада. Отказ за 3 дня у одной стороны
+    и за 3 месяца у другой тоже не спор: у расторжения и ответственности пункты должны быть об одной стороне."""
+    if key in ("workplace", "obligations"):
+        return key == "workplace"
+    if key in ("termination", "liability"):
+        sides = [m[0].lower() for s in cited if (m := _SIDE.search(s["text"]))]
+        if len(sides) == len(cited) == len(set(sides)):
+            return False
+    return numbers_disagree(s["text"] for s in cited)
+
+
+def _says_missing(text: str, support: str) -> bool:
+    """Модель пишет, что условия нет, а в процитированном пункте таких слов нет («срок не установлен» бывает и в договоре)."""
+    return any(not (m[1] and re.search(r"\bне\s+" + m[1], support, re.I)) for m in _SAYS_MISSING.finditer(text))
+
+
+def without_contradiction(key: str, value: str, note: str, support: str) -> tuple[str, str]:
+    """Убрать противоречие самому себе: «Дата начала не указана. Срок начинается с 01.02.2027», приписка «не указана».
+
+    Фраза «не указано» убирается, только если дальше стоит само условие: дата начала. Осталось что-то другое (срок
+    окончания): значение пустое, и ответ отклонит check_condition. Остальные условия не трогаем: «цена 100 рублей,
+    НДС не указан» не противоречие."""
+    if key != "start_date":
+        return value, note
+    sentences = re.split(r"(?<=[.!?;])\s+", value)
+    kept = [x for x in sentences if not _says_missing(x, support)]
+    if len(kept) < len(sentences):
+        value = " ".join(x for x in kept if _START.search(x))
+    if re.search(r"\b(?:19|20)\d\d\b", value) and _says_missing(note, support):
+        note = ""  # дата с годом найдена
+    return value, note
+
+
+def check_condition(draft: dict, cited: list[dict], rules_field: dict | None, key: str = "") -> Checked:
     """Проверить ответ модели по одному условию. reason=None: принято.
 
     draft: поля схемы условия (status, value, note); cited: фрагменты из хранилища,
     на которые модель сослалась. Правила по статусам:
     - present и conflict: есть опора, значение подтверждено опорой; conflict: два фрагмента;
       present с пропуском в самом значении («___», «(указать») считается blank;
+    - present у даты начала: слова «не указана» рядом с найденной датой убираются (without_contradiction);
+    - conflict без спора чисел (_contradict): это present; без значения показывать нечего, остаётся результат правил;
+    - present и conflict у узких условий (_ABOUT): слово условия стоит в процитированном пункте, а не только в заголовке;
+    - present у цены: опора не один лишь заголовок («Договор займа № 5», «2. Цена договора»);
     - blank: в опоре есть пропуск («___», «(указать»…); значение не показываем;
     - absent: без значения; опора отбрасывается; если правила нашли однозначную
       сумму (normalised.amount), «нет» противоречит коду (даты правил шумные, их не берём);
@@ -212,7 +340,9 @@ def check_condition(draft: dict, cited: list[dict], rules_field: dict | None) ->
     """
     status, value, note = draft["status"], draft["value"].strip(), draft["note"].strip()
     support = "\n".join(s["text"] for s in cited)
-    if note and not (_safe_model_text(note, support, has_law=True) and legal_words_supported(note, support)):
+    if status == "present":
+        value, note = without_contradiction(key, value, note, support)
+    if note and not (answer_text_safe(note, support) and legal_words_supported(note, support)):
         note = ""
 
     def reject(reason: str) -> Checked:
@@ -236,6 +366,12 @@ def check_condition(draft: dict, cited: list[dict], rules_field: dict | None) ->
         return Checked("blank", "", note, cited)
     if status == "conflict" and len(cited) < 2:
         return reject("conflict_needs_two_sources")
+    if status == "conflict" and not _contradict(key, cited):
+        status, note = "present", ""  # оговорка модели была о мнимом противоречии
+    if status == "present" and key == "price" and all(bare_title(s["text"]) for s in cited):
+        return reject("title_is_not_price")
+    if not _on_topic(key, cited):
+        return reject("off_topic")
     if status == "present" and not value:
         return reject("present_without_value")
     if not _value_supported(value, support):
@@ -265,11 +401,11 @@ class ConditionsResult:
     stopped: str | None = None
 
 
-def _rules_view(key: str, rules_field: dict | None, by_id: dict[str, dict], reason: str) -> dict:
+def _rules_view(key: str, rules_field: dict | None, by_id: dict[str, dict], reason: str, profile: str = "") -> dict:
     """Условие из результата правил: показывается, когда модель не подтвердила своё."""
     rules_field = rules_field or {"status": "missing", "value": "", "source_ids": []}
     ids = [i for i in rules_field.get("source_ids", []) if i in by_id]
-    return {"key": key, "label": condition_label(key), "status": "unclear", "mode": "rules", "reason": reason,
+    return {"key": key, "label": condition_label(key, profile), "status": "unclear", "mode": "rules", "reason": reason,
             "value": rules_field.get("value", ""), "note": LIMIT_RULES, "source_ids": ids,
             "clauses": [by_id[i].get("clause") or "" for i in ids], "rules_status": rules_field.get("status")}
 
@@ -288,9 +424,10 @@ def _ask_group(model: StructuredModel, candidates: dict[str, list[dict]], result
     real_to_alias = {real: f"s{n + 1}" for n, real in enumerate(order)}
     aliases = {alias: real for real, alias in real_to_alias.items()}
     per_key = {key: [real_to_alias[s["id"]] for s in spans] for key, spans in candidates.items()}
-    schema = make_group_schema(list(candidates), list(aliases))
+    schema = make_group_schema(list(candidates), list(aliases), result.profile)
     payload = {
-        "conditions": [{"key": key, "label": condition_label(key), "what": DESCRIPTIONS[key], "candidates": per_key[key]}
+        "conditions": [{"key": key, "label": condition_label(key, result.profile), "what": description(key, result.profile),
+                        "candidates": per_key[key]}
                        for key in candidates],
         "sources": [{"id": real_to_alias[s["id"]], "clause": s.get("clause") or "", "text": s["text"][:SHOWN_CHARS]}
                     for s in order.values()],
@@ -323,7 +460,7 @@ def _ask_group(model: StructuredModel, candidates: dict[str, list[dict]], result
             trace["error_code"] = exc.code
             if not exc.retryable:
                 break
-            prompt += "\nПредыдущий ответ не прошёл проверку схемы. Верни ответ строго по схеме."
+            prompt += retry_note(exc.hint)
         except Exception as exc:  # noqa: BLE001. Любой сбой модели: условия группы берутся из правил
             error = "model_failed"
             result.errors.append("model_failed:" + type(exc).__name__)
@@ -333,7 +470,7 @@ def _ask_group(model: StructuredModel, candidates: dict[str, list[dict]], result
 
 
 @contextmanager
-def _no_span(name: str, **fields):
+def no_span(name: str, **fields):
     """Спан-заглушка, когда трассы нет (оценка, тесты): поля собираются и выбрасываются."""
     yield dict(fields)
 
@@ -355,14 +492,15 @@ def extract_conditions(document: dict, model: StructuredModel, *, retriever: Ret
     stop: проверка перед каждой группой; вернула код (timeout, документ изменился):
     оставшиеся группы не спрашиваются, их условия из правил с этим кодом.
     """
-    span = span or _no_span
-    spans = document["spans"]
+    span = span or no_span
+    spans = folded(confirmed_view(document["spans"]))  # поиск и промпт без латинских двойников; цитаты берутся из хранилища по ID
     profile = profile or _profile(spans, document.get("profile", "auto"))
     rules_list = rules_fields if rules_fields is not None else _extract_fields(spans, profile)
     rules = {f["key"]: f for f in rules_list}
     by_id = {s["id"]: s for s in spans}
+    verbatim = {s["id"]: s["text"] for s in document["spans"]}
     # Условия этого профиля: те же ключи, что у правил, кроме неприменимых (цена у трудового).
-    keys = [f["key"] for f in rules_list if f["status"] != "not_applicable" and f["key"] in DESCRIPTIONS]
+    keys = [f["key"] for f in rules_list if f["status"] != "not_applicable" and description(f["key"], profile)]
     result = ConditionsResult(fields=[], profile=profile)
 
     if model.provider == "dev_cloud":
@@ -371,13 +509,13 @@ def extract_conditions(document: dict, model: StructuredModel, *, retriever: Ret
                 raise CloudNotAllowed("open_data_registry_missing")
             open_data_gate("dev_cloud", [f.get("sha256", "") for f in document.get("files", [])], registry)
         except CloudNotAllowed:
-            result.fields = [_rules_view(k, rules.get(k), by_id, "cloud_not_allowed") for k in keys]
+            result.fields = [_rules_view(k, rules.get(k), by_id, "cloud_not_allowed", profile) for k in keys]
             return result
 
-    candidates = build_candidates(keys, spans, rules, document, retriever or legacy_search)
+    candidates = build_candidates(keys, spans, rules, document, retriever or legacy_search, profile)
     result.candidate_clauses = {k: [s.get("clause") or "" for s in v] for k, v in candidates.items()}
     answered: dict[str, dict] = {}
-    for name, group_keys in GROUPS:
+    for name, group_keys in TYPE_GROUPS.get(profile, GROUPS):
         group = {k: candidates[k] for k in group_keys if k in candidates and candidates[k]}
         if not group:
             continue
@@ -385,44 +523,52 @@ def extract_conditions(document: dict, model: StructuredModel, *, retriever: Ret
         if stopped:
             result.stopped = stopped
             for key in group:
-                answered[key] = _rules_view(key, rules.get(key), by_id, stopped)
+                answered[key] = _rules_view(key, rules.get(key), by_id, stopped, profile)
             continue
         result.groups += 1
         with span("fields.group", group=name, condition_count=len(group)) as trace:
             parsed, aliases, error = _ask_group(model, group, result, trace)
             for key in group:
                 if parsed is None:
-                    answered[key] = _rules_view(key, rules.get(key), by_id, f"model_error:{error}")
+                    answered[key] = _rules_view(key, rules.get(key), by_id, f"model_error:{error}", profile)
                     continue
                 draft = getattr(parsed, key).model_dump()
                 cited = [by_id[aliases[a]] for a in dict.fromkeys(draft["source_ids"]) if aliases.get(a) in by_id]
-                checked = check_condition(draft, cited, rules.get(key))
+                support = "\n".join(s["text"] for s in cited)
+                draft["note"] = drop_marked_sentences(draft["note"], aliases, support)
+                draft["value"] = strip_source_marks(draft["value"], aliases, support)[0]
+                checked = check_condition(draft, cited, rules.get(key), key)
                 if checked.reason:
-                    view = _rules_view(key, rules.get(key), by_id, checked.reason)
+                    view = _rules_view(key, rules.get(key), by_id, checked.reason, profile)
+                    if checked.reason in VALUE_REASONS and not view["source_ids"]:
+                        # Правила не нашли ничего, а пункт модель назвала: показываем его, а не «не найдено».
+                        view.update(source_ids=[s["id"] for s in checked.cited],
+                                    clauses=[s.get("clause") or "" for s in checked.cited],
+                                    value="\n".join(_clip(verbatim[s["id"]], 450) for s in checked.cited))
                     view["model_status"] = draft["status"]
                     answered[key] = view
                     continue
-                answered[key] = {"key": key, "label": condition_label(key), "status": checked.status, "mode": "llm",
+                answered[key] = {"key": key, "label": condition_label(key, profile), "status": checked.status, "mode": "llm",
                                  "reason": None, "value": checked.value, "note": checked.note,
                                  "source_ids": [s["id"] for s in checked.cited],
                                  "clauses": [s.get("clause") or "" for s in checked.cited],
                                  "rules_status": rules.get(key, {}).get("status")}
             trace["llm_count"] = sum(answered[k]["mode"] == "llm" for k in group)
-    result.fields = [answered.get(k) or _rules_view(k, rules.get(k), by_id, "no_candidates") for k in keys]
+    result.fields = [answered.get(k) or _rules_view(k, rules.get(k), by_id, "no_candidates", profile) for k in keys]
     return result
 
 
 # --- Условия в документе -------------------------------------------------------
 
-# Статус модели → статус старого словаря (app/brief.py:FIELD_STATUS): его читают
-# «Главное в договоре», /classic и выгрузки app/exporting.py, менять их нельзя.
+# Статус модели → статус условия в документе (app/brief.py:FIELD_STATUS): его читают
+# «Главное в договоре» и выгрузки app/exporting.py.
 STORED_STATUS = {"present": "found", "blank": "unclear", "absent": "missing", "conflict": "conflict"}
 # Значение для пользователя там, где модель значения не даёт (blank, absent).
 BLANK_VALUE = "В шаблоне не заполнено"
 ABSENT_VALUE = "В договоре такого условия нет"
 
 
-def to_document_fields(rules_fields: list[dict], conditions: list[dict]) -> list[dict]:
+def to_document_fields(rules_fields: list[dict], conditions: list[dict], spans: Sequence[dict] = ()) -> list[dict]:
     """Поля документа (doc["fields"]) из правил и ответа extract_conditions.
 
     Порядок и состав полей как у правил (в том числе not_applicable), чтобы оба
@@ -430,9 +576,12 @@ def to_document_fields(rules_fields: list[dict], conditions: list[dict]) -> list
     - found_by: "model" (условие подтверждено моделью и проверкой кодом) или "rules";
     - fill: present | blank | absent | conflict от модели; unclear, если модель ответила,
       а проверка кодом ответ отклонила (показан результат правил); None, если модель
-      по условию не спрашивали или вызов не удался (как без модели);
+      по условию не спрашивали или вызов не удался (как без модели). Правила ничего не нашли, а модель назвала
+      пункт, но значение не подтвердилось (VALUE_REASONS): стоит этот пункт со status unclear, а не «не найдено»;
     - note: вопрос контрагенту от модели (уже прошёл защиты check_condition);
-    - model_reason: код, почему показан результат правил.
+    - model_reason: код, почему показан результат правил;
+    - other_sums: ID пунктов, где правила нашли другую сумму этого условия, а модель на них не
+      сослалась (other_sums.py, нужны spans). Есть только у таких полей; значение и статус те же.
     """
     by_key = {c["key"]: c for c in conditions}
     merged = []
@@ -445,6 +594,8 @@ def to_document_fields(rules_fields: list[dict], conditions: list[dict]) -> list
         if got["mode"] != "llm":
             stored.update(found_by="rules", fill="unclear" if got.get("model_status") else None,
                           note="", model_reason=got["reason"])
+            if not rules["source_ids"] and got["source_ids"]:  # пункт назвала модель (extract_conditions)
+                stored.update(status="unclear", value=got["value"], source_ids=list(got["source_ids"]))
             merged.append(stored)
             continue
         fill = got["status"]
@@ -454,6 +605,8 @@ def to_document_fields(rules_fields: list[dict], conditions: list[dict]) -> list
             stored.pop("normalised", None)
         stored.update(status=STORED_STATUS[fill], value=value, source_ids=list(got["source_ids"]), fill=fill,
                       found_by="model", note=got["note"], model_reason=None)
+        if fill == "present" and (other := other_sums(rules["key"], value, got["source_ids"], rules["source_ids"], spans)):
+            stored["other_sums"] = other
         merged.append(stored)
     return merged
 

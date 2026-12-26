@@ -26,4 +26,4 @@ numpy==2.5.5
 
 # Веса модели (около 470 МБ) pip не ставит. Сервер их не качает сам: без весов
 # в кэше Hugging Face он пишет команду ниже и работает на поиске по словам.
-#   .venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('intfloat/multilingual-e5-small')"
+#   .venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('intfloat/multilingual-e5-small', ignore_patterns=['onnx/*', 'openvino/*', 'pytorch_model.bin'])"

@@ -1,18 +1,14 @@
-"""Документ в хранилище и его вид для интерфейса app/static.
+"""Документ в хранилище и его вид для интерфейса.
 
-Формат записи app/storage.py (schema_version=1), его читает JS обоих
-интерфейсов. Поля с подчёркиванием (_path, _chat_draft…) наружу не уходят: их
-отрезает public() из app/exporting.py.
-
-Функции токенов правки повторяют app/main.py (edit_tokens, document_tokens,
-review_tokens): сам app/main.py на Windows не импортируется (тянет fcntl).
+Формат записи app/storage.py (schema_version=1). Поля с подчёркиванием (_path,
+_chat_draft…) наружу не уходят: их отрезает public() из app/exporting.py.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 
-from app.analysis import describe_edit_changes
+from app.analysis import _INJECTION, describe_edit_changes, missing_key_fields, missing_key_text
 from app.brief import build_brief
 from app.exporting import public
 from app.review_history import legal_snapshot_hash
@@ -20,13 +16,16 @@ from app.risk_help import risk_help
 from app.source_coverage import ocr_text_reviewed, present_source_coverage
 from app.storage import now
 
+from .risks import counterparty_question, rule_for_other_side, shown_title
+from .source_marks import clean_saved
+
 # Пока идёт разбор, вопрос и экспорт недоступны; интерфейс опрашивает документ.
 ACTIVE_STATUSES = {"queued", "parsing", "analyzing", "cancelling"}
 
 
 def new_document(identifier: str, *, profile: str, party: str, synthetic: bool = False,
                  parent: dict | None = None) -> dict:
-    """Пустая запись документа до разбора (как в app/main.py:ingest)."""
+    """Пустая запись документа до разбора."""
     return {"schema_version": 1, "id": identifier, "title": "Новый договор", "created_at": now(), "updated_at": now(),
             "version": (parent["version"] + 1) if parent else 1, "parent_id": parent["id"] if parent else None,
             "profile": profile, "party": party, "status": "error", "error_code": "queue_not_started",
@@ -95,14 +94,42 @@ def present_finding(finding: dict, doc: dict) -> dict:
     return {**public(finding), "edit_tokens": review_tokens(finding, doc), "help": risk_help(finding, doc)}
 
 
-def present_document(doc: dict) -> dict:
-    """Документ целиком для интерфейса (как app/main.py:present_document).
+def shown_document(doc: dict) -> dict:
+    """Документ, каким его видят страница и выгрузки. Хранилище не меняется.
 
-    Экраны, которых в v2 пока нет, получают пустые значения: отчёт Sol null,
-    его чат пустой, аудита ТК РФ нет (поле clause_audit отсутствует).
+    У каждого замечания есть вопрос контрагенту (question). Замечание правил об одностороннем изменении условий не
+    видит сторона, у которой это право (risks.rule_for_other_side). «Не все ключевые условия найдены» правила
+    пишут до модели: после неё список берётся из тех же полей, что «Главное в договоре», а если всё
+    нашлось, замечания нет. Запись, её id, решение и заметка остаются прежними.
     """
+    doc = clean_saved(doc)
+    profile = doc.get("profile", "")
+    missing = missing_key_fields(doc.get("fields", []), profile)
+    findings = []
+    for finding in doc.get("findings", []):
+        if finding.get("rule_id") == "missing_key_term":
+            if not missing:
+                continue
+            finding = {**finding, "explanation": missing_key_text(missing)}
+        if rule_for_other_side(finding, doc.get("spans", []), profile, doc.get("party", "")):
+            continue
+        findings.append({**finding, "title": shown_title(finding, profile), "question": counterparty_question(finding, profile, missing)})
+    history = [{**review, "findings": [{**f, "title": shown_title(f, review.get("profile", ""))} for f in review.get("findings", [])]}
+               for review in doc.get("review_history", [])]
+    return {**doc, "findings": findings, **({"review_history": history} if history else {})}
+
+
+def present_document(doc: dict) -> dict:
+    """Документ целиком для интерфейса.
+
+    Поля удалённого подробного интерфейса отдаются пустыми: sol_report, sol_messages.
+    """
+    doc = shown_document(doc)
     result = public(present_source_coverage(doc))
-    result["spans"] = [{**public(span), "text_reviewed": ocr_text_reviewed(span)} for span in doc.get("spans", [])]
+    result["spans"] = [{**public(span), "text_reviewed": ocr_text_reviewed(span),
+                        # Пункт с обращением к ИИ в условия, риски и ответы не входит: страница просит прочитать его самому.
+                        **({"addressed_to_ai": True} if _INJECTION.search(span.get("text") or "") else {})}
+                       for span in doc.get("spans", [])]
     result["brief"] = build_brief(doc)
     result["chat_draft"] = public(doc.get("_chat_draft", {}))
     result["edit_tokens"] = document_tokens(doc)

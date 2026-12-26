@@ -1,0 +1,60 @@
+# Демо «Пункта» на сервере: docs/DEPLOY.md. Настройки в файле .env рядом (образец .env.example).
+name: punkt-demo
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_LIBREOFFICE: ${WITH_LIBREOFFICE:-0}
+    image: punkt-demo-app
+    env_file: .env
+    environment:
+      PUNKT_V2_DEMO_URL: ${PUNKT_V2_DEMO_URL:?впишите адрес сайта в deploy/.env}
+      PUNKT_V2_DEMO_PASSWORD_HASH: ${PUNKT_V2_DEMO_PASSWORD_HASH:?впишите хэш пароля в deploy/.env}
+    # Порт не публикуется: в приложение попадают только через proxy.
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 3g
+    pids_limit: 512
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging: &logging
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      PUNKT_DEMO_LISTEN: ${PUNKT_V2_DEMO_URL}
+      PUNKT_V2_DEMO_PASSWORD_HASH: ${PUNKT_V2_DEMO_PASSWORD_HASH}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  data:
+  caddy-data:
+  caddy-config:

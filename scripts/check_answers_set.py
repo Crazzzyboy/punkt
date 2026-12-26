@@ -15,7 +15,7 @@
 - каждое число из must_include встречается в тексте ожидаемых пунктов
   (разбор пунктов берётся из scripts/check_retrieval_set.py);
 - notes вопросов из листа data/eval/review/labeling_review.md начинаются со слов
-  «ждёт решения владельца». Блоки листа, ID которых нет в наборах вопросов (спорные
+  «ждёт решения человека». Блоки листа, ID которых нет в наборах вопросов (спорные
   записи эталона условий, fields_v2.json), здесь не проверяются.
 Код выхода 0, если ошибок нет, иначе 1.
 """
@@ -34,7 +34,7 @@ SETS = (ROOT / "data" / "eval" / "retrieval_v2.json",
 REVIEW_FILE = ROOT / "data" / "eval" / "review" / "labeling_review.md"
 NO_ANSWER_FACT = "нет в договоре"
 NO_ANSWER_MARK = "не сказано"
-OWNER_MARK = "ждёт решения владельца"
+OWNER_MARK = "ждёт решения человека"
 FIELDS = ("id", "reference_answer", "must_include", "must_not_include", "notes",
           "checked_by_human")
 NUMBER = re.compile(r"\d{1,3}(?:[  ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?")

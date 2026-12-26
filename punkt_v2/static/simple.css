@@ -1,4 +1,4 @@
-/* Простой интерфейс Пункта v2: одна колонка, один акцентный цвет (чернила печати),
+/* Интерфейс Пункта: одна колонка, один акцентный цвет (чернила печати),
    системный шрифт для интерфейса и системный шрифт с засечками для слов самого договора. */
 :root {
   --paper: #ffffff;
@@ -27,10 +27,10 @@ h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
 
 .skip {
-  position: absolute; left: 1rem; top: -3rem;
+  position: absolute; left: 1rem; top: 0; transform: translateY(-110%);
   padding: .5rem .75rem; background: var(--ink); color: #fff; border-radius: 6px;
 }
-.skip:focus { top: 1rem; }
+.skip:focus { top: 1rem; transform: none; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -42,7 +42,7 @@ main:focus, h1:focus { outline: none; }
 a { color: var(--accent); text-underline-offset: .18em; }
 
 /* --- Шапка и подвал --- */
-.top, main, .foot {
+.top, main, .foot, .demo-note {
   max-width: var(--measure);
   margin: 0 auto;
   padding-inline: 1.5rem;
@@ -55,13 +55,9 @@ a { color: var(--accent); text-underline-offset: .18em; }
   color: var(--ink); text-decoration: none;
   font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em;
 }
-.mode {
-  font-size: .875rem; color: var(--muted);
-  border: 1px solid var(--rule); border-radius: 999px; padding: .15rem .7rem;
-}
-.mode.live { color: var(--accent); border-color: #c9ccef; }
 
 main { padding-block: 3.5rem 4rem; }
+main:has(#doc:not([hidden])) { padding-top: 2rem; }
 
 .foot {
   width: min(calc(var(--measure) - 3rem), calc(100% - 3rem));
@@ -117,8 +113,8 @@ main { padding-block: 3.5rem 4rem; }
 .recent h2 { font-size: 1rem; font-weight: 600; color: var(--muted); }
 .recent-list { list-style: none; margin: .75rem 0 0; padding: 0; }
 .recent-list li {
-  display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: .25rem 1.25rem;
-  padding: .85rem 0; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .25rem .75rem;
+  padding: .3rem 0; border-top: 1px solid var(--rule);
 }
 .recent-list li:last-child { border-bottom: 1px solid var(--rule); }
 .recent-list a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
@@ -136,7 +132,6 @@ main { padding-block: 3.5rem 4rem; }
   margin-top: 1.25rem;
 }
 #doc-title { font-size: 1.75rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.doc-meta { margin-top: .3rem; color: var(--muted); font-size: .9375rem; }
 
 #progress:not(:empty) { margin-top: 2rem; }
 .progress-label { font-weight: 600; }
@@ -154,8 +149,20 @@ main { padding-block: 3.5rem 4rem; }
   background: var(--wash); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
   font-size: .9375rem;
 }
+.ocr p + p, #reading:not(:empty) + #ocr-text { margin-top: .5rem; }
+.ocr .places { display: inline; }
+.ocr .place { padding: 0; font-size: inherit; white-space: normal; }
+.ocr .place + .place { margin-left: .6rem; }
 #ocr-review-slot:not(:empty) { margin-top: .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .ocr-note { font-size: .875rem; color: var(--muted); }
+/* Правки Word: место слева, «было» и «стало» справа */
+#reading > * + .edits-line { margin-top: .5rem; }
+.edits ul { list-style: none; margin: 0; padding: 0; }
+.edits li { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
+.edits li > div { min-width: 0; overflow-wrap: anywhere; }
+.edits li p { margin: 0; }
+.edit-author { display: block; font-size: .8125rem; color: var(--muted); }
+.edit-was { color: var(--muted); }
 
 /* Главное в договоре: свёрнуто по умолчанию */
 .summary { margin-top: 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -165,21 +172,26 @@ main { padding-block: 3.5rem 4rem; }
 .summary[open] summary { border-bottom: 1px solid var(--rule); }
 /* Раскрытия подряд: одна линия между ними, без двойного отступа */
 .summary:not([hidden]) ~ .summary { margin-top: 0; border-top: 0; }
-.summary h3 { margin-top: 1.5rem; font-size: .9375rem; font-weight: 600; color: var(--muted); }
-.terms { margin: .5rem 0 1.25rem; }
-.term { padding: .7rem 0; border-top: 1px solid var(--wash); }
+.terms { margin: .25rem 0 1rem; }
+.term { display: grid; grid-template-columns: 10rem 1fr; gap: 0 1rem; padding: .55rem 0; border-top: 1px solid var(--wash); }
 .term:first-child { border-top: 0; }
 .term dt { font-weight: 600; }
-.term-status { margin-left: .5rem; font-size: .8125rem; font-weight: 600; color: var(--accent); }
-.term dd { margin: .2rem 0 0; }
+.term-status { font-size: .8125rem; font-weight: 600; color: var(--accent); }
+.term dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.term dd > .term-status { margin-right: .5rem; }
+.term dd > .term-text { display: inline; }
 .term-text { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 1rem; line-height: 1.6; }
-.term-ref { font-size: .8125rem; color: var(--muted); }
+/* Номер пункта: ссылка, которая показывает место в договоре */
+.places { display: inline-flex; flex-wrap: wrap; gap: 0 .6rem; }
+.place { padding: .3rem 0; font-size: .875rem; white-space: nowrap; }
+.term dd > .term-text { padding-right: .6rem; }
 .term-note { margin: .25rem 0 0; font-size: .875rem; color: var(--muted); }
-.finding-ask { margin: .25rem 0; }
 .finding-ask-label { font-weight: 600; }
-.finding { padding: .7rem 0; }
 .finding p { margin-top: .15rem; font-size: .9375rem; }
-.finding .term-ref { margin-top: .15rem; }
+
+.more-terms { margin-bottom: 1rem; }
+.terms:has(+ .more-terms) { margin-bottom: .25rem; }
+.more-terms > .more { padding-inline: 0; }
 
 /* Вопрос */
 .ask { margin-top: 2.5rem; }
@@ -192,6 +204,8 @@ main { padding-block: 3.5rem 4rem; }
 }
 .ask input:focus-visible { outline-offset: 0; border-color: var(--accent); }
 .ask input::placeholder { color: #8a909c; }
+.question-count { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+.question-count.over { color: var(--danger); }
 .ask-error:not(:empty) { margin-top: .5rem; color: var(--danger); font-size: .9375rem; }
 .hints { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
 .hint {
@@ -211,6 +225,7 @@ main { padding-block: 3.5rem 4rem; }
 .verdict.none { color: var(--danger); font-weight: 700; font-size: 1.0625rem; }
 .verdict-note { font-size: .9375rem; color: var(--muted); }
 .answer-note { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+.answer-note.trust { font-size: .9375rem; font-weight: 600; color: var(--ink); }
 
 
 /* Цитата: номер пункта на поле слева, как в самом договоре */
@@ -235,15 +250,42 @@ main { padding-block: 3.5rem 4rem; }
 .quote .link { margin-top: .3rem; font-size: .875rem; }
 
 /* Скачать итог */
-.downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }
-.downloads-note { margin-top: .6rem; font-size: .8125rem; color: var(--muted); max-width: 38rem; }
+.downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.downloads > .link { min-height: 2.75rem; }
+.menu { position: relative; }
+#download-toggle::after { content: ""; margin: .1rem 0 0 .55rem; border: .3rem solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.menu-panel {
+  position: absolute; z-index: 2; top: calc(100% + .35rem); right: 0; width: max-content; max-width: calc(100vw - 2.2rem);
+  padding: .35rem; background: var(--paper); border: 1px solid #c3c7d2; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20, 24, 40, .16);
+}
+.menu-item { display: block; min-height: 2.75rem; padding: .6rem .8rem; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.menu-item:hover { background: var(--accent-wash); }
+.menu-note { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
 .button.small { min-height: 2.25rem; padding: 0 .8rem; font-size: .875rem; }
 
-/* Я читаю как: сторона и тип договора */
-.context { margin-top: 1.5rem; padding: .9rem 1.1rem; background: var(--wash); border-radius: 10px; }
-.sides { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-.sides-label { font-weight: 600; }
-.side-options, .choices, .viewer-places { display: flex; flex-wrap: wrap; gap: .4rem; }
+/* Тип договора и сторона: списки внутри строки, под текстом тонкая черта, справа стрелка */
+.context { margin-top: .4rem; font-size: .9375rem; }
+.context-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: .45rem; }
+.context-part { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; white-space: nowrap; }
+.inline-select {
+  appearance: none; field-sizing: content; min-width: 0; max-width: 100%; min-height: 2.75rem;
+  margin: 0; padding: 0 1.15em 0 0; border: 0; border-radius: 4px; text-overflow: ellipsis;
+  font: inherit; color: var(--accent); cursor: pointer; background-color: transparent; background-repeat: no-repeat;
+  background-image: linear-gradient(#a9acd9, #a9acd9),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%233a3fa8'/%3E%3C/svg%3E");
+  background-size: 100% 1px, .6em .36em;
+  background-position: 0 calc(50% + .78em), right .1em top calc(50% + .08em);
+}
+.inline-select:hover { background-image: linear-gradient(var(--accent), var(--accent)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%233a3fa8'/%3E%3C/svg%3E"); }
+.inline-select:focus-visible { outline-width: 2px; outline-offset: 1px; }
+.inline-select option { color: var(--ink); background: var(--paper); }
+.inline-select[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+/* Сторону должен выбрать человек: рамка и заливка вместо черты */
+.inline-select.pick { padding: 0 1.7em 0 .7em; border: 1.5px solid var(--accent); border-radius: 8px; font-weight: 600; background-color: var(--accent-wash);
+  background-size: 0 0, .6em .36em; background-position: 0 0, right .7em top calc(50% + .08em); }
+.choices, .viewer-places { display: flex; flex-wrap: wrap; gap: .4rem; }
 .choice {
   font: inherit; font-size: .9375rem; color: var(--ink);
   min-height: 2.25rem; padding: .3rem .85rem; background: var(--paper);
@@ -253,28 +295,28 @@ main { padding-block: 3.5rem 4rem; }
 .choice[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
 .choice[aria-pressed="true"]::before { content: "✓ "; }
 .choice[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.context-note { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
-.type-pick { margin-top: .5rem; font-size: .875rem; }
-.type-pick summary { cursor: pointer; color: var(--accent); }
-.type-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .6rem; }
-.type-row label { font-weight: 600; }
-.type-row select, .note-body textarea, .notes-body textarea {
+.note-body textarea, .notes-body textarea {
   font: inherit; font-size: .9375rem; color: var(--ink); background: var(--paper);
   border: 1.5px solid #b9bdc8; border-radius: 8px;
 }
-.type-row select { min-height: 2.25rem; padding: 0 .5rem; }
 .context-error:not(:empty) { margin-top: .5rem; color: var(--danger); font-size: .9375rem; }
 .progress-note .link { font-size: inherit; }
 
-/* Замечание: решение и заметка */
-.finding { padding: 1rem 0; border-top: 1px solid var(--wash); }
+/* Замечание: суть и решение видны, остальное под «Подробнее» */
+.finding { padding: .9rem 0; border-top: 1px solid var(--rule); }
 .finding:first-child { border-top: 0; }
-.finding-title { display: inline; font-size: 1rem; font-weight: 700; }
-.decision { margin-top: .6rem; }
+.finding-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; }
+.finding-title { font-size: 1rem; font-weight: 700; }
 .choices { align-items: center; }
-.choices-label { font-size: .875rem; font-weight: 600; margin-right: .15rem; }
-.note { margin-top: .4rem; font-size: .875rem; }
-.note summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.finding .choices { margin-top: .5rem; }
+.more { min-height: 2.25rem; padding: 0 .4rem; }
+.more::after { content: "▾" / ""; display: inline-block; margin-left: .3rem; }
+.more[aria-expanded="true"]::after { content: "▴" / ""; }
+.note-mark { font-size: .8125rem; color: var(--muted); }
+.finding-more { margin-top: .5rem; padding-left: .9rem; border-left: 2px solid var(--rule); }
+.finding-more p + p { margin-top: .4rem; }
+.add-note { margin-top: .4rem; font-size: .9375rem; }
+.note-body label { font-size: .875rem; font-weight: 600; }
 .note-body, .notes-body { display: grid; gap: .5rem; margin-top: .5rem; justify-items: start; }
 .note-body textarea, .notes-body textarea { width: 100%; padding: .5rem .7rem; resize: vertical; line-height: 1.45; }
 .notes-body { padding-bottom: 1rem; }
@@ -283,8 +325,7 @@ main { padding-block: 3.5rem 4rem; }
 .save-state { font-size: .8125rem; color: var(--muted); }
 .save-state:empty { display: none; }
 .save-state.error { color: var(--danger); }
-.link.show { margin-left: .6rem; font-size: .8125rem; }
-.quote-body .link.show { display: inline-block; margin: .3rem 0 0; }
+.quote-body .link.show { display: inline-block; margin: .3rem 0 0; font-size: .8125rem; }
 
 /* Место в договоре: окно поверх страницы */
 .viewer {
@@ -304,19 +345,95 @@ main { padding-block: 3.5rem 4rem; }
 }
 .viewer-note:not(:empty) { margin-top: .75rem; font-size: .875rem; color: var(--muted); }
 .viewer-caption { margin-top: 1.1rem; font-size: .8125rem; color: var(--muted); }
-.sheet-scroll { overflow-x: auto; margin-top: .4rem; }
+/* Заголовок с «Закрыть» и текст пункта на месте, прокручивается только лист. В низком окне прокручивается всё, кроме заголовка. */
+#viewer { max-height: calc(100dvh - 2rem); padding-top: 0; }
+#viewer[open] { display: flex; flex-direction: column; }
+#viewer > * { flex: none; }
+#viewer .viewer-head { position: sticky; top: 0; z-index: 1; padding: 1rem 0 .5rem; background: var(--paper); }
+#viewer .viewer-page:has(.sheet) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 14rem; }
+#viewer .viewer-text:has(~ .viewer-page .sheet) { max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain; }
+.sheet-scroll { overflow: auto; overscroll-behavior: contain; flex: 1 1 auto; min-height: 0; margin-top: .4rem; }
 .sheet { position: relative; border: 1px solid var(--rule); }
 .sheet img { display: block; width: 100%; height: auto; }
 .mark { position: absolute; border: 2px solid var(--accent); background: rgba(58, 63, 168, .08); border-radius: 3px; }
 .mark.active { border-width: 3px; background: rgba(255, 214, 0, .28); }
-#viewer-original { display: inline-block; margin-top: .9rem; font-size: .875rem; }
+#viewer-original { align-self: flex-start; margin-top: .9rem; font-size: .875rem; }
+
+/* О разборе */
+.about { width: min(30rem, calc(100vw - 2rem)); }
+.about-list { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin: 1rem 0 0; font-size: .9375rem; }
+.about-list dt { color: var(--muted); }
+.about-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.about-note { margin: 1rem 0; font-size: .875rem; color: var(--muted); }
+
+/* Название договора и карандаш */
+.title-line { display: flex; align-items: flex-start; gap: .25rem; }
+.rename-button, .icon-button {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; padding: 0;
+  color: var(--muted); background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.rename-button { margin-top: -.3rem; }
+.rename-button:hover, .icon-button:hover { color: var(--accent); background: var(--accent-wash); }
+.rename { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.rename input {
+  flex: 1 1 18rem; min-width: 0; min-height: 2.75rem; padding: 0 .9rem;
+  font: inherit; font-weight: 600; color: var(--ink); background: var(--paper);
+  border: 1.5px solid #b9bdc8; border-radius: 8px;
+}
+.doc-head > div:first-child { max-width: 100%; }
+.doc-head > div:has(.rename:not([hidden])) { flex: 1 1 100%; }
+
+/* Вопросы контрагенту и отбор замечаний */
+.finding-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding-top: .9rem; }
+.finding-filter { font-size: .875rem; color: var(--muted); }
+.finding-filter select {
+  min-height: 2.25rem; max-width: 100%; margin-left: .3rem; padding: 0 .4rem;
+  font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px;
+}
+.copy-state { flex: 1 1 100%; font-size: .875rem; color: var(--muted); }
+.copy-state:empty { display: none; }
+.copy-text { width: 100%; padding: .5rem .7rem; font: inherit; font-size: .9375rem; border: 1.5px solid #b9bdc8; border-radius: 8px; }
+.button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+/* Договор рядом с разбором */
+.contract {
+  --contract-width: clamp(24rem, 42vw, 46rem);
+  position: fixed; inset: 0 0 0 auto; width: var(--contract-width); height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; border-left: 1px solid var(--rule);
+  color: var(--ink); background: var(--paper);
+}
+.contract[open] { display: flex; flex-direction: column; }
+.contract-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem 1.25rem; border-bottom: 1px solid var(--rule);
+}
+.contract-head h2 { font-size: 1.0625rem; }
+.contract-text { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .75rem 1.25rem 3rem; }
+.contract-text:focus-visible { outline-offset: -3px; }
+.contract-file { margin-top: 1.25rem; font-size: .9375rem; overflow-wrap: anywhere; }
+.contract-page { margin-top: 1rem; font-size: .8125rem; color: var(--muted); }
+.contract-clause {
+  margin-top: .35rem; padding: .2rem .6rem; border-left: 3px solid transparent;
+  font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 1rem; line-height: 1.6;
+  white-space: pre-line; overflow-wrap: anywhere;
+}
+.contract-clause.active { border-left-color: var(--accent); background: rgba(255, 214, 0, .28); }
+@media (min-width: 900px) {
+  body.with-contract { padding-right: clamp(24rem, 42vw, 46rem); }
+}
+@media (max-width: 899.98px) {
+  .contract { width: 100%; border-left: 0; }
+  body.with-contract { overflow: hidden; }
+  .contract-head .button, .finding-tools .button, .finding-filter select, .finding .choice, .more, .add-note, .note-body .button { min-height: 2.75rem; }
+}
 
 @media (max-width: 560px) {
   .viewer { padding: 1rem; }
   /* Страница A4 в ширину телефона нечитаема: показываем крупнее, с прокруткой вбок. */
   .sheet { min-width: 40rem; }
   body { font-size: 16px; }
-  .top, main { padding-inline: 1.1rem; }
+  .top, main, .demo-note { padding-inline: 1.1rem; }
   .foot { width: calc(100% - 2.2rem); }
   main { padding-block: 2.25rem 3rem; }
   #home h1 { font-size: 1.6rem; }
@@ -327,8 +444,36 @@ main { padding-block: 3.5rem 4rem; }
   .quote { grid-template-columns: 1fr; }
   .quote-where { text-align: left; display: flex; gap: .6rem; align-items: baseline; padding: 0 0 .25rem; }
   .quote-body { border-left: 0; padding-left: 0; }
-  .doc-head .downloads { width: 100%; }
-  .doc-head .downloads .button { width: 100%; }
+  .term, .edits li { grid-template-columns: 1fr; }
+  .downloads { gap: .5rem; }
+  .downloads .button { padding-inline: .8rem; }
+  .finding .choice { padding-inline: .7rem; font-size: .875rem; }
+  .more { padding-inline: 0; }
+  .about-list { grid-template-columns: 1fr; gap: 0; }
+  .about-list dd { margin-bottom: .5rem; }
+}
+
+/* --- Где работает модель: переключатель в шапке, согласие на облако --- */
+/* Демо на сервере: модель выбирает владелец, переключателя нет */
+.demo .mode { display: none; }
+.demo-note { margin-top: 1.25rem; }
+.mode { display: grid; justify-items: end; gap: .3rem; }
+.mode-choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mode .choice { min-height: 2.75rem; }
+.mode-note { max-width: 25rem; font-size: .8125rem; line-height: 1.4; color: var(--muted); text-align: right; }
+.mode-note:empty { display: none; }
+.mode-note.cloud { color: var(--ink); font-weight: 600; }
+.mode-note.warn { color: var(--danger); }
+.consent { width: min(32rem, calc(100vw - 2rem)); }
+.consent h2 { font-size: 1.25rem; }
+.consent p { margin-top: .75rem; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.origin { margin-top: .5rem; font-size: .9375rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .top { flex-wrap: wrap; }
+  .mode { width: 100%; justify-items: start; }
+  .mode-note { text-align: left; }
+  .consent .button { width: 100%; white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

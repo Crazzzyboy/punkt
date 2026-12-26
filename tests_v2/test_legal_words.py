@@ -106,3 +106,19 @@ def test_condition_uses_the_same_check():
     assert kept.note
     dropped = check_condition(_draft("present", "28 календарных дней", "Условие соответствует закону?"), [span], None)
     assert dropped.note == "" and dropped.reason is None
+
+
+@pytest.mark.parametrize("text", [
+    "Договор закончится 30 июня 2027 года.", "Ремонт закончат к 31 мая.", "Подрядчик нарушает срок, если не закончит работы.",
+    "Срок закончился, работы не закончены.", "Незаконченные работы не оплачиваются.",
+])
+def test_the_verb_to_finish_is_not_a_legal_word(text):
+    assert legal_words_supported(text, "Срок работ до 30 июня 2027 г.")
+
+
+@pytest.mark.parametrize("text", [
+    "Это законно.", "Штраф незаконен.", "Удержание незаконно.", "Это запрещено законом.", "Так требует закон.", "Условие нарушает закон.",
+    "Договор закончится, это законно.",
+])
+def test_words_about_the_law_are_still_caught(text):
+    assert not legal_words_supported(text, "Срок работ до 30 июня 2027 г.")

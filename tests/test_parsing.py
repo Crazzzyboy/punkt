@@ -1,5 +1,6 @@
 """Real-format parser and Tesseract output-protocol regressions."""
 from pathlib import Path
+import sys
 import threading
 import time
 import zipfile
@@ -315,6 +316,7 @@ def test_handoff_never_swallows_non_ocr_safety_failures(tmp_path, monkeypatch, c
     assert error.value.code == code
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="вместо tesseract подставляется скрипт с #!, на Windows он не запускается")
 def test_spawned_parser_and_tesseract_never_inherit_model_credentials(tmp_path, monkeypatch):
     import json
     import os

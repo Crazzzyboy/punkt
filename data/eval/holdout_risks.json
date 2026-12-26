@@ -1,0 +1,3687 @@
+{
+ "version": "1.1",
+ "created_at": "2026-12-25",
+ "checked_by_human": false,
+ "description": "Закрытый набор для итогового замера: до него не смотреть, запускать один раз. Договоры выдуманы, разметил ИИ в два прохода, юрист не проверял. Правила: data/holdout_final/README.md, проверка: scripts/check_holdout.py. items: каждая тема программы за каждую сторону, с 1.1 и темы второй стороны; extra: условия, для которых темы нет: невыгодные из них считаются пропуском программы; fields пусто: условия лежат в holdout_fields.json.",
+ "docs": [
+  {
+   "doc": "data/holdout_final/td_tehnolog.txt",
+   "type": "employment",
+   "split": "test",
+   "items": [
+    {
+     "topic": "probation",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "2.4"
+     ],
+     "quote": "Работнику устанавливается испытание продолжительностью три месяца со дня начала работы",
+     "note": "Три месяца: предел, который закон разрешает для обычной должности.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "probation",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "2.4"
+     ],
+     "quote": "Работнику устанавливается испытание продолжительностью три месяца со дня начала работы",
+     "note": "Три месяца: предел, который закон разрешает для обычной должности.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "vacation",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "ежегодный основной оплачиваемый отпуск продолжительностью 28 календарных дней",
+     "note": "Отпуск не короче установленного законом.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "vacation",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "ежегодный основной оплачиваемый отпуск продолжительностью 28 календарных дней",
+     "note": "Отпуск не короче установленного законом.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "5.3"
+     ],
+     "quote": "Дополнительный отпуск и доплата за такую работу не предоставляются, поскольку она учтена при установлении оклада",
+     "note": "Работник остаётся сверх времени без отпуска и доплаты, хотя закон даёт не меньше трёх дней.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "5.3"
+     ],
+     "quote": "Дополнительный отпуск и доплата за такую работу не предоставляются, поскольку она учтена при установлении оклада",
+     "note": "Работник остаётся сверх времени без отпуска и доплаты, хотя закон даёт не меньше трёх дней.",
+     "doubt": "Условие спорит с трудовым законом: работодателю оно выгодно, но при проверке или в суде может не устоять.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "за первую половину месяца 25-го числа текущего месяца, за вторую половину месяца 10-го числа следующего месяца",
+     "note": "Дважды в месяц, не позже 15 дней после окончания периода.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "за первую половину месяца 25-го числа текущего месяца, за вторую половину месяца 10-го числа следующего месяца",
+     "note": "Дважды в месяц, не позже 15 дней после окончания периода.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "7.5"
+     ],
+     "quote": "Премия выплачивается полностью независимо от результатов работы Работника и предприятия, наличия дисциплинарных взысканий и брака",
+     "note": "Премию 40 процентов работодатель платит всегда, даже за плохую работу.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "7.5"
+     ],
+     "quote": "Премия выплачивается полностью независимо от результатов работы Работника и предприятия, наличия дисциплинарных взысканий и брака",
+     "note": "Премию 40 процентов работодатель платит всегда, даже за плохую работу.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deductions",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.7"
+     ],
+     "quote": "Удержания из заработной платы производятся только в случаях, предусмотренных Трудовым кодексом Российской Федерации и иными федеральными законами",
+     "note": "Удержания только по закону и в законных пределах.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deductions",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.7"
+     ],
+     "quote": "Удержания из заработной платы производятся только в случаях, предусмотренных Трудовым кодексом Российской Федерации и иными федеральными законами",
+     "note": "Удержания только по закону и в законных пределах.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "fines",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "10.1"
+     ],
+     "quote": "Денежные штрафы к Работнику не применяются",
+     "note": "Перечислены законные взыскания, штрафов нет.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "fines",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "10.1"
+     ],
+     "quote": "Денежные штрафы к Работнику не применяются",
+     "note": "Перечислены законные взыскания, штрафов нет.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_costs",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "8.4"
+     ],
+     "quote": "он возвращает Работодателю всю стоимость обучения, проезда и проживания единовременно в день увольнения",
+     "note": "Возврат полный, отработанное время не учитывается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_costs",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "8.4"
+     ],
+     "quote": "он возвращает Работодателю всю стоимость обучения, проезда и проживания единовременно в день увольнения",
+     "note": "Возврат полный, отработанное время не учитывается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "full_liability",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "10.2"
+     ],
+     "quote": "Работник несёт материальную ответственность в пределах своего среднего месячного заработка",
+     "note": "Обычный предел ответственности по закону.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "full_liability",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "10.2"
+     ],
+     "quote": "Работник несёт материальную ответственность в пределах своего среднего месячного заработка",
+     "note": "Обычный предел ответственности по закону.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "non_compete",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "12.2"
+     ],
+     "quote": "В течение двух лет после увольнения Работник не вправе работать по трудовому или гражданско-правовому договору на других предприятиях",
+     "note": "Запрет работать по профессии в четырёх областях, крупная выплата и никакой компенсации.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "non_compete",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "12.2"
+     ],
+     "quote": "В течение двух лет после увольнения Работник не вправе работать по трудовому или гражданско-правовому договору на других предприятиях",
+     "note": "Запрет работать по профессии в четырёх областях, крупная выплата и никакой компенсации.",
+     "doubt": "Условие спорит с трудовым законом: работодателю оно выгодно, но при проверке или в суде может не устоять.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.4"
+     ],
+     "quote": "Изменение определённых Сторонами условий договора допускается только по письменному соглашению Сторон",
+     "note": "По соглашению; исключение повторяет закон: причины организационные, предупреждение за два месяца.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.4"
+     ],
+     "quote": "Изменение определённых Сторонами условий договора допускается только по письменному соглашению Сторон",
+     "note": "По соглашению; исключение повторяет закон: причины организационные, предупреждение за два месяца.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "11.2"
+     ],
+     "quote": "Работник вправе расторгнуть договор по собственному желанию, предупредив Работодателя письменно не позднее чем за две недели",
+     "note": "Срок из закона.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "11.2"
+     ],
+     "quote": "Работник вправе расторгнуть договор по собственному желанию, предупредив Работодателя письменно не позднее чем за две недели",
+     "note": "Срок из закона.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "severance",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "11.3"
+     ],
+     "quote": "Работодатель выплачивает ему сверх предусмотренных законом сумм компенсацию в размере шести должностных окладов",
+     "note": "Крупная выплата даже тому, кто сам уволился через неделю.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "severance",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "11.3"
+     ],
+     "quote": "Работодатель выплачивает ему сверх предусмотренных законом сумм компенсацию в размере шести должностных окладов",
+     "note": "Крупная выплата даже тому, кто сам уволился через неделю.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "unclear",
+     "bears": "employee",
+     "clauses": [
+      "8.4",
+      "8.3"
+     ],
+     "quote": "он возвращает Работодателю всю стоимость обучения, проезда и проживания единовременно в день увольнения",
+     "note": "Затраты возвращаются целиком; условие тяжёлое для работника, это прежняя тема.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "8.4",
+      "8.3"
+     ],
+     "quote": "он возвращает Работодателю всю стоимость обучения, проезда и проживания единовременно в день увольнения",
+     "note": "Затраты возвращаются целиком; условие тяжёлое для работника, это прежняя тема.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Отзыв из отпуска без согласия и без возмещения расходов",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "6.5"
+     ],
+     "quote": "Работодатель вправе отозвать Работника из отпуска в любой день, не запрашивая его согласия",
+     "note": "Работник теряет отдых и деньги за путёвки; по закону отзыв возможен только с согласия.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Оклад сам растёт каждый квартал, остановить рост нельзя",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "7.6"
+     ],
+     "quote": "Оклад Работника увеличивается на 6 процентов в первый день каждого календарного квартала",
+     "note": "Расходы на оплату растут примерно на четверть в год независимо от выручки.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Бесплатное жильё ещё восемь месяцев после увольнения",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "9.2"
+     ],
+     "quote": "Работник вправе бесплатно проживать в квартире ещё восемь месяцев",
+     "note": "Квартиру нельзя освободить и передать новому работнику, коммунальные услуги платит работодатель.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Обязательный медосмотр и недопуск к работе без него",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Работника, который не прошёл обязательный осмотр, Работодатель не допускает к работе",
+     "note": "Требование закона для пищевых производств, осмотр оплачивает работодатель.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Коммерческая тайна",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "3.5"
+     ],
+     "quote": "Работник не разглашает сведения, составляющие коммерческую тайну Работодателя",
+     "note": "Перечень определён, есть разумные исключения.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Видеонаблюдение в цехе",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "В производственных помещениях, в камерах созревания и на складе ведётся видеонаблюдение",
+     "note": "Цель названа, бытовые комнаты исключены, работник ознакомлен.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/td_veterinar.docx",
+   "type": "employment",
+   "split": "test",
+   "items": [
+    {
+     "topic": "probation",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "4",
+      "3"
+     ],
+     "quote": "Работнику устанавливается испытательный срок два месяца",
+     "note": "Договор меньше чем на шесть месяцев: испытание не может быть дольше двух недель.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "probation",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "4",
+      "3"
+     ],
+     "quote": "Работнику устанавливается испытательный срок два месяца",
+     "note": "Договор меньше чем на шесть месяцев: испытание не может быть дольше двух недель.",
+     "doubt": "Условие спорит с трудовым законом: работодателю оно выгодно, но при проверке или в суде может не устоять.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "vacation",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "10"
+     ],
+     "quote": "ежегодный оплачиваемый отпуск из расчёта 28 календарных дней за год работы",
+     "note": "Отпуск пропорционален сроку, остаток компенсируют.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "vacation",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "10"
+     ],
+     "quote": "ежегодный оплачиваемый отпуск из расчёта 28 календарных дней за год работы",
+     "note": "Отпуск пропорционален сроку, остаток компенсируют.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "9"
+     ],
+     "quote": "Сверхурочная работа допускается с письменного согласия работника и оплачивается по правилам статьи 152",
+     "note": "Ненормированного дня нет, сверхурочные с согласия и с оплатой.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "9"
+     ],
+     "quote": "Сверхурочная работа допускается с письменного согласия работника и оплачивается по правилам статьи 152",
+     "note": "Ненормированного дня нет, сверхурочные с согласия и с оплатой.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "13"
+     ],
+     "quote": "Зарплата за весь месяц выплачивается один раз, 12-го числа следующего месяца",
+     "note": "Раз в месяц, закон требует не реже чем каждые полмесяца.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "13"
+     ],
+     "quote": "Зарплата за весь месяц выплачивается один раз, 12-го числа следующего месяца",
+     "note": "Раз в месяц, закон требует не реже чем каждые полмесяца.",
+     "doubt": "Условие спорит с трудовым законом: работодателю оно выгодно, но при проверке или в суде может не устоять.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "12"
+     ],
+     "quote": "5 процентов стоимости прививок, которые он сделал и которые клиенты оплатили за месяц",
+     "note": "Премия с понятной формулой.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "12"
+     ],
+     "quote": "5 процентов стоимости прививок, которые он сделал и которые клиенты оплатили за месяц",
+     "note": "Премия с понятной формулой.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deductions",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "Об удержаниях из зарплаты в договоре не сказано.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deductions",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "Об удержаниях из зарплаты в договоре не сказано.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "fines",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "16"
+     ],
+     "quote": "За опоздание или нарушение правил клиники работодатель может объявить замечание или выговор",
+     "note": "Законные взыскания с объяснением работника, денежных штрафов нет.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "fines",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "16"
+     ],
+     "quote": "За опоздание или нарушение правил клиники работодатель может объявить замечание или выговор",
+     "note": "Законные взыскания с объяснением работника, денежных штрафов нет.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_costs",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "Об обучении за счёт работодателя в договоре не сказано.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_costs",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "Об обучении за счёт работодателя в договоре не сказано.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "full_liability",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "15"
+     ],
+     "quote": "Работник полностью возмещает стоимость любых препаратов, инструментов и оборудования, которые испорчены, утрачены или не найдены в клинике",
+     "note": "Полная ответственность без вины и с упущенной прибылью.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "full_liability",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "15"
+     ],
+     "quote": "Работник полностью возмещает стоимость любых препаратов, инструментов и оборудования, которые испорчены, утрачены или не найдены в клинике",
+     "note": "Полная ответственность без вины и с упущенной прибылью.",
+     "doubt": "Условие спорит с трудовым законом: работодателю оно выгодно, но при проверке или в суде может не устоять.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "non_compete",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "21"
+     ],
+     "quote": "работник вправе работать по совместительству у других работодателей в свободное от смен время",
+     "note": "Запрета нет, совместительство прямо разрешено.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "non_compete",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "21"
+     ],
+     "quote": "работник вправе работать по совместительству у других работодателей в свободное от смен время",
+     "note": "Запрета нет, совместительство прямо разрешено.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "8"
+     ],
+     "quote": "Работник вправе сам менять график, дни выхода и место приёма",
+     "note": "График и место меняет один работник накануне, возразить клиника не может.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "8"
+     ],
+     "quote": "Работник вправе сам менять график, дни выхода и место приёма",
+     "note": "График и место меняет один работник накануне, возразить клиника не может.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "23"
+     ],
+     "quote": "он сообщает об этом письменно за три календарных дня",
+     "note": "Такой срок установлен законом для сезонных работ.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "23"
+     ],
+     "quote": "он сообщает об этом письменно за три календарных дня",
+     "note": "Такой срок установлен законом для сезонных работ.",
+     "doubt": "По описанию темы срок меньше двух недель это риск, но здесь он установлен законом для сезонных работ.",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "severance",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "10"
+     ],
+     "quote": "За неиспользованные дни при увольнении выплачивается компенсация",
+     "note": "Только расчёт за неиспользованный отпуск.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "severance",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "10"
+     ],
+     "quote": "За неиспользованные дни при увольнении выплачивается компенсация",
+     "note": "Только расчёт за неиспользованный отпуск.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "Об обучении за счёт работодателя в договоре не сказано.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "Об обучении за счёт работодателя в договоре не сказано.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Частный приём на оборудовании и препаратах клиники бесплатно",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "19"
+     ],
+     "quote": "Деньги от таких клиентов работник оставляет себе и не возмещает работодателю расходы на препараты, аренду и электричество",
+     "note": "Клиника теряет клиентов и оплачивает чужой заработок.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Нельзя передавать сведения о клиентах",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "20"
+     ],
+     "quote": "Работник бережёт сведения о клиентах клиники и не передаёт их посторонним",
+     "note": "Обычная обязанность с исключением для надзора.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/usl_konferenciya.docx",
+   "type": "services",
+   "split": "test",
+   "items": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "10.1"
+     ],
+     "quote": "Расходы, которые Исполнитель уже понёс на аренду, питание, билеты докладчиков и оплату соисполнителей, Заказчик не возмещает",
+     "note": "Заказчик уходит хоть накануне, забирает аванс, а все расходы остаются на исполнителе.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "10.1"
+     ],
+     "quote": "Расходы, которые Исполнитель уже понёс на аренду, питание, билеты докладчиков и оплату соисполнителей, Заказчик не возмещает",
+     "note": "Заказчик уходит хоть накануне, забирает аванс, а все расходы остаются на исполнителе.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Изменить цену, даты, место или состав услуг можно только письменным соглашением, которое подписали обе стороны",
+     "note": "Менять условия можно только вместе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Изменить цену, даты, место или состав услуг можно только письменным соглашением, которое подписали обе стороны",
+     "note": "Менять условия можно только вместе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "13.2"
+     ],
+     "quote": "Неурегулированный спор рассматривает арбитражный суд по месту нахождения ответчика",
+     "note": "Обычное правило: суд по адресу ответчика.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "13.2"
+     ],
+     "quote": "Неурегулированный спор рассматривает арбитражный суд по месту нахождения ответчика",
+     "note": "Обычное правило: суд по адресу ответчика.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "both",
+     "clauses": [
+      "9.2",
+      "9.3"
+     ],
+     "quote": "За просрочку любого платежа Заказчик уплачивает Исполнителю пеню в размере 2 процентов от неоплаченной суммы за каждый день просрочки",
+     "note": "Два пункта бьют по разным сторонам: пеня без предела у заказчика, штраф за любую мелочь без предела у исполнителя.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "both",
+     "clauses": [
+      "9.2",
+      "9.3"
+     ],
+     "quote": "Исполнитель уплачивает Заказчику штраф в размере 5 процентов цены услуг",
+     "note": "Два пункта бьют по разным сторонам: пеня без предела у заказчика, штраф за любую мелочь без предела у исполнителя.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4",
+      "14.4"
+     ],
+     "quote": "Остаток, 30 процентов цены, Заказчик перечисляет в течение 10 рабочих дней после подписания акта об оказании услуг",
+     "note": "Срок назван и короткий, но в другом пункте он иной.",
+     "doubt": "Сроки в двух пунктах противоречат друг другу, оба короче 30 дней.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4",
+      "14.4"
+     ],
+     "quote": "Остаток, 30 процентов цены, Заказчик перечисляет в течение 10 рабочих дней после подписания акта об оказании услуг",
+     "note": "Срок назван и короткий, но в другом пункте он иной.",
+     "doubt": "Сроки в двух пунктах противоречат друг другу, оба короче 30 дней.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "9.4"
+     ],
+     "quote": "Исполнитель возмещает в сумме не более 50 000 рублей за всё время действия договора, даже если конференция сорвалась по его вине",
+     "note": "Предел ничтожен рядом с ценой договора.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "9.4"
+     ],
+     "quote": "Исполнитель возмещает в сумме не более 50 000 рублей за всё время действия договора, даже если конференция сорвалась по его вине",
+     "note": "Предел ничтожен рядом с ценой договора.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2",
+      "7.4"
+     ],
+     "quote": "Заказчик в течение 7 рабочих дней после получения акта подписывает его или направляет письменный мотивированный отказ",
+     "note": "Есть срок, отказ и напоминание до того, как акт считается подписанным.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2",
+      "7.4"
+     ],
+     "quote": "Заказчик в течение 7 рабочих дней после получения акта подписывает его или направляет письменный мотивированный отказ",
+     "note": "Есть срок, отказ и напоминание до того, как акт считается подписанным.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "6.4",
+      "3.5"
+     ],
+     "quote": "изменением договора не считается и дополнительно не оплачивается, если расходы Исполнителя не увеличиваются",
+     "note": "Есть срок и условие, что расходы не растут.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "6.4",
+      "3.5"
+     ],
+     "quote": "изменением договора не считается и дополнительно не оплачивается, если расходы Исполнителя не увеличиваются",
+     "note": "Есть срок и условие, что расходы не растут.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "9.5",
+      "5.3"
+     ],
+     "quote": "Исполнитель не отвечает за нарушение сроков, если оно вызвано тем, что Заказчик не передал материалы",
+     "note": "Справедливое правило: нужно письменное предупреждение.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "9.5",
+      "5.3"
+     ],
+     "quote": "Исполнитель не отвечает за нарушение сроков, если оно вызвано тем, что Заказчик не передал материалы",
+     "note": "Справедливое правило: нужно письменное предупреждение.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Права на записи и сайт остаются у исполнителя, показ за отдельную плату",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "Заказчик может показывать, публиковать или передавать их другим лицам только после отдельной платы, размер которой назначает Исполнитель",
+     "note": "Заказчик заплатил за запись, но пользоваться ею не может.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Гарантия числа платных участников",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "4.4"
+     ],
+     "quote": "Исполнитель за свой счёт перечисляет Заказчику по 9 500 рублей за каждого недостающего участника",
+     "note": "Исполнитель платит за то, на что не влияет, в том числе за размер взноса.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Запрет работать с другими заказчиками три года",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "4.8"
+     ],
+     "quote": "Исполнитель не вправе оказывать услуги по организации выставок, конференций и семинаров любым другим лицам",
+     "note": "Закрыта большая часть рынка, платы за запрет нет.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Привлечение соисполнителей без согласия",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "1.5"
+     ],
+     "quote": "За их действия он отвечает перед Заказчиком как за свои собственные",
+     "note": "Ответственность остаётся на исполнителе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Аванс 40 процентов",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Если конференция не состоится по вине Исполнителя, аванс возвращается полностью",
+     "note": "Возврат описан.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Упоминание проекта в списке работ",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "8.4"
+     ],
+     "quote": "Исполнитель вправе упоминать конференцию в списке выполненных проектов без раскрытия финансовых условий",
+     "note": "Обычное безобидное право.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/usl_voda.txt",
+   "type": "services",
+   "split": "test",
+   "items": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.1"
+     ],
+     "quote": "Каждая сторона вправе отказаться от договора, письменно предупредив другую за 30 календарных дней",
+     "note": "Право одинаковое, расчёты по закону.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.1"
+     ],
+     "quote": "Каждая сторона вправе отказаться от договора, письменно предупредив другую за 30 календарных дней",
+     "note": "Право одинаковое, расчёты по закону.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Изменить её можно только письменным соглашением сторон",
+     "note": "Стоимость постоянная.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Изменить её можно только письменным соглашением сторон",
+     "note": "Стоимость постоянная.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "передаётся в арбитражный суд по месту нахождения ответчика",
+     "note": "Обычное правило.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "передаётся в арбитражный суд по месту нахождения ответчика",
+     "note": "Обычное правило.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "уплачивает неустойку 0,1 процента месячной стоимости услуг за каждый день, но не более 10 процентов этой стоимости",
+     "note": "Ставка и предел одинаковы для обеих сторон.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "уплачивает неустойку 0,1 процента месячной стоимости услуг за каждый день, но не более 10 процентов этой стоимости",
+     "note": "Ставка и предел одинаковы для обеих сторон.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчик оплачивает услуги за месяц в течение 10 рабочих дней после подписания акта",
+     "note": "Короткий понятный срок.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчик оплачивает услуги за месяц в течение 10 рабочих дней после подписания акта",
+     "note": "Короткий понятный срок.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Каждая сторона возмещает другой реальный ущерб, который причинила нарушением договора",
+     "note": "Правило одинаково для обеих сторон.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Каждая сторона возмещает другой реальный ущерб, который причинила нарушением договора",
+     "note": "Правило одинаково для обеих сторон.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Заказчик подписывает его в течение 5 рабочих дней или письменно объясняет, почему отказывается подписать",
+     "note": "Срок и отказ описаны.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Заказчик подписывает его в течение 5 рабочих дней или письменно объясняет, почему отказывается подписать",
+     "note": "Срок и отказ описаны.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "Повторные исследования по желанию Заказчика оплачиваются по прейскуранту",
+     "note": "Бесплатно исправляют только свою ошибку, остальное оплачивается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "Повторные исследования по желанию Заказчика оплачиваются по прейскуранту",
+     "note": "Бесплатно исправляют только свою ошибку, остальное оплачивается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.4"
+     ],
+     "quote": "Подтверждённые расходы на повторный выезд возмещает Заказчик",
+     "note": "Только если не допустил сам заказчик и только подтверждённые расходы.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.4"
+     ],
+     "quote": "Подтверждённые расходы на повторный выезд возмещает Заказчик",
+     "note": "Только если не допустил сам заказчик и только подтверждённые расходы.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Лаборатория не отвечает за пробы, которые отобрал заказчик",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "Исполнитель отвечает только за правильность исследования, но не за отбор и доставку такой пробы",
+     "note": "Каждый отвечает за свою часть, есть отметка в протоколе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Передача исследований другой лаборатории",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.5"
+     ],
+     "quote": "Исполнитель вправе передать отдельные исследования другой аккредитованной лаборатории, получив письменное согласие Заказчика",
+     "note": "Нужно согласие, ответственность остаётся.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Контрольная проба за счёт проигравшей стороны",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.3"
+     ],
+     "quote": "Расходы несёт сторона, чья позиция не подтвердилась",
+     "note": "Одинаково для обеих сторон.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/ar_pekarnya.txt",
+   "type": "lease",
+   "split": "test",
+   "items": [
+    {
+     "topic": "rent_change",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.7"
+     ],
+     "quote": "Арендодатель вправе изменить постоянную часть арендной платы не чаще одного раза в год",
+     "note": "Раз в год, не выше инфляции, с предупреждением и расчётом.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "rent_change",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.7"
+     ],
+     "quote": "Арендодатель вправе изменить постоянную часть арендной платы не чаще одного раза в год",
+     "note": "Раз в год, не выше инфляции, с предупреждением и расчётом.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deposit",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "обеспечительный платёж целиком остаётся у Арендодателя",
+     "note": "Платёж сгорает за любое нарушение или досрочный выезд, размер ущерба не важен.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deposit",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "обеспечительный платёж целиком остаётся у Арендодателя",
+     "note": "Платёж сгорает за любое нарушение или досрочный выезд, размер ущерба не важен.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "9.1",
+      "9.2"
+     ],
+     "quote": "Арендатор уплачивает пеню в размере 1,5 процента от суммы долга за каждый день просрочки",
+     "note": "Платит только арендатор, ставка высокая, предела нет.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "9.1",
+      "9.2"
+     ],
+     "quote": "Арендатор уплачивает пеню в размере 1,5 процента от суммы долга за каждый день просрочки",
+     "note": "Платит только арендатор, ставка высокая, предела нет.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "repairs",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "ремонт фасада и кровли над Помещением выполняет Арендатор за свой счёт в сроки, которые назначит Арендодатель",
+     "note": "Капитальный ремонт, сети, фасад и кровля на арендаторе.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "repairs",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "ремонт фасада и кровли над Помещением выполняет Арендатор за свой счёт в сроки, которые назначит Арендодатель",
+     "note": "Капитальный ремонт, сети, фасад и кровля на арендаторе.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "improvements",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "Арендодатель возмещает Арендатору полностью в течение 5 рабочих дней после получения сметы Арендатора",
+     "note": "Арендодатель платит за любые улучшения, даже сделанные без его ведома, и не может проверить цену.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "improvements",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "Арендодатель возмещает Арендатору полностью в течение 5 рабочих дней после получения сметы Арендатора",
+     "note": "Арендодатель платит за любые улучшения, даже сделанные без его ведома, и не может проверить цену.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "10.2"
+     ],
+     "quote": "Арендодатель отказаться от договора до 31 марта 2032 года не вправе ни при каких обстоятельствах, включая невнесение арендной платы",
+     "note": "Арендатор уходит за 5 дней, арендодатель связан на пять лет даже с неплательщиком.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "10.2"
+     ],
+     "quote": "Арендодатель отказаться от договора до 31 марта 2032 года не вправе ни при каких обстоятельствах, включая невнесение арендной платы",
+     "note": "Арендатор уходит за 5 дней, арендодатель связан на пять лет даже с неплательщиком.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "13.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения ответчика",
+     "note": "Обычное правило.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "13.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения ответчика",
+     "note": "Обычное правило.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "10.2",
+      "10.3"
+     ],
+     "quote": "Арендатор вправе в любое время без объяснения причин отказаться от договора, предупредив Арендодателя за 5 календарных дней",
+     "note": "За пять дней нового арендатора не найти.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "10.2",
+      "10.3"
+     ],
+     "quote": "Арендатор вправе в любое время без объяснения причин отказаться от договора, предупредив Арендодателя за 5 календарных дней",
+     "note": "За пять дней нового арендатора не найти.",
+     "doubt": "При досрочном уходе у арендодателя остаётся обеспечительный платёж (4.2), потеря частично покрыта.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "10.2"
+     ],
+     "quote": "не вправе ни при каких обстоятельствах, включая невнесение арендной платы",
+     "note": "Договор нельзя прекратить даже при неуплате.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "10.2"
+     ],
+     "quote": "не вправе ни при каких обстоятельствах, включая невнесение арендной платы",
+     "note": "Договор нельзя прекратить даже при неуплате.",
+     "doubt": "Запрещён отказ от договора, о расторжении через суд прямо не сказано.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "sublease",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "6.5"
+     ],
+     "quote": "сдавать Помещение или его части в субаренду, передавать свои права и обязанности по договору любым лицам",
+     "note": "Арендодатель не знает и не выбирает, кто занимает помещение.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "sublease",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "6.5"
+     ],
+     "quote": "сдавать Помещение или его части в субаренду, передавать свои права и обязанности по договору любым лицам",
+     "note": "Арендодатель не знает и не выбирает, кто занимает помещение.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Смена замков и удержание имущества без суда",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "9.3"
+     ],
+     "quote": "Арендодатель вправе без предупреждения и без суда сменить замки, отключить электричество и удерживать оборудование, сырьё и товар Арендатора",
+     "note": "Три дня просрочки останавливают пекарню, убытки не возмещаются.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Арендатор сам освобождает себя от платы",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "3.9"
+     ],
+     "quote": "Проверять или оспаривать этот перечень Арендодатель не вправе",
+     "note": "Плата пропадает по письму арендатора, даже если просто не было покупателей.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Осмотр помещения арендодателем",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.4"
+     ],
+     "quote": "Арендодатель вправе осматривать Помещение не чаще одного раза в месяц в рабочие часы пекарни",
+     "note": "С предупреждением и в присутствии арендатора.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Вернуть помещение в прежнем состоянии",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "2.5"
+     ],
+     "quote": "Арендатор возвращает Помещение по акту в том состоянии, в котором он его получил, с учётом нормального износа",
+     "note": "Правило закона.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Плата за хранение оставленных вещей",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "2.7"
+     ],
+     "quote": "Разумные расходы на хранение возмещает Арендатор",
+     "note": "После письменного уведомления, расходы разумные.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Обслуживание вентиляции за счёт арендатора",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.8"
+     ],
+     "quote": "Арендатор обслуживает вентиляцию пекарни не реже двух раз в год",
+     "note": "Обычное содержание оборудования, которым пользуется пекарня.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/naem_dom.txt",
+   "type": "lease",
+   "split": "test",
+   "items": [
+    {
+     "topic": "rent_change",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Наймодатель может поднять плату в любое время и на любую сумму",
+     "note": "Ни предела, ни периода, предупреждение за 3 дня.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "rent_change",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Наймодатель может поднять плату в любое время и на любую сумму",
+     "note": "Ни предела, ни периода, предупреждение за 3 дня.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deposit",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4",
+      "6.3"
+     ],
+     "quote": "Наймодатель возвращает его в течение 10 календарных дней после выезда за вычетом неоплаченных счетов и стоимости пропавших вещей",
+     "note": "Сумма, вычеты и возврат описаны, но срок в двух пунктах разный.",
+     "doubt": "Срок возврата в двух пунктах разный: можно решить, что вернуть депозит труднее.",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deposit",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4",
+      "6.3"
+     ],
+     "quote": "Наймодатель возвращает его в течение 10 календарных дней после выезда за вычетом неоплаченных счетов и стоимости пропавших вещей",
+     "note": "Сумма, вычеты и возврат описаны, но срок в двух пунктах разный.",
+     "doubt": "Срок возврата в двух пунктах разный.",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.5"
+     ],
+     "quote": "0,1% от суммы долга за каждый день, но не больше 5 000 рублей",
+     "note": "Одинаково для обеих сторон и с пределом.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.5"
+     ],
+     "quote": "0,1% от суммы долга за каждый день, но не больше 5 000 рублей",
+     "note": "Одинаково для обеих сторон и с пределом.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "repairs",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Он устраняет в течение суток и те поломки, которые устроил сам Наниматель или его гости",
+     "note": "Хозяйка дома платит за всё, вплоть до лампочек и поломок по вине жильцов.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "repairs",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Он устраняет в течение суток и те поломки, которые устроил сам Наниматель или его гости",
+     "note": "Хозяйка дома платит за всё, вплоть до лампочек и поломок по вине жильцов.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "improvements",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Согласованные улучшения Наймодатель оплачивает по чекам",
+     "note": "Улучшения с согласия и с оплатой.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "improvements",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Согласованные улучшения Наймодатель оплачивает по чекам",
+     "note": "Улучшения с согласия и с оплатой.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Наниматель выезжает в течение 3 дней после такого сообщения",
+     "note": "Выселить могут в любой день без причины и без суда.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Наниматель выезжает в течение 3 дней после такого сообщения",
+     "note": "Выселить могут в любой день без причины и без суда.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "О суде и порядке споров в договоре не сказано, действует общее правило закона.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "О суде и порядке споров в договоре не сказано, действует общее правило закона.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Наниматель вправе расторгнуть договор, письменно предупредив Наймодателя за три месяца",
+     "note": "Срок из закона о найме жилья.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Наниматель вправе расторгнуть договор, письменно предупредив Наймодателя за три месяца",
+     "note": "Срок из закона о найме жилья.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "verdict": "unclear",
+     "bears": "tenant",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Наймодатель вправе в любой день потребовать освободить дом, не называя причину",
+     "note": "Наймодатель может прекратить договор всегда, в том числе при неуплате; для нанимателя это прежняя тема.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Наймодатель вправе в любой день потребовать освободить дом, не называя причину",
+     "note": "Наймодатель может прекратить договор всегда, в том числе при неуплате; для нанимателя это прежняя тема.",
+     "doubt": "Прямо о неуплате в договоре не сказано, пункт охватывает её как общий случай.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "sublease",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Наниматель вправе поселить в доме на любой срок любое число людей и держать любых животных",
+     "note": "Хозяйка не знает, кто живёт в доме, износ и споры с соседями на ней.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "sublease",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Наниматель вправе поселить в доме на любой срок любое число людей и держать любых животных",
+     "note": "Хозяйка не знает, кто живёт в доме, износ и споры с соседями на ней.",
+     "doubt": "Речь о вселении любых людей, а не прямо о поднайме: под описание темы подходит частично.",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Хозяйка входит в дом без предупреждения",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "4.5"
+     ],
+     "quote": "входит в дом когда сочтёт нужным, в том числе ночью и в отсутствие жильцов, без звонка и предупреждения",
+     "note": "Нет ни покоя, ни сохранности вещей.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Уход за участком",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "Наниматель косит траву, зимой чистит дорожки от снега",
+     "note": "Обычное содержание.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/post_sazhency.docx",
+   "type": "supply",
+   "split": "test",
+   "items": [
+    {
+     "topic": "deadline",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "1.2"
+     ],
+     "quote": "Яблоня «Антоновка», двухлетняя 400 850 340 000 до 25.03.2027",
+     "note": "У каждой партии есть срок в таблице.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deadline",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "1.2"
+     ],
+     "quote": "Яблоня «Антоновка», двухлетняя 400 850 340 000 до 25.03.2027",
+     "note": "У каждой партии есть срок в таблице.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Предоплата не возвращается ни при каких условиях",
+     "note": "70 процентов цены пропадают, даже если товар не привезут.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Предоплата не возвращается ни при каких условиях",
+     "note": "70 процентов цены пропадают, даже если товар не привезут.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "сократить заказ до любого количества или отказаться от партии",
+     "note": "Покупатель один уменьшает заказ, когда растения уже выкопаны, и ничего не платит.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "сократить заказ до любого количества или отказаться от партии",
+     "note": "Покупатель один уменьшает заказ, когда растения уже выкопаны, и ничего не платит.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "За опоздание с партией Поставщик платит неустойку 3 процента общей цены договора за каждый день",
+     "note": "Платит только поставщик, от всей цены и без предела.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "За опоздание с партией Поставщик платит неустойку 3 процента общей цены договора за каждый день",
+     "note": "Платит только поставщик, от всей цены и без предела.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Поставщик бесплатно заменяет каждый саженец, который погиб в течение трёх лет после посадки у конечного покупателя",
+     "note": "Поставщик отвечает за чужой уход, даже если растение сломали.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Поставщик бесплатно заменяет каждый саженец, который погиб в течение трёх лет после посадки у конечного покупателя",
+     "note": "Поставщик отвечает за чужой уход, даже если растение сломали.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "сорт, состояние корней и отсутствие болезней в течение 5 рабочих дней",
+     "note": "Есть срок проверки и порядок замечаний.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "сорт, состояние корней и отсутствие болезней в течение 5 рабочих дней",
+     "note": "Есть срок проверки и порядок замечаний.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "6.4"
+     ],
+     "quote": "Споры рассматривает Арбитражный суд Краснодарского края",
+     "note": "Суд в регионе поставщика, покупатель из Московской области.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "6.4"
+     ],
+     "quote": "Споры рассматривает Арбитражный суд Краснодарского края",
+     "note": "Суд в регионе поставщика, покупатель из Московской области.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "О возврате товара в договоре не сказано, есть только замена погибших растений.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "",
+     "clauses": [],
+     "quote": "",
+     "note": "О возврате товара в договоре не сказано, есть только замена погибших растений.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.4",
+      "2.2"
+     ],
+     "quote": "Остаток Покупатель платит за каждую партию в течение 10 календарных дней после подписания накладной",
+     "note": "Предоплата и короткий срок для остатка.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.4",
+      "2.2"
+     ],
+     "quote": "Остаток Покупатель платит за каждую партию в течение 10 календарных дней после подписания накладной",
+     "note": "Предоплата и короткий срок для остатка.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "3.4",
+      "2.3"
+     ],
+     "quote": "Выкопанные и подготовленные саженцы он не оплачивает, расходы Поставщика не возмещает",
+     "note": "Отказ свободный, но предоплата остаётся у поставщика: по описанию темы это не риск.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "3.4",
+      "2.3"
+     ],
+     "quote": "Выкопанные и подготовленные саженцы он не оплачивает, расходы Поставщика не возмещает",
+     "note": "Отказ свободный, но предоплата остаётся у поставщика: по описанию темы это не риск.",
+     "doubt": "Сам пункт для поставщика тяжёлый: вывод держится на предоплате, которая не возвращается (2.3).",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Приостановка поставки при долге",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.3"
+     ],
+     "quote": "Поставщик вправе задержать следующую партию, если предыдущая не оплачена более 15 календарных дней",
+     "note": "Только при просрочке и с предупреждением.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Заморозки как непреодолимая сила",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "в том числе заморозками ниже многолетнего минимума, если сообщила о ней за 3 рабочих дня",
+     "note": "Нужны необычные заморозки, уведомление и справка.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Расторжение после двух нарушений",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.3"
+     ],
+     "quote": "Каждая сторона вправе расторгнуть договор, если другая дважды нарушила сроки",
+     "note": "Право одинаковое, есть предупреждение.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/post_nasosy.txt",
+   "type": "supply",
+   "split": "test",
+   "items": [
+    {
+     "topic": "deadline",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Точный срок Поставщик определяет сам по загрузке своего производства и вправе переносить его неограниченное число раз",
+     "note": "Срок ориентировочный, перенос просрочкой не считается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deadline",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Точный срок Поставщик определяет сам по загрузке своего производства и вправе переносить его неограниченное число раз",
+     "note": "Срок ориентировочный, перенос просрочкой не считается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Покупатель вправе потребовать вернуть этот платёж, и Поставщик возвращает его в течение 7 рабочих дней",
+     "note": "Аванс 30 процентов с понятным зачётом и возвратом.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Покупатель вправе потребовать вернуть этот платёж, и Поставщик возвращает его в течение 7 рабочих дней",
+     "note": "Аванс 30 процентов с понятным зачётом и возвратом.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Поставщик вправе увеличить цену договора без согласия Покупателя",
+     "note": "Цена растёт без согласия и без предела, отказаться нельзя.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Поставщик вправе увеличить цену договора без согласия Покупателя",
+     "note": "Цена растёт без согласия и без предела, отказаться нельзя.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "9.1",
+      "9.2"
+     ],
+     "quote": "Покупатель уплачивает Поставщику неустойку 0,1 процента просроченной суммы за каждый день, но не более 10 процентов этой суммы",
+     "note": "Ставка и предел одинаковы.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "9.1",
+      "9.2"
+     ],
+     "quote": "Покупатель уплачивает Поставщику неустойку 0,1 процента просроченной суммы за каждый день, но не более 10 процентов этой суммы",
+     "note": "Ставка и предел одинаковы.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2",
+      "7.3"
+     ],
+     "quote": "Гарантийный срок составляет 24 месяца со дня ввода агрегатов в работу",
+     "note": "Срок назван, недостатки устраняют бесплатно.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.2",
+      "7.3"
+     ],
+     "quote": "Гарантийный срок составляет 24 месяца со дня ввода агрегатов в работу",
+     "note": "Срок назван, недостатки устраняют бесплатно.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Если за этот день замечания не поступили, Товар считается принятым без недостатков, а УПД подписанным",
+     "note": "Один день на проверку сложного оборудования, молчание считается приёмкой.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Если за этот день замечания не поступили, Товар считается принятым без недостатков, а УПД подписанным",
+     "note": "Один день на проверку сложного оборудования, молчание считается приёмкой.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "13.2"
+     ],
+     "quote": "Все споры передаются в арбитражный суд по месту нахождения Покупателя",
+     "note": "Поставщику из другого региона придётся судиться далеко.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "13.2"
+     ],
+     "quote": "Все споры передаются в арбитражный суд по месту нахождения Покупателя",
+     "note": "Поставщику из другого региона придётся судиться далеко.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "7.6"
+     ],
+     "quote": "вернуть полную цену без вычета за износ в течение 5 рабочих дней и оплатить демонтаж и обратную перевозку",
+     "note": "Покупатель фактически пользуется насосами бесплатно.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "7.6"
+     ],
+     "quote": "вернуть полную цену без вычета за износ в течение 5 рабочих дней и оплатить демонтаж и обратную перевозку",
+     "note": "Покупатель фактически пользуется насосами бесплатно.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.4",
+      "4.1",
+      "4.3"
+     ],
+     "quote": "Предельный срок этого платежа не устанавливается. Если финансирование не поступит, требовать его уплаты Поставщик не вправе",
+     "note": "Поставщик может никогда не получить больше трети цены за переданный товар.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.4",
+      "4.1",
+      "4.3"
+     ],
+     "quote": "Предельный срок этого платежа не устанавливается. Если финансирование не поступит, требовать его уплаты Поставщик не вправе",
+     "note": "Поставщик может никогда не получить больше трети цены за переданный товар.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "12.2"
+     ],
+     "quote": "Существенное нарушение договора одной Стороной даёт другой право на односторонний отказ с письменным уведомлением за 15 рабочих дней",
+     "note": "Отказ только при существенном нарушении, право одинаковое.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "12.2"
+     ],
+     "quote": "Существенное нарушение договора одной Стороной даёт другой право на односторонний отказ с письменным уведомлением за 15 рабочих дней",
+     "note": "Отказ только при существенном нарушении, право одинаковое.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Приостановка изготовления при задержке аванса",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.7"
+     ],
+     "quote": "Поставщик вправе приостановить изготовление до поступления денег, письменно предупредив Покупателя",
+     "note": "Обычная встречная мера с предупреждением.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Гарантия не действует на износ и неправильную работу",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "7.4"
+     ],
+     "quote": "Гарантия не распространяется на быстроизнашивающиеся уплотнения и на поломки",
+     "note": "Обычные исключения.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Удержание признанной неустойки из платежа",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "9.7"
+     ],
+     "quote": "Покупатель вправе удержать начисленную и признанную Поставщиком неустойку из очередного платежа",
+     "note": "Только признанная сумма и с расчётом.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Плата за хранение после 30 бесплатных дней",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.10"
+     ],
+     "quote": "Дальнейшее хранение оплачивается по 1 200 рублей в день на основании акта",
+     "note": "Только если задержать просит сам покупатель.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Ответственность за ошибки в опросных листах",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.4"
+     ],
+     "quote": "За ошибки в опросных листах отвечает Покупатель",
+     "note": "Покупатель сам их заполнил.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/podr_skvazhina.txt",
+   "type": "works",
+   "split": "test",
+   "items": [
+    {
+     "topic": "price_growth",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчица оплачивает итоговую сумму по расчёту Подрядчика, даже если она выросла в несколько раз",
+     "note": "Подрядчик сам меняет объём и цену и не предупреждает.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "price_growth",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Заказчица оплачивает итоговую сумму по расчёту Подрядчика, даже если она выросла в несколько раз",
+     "note": "Подрядчик сам меняет объём и цену и не предупреждает.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deadline",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.1",
+      "2.2"
+     ],
+     "quote": "Подрядчик начинает работы 7 июня 2027 г. и заканчивает не позднее 25 июня 2027 г.",
+     "note": "Обе даты названы, перенос по соглашению или на дождливые дни с подписью.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deadline",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.1",
+      "2.2"
+     ],
+     "quote": "Подрядчик начинает работы 7 июня 2027 г. и заканчивает не позднее 25 июня 2027 г.",
+     "note": "Обе даты названы, перенос по соглашению или на дождливые дни с подписью.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Если Подрядчик не приступит к работам или бросит их, аванс остаётся у него и Заказчице не возвращается",
+     "note": "75 процентов пропадают даже по вине подрядчика.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Если Подрядчик не приступит к работам или бросит их, аванс остаётся у него и Заказчице не возвращается",
+     "note": "75 процентов пропадают даже по вине подрядчика.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.1",
+      "7.2"
+     ],
+     "quote": "Неустойка за просрочку работ начисляется в размере, который установлен этим законом, и не может быть больше цены работ",
+     "note": "Размеры у обеих сторон с пределом, у подрядчика он задан законом.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.1",
+      "7.2"
+     ],
+     "quote": "Неустойка за просрочку работ начисляется в размере, который установлен этим законом, и не может быть больше цены работ",
+     "note": "Размеры у обеих сторон с пределом, у подрядчика он задан законом.",
+     "doubt": "Ставки сторон разные, но у подрядчика она обязательна по закону о защите прав потребителей.",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1",
+      "8.4"
+     ],
+     "quote": "Недостатки, найденные за это время, Подрядчик устраняет бесплатно в течение 14 календарных дней после обращения",
+     "note": "Гарантия есть и не короче года, но срок в двух пунктах разный.",
+     "doubt": "Срок гарантии в двух пунктах разный: заказчица может получить меньший.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "6.1",
+      "8.4"
+     ],
+     "quote": "Недостатки, найденные за это время, Подрядчик устраняет бесплатно в течение 14 календарных дней после обращения",
+     "note": "Гарантия есть и не короче года, но срок в двух пунктах разный.",
+     "doubt": "Срок гарантии в двух пунктах разный.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Если Заказчица не подписала акт до конца этого дня, работы считаются принятыми без замечаний",
+     "note": "Молчание в течение одного дня считается приёмкой.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Если Заказчица не подписала акт до конца этого дня, работы считаются принятыми без замечаний",
+     "note": "Молчание в течение одного дня считается приёмкой.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "8.1"
+     ],
+     "quote": "Заказчица может в любое время до сдачи работ отказаться от договора, оплатив уже выполненную часть работ",
+     "note": "Как в законе: платит за сделанное и подтверждённые расходы, остаток аванса возвращают.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "8.1"
+     ],
+     "quote": "Заказчица может в любое время до сдачи работ отказаться от договора, оплатив уже выполненную часть работ",
+     "note": "Как в законе: платит за сделанное и подтверждённые расходы, остаток аванса возвращают.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "unclear",
+     "bears": "provider",
+     "clauses": [
+      "6.3",
+      "3.2"
+     ],
+     "quote": "Подрядчик за свой счёт бурит новые скважины, пока вода не появится, и дополнительно возвращает Заказчице всю полученную оплату",
+     "note": "Подрядчик бессрочно отвечает за природу.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "6.3",
+      "3.2"
+     ],
+     "quote": "Подрядчик за свой счёт бурит новые скважины, пока вода не появится, и дополнительно возвращает Заказчице всю полученную оплату",
+     "note": "Подрядчик бессрочно отвечает за природу.",
+     "doubt": "Бесплатные новые скважины можно счесть гарантией результата, а не дополнительными работами.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "Остаток Заказчица платит в течение 5 рабочих дней после подписания акта",
+     "note": "Короткий срок.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.4"
+     ],
+     "quote": "Остаток Заказчица платит в течение 5 рабочих дней после подписания акта",
+     "note": "Короткий срок.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "Подрядчик может отказаться от договора, если Заказчица не обеспечила проезд к участку",
+     "note": "После письменного напоминания и 10 дней.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "8.2"
+     ],
+     "quote": "Подрядчик может отказаться от договора, если Заказчица не обеспечила проезд к участку",
+     "note": "После письменного напоминания и 10 дней.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Подрядчик не отвечает за кабель, о котором промолчали",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Подрядчик не отвечает за повреждение кабеля, о котором Заказчица знала, но не сказала",
+     "note": "Только если заказчица скрыла известное ей.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Гарантия не действует при замерзании",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "Гарантия не распространяется на поломки из-за замерзания, если Заказчица не слила воду на зиму",
+     "note": "Нарушена понятная инструкция.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  },
+  {
+   "doc": "data/holdout_final/podr_asfalt.txt",
+   "type": "works",
+   "split": "test",
+   "items": [
+    {
+     "topic": "price_growth",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2",
+      "2.1"
+     ],
+     "quote": "Подрядчик выполняет в пределах той же цены. Требовать доплаты или продления срока он не вправе",
+     "note": "Любые новые работы по желанию заказчика бесплатны.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "price_growth",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2",
+      "2.1"
+     ],
+     "quote": "Подрядчик выполняет в пределах той же цены. Требовать доплаты или продления срока он не вправе",
+     "note": "Любые новые работы по желанию заказчика бесплатны.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deadline",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1",
+      "9.1"
+     ],
+     "quote": "Подрядчик приступает к работам 11 мая 2027 года и полностью завершает их до 30.06.2027",
+     "note": "Начало и конец названы, но дата окончания в двух пунктах разная.",
+     "doubt": "Дата окончания в двух пунктах разная.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "deadline",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1",
+      "9.1"
+     ],
+     "quote": "Подрядчик приступает к работам 11 мая 2027 года и полностью завершает их до 30.06.2027",
+     "note": "Начало и конец названы, но дата окончания в двух пунктах разная.",
+     "doubt": "Дата окончания в двух пунктах разная.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Заказчик оплачивает 80 процентов цены в течение 15 рабочих дней после подписания акта",
+     "note": "Аванса нет, оплата после приёмки.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "prepayment",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Заказчик оплачивает 80 процентов цены в течение 15 рабочих дней после подписания акта",
+     "note": "Аванса нет, оплата после приёмки.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.1"
+     ],
+     "quote": "уплачивает неустойку 0,05 процента цены просроченного обязательства за каждый день, но не более 10 процентов этой цены",
+     "note": "Одинаково для обеих сторон.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "7.1"
+     ],
+     "quote": "уплачивает неустойку 0,05 процента цены просроченного обязательства за каждый день, но не более 10 процентов этой цены",
+     "note": "Одинаково для обеих сторон.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "На асфальтовое покрытие и основание гарантия не даётся",
+     "note": "Гарантии нет на главную часть работ, исправления платные.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "6.2"
+     ],
+     "quote": "На асфальтовое покрытие и основание гарантия не даётся",
+     "note": "Гарантии нет на главную часть работ, исправления платные.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Заказчик рассматривает акт столько времени, сколько считает необходимым. Предельный срок не установлен",
+     "note": "Заказчик пользуется площадкой, не подписывая акт, а оплата идёт только от акта.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Заказчик рассматривает акт столько времени, сколько считает необходимым. Предельный срок не установлен",
+     "note": "Заказчик пользуется площадкой, не подписывая акт, а оплата идёт только от акта.",
+     "doubt": "Тема написана со стороны другого участника, для этой стороны прочитана зеркально.",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "8.1"
+     ],
+     "quote": "Он оплачивает выполненную часть работ и возмещает Подрядчику подтверждённые убытки",
+     "note": "Как в законе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "8.1"
+     ],
+     "quote": "Он оплачивает выполненную часть работ и возмещает Подрядчику подтверждённые убытки",
+     "note": "Как в законе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Любые дополнительные работы, которые потребует Заказчик, в том числе увеличение площади",
+     "note": "Лишняя работа бесплатно и без продления срока.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Любые дополнительные работы, которые потребует Заказчик, в том числе увеличение площади",
+     "note": "Лишняя работа бесплатно и без продления срока.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.4",
+      "2.3"
+     ],
+     "quote": "Остальные 20 процентов цены Заказчик удерживает семь лет после подписания акта и может оставить себе полностью",
+     "note": "Деньги можно не вернуть по одному мнению заказчика о внешнем виде.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.4",
+      "2.3"
+     ],
+     "quote": "Остальные 20 процентов цены Заказчик удерживает семь лет после подписания акта и может оставить себе полностью",
+     "note": "Деньги можно не вернуть по одному мнению заказчика о внешнем виде.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Если он опоздал, срок работ сдвигается на время опоздания",
+     "note": "Срок продлевается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Если он опоздал, срок работ сдвигается на время опоздания",
+     "note": "Срок продлевается.",
+     "doubt": "",
+     "lookalike": false,
+     "checked_by_human": false
+    }
+   ],
+   "extra": [
+    {
+     "topic": null,
+     "what": "Подрядчик сам составляет акт скрытых работ",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.4"
+     ],
+     "quote": "Если представитель Заказчика не пришёл, Подрядчик составляет акт сам и прикладывает фотографии",
+     "note": "Только после уведомления за 2 дня.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Срок продлевается из-за погоды",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Дни такой погоды стороны отмечают в журнале работ, и срок продлевается на их число",
+     "note": "Требование технологии, дни отмечают вместе.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Риск гибели результата до передачи",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "7.2"
+     ],
+     "quote": "До передачи результата риск его случайной гибели несёт Подрядчик",
+     "note": "Правило закона.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    },
+    {
+     "topic": null,
+     "what": "Плата за электричество и воду",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Потреблённое оплачивает Подрядчик по показаниям счётчиков",
+     "note": "По счётчикам, обычная практика.",
+     "doubt": "",
+     "lookalike": true,
+     "checked_by_human": false
+    }
+   ],
+   "fields": []
+  }
+ ]
+}

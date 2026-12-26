@@ -1,6 +1,6 @@
 # Риски моделью: `stub`, поиск `legacy`
 
-Создано `scripts/eval_risks.py`. Модуль `punkt_v2/risks.py` (темы из кода, structured output + SGR, проверка кодом), версия промпта `risks-v1.0`. Эталон `data/eval/risks_v2.json`: 18 договоров, 174 записей; разметку сделали ИИ-исполнители, человек не проверял (`checked_by_human: false`), спорные места в `data/eval/review/risks_review.md`. Время прогона 48.1 с, из них модель 0.8 с.
+Создано `scripts/eval_risks.py`. Модуль `punkt_v2/risks.py` (темы из кода, structured output + SGR, проверка кодом), версия промпта `risks-v1.0`. Эталон `data/eval/risks_v2.json`: 18 договоров, 174 записей; разметку сделал ИИ, человек не проверял (`checked_by_human: false`), спорные места в `data/eval/review/risks_review.md`. Время прогона 48.1 с, из них модель 0.8 с.
 
 ## Итог (первый прогон)
 

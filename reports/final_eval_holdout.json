@@ -1,0 +1,50 @@
+{
+ "code": "4c3ff37",
+ "model": "qwen3.5-9b (AITunnel)",
+ "parts": [
+  {
+   "part": "holdout_answers",
+   "title": "Закрытый набор 25.12: вопросы",
+   "split": "test",
+   "status": "done",
+   "numbers": "прошли проверки кодом 56/60; процитированы все нужные пункты 43/48; честный отказ 11/12; прошли по видам: обычные вопросы 20/20, ответ дата 8/10, пункты противоречат 10/10, ложная посылка 7/8, ответа в договоре нет 11/12",
+   "not_measured": "0/60",
+   "spent_rub": 3.42,
+   "minutes": 1.4,
+   "report": "answers_eval_qwen3.5-9b_e5_holdout_questions_test_holdout.md"
+  },
+  {
+   "part": "holdout_sides",
+   "title": "Закрытый набор 25.12: риски за стороны",
+   "split": "test",
+   "status": "done",
+   "numbers": "верный вердикт за выбранную сторону 187/209 (без сомнительных записей 168/179); найдено 29/45; ложных там, где условие выгодно, 1/42, на ровных условиях 5/122; сторона названа верно 66/73; условия: статус –, спорят сами с собой –; невыгодных условий без темы в программе 10, с ними найдено 29/55",
+   "not_measured": "0/212",
+   "spent_rub": 2.48,
+   "minutes": 1.5,
+   "report": "sides_eval_aitunnel_qwen3.5-9b_holdout_risks_holdout.md"
+  },
+  {
+   "part": "holdout_fields",
+   "title": "Закрытый набор 25.12: условия",
+   "split": "test",
+   "status": "done",
+   "numbers": "«есть или нет» верно 111/112 (правила 102/112); точный статус 89/112; верный пункт 106/108; негодных ответов 0/112",
+   "not_measured": "0/112",
+   "spent_rub": 2.03,
+   "minutes": 0.8,
+   "report": "fields_eval_aitunnel_qwen3.5-9b_holdout_fields_test_holdout.md"
+  },
+  {
+   "part": "holdout_meaning",
+   "title": "Закрытый набор 25.12: смысл ответов",
+   "split": "test",
+   "status": "done",
+   "numbers": "следует из цитат и верно 28/37; следует из цитат 33/37; верно 30/37",
+   "not_measured": "0/37",
+   "spent_rub": 9.6,
+   "minutes": 0.6,
+   "report": "meaning_eval_qwen3.5-9b_e5_holdout_questions_test_holdout.md"
+  }
+ ]
+}

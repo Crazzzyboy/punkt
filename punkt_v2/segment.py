@@ -757,6 +757,17 @@ def _plain(element) -> str:
     return "\n".join(p for p in paragraphs if p.strip()).strip()
 
 
+def _accepted(root):
+    """Та же разметка с принятыми правками Word: сноски читаются так же, как текст договора."""
+    from app.parsing import accept_changes
+    accept_changes(root)
+    return root
+
+
+def _note_links(document) -> set[tuple[str, str]]:
+    return {(kind, node.get(_W + "id")) for kind in ("footnote", "endnote") for node in document.iter(f"{_W}{kind}Reference")}
+
+
 def _squash(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
@@ -781,7 +792,7 @@ def read_docx_notes(path: Path) -> dict:
         for name in sorted(names):
             if re.fullmatch(r"word/(header|footer)\d*\.xml", name):
                 # Колонтитул с номером страницы и короткой подписью потерей текста не считается.
-                text = _plain(_xml(archive, name))
+                text = _plain(_accepted(_xml(archive, name)))
                 if not re.search(r"[^\W\d_]", text):
                     continue
                 if _service_header(text):
@@ -791,10 +802,13 @@ def read_docx_notes(path: Path) -> dict:
         bodies = {}
         for kind, part in (("footnote", "word/footnotes.xml"), ("endnote", "word/endnotes.xml")):
             if part in names:
-                for note in _xml(archive, part).iter(_W + kind):
+                for note in _accepted(_xml(archive, part)).iter(_W + kind):
                     if note.get(_W + "type") in (None, "normal"):
                         bodies[(kind, note.get(_W + "id"))] = _plain(note)
         document = _xml(archive, "word/document.xml")
+        linked = _note_links(document)
+        for link in linked - _note_links(_accepted(document)):  # ссылку на сноску удалили правкой: сноски нет
+            bodies.pop(link, None)
         counters = {"footnote": 0, "endnote": 0}
         for p in document.iter(_W + "p"):
             before = []
@@ -865,6 +879,51 @@ def add_docx_notes(spans: list[dict], path: Path, document_id: str, file_id: str
     return merged, sum(len(v) for v in after.values()), info["headers_have_text"]
 
 
+def lost_numbers(starts: list[str], spans: list[dict]) -> int:
+    """Сколько пунктов DOCX остались без своего номера: его ставит Word, и по соседним пунктам он не восстановлен.
+    starts: начала таких абзацев без пробелов (app/parsing.py, auto_numbered)."""
+    numbered = [_squash(s["text"]) for s in spans if s.get("clause_origin") in ("text", "first_line", "inferred")]
+    return sum(not any(text.startswith(start) for text in numbered) for start in starts)
+
+
+def place_edits(edits: list[dict], spans: list[dict]) -> list[dict]:
+    """Правкам Word (app/word_edits.py) находит фрагмент договора: по тексту рядом, из одинаковых мест ближайшее.
+
+    У удалённого абзаца своего места нет: остаётся номер из удалённого текста, а без номера фрагмент перед ним (after).
+    """
+    body, notes, start = [], [], 0
+    for span in spans:
+        text = _squash(span["text"])
+        if span.get("note"):
+            notes.append((0, text, span["id"]))
+        else:
+            body.append((start, text, span["id"]))
+            start += len(text)
+    placed = []
+    for edit in edits:
+        before, now, after, position = edit["before"], edit["key"], edit["after"], edit["position"]
+        gone = not edit["now"] and "number" in edit
+        near = [before, before[-15:], before[-8:], before[-3:]] if gone else [before[-15:] + (now or after[:15]), now + after[:15], now, before, after]
+        source = None
+        for text in filter(None, near):
+            places = [(max(at - position, position - at - len(words), 0), identifier)
+                      for at, words, identifier in (notes if edit["place"] == "note" else body) if text in words]
+            if places:
+                source = min(places, key=lambda place: place[0])[1]
+                break
+        item = {"was": edit["was"], "now": edit["now"], "source_id": source}
+        if edit.get("moved"):
+            item["moved"] = True
+        if edit["place"] == "note":
+            item["note"] = True
+        if gone:
+            item.update(number=edit["number"], after=True)
+        if edit.get("author"):
+            item["author"] = edit["author"]
+        placed.append(item)
+    return placed
+
+
 # --- Вход из очереди разбора --------------------------------------------------------
 
 def segment_parsed(result: dict, path: Path, document_id: str, file_id: str) -> dict:
@@ -903,8 +962,12 @@ def segment_parsed(result: dict, path: Path, document_id: str, file_id: str) -> 
                     result["warnings"] = [*result["warnings"],
                                           f"Служебный колонтитул DOCX не входит в копию для чтения: «{shown}»."]
     stats["ocr_latin"] = mark_latin_in_russian(spans)
+    stats["numbers_lost"] = lost_numbers(result.get("auto_numbered", []), spans)
     result["spans"] = spans
     result["segment"] = stats
+    found = result.pop("word_edits", None)
+    if found and found["total"]:
+        result["edits"] = {"total": found["total"], "items": place_edits(found["edits"], spans)}
     return result
 
 
@@ -954,7 +1017,7 @@ def latin_in_russian(line: str) -> bool:
     «рaбoтник» с латинскими a и o.
 
     Tesseract в таких словах уверен, поэтому правило уверенности парсера их не помечает
-    (опыт #41: так пропущена большая часть ошибок скана № 858). Кириллицы в строке должно
+    (так пропущена большая часть ошибок скана № 858). Кириллицы в строке должно
     быть хотя бы вдвое больше латиницы: строки на английском не помечаются. Адреса почты
     и сайтов, латинские сокращения и коды (KPI, DEMO-01) не в счёт.
     """

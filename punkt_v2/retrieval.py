@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, Protocol
 
-from app.retrieval import retrieve_spans
+from app.retrieval import fold_lookalikes, retrieve_spans
 
 from .segment import SEGMENT_VERSION
 
@@ -39,6 +39,8 @@ RetrieverName = Literal["legacy", "e5"]
 RETRIEVERS: tuple[str, ...] = ("legacy", "e5")
 
 E5_MODEL = "intfloat/multilingual-e5-small"
+# Те же веса в других форматах (ещё около 1,8 ГБ): серверу они не нужны и не скачиваются.
+E5_SKIP = ["onnx/*", "openvino/*", "pytorch_model.bin"]
 # e5 обучали на парах «запрос — отрывок» с этими метками в начале текста. Модель
 # кодирует вопрос и фрагмент по-разному, и без меток качество поиска падает.
 QUERY_PREFIX = "query: "
@@ -54,7 +56,7 @@ LOAD_WAIT_SECONDS = 120  # сколько разбор ждёт фоновую �
 # Python окружения проекта в подсказках пользователю: на Windows .venv\Scripts, иначе .venv/bin.
 VENV_PYTHON = r".venv\Scripts\python" if os.name == "nt" else ".venv/bin/python"
 DOWNLOAD_COMMAND = (f'{VENV_PYTHON} -c "from huggingface_hub import snapshot_download; '
-                    f"snapshot_download('{E5_MODEL}')\"")
+                    f"snapshot_download('{E5_MODEL}', ignore_patterns={E5_SKIP})\"")
 
 # Причины отката на legacy: код → пояснение для пользователя (оговорка к ответу).
 FALLBACK_REASONS = {
@@ -123,7 +125,7 @@ def load_from_cache(name: str = E5_MODEL):
                           f"{VENV_PYTHON} -m pip install -r requirements-v2-e5.txt"
                           f" (не найден {exc.name}).") from exc
     try:
-        path = snapshot_download(name, local_files_only=True)
+        path = snapshot_download(name, local_files_only=True, ignore_patterns=E5_SKIP)
     except LocalEntryNotFoundError as exc:
         raise Unavailable("weights_missing", f"Весов {name} нет в кэше Hugging Face. Скачайте их один раз "
                           f"(около 470 МБ): {DOWNLOAD_COMMAND}") from exc
@@ -215,9 +217,10 @@ class E5Encoder:
 def index_text(span: dict) -> str:
     """Текст фрагмента для индекса: заголовок раздела и начало родительского пункта
     (поле context из segment.py) плюс сам текст. Контекст только помогает найти
-    фрагмент; цитатой остаётся span["text"]. Как в опыте (E5_CONTEXT=True)."""
+    фрагмент; цитатой остаётся span["text"]. Как в опыте (E5_CONTEXT=True).
+    Латинские двойники в русских словах заменены: e5 не знает слова «аpенда» с латинской p."""
     context = span.get("context") or ""
-    return f"{context}\n{span['text']}" if context else span["text"]
+    return fold_lookalikes(f"{context}\n{span['text']}" if context else span["text"])
 
 
 def _digest(text: str) -> str:

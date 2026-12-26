@@ -1,0 +1,5226 @@
+{
+ "model": "aitunnel:qwen3.5-9b",
+ "retriever": "e5",
+ "not_measured": 0,
+ "summary": {
+  "overall": {
+   "n": 112,
+   "status4": [
+    94,
+    112
+   ],
+   "found": [
+    111,
+    112
+   ],
+   "absent_ok": [
+    3,
+    3
+   ],
+   "blank_ok": [
+    0,
+    0
+   ],
+   "clause": [
+    106,
+    108
+   ],
+   "clause_precise": [
+    58,
+    94
+   ],
+   "value": [
+    67,
+    89
+   ],
+   "candidates": [
+    108,
+    109
+   ],
+   "llm": 97,
+   "no_answer": 0
+  },
+  "by_key": {
+   "parties": {
+    "n": 10,
+    "status4": [
+     10,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     10,
+     10
+    ],
+    "clause_precise": [
+     3,
+     10
+    ],
+    "value": [
+     9,
+     10
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 10,
+    "no_answer": 0
+   },
+   "subject": {
+    "n": 10,
+    "status4": [
+     10,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     10,
+     10
+    ],
+    "clause_precise": [
+     5,
+     10
+    ],
+    "value": [
+     9,
+     10
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 10,
+    "no_answer": 0
+   },
+   "payments": {
+    "n": 10,
+    "status4": [
+     9,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     10,
+     10
+    ],
+    "clause_precise": [
+     5,
+     9
+    ],
+    "value": [
+     6,
+     9
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 9,
+    "no_answer": 0
+   },
+   "start_date": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     4,
+     4
+    ],
+    "clause_precise": [
+     3,
+     4
+    ],
+    "value": [
+     3,
+     3
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "term": {
+    "n": 6,
+    "status4": [
+     6,
+     6
+    ],
+    "found": [
+     6,
+     6
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     6,
+     6
+    ],
+    "clause_precise": [
+     5,
+     6
+    ],
+    "value": [
+     5,
+     6
+    ],
+    "candidates": [
+     6,
+     6
+    ],
+    "llm": 6,
+    "no_answer": 0
+   },
+   "obligations": {
+    "n": 4,
+    "status4": [
+     4,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     3,
+     4
+    ],
+    "clause_precise": [
+     0,
+     4
+    ],
+    "value": [
+     2,
+     4
+    ],
+    "candidates": [
+     3,
+     4
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "liability": {
+    "n": 8,
+    "status4": [
+     7,
+     8
+    ],
+    "found": [
+     8,
+     8
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     8,
+     8
+    ],
+    "clause_precise": [
+     2,
+     7
+    ],
+    "value": [
+     1,
+     7
+    ],
+    "candidates": [
+     8,
+     8
+    ],
+    "llm": 7,
+    "no_answer": 0
+   },
+   "termination": {
+    "n": 10,
+    "status4": [
+     8,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     9,
+     10
+    ],
+    "clause_precise": [
+     4,
+     8
+    ],
+    "value": [
+     6,
+     8
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 8,
+    "no_answer": 0
+   },
+   "jurisdiction": {
+    "n": 8,
+    "status4": [
+     6,
+     8
+    ],
+    "found": [
+     8,
+     8
+    ],
+    "absent_ok": [
+     2,
+     2
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     6,
+     6
+    ],
+    "clause_precise": [
+     3,
+     4
+    ],
+    "value": [
+     4,
+     4
+    ],
+    "candidates": [
+     6,
+     6
+    ],
+    "llm": 6,
+    "no_answer": 0
+   },
+   "salary": {
+    "n": 2,
+    "status4": [
+     1,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     1,
+     1
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 1,
+    "no_answer": 0
+   },
+   "bonus": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "job_title": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "workplace": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "probation": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "work_schedule": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     1,
+     2
+    ],
+    "value": [
+     1,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "local_acts": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     1,
+     1
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     1,
+     1
+    ],
+    "clause_precise": [
+     0,
+     1
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     1,
+     1
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "price": {
+    "n": 8,
+    "status4": [
+     4,
+     8
+    ],
+    "found": [
+     8,
+     8
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     8,
+     8
+    ],
+    "clause_precise": [
+     4,
+     4
+    ],
+    "value": [
+     3,
+     4
+    ],
+    "candidates": [
+     8,
+     8
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "deposit": {
+    "n": 2,
+    "status4": [
+     1,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "repairs": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     1,
+     2
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "rent_change": {
+    "n": 2,
+    "status4": [
+     1,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     1,
+     1
+    ],
+    "value": [
+     0,
+     1
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 1,
+    "no_answer": 0
+   },
+   "deadline": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     4,
+     4
+    ],
+    "clause_precise": [
+     4,
+     4
+    ],
+    "value": [
+     2,
+     3
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "acceptance": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     4,
+     4
+    ],
+    "clause_precise": [
+     2,
+     3
+    ],
+    "value": [
+     1,
+     3
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 3,
+    "no_answer": 0
+   },
+   "warranty": {
+    "n": 4,
+    "status4": [
+     2,
+     4
+    ],
+    "found": [
+     3,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     3,
+     3
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 2,
+    "no_answer": 0
+   },
+   "materials": {
+    "n": 2,
+    "status4": [
+     2,
+     2
+    ],
+    "found": [
+     2,
+     2
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 0
+   }
+  },
+  "by_type": {
+   "employment": {
+    "n": 32,
+    "status4": [
+     27,
+     32
+    ],
+    "found": [
+     32,
+     32
+    ],
+    "absent_ok": [
+     2,
+     2
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     29,
+     30
+    ],
+    "clause_precise": [
+     19,
+     26
+    ],
+    "value": [
+     20,
+     24
+    ],
+    "candidates": [
+     30,
+     30
+    ],
+    "llm": 28,
+    "no_answer": 0
+   },
+   "services": {
+    "n": 20,
+    "status4": [
+     18,
+     20
+    ],
+    "found": [
+     20,
+     20
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     19,
+     20
+    ],
+    "clause_precise": [
+     9,
+     18
+    ],
+    "value": [
+     14,
+     18
+    ],
+    "candidates": [
+     19,
+     20
+    ],
+    "llm": 18,
+    "no_answer": 0
+   },
+   "lease": {
+    "n": 20,
+    "status4": [
+     17,
+     20
+    ],
+    "found": [
+     20,
+     20
+    ],
+    "absent_ok": [
+     1,
+     1
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     19,
+     19
+    ],
+    "clause_precise": [
+     12,
+     17
+    ],
+    "value": [
+     14,
+     16
+    ],
+    "candidates": [
+     19,
+     19
+    ],
+    "llm": 18,
+    "no_answer": 0
+   },
+   "supply": {
+    "n": 20,
+    "status4": [
+     15,
+     20
+    ],
+    "found": [
+     19,
+     20
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     19,
+     19
+    ],
+    "clause_precise": [
+     6,
+     15
+    ],
+    "value": [
+     8,
+     15
+    ],
+    "candidates": [
+     20,
+     20
+    ],
+    "llm": 15,
+    "no_answer": 0
+   },
+   "works": {
+    "n": 20,
+    "status4": [
+     17,
+     20
+    ],
+    "found": [
+     20,
+     20
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     20,
+     20
+    ],
+    "clause_precise": [
+     12,
+     18
+    ],
+    "value": [
+     11,
+     16
+    ],
+    "candidates": [
+     20,
+     20
+    ],
+    "llm": 18,
+    "no_answer": 0
+   }
+  },
+  "matrix": {
+   "present": {
+    "present": 89,
+    "unclear": 11
+   },
+   "blank": {},
+   "absent": {
+    "absent": 3
+   },
+   "conflict": {
+    "present": 3,
+    "unclear": 4,
+    "conflict": 2
+   }
+  },
+  "reasons": {
+   "value_unsupported": 13,
+   "present_without_value": 1,
+   "off_topic": 1
+  }
+ },
+ "rules": {
+  "n": 112,
+  "status_ok": 102,
+  "gold_found": 109,
+  "found_ok": 99,
+  "gold_absent": 3,
+  "absent_ok": 3,
+  "both_found": 99,
+  "clause_ok": 90
+ },
+ "usage": {
+  "calls": 34,
+  "input_tokens": 97572,
+  "output_tokens": 8153,
+  "model_seconds": 0.1,
+  "prompt_version": "fields-v2.2",
+  "price_rub_per_mtok": [
+   34,
+   50
+  ],
+  "cost_rub": 3.73
+ },
+ "docs": [
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "profile": "employment",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 27538,
+   "errors": [],
+   "seconds": 1.5
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "profile": "employment",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 17994,
+   "errors": [],
+   "seconds": 1.5
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 17497,
+   "errors": [],
+   "seconds": 0.8
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "profile": "services",
+   "calls": 4,
+   "groups": 4,
+   "prompt_chars": 16401,
+   "errors": [],
+   "seconds": 0.9
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "profile": "lease",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 19937,
+   "errors": [],
+   "seconds": 1.0
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "profile": "lease",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 13259,
+   "errors": [],
+   "seconds": 1.0
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "profile": "supply",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 13568,
+   "errors": [],
+   "seconds": 1.0
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "profile": "supply",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 19329,
+   "errors": [],
+   "seconds": 0.9
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "profile": "works",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 14501,
+   "errors": [],
+   "seconds": 0.8
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "profile": "works",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 15379,
+   "errors": [],
+   "seconds": 0.8
+  }
+ ],
+ "rows": [
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "ООО «Волжская сыроварня Кречет», работодатель; Рогожкин Тимур Аркадьевич, работник",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Работодатель: ООО «Волжская сыроварня Кречет», Работник: Рогожкин Тимур Аркадьевич",
+   "note": "",
+   "clauses": [
+    "",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2",
+    "2.1",
+    "13.6",
+    "13.7",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "работа инженером-технологом участка созревания сыров",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Работник выполняет трудовую функцию по должности инженера-технолога участка созревания сыров",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "2",
+    "4",
+    "4.1",
+    "4.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "gold_value": "два раза в месяц: 25-го числа и 10-го числа следующего месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "ЗП 2 раза в мес: 25-го и 10-го след. мес. На счёт работника.",
+   "note": "",
+   "clauses": [
+    "7.2",
+    "7.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "6.4",
+    "7",
+    "7.2",
+    "7.3",
+    "8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "start_date",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "2.2",
+    "13.3"
+   ],
+   "gold_value": "1 марта 2027 г. или 15.03.2027",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "1 марта 2027 г.",
+   "note": "",
+   "clauses": [
+    "2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.4",
+    "2",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "на неопределённый срок",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "неопределённый срок",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.1",
+    "2.2",
+    "2.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "gold_value": "вести технологический процесс созревания сыров, контролировать показатели в камерах, отбирать пробы",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Работник обязан выполнять трудовую функцию, вести технологический процесс, контролировать показатели, соблюдать правила гигиены",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "3.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "1.4",
+    "2.2",
+    "3",
+    "3.1",
+    "3.2",
+    "4.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.2"
+   ],
+   "gold_value": "материальная ответственность в пределах среднего месячного заработка",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "",
+    "10",
+    "10.1",
+    "4.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "4.1",
+    "6",
+    "10",
+    "10.1",
+    "10.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.2",
+    "11.3"
+   ],
+   "gold_value": "работник предупреждает за две недели; при увольнении выплачивается шесть должностных окладов",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "10.1",
+    "11",
+    "8.4",
+    "9.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6",
+    "8.4",
+    "9.2",
+    "10.1",
+    "11.1",
+    "11.2",
+    "11.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13.4"
+   ],
+   "gold_value": "комиссия по трудовым спорам или суд, работник вправе обратиться по месту жительства",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Споры: переговоры, комиссия по трудовым спорам, суд по месту жительства работника",
+   "note": "",
+   "clauses": [
+    "13.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "9",
+    "10",
+    "13.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "salary",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "7.1",
+    "13.2"
+   ],
+   "gold_value": "78 000 рублей или 87 000 рублей в месяц",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "conflict",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "13.2",
+    "7.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "7.1",
+    "7.4",
+    "7.6",
+    "7.7",
+    "13.2"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "bonus",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.5"
+   ],
+   "gold_value": "40 процентов оклада каждый месяц",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Премия 40% оклада каждый месяц, независимо от результатов.",
+   "note": "",
+   "clauses": [
+    "7.5"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "7.5",
+    "8",
+    "9.4",
+    "9.5",
+    "13.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "job_title",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "инженер-технолог участка созревания сыров",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "инженер-технолога участка созревания сыров",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "3",
+    "3.4",
+    "4",
+    "4.4",
+    "7.1",
+    "8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "workplace",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "г. Углич, ул. Маслодельная, д. 8, корпус 2",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "производственный цех Работодателя по адресу: Ярославская область, г. Углич, ул. Маслодельная, д. 8, корпус 2, участок созревания сыров",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.4",
+    "1.5",
+    "3.1",
+    "4",
+    "13.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "probation",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4"
+   ],
+   "gold_value": "три месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "три месяца",
+   "note": "",
+   "clauses": [
+    "2.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4",
+    "2.5",
+    "5.2",
+    "6.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "work_schedule",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1",
+    "5.3"
+   ],
+   "gold_value": "пятидневная неделя, 40 часов, выходные суббота и воскресенье, ненормированный день",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "пятидневная неделя, 40 часов, с 8:00 до 17:00, перерыв 12:00-13:00",
+   "note": "",
+   "clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1в",
+    "3.5",
+    "5",
+    "5.1",
+    "5.2",
+    "5.4",
+    "6.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_tehnolog",
+   "type": "employment",
+   "key": "local_acts",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13.6"
+   ],
+   "gold_value": "правила внутреннего трудового распорядка, положения об оплате труда и о персональных данных, инструкции",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Работник ознакомлен с правилами внутреннего трудового распорядка, положением об оплате труда, инструкциями",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "13.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "3",
+    "4",
+    "4.3",
+    "13.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "ИП Подшивалова Нонна Рудольфовна, работодатель; Кочкарёв Денис Маратович, работник",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Работодатель: ИП Подшивалова Н.Р., г. Елец, ул. Мельничная, д. 21. Работник: Кочкарёв Д.М., г. Елец, ул. Ручейная, д. 9.",
+   "note": "",
+   "clauses": [
+    "",
+    "26",
+    "26"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "26",
+    "26",
+    "26",
+    "26",
+    "26"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1"
+   ],
+   "gold_value": "работа ветеринарным врачом-терапевтом",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Ветеринарный врач-терапевт.",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "1",
+    "6",
+    "6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13"
+   ],
+   "gold_value": "один раз в месяц, 12-го числа следующего месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Зарплата выплачивается один раз, 12-го числа следующего месяца, переводом на карту.",
+   "note": "",
+   "clauses": [
+    "13"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "9",
+    "10",
+    "11",
+    "13"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3"
+   ],
+   "gold_value": "5 апреля 2027 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "5 апреля 2027 г.",
+   "note": "",
+   "clauses": [
+    "3"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "",
+    "",
+    "3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3"
+   ],
+   "gold_value": "срочный, до 31 августа 2027 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "сезонные работы передвижного пункта вакцинации, не более шести месяцев, с 5 апреля 2027 г. по 31 августа 2027 г.",
+   "note": "",
+   "clauses": [
+    "3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "3",
+    "4",
+    "21",
+    "22"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5"
+   ],
+   "gold_value": "приём животных, прививки, лечение, карты пациентов, отчёт о расходе препаратов",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Работодатель обеспечивает инструментами и автомобилем. Работник ведёт приём, делает прививки, назначает лечение, заполняет карты.",
+   "note": "",
+   "clauses": [
+    "6",
+    "5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "5",
+    "6",
+    "6",
+    "25"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "15"
+   ],
+   "gold_value": "работник полностью возмещает стоимость утраченных препаратов и оборудования и неполученную прибыль",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Возмещение стоимости испорченного/утраченного оборудования и упущенной прибыли",
+   "note": "",
+   "clauses": [
+    "14",
+    "15"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "14",
+    "15"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "22",
+    "23"
+   ],
+   "gold_value": "с окончанием срока; работник может уйти раньше, сообщив за три календарных дня",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "10",
+    "21"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "10",
+    "21",
+    "22",
+    "24"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "jurisdiction",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "absent",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "",
+   "note": "",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "",
+    "",
+    "1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "salary",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11"
+   ],
+   "gold_value": "64 000 рублей в месяц",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Оклад 64 000 рублей в месяц до вычета налога.",
+   "note": "",
+   "clauses": [
+    "11"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "10",
+    "11",
+    "17"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "bonus",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12"
+   ],
+   "gold_value": "5 процентов стоимости сделанных и оплаченных прививок",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Премия 5% от стоимости прививок, сделанных и оплаченных клиентами за месяц.",
+   "note": "",
+   "clauses": [
+    "12"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "",
+    "5",
+    "12",
+    "19"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "job_title",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1"
+   ],
+   "gold_value": "ветеринарный врач-терапевт",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Ветеринарный врач-терапевт.",
+   "note": "",
+   "clauses": [
+    "1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1",
+    "6",
+    "6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "workplace",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "2",
+    "25"
+   ],
+   "gold_value": "г. Елец, ул. Мельничная, д. 21 или г. Задонск, ул. Базарная, д. 5",
+   "status": "conflict",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Место работы: клиника «Лапа и Хвост», г. Елец, ул. Мельничная, д. 21. Приём животных: г. Задонск, ул. Базарная, д. 5.",
+   "note": "Разные адреса места работы и места приёма животных.",
+   "clauses": [
+    "2",
+    "25"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2",
+    "6",
+    "25"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "probation",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4"
+   ],
+   "gold_value": "два месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "два месяца",
+   "note": "",
+   "clauses": [
+    "4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "3",
+    "4",
+    "22"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "work_schedule",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7"
+   ],
+   "gold_value": "два рабочих дня, два выходных, смена с 9:00 до 20:00",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "сменная работа: два дня рабочих, два дня выходных, смена с 9:00 до 20:00 с перерывом один час, суммированный учёт, учётный период один месяц",
+   "note": "",
+   "clauses": [
+    "7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "",
+    "3",
+    "6",
+    "7",
+    "8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "td_veterinar",
+   "type": "employment",
+   "key": "local_acts",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "absent",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "",
+   "note": "",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "",
+    "5",
+    "9"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "Ассоциация производителей теплиц «Зелёный контур», заказчик; ООО «Бюро событий Лагуна», исполнитель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчик: Ассоциация производителей теплиц «Зелёный контур», Исполнитель: ООО «Бюро событий Лагуна»",
+   "note": "",
+   "clauses": [
+    "",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "4",
+    "4.1",
+    "5",
+    "5.1",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "подготовить и провести отраслевую конференцию «Теплицы: урожай круглый год»",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Подготовка и проведение ежегодной отраслевой конференции «Теплицы: урожай круглый год»",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "1.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.5",
+    "4",
+    "4.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1",
+    "3.1"
+   ],
+   "gold_value": "5 350 000 рублей, НДС не облагается",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "5 350 000 руб., НДС не облагается",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "3.1",
+    "3.4",
+    "3.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "3.4",
+    "14.4"
+   ],
+   "gold_value": "остаток в течение 10 рабочих дней или в течение 20 рабочих дней после акта",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "conflict",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "3.2",
+    "3.3",
+    "3.4",
+    "6.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "3",
+    "3.2",
+    "3.3",
+    "3.4",
+    "7",
+    "8"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "на следующий рабочий день после подписания договора",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "на следующий рабочий день после подписания договора",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2.1",
+    "2.3",
+    "3.5",
+    "7",
+    "10"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.5"
+   ],
+   "gold_value": "до 31 декабря 2027 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "до 31 декабря 2027 г.",
+   "note": "",
+   "clauses": [
+    "2.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.5",
+    "3",
+    "4.1",
+    "7",
+    "10"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "программа, докладчики, залы, регистрация, питание, оформление, видеозапись, отчёт",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Исполнитель: оказать услуги лично или с привлечением соисполнителей, качественно и в срок. Заказчик: передать логотипы, список партнёров, базу прошлых участников и имя ответственного сотрудника в течение 10 рабочих дней.",
+   "note": "",
+   "clauses": [
+    "4.1",
+    "5.1",
+    "9"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "3.1",
+    "4",
+    "4.1",
+    "5",
+    "9"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": false
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "9.2",
+    "9.3"
+   ],
+   "gold_value": "пеня заказчика 2 процента в день, штраф исполнителя 5 процентов цены за каждое отступление",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Пеня 2% за день просрочки платежа. Освобождение от ответственности за непреодолимую силу.",
+   "note": "",
+   "clauses": [
+    "9",
+    "9.1",
+    "9.2",
+    "9.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "8",
+    "9",
+    "9.1",
+    "9.2",
+    "9.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.1",
+    "10.2"
+   ],
+   "gold_value": "заказчик вправе отказаться в любой день; исполнитель при задержке аванса более чем на 30 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчик вправе отказаться в любой день, возвращая аванс. Исполнитель — при задержке аванса более 30 дней.",
+   "note": "",
+   "clauses": [
+    "10",
+    "10.1",
+    "10.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "6",
+    "10",
+    "10.1",
+    "10.2",
+    "13"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_konferenciya",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13.2",
+    "13.1"
+   ],
+   "gold_value": "арбитражный суд по месту нахождения ответчика, претензия 15 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Досудебный порядок обязателен (15 дней). Споры — арбитражный суд по месту нахождения ответчика.",
+   "note": "",
+   "clauses": [
+    "13",
+    "12",
+    "13.1",
+    "13.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "12",
+    "13",
+    "13.1",
+    "13.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "ООО «Санаторий Кедровый плёс», заказчик; ООО «Лаборатория Чистый исток», исполнитель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчик: ООО «Санаторий Кедровый плёс», директор Тихомолов Г.С.; Исполнитель: ООО «Лаборатория Чистый исток», директор Ермолина В.К.",
+   "note": "",
+   "clauses": [
+    "",
+    "8.3",
+    "8.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "8.3",
+    "8.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "отбор и исследование проб воды из двух скважин и бассейна, протоколы испытаний",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Исполнитель отбирает пробы воды из двух скважин и бассейна Заказчика, исследует их и выдаёт протоколы испытаний.",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1.1",
+    "3.2",
+    "4.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "18 400 рублей в месяц, 220 800 рублей за весь срок",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "18 400 руб/мес, 220 800 руб/срок, НДС не облагается",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "3",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "gold_value": "в течение 10 рабочих дней после подписания акта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "в течение 10 рабочих дней после подписания акта",
+   "note": "",
+   "clauses": [
+    "3.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.4",
+    "3",
+    "3.2",
+    "3.4",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "start_date",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.3"
+   ],
+   "gold_value": "1 февраля 2027 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "1 февраля 2027 г.",
+   "note": "",
+   "clauses": [
+    "2.1",
+    "8.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "3.2",
+    "7.1",
+    "8.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "по 31 января 2028 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "с 1 февраля 2027 г. по 31 января 2028 г.",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "3.3",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "obligations",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2",
+    "4.1"
+   ],
+   "gold_value": "исполнитель отбирает и исследует пробы, соблюдает правила; заказчик обеспечивает доступ",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчик обеспечивает доступ и присутствие сотрудника. Исполнитель соблюдает правила отбора, хранения, перевозки проб и хранит протоколы 5 лет. При отборе пробы Заказчиком Исполнитель отвечает только за исследование. Исполнитель вправе передавать исследования другой лаборатории с согласия Заказчика.",
+   "note": "",
+   "clauses": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.5"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "gold_value": "неустойка 0,1 процента месячной стоимости за каждый день, не более 10 процентов, для обеих сторон",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Неустойка 0,1% за день, но не более 10%. Возмещение реального ущерба. Ответственность за непреодолимую силу.",
+   "note": "",
+   "clauses": [
+    "6.1",
+    "6.2",
+    "6.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "каждая сторона вправе отказаться, предупредив за 30 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Односторонний отказ за 30 дней с оплатой и возмещением убытков. Расторжение по соглашению.",
+   "note": "",
+   "clauses": [
+    "7.1",
+    "7.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6.2",
+    "7",
+    "7.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "usl_voda",
+   "type": "services",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.2"
+   ],
+   "gold_value": "арбитражный суд по месту нахождения ответчика, претензия 15 рабочих дней",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "8.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5.3",
+    "6.2",
+    "7",
+    "8.2"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "ООО «Дом на Никитинской», арендодатель; ИП Варенцова Лидия Глебовна, арендатор",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Арендодатель: ООО «Дом на Никитинской», директор Р. Э. Чистоклетов. Арендатор: ИП Варенцова Л. Г.",
+   "note": "",
+   "clauses": [
+    "",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "5.6",
+    "6.1",
+    "6.5",
+    "6.10",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "нежилое помещение 124 квадратных метра, г. Калуга, ул. Никитинская, д. 57",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Нежилое помещение 124 кв.м, г. Калуга, ул. Никитинская, д. 57, помещение 2.",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.1",
+    "1.5",
+    "2.1",
+    "2.2",
+    "2.4",
+    "5.7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "3.2",
+    "12.4"
+   ],
+   "gold_value": "186 000 рублей или 168 000 рублей в месяц",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "conflict",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "12.4",
+    "3.2"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "3.2",
+    "3.4",
+    "3.6",
+    "12.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.4",
+    "3.5"
+   ],
+   "gold_value": "не позднее 5-го числа оплачиваемого месяца; переменная часть в течение 7 рабочих дней после счёта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Постоянная часть: до 5-го числа месяца. Переменная: в течение 7 рабочих дней после получения счёта.",
+   "note": "",
+   "clauses": [
+    "3.4",
+    "3.6",
+    "3.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.1",
+    "3.4",
+    "3.5",
+    "3.7",
+    "3.8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "с 1 апреля 2027 года по 31 марта 2032 года",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "с 1 апреля 2027 года по 31 марта 2032 года",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2",
+    "2.1",
+    "2.4",
+    "2.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1",
+    "4.2",
+    "4.3"
+   ],
+   "gold_value": "372 000 рублей, при досрочном прекращении или любом нарушении не возвращается, иначе возврат в течение 15 рабочих дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "372 000 руб в течение 5 рабочих дней после подписания. Возврат в течение 15 рабочих дней после акта возврата, если нарушений нет.",
+   "note": "",
+   "clauses": [
+    "4.1",
+    "4.2",
+    "4.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.4",
+    "4",
+    "4.1",
+    "4.2",
+    "4.3",
+    "9.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1",
+    "7.2"
+   ],
+   "gold_value": "текущий и капитальный ремонт выполняет арендатор за свой счёт",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Текущий ремонт — Арендатор за свой счёт. Капитальный ремонт — Арендатор за свой счёт.",
+   "note": "",
+   "clauses": [
+    "7.1",
+    "7.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.3",
+    "2.6",
+    "3.9",
+    "7.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.7",
+    "3.7"
+   ],
+   "gold_value": "не чаще одного раза в год, не выше индекса потребительских цен, предупреждение за 60 календарных дней",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.3",
+    "3.5",
+    "3.7",
+    "12.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.2",
+    "10.2"
+   ],
+   "gold_value": "арендатор вправе отказаться, предупредив за 5 календарных дней; арендодатель не вправе до 31 марта 2032 года",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Арендатор вправе в любое время без объяснения причин отказаться, предупредив за 5 дней. Арендодатель не вправе отказаться до 31 марта 2032 года.",
+   "note": "",
+   "clauses": [
+    "10.2",
+    "10.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.5",
+    "7.2",
+    "10",
+    "10.2",
+    "10.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "ar_pekarnya",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13.2",
+    "13.1"
+   ],
+   "gold_value": "арбитражный суд по месту нахождения ответчика, претензия 20 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Спор передаётся в суд после претензии (20 дней). Арбитражный суд по месту нахождения ответчика.",
+   "note": "",
+   "clauses": [
+    "13.1",
+    "13.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "9.3",
+    "13",
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "Гражданинова Элеонора Пантелеевна, наймодатель; Свиристелов Артём Игнатьевич, наниматель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Наймодатель: Гражданинова Э.П., Наниматель: Свиристелов А.И.",
+   "note": "",
+   "clauses": [
+    "",
+    "7.3",
+    "7.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "4.1",
+    "4.2",
+    "6.2",
+    "7.2",
+    "7.3",
+    "7.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "жилой дом 86 кв. м с участком 7 соток, г. Суздаль, ул. Огородная, д. 12",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Жилой дом 86 кв.м с участком 7 соток по адресу: Владимирская обл., г. Суздаль, ул. Огородная, д. 12.",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "2",
+    "3.4",
+    "4",
+    "6.3",
+    "7.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "42 000 рублей в месяц",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "42 000 рублей в месяц",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1",
+    "2",
+    "3.1",
+    "3.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "gold_value": "до 15-го числа каждого месяца за месяц вперёд; электричество, газ и вода по счётчикам",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "до 15-го числа каждого месяца за месяц вперёд",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2",
+    "3.2",
+    "3.3",
+    "3.4",
+    "4.1",
+    "5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "11 месяцев, с 15 мая 2027 г. по 14 апреля 2028 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "На новый срок по соглашению сторон за месяц до окончания.",
+   "note": "",
+   "clauses": [
+    "2",
+    "2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2",
+    "2.2",
+    "5.1",
+    "6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "3.4",
+    "6.3"
+   ],
+   "gold_value": "42 000 рублей, возврат в течение 10 календарных дней или через 30 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "42 000 рублей при подписании, возвращается через 10 дней после выезда",
+   "note": "",
+   "clauses": [
+    "3.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2",
+    "3.3",
+    "3.4",
+    "6.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "gold_value": "капитальный и мелкий ремонт делает и оплачивает наймодатель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Наймодатель делает и оплачивает любой ремонт, включая капитальный. Наниматель делает улучшения только с согласия Наймодателя.",
+   "note": "",
+   "clauses": [
+    "4.1",
+    "4.2",
+    "4.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "4.1",
+    "4.2",
+    "4.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3",
+    "3.3"
+   ],
+   "gold_value": "наймодатель меняет в любое время на любую сумму, действует через 3 дня",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "в любое время и на любую сумму",
+   "note": "уведомление в мессенджере, действует через 3 дня",
+   "clauses": [
+    "3.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1",
+    "3.3",
+    "4.1",
+    "4.2",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1",
+    "6.2"
+   ],
+   "gold_value": "наймодатель в любой день, выезд в течение 3 дней; наниматель предупреждает за три месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Наймодатель — в любой день без причины, Наниматель — за 3 месяца.",
+   "note": "",
+   "clauses": [
+    "6.1",
+    "6.2"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1",
+    "6",
+    "6.1",
+    "6.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "naem_dom",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "absent",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "",
+   "note": "",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "1",
+    "2",
+    "5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "КФХ в лице главы Гончарука Мирона Остаповича, поставщик; ООО «Садовый центр Рябиновый», покупатель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Поставщик: КФХ Гончарука М. О.; Покупатель: ООО «Садовый центр Рябиновый»",
+   "note": "",
+   "clauses": [
+    "",
+    "6.5",
+    "6.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.4",
+    "6.5",
+    "6.5",
+    "6.5",
+    "6.5",
+    "6.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "саженцы плодовых деревьев и кустарников с закрытой корневой системой",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Саженцы плодовых деревьев и кустарников с закрытой корневой системой",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "1.2",
+    "1.3",
+    "2.1",
+    "4.2",
+    "6.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "1.2",
+    "2.1"
+   ],
+   "gold_value": "1 284 000 рублей или 1 248 000 рублей",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "present_without_value",
+   "model_status": "conflict",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "1.2",
+    "2.1",
+    "2.2"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2",
+    "2.4"
+   ],
+   "gold_value": "предоплата 70 процентов до 20.02.2027, остаток в течение 10 календарных дней после накладной",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Предоплата 70% до 20.02.2027, остаток в 10 дней после накладной. Предоплата не возвращается.",
+   "note": "",
+   "clauses": [
+    "2.2",
+    "2.4",
+    "2.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "2",
+    "2.2",
+    "2.3",
+    "2.4",
+    "4.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2",
+    "1.2"
+   ],
+   "gold_value": "до 25.03.2027 и до 10 апреля 2027 г. по таблице",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "до 25.03.2027, до 10 апреля 2027 г.",
+   "note": "",
+   "clauses": [
+    "1.2",
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "1.2",
+    "2.4",
+    "3.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3"
+   ],
+   "gold_value": "количество при разгрузке, сорт и состояние в течение 5 рабочих дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "5 рабочих дней, 3 рабочих дня",
+   "note": "",
+   "clauses": [
+    "3.3"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1",
+    "1.2",
+    "3.3",
+    "6.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "gold_value": "бесплатная замена погибших саженцев в течение трёх лет",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "off_topic",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1",
+    "1.2",
+    "3.3",
+    "4.1"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "поставщик платит 3 процента общей цены за каждый день, покупатель неустойку не платит",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Неустойка 3% за день за опоздание с партией. Сторона не отвечает за непреодолимую силу. Поставщик вправе задержать партию при просрочке оплаты более 15 дней.",
+   "note": "",
+   "clauses": [
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.3"
+   ],
+   "gold_value": "каждая сторона после двух нарушений сроков другой стороной, предупреждение за 10 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Каждая сторона вправе расторгнуть договор при двукратном нарушении другой стороны сроков с предупреждением за 10 дней.",
+   "note": "",
+   "clauses": [
+    "6.3"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "6.2",
+    "6.3",
+    "6.5",
+    "6.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_sazhency",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.4"
+   ],
+   "gold_value": "Арбитражный суд Краснодарского края",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Споры рассматривает Арбитражный суд Краснодарского края. Претензию рассматривают 10 рабочих дней.",
+   "note": "",
+   "clauses": [
+    "6.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6.4",
+    "6.5",
+    "6.5",
+    "6.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "АО «Гидромаш-Чусовая», поставщик; ООО «Водоканал Кадниковский», покупатель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Поставщик: АО «Гидромаш-Чусовая», Коммерческий директор Э. П. Дубровин. Покупатель: ООО «Водоканал Кадниковский», Директор М. И. Суходолова.",
+   "note": "",
+   "clauses": [
+    "",
+    "15"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1",
+    "5.6",
+    "8.5",
+    "11.1",
+    "11.4",
+    "15"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "gold_value": "насосные агрегаты НЦ-200/50, 4 штуки, шкафы управления, 2 штуки, запасные части и документация",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Насосные агрегаты НЦ-200/50 (4 шт.), шкафы управления с частотным преобразователем (2 шт.), комплект запасных частей (1 комплект), документация.",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2",
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.6",
+    "8.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "6 480 000 рублей, в том числе НДС",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "conflict",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1",
+    "4.3",
+    "4.4"
+   ],
+   "gold_value": "30 процентов в течение 10 рабочих дней после подписания, 30 процентов после УПД, 40 процентов после получения денег из бюджета",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "30% после подписания договора, 30% после подписания УПД на последнюю партию.",
+   "note": "",
+   "clauses": [
+    "4.1",
+    "4.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.1",
+    "4.3",
+    "5",
+    "5.5",
+    "5.7",
+    "7.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "ориентировочно третий квартал 2027 года, поставщик переносит сам",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Точный срок Поставщик определяет сам и вправе переносить неограниченное число раз",
+   "note": "Нет фиксированной даты или срока",
+   "clauses": [
+    "5.1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "1.3",
+    "5.1",
+    "5.2",
+    "12.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.2"
+   ],
+   "gold_value": "замечания в течение одного дня после прибытия, иначе товар считается принятым",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Сверка мест и упаковки, замечания в 1 день, пробный пуск с инженером",
+   "note": "",
+   "clauses": [
+    "6.1",
+    "6.2",
+    "6.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5",
+    "5.4",
+    "6",
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "gold_value": "24 месяца со дня ввода в работу, не более 30 месяцев со дня УПД",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "7.2",
+    "7.3",
+    "7.7",
+    "9.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "7.2",
+    "7.3",
+    "7.6",
+    "7.7"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "9.1",
+    "9.2"
+   ],
+   "gold_value": "неустойка 0,1 процента за каждый день, не более 10 процентов, для обеих сторон",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Неустойка 0,1% за день, не более 10%. Убытки в части, не покрытой неустойкой.",
+   "note": "",
+   "clauses": [
+    "9",
+    "9.1",
+    "9.3",
+    "9.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "9",
+    "9.1",
+    "9.3",
+    "9.5",
+    "9.7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.2"
+   ],
+   "gold_value": "по соглашению или через суд; при существенном нарушении отказ с уведомлением за 15 рабочих дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Расторжение по соглашению, по решению суда, односторонний отказ при существенном нарушении.",
+   "note": "",
+   "clauses": [
+    "12",
+    "12.2",
+    "12.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "9.4",
+    "12",
+    "12.2",
+    "12.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "post_nasosy",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "13.2",
+    "13.1"
+   ],
+   "gold_value": "арбитражный суд по месту нахождения покупателя, претензия 15 рабочих дней",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "12.2",
+    "13",
+    "13.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "3",
+    "12.2",
+    "13",
+    "13.1",
+    "13.2"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "ООО «Глубокая вода Плюс», подрядчик; Ясенева Таисия Робертовна, заказчица",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Подрядчик: ООО «Глубокая вода Плюс», директор Колодезников Ф.В.; Заказчица: Ясенева Т.Р.",
+   "note": "",
+   "clauses": [
+    "",
+    "8.5",
+    "8.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "7.1",
+    "8",
+    "8.4",
+    "8.5",
+    "8.5",
+    "8.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "бурение скважины, установка насоса, водопровод в дачный дом",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Бурение скважины, установка насоса и водопровода в дачный дом Заказчицы.",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "1.4",
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.4",
+    "5.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "gold_value": "предварительно 312 000 рублей за глубину 40 метров, подрядчик меняет сам",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Предварительная цена 312 000 руб., но Подрядчик может менять состав работ и цену по своему усмотрению.",
+   "note": "",
+   "clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3",
+    "3.4"
+   ],
+   "gold_value": "аванс 75 процентов, остаток в течение 5 рабочих дней после акта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Аванс 75% предварительной цены до начала работ, остаток в течение 5 рабочих дней после акта.",
+   "note": "",
+   "clauses": [
+    "3.3",
+    "3.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.2",
+    "3.3",
+    "3.4",
+    "6.3",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "с 7 июня 2027 г. до 25 июня 2027 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Начало: 7 июня 2027 г., окончание: не позднее 25 июня 2027 г.",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.4",
+    "2.1",
+    "3.3",
+    "5.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "акт в день окончания, без подписи до конца дня работы считаются принятыми",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Акт в день окончания работ. Без подписи до конца дня — работы приняты. Позже возражения не рассматриваются.",
+   "note": "",
+   "clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.1",
+    "5",
+    "5.1",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "6.1",
+    "8.4"
+   ],
+   "gold_value": "24 месяца или 12 месяцев",
+   "status": "conflict",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "",
+   "note": "Разные сроки: 24 месяца и 12 месяцев.",
+   "clauses": [
+    "6.1",
+    "8.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6",
+    "6.1",
+    "6.2",
+    "8.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.4"
+   ],
+   "gold_value": "материалы и оборудование подрядчика, за качество отвечает он",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Материалы и оборудование Подрядчика. За качество отвечает Подрядчик.",
+   "note": "",
+   "clauses": [
+    "1.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.4",
+    "6",
+    "7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1",
+    "7.2"
+   ],
+   "gold_value": "подрядчик по закону о защите прав потребителей; заказчица 0,1 процента в день, не больше 5 процентов",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Ответственность по Закону РФ «О защите прав потребителей». Неустойка за просрочку работ — размер по закону, не более цены работ.",
+   "note": "",
+   "clauses": [
+    "7",
+    "7.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5",
+    "6",
+    "7",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_skvazhina",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.1",
+    "8.2"
+   ],
+   "gold_value": "заказчица в любое время, оплатив выполненное и расходы; подрядчик, если нет проезда",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчица может отказаться от договора до сдачи работ, оплатив выполненную часть и расходы Подрядчика. Подрядчик может отказаться, если Заказчица не обеспечила проезд в течение 10 дней.",
+   "note": "",
+   "clauses": [
+    "8",
+    "8.1",
+    "8.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6",
+    "8",
+    "8.1",
+    "8.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "преамбула",
+    "преамбула"
+   ],
+   "gold_value": "ООО «Логистический парк Цна», заказчик; ООО «Дорстройтрест-Липовица», подрядчик",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчик: ООО «Логистический парк Цна», Подрядчик: ООО «Дорстройтрест-Липовица»",
+   "note": "",
+   "clauses": [
+    "",
+    "9.4",
+    "9.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.4",
+    "4.5",
+    "9.2",
+    "9.4",
+    "9.4",
+    "9.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1",
+    "1.2"
+   ],
+   "gold_value": "асфальтирование площадки для грузовых автомобилей 3 600 кв. м, г. Тамбов, Моршанское шоссе, д. 118",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Асфальтирование площадки 3 600 кв. м с подготовкой основания, бордюрами, водоотводом и разметкой",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "1.3",
+    "1.4",
+    "2.2",
+    "4.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "7 920 000 рублей, твёрдая, в том числе НДС",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.3",
+    "2.4"
+   ],
+   "gold_value": "без аванса, 80 процентов в течение 15 рабочих дней после акта, 20 процентов удерживаются семь лет",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Аванс не предусмотрен. 80% в 15 рабочих дней после акта. Подрядчик может отказаться при задержке оплаты более 30 дней",
+   "note": "",
+   "clauses": [
+    "2.3",
+    "8.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.3",
+    "4.1",
+    "4.2",
+    "5.1",
+    "8.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "conflict",
+   "gold_clauses": [
+    "3.1",
+    "9.1"
+   ],
+   "gold_value": "с 11 мая 2027 года до 30.06.2027 или 15 августа 2027 г.",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Начало: 11 мая 2027, окончание: до 30.06.2027 (или 15 августа 2027)",
+   "note": "Противоречие.",
+   "clauses": [
+    "3.1",
+    "9.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "3.1",
+    "4.1",
+    "4.4",
+    "9.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2"
+   ],
+   "gold_value": "заказчик рассматривает акт без предельного срока",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "fault": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.4",
+    "5",
+    "5.1",
+    "5.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1",
+    "6.2"
+   ],
+   "gold_value": "36 месяцев на бордюры, лотки и разметку; на покрытие и основание гарантии нет",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Гарантия 36 месяцев на бордюры, лотки, разметку (устранение бесплатно в 20 рабочих дней). На асфальтовое покрытие и основание гарантия не даётся, исправление за отдельную плату.",
+   "note": "",
+   "clauses": [
+    "6.1",
+    "6.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "6",
+    "6.1",
+    "6.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.4"
+   ],
+   "gold_value": "материалы закупает подрядчик",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Материалы закупает Подрядчик (щебень, битум, асфальтобетон с паспортами). За материалы Заказчика отвечает Заказчик.",
+   "note": "",
+   "clauses": [
+    "1.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.4",
+    "4.3",
+    "4.5",
+    "4.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "неустойка 0,05 процента за каждый день, не более 10 процентов, для обеих сторон",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "0,05% цены просроченного обязательства за день, но не более 10% этой цены",
+   "note": "",
+   "clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1",
+    "6",
+    "7",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "podr_asfalt",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.1",
+    "8.2"
+   ],
+   "gold_value": "заказчик до сдачи работ, оплатив выполненное и убытки; подрядчик при задержке более 30 календарных дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "fault": null,
+   "value": "Заказчик: до сдачи работ с оплатой и убытками; Подрядчик: при задержке площадки >30 дней или оплаты >30 дней; в остальных случаях — по соглашению",
+   "note": "",
+   "clauses": [
+    "8.1",
+    "8.2",
+    "8.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "8",
+    "8.1",
+    "8.2",
+    "8.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  }
+ ]
+}

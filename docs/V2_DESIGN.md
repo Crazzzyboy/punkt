@@ -1,31 +1,35 @@
 # «Пункт»: архитектура
 
-Состояние на 13.12.2026. Сквозной путь «загрузить → разобрать → спросить → скачать DOCX» работает на Windows 11 (Python 3.12.10) без модели и с моделью. Разбор правилами готов сразу, после него модель в фоне уточняет ключевые условия (раздел 18) и ищет риски по темам (раздел 21). Запуск и проверка для читателя: [README.md](../README.md).
+Состояние на 25.12.2026; таблицы замеров подписаны своими датами. Сквозной путь «загрузить → разобрать → спросить → скачать DOCX» работает на Windows 11 (Python 3.12.10) без модели и с моделью. Разбор правилами готов сразу, после него модель в фоне уточняет ключевые условия (раздел 18) и ищет риски по темам (раздел 21). Запуск и проверка для читателя: [README.md](../README.md).
+
+**Что читать.** Чтобы понять, как устроен продукт: раздел 1 (раскладка), 4–6 (граф вопроса, схема ответа, граница модели), 18 и 21 (условия и риски моделью), 26 (компьютер или облако), 34–36 (стороны и исправления 25.12). Остальные разделы это журнал решений и замеров по датам, их читают по надобности; где старый раздел расходится с разделами 35 и 36, верны новые.
 
 ## 1. Раскладка
 
 | Путь | Что это | Раздел |
 |---|---|---|
-| `app/` | модуль чтения файлов (PDF, DOCX, TXT, сканы через Tesseract), правил условий и замечаний (`app/analysis.py`), защит текста модели (`_safe_model_text`, `_numeric_claims_supported` и др.), хранилища SQLite и экспорта отчётов (DOCX/HTML/JSON); подробный интерфейс `app/static` | 2 |
+| `app/` | модуль чтения файлов (PDF, DOCX, TXT, сканы через Tesseract), правил условий и замечаний (`app/analysis.py`), защит текста модели (`_safe_model_text`, `_numeric_claims_supported` и др.), хранилища SQLite и экспорта отчётов (DOCX/HTML/JSON) | 2 |
 | `punkt_v2/` | сервер, разбор, граф вопроса, поиск, шаги модели | |
 | `punkt_v2/settings.py` | настройки из переменных окружения `PUNKT_V2_*` и значения по умолчанию | 6 |
-| `punkt_v2/model_boundary.py` | граница модели: облако только для открытых данных и списка владельца, приём ответа, заглушка | 6 |
+| `punkt_v2/model_boundary.py` | граница модели: какие документы можно отдать облаку, приём ответа, заглушка | 6 |
 | `punkt_v2/models.py` | адаптеры `ChatOpenAI` (AITunnel, Neural Deep) и `ChatOllama` за `StructuredModel` | 17 |
 | `punkt_v2/qa_schemas.py` | Pydantic: схема ответа модели и ответа API | 5 |
 | `punkt_v2/qa_graph.py` | граф LangGraph вопроса; подмешивает пункты по теме вопроса к выдаче поиска | 4, 19, 20 |
-| `punkt_v2/api.py`, `__main__.py` | FastAPI и запуск uvicorn; простой интерфейс `punkt_v2/static` на `/`, подробный `app/static` на `/classic` | 3, 12 |
+| `punkt_v2/api.py`, `__main__.py` | FastAPI и запуск uvicorn; интерфейс `punkt_v2/static` на `/`, `/classic` перенаправляет на `/` | 3, 12 |
 | `punkt_v2/runtime.py`, `jobs.py`, `documents.py`, `locking.py` | состояние сервера, очередь разбора и фоновые шаги модели, вид документа, замок каталога | 12, 18 |
 | `punkt_v2/convert.py` | приём ODT, RTF, DOC и Pages через LibreOffice | 14 |
 | `punkt_v2/scan_prep.py` | подготовка скана или фото к распознаванию: выравнивание, снятие тени, 300 dpi | 9, 12 |
 | `punkt_v2/segment.py` | нарезка фрагментов по пунктам, сноски, колонтитулы PDF | 15 |
 | `punkt_v2/retrieval.py` | поиск e5 (по умолчанию) и поиск по словам (legacy, BM25 из `app/retrieval.py`) | 7, 16 |
 | `punkt_v2/fields.py` | условия договора моделью с проверкой кодом | 18 |
-| `punkt_v2/risks.py` | риски моделью по темам из кода | 21 |
+| `punkt_v2/risks.py`, `type_topics.py` | риски моделью по темам из кода; темы аренды, поставки и подряда | 21, 24 |
 | `punkt_v2/legal_words.py` | правовые слова в тексте модели: слово из пункта можно, оценку нельзя | 22 |
+| `punkt_v2/source_marks.py` | служебные пометки «s1» в тексте модели | 23, 25 |
+| `punkt_v2/other_sums.py` | вторая сумма того же условия в пункте, на который модель не сослалась | 18 |
 | `punkt_v2/traces.py` | локальные трассы JSONL и просмотрщик | 8, 13 |
-| `punkt_v2/static/` | простой интерфейс (`simple.js`) | 18, 21 |
+| `punkt_v2/static/` | интерфейс (`simple.js`) | 18, 21, 25 |
 | `requirements-v2.txt`, `requirements-v2-e5.txt` | зависимости сверх `requirements.lock` (LangGraph, LangChain, `tzdata`, OpenCV для подготовки сканов); пакеты поиска e5 | 10, 16 |
-| `tests_v2/` | тесты Python: 350 (на 13.12.2026 на Windows 349 прошли, 1 пропущен: только для POSIX). Тесты модулей `app/`, которыми пользуется сервер: `tests/`, на Windows 639 прошли и 3 не рассчитаны на эту систему (раздел 9). Тесты интерфейса: `scripts/test-drafts.cjs` 17, `scripts/test-frontend.cjs` 530, `scripts/test-quality-ui.cjs` 11, `scripts/test-simple-ui.cjs` 14, все зелёные. Те же проверки и сборку пакета запускает `.github/workflows/ci.yml` | |
+| `tests_v2/`, `tests/` | тесты Python: сервер (`tests_v2`) и модули `app/`, которыми он пользуется (`tests`), вместе больше 1800. Тесты интерфейса `scripts/test-simple-ui.cjs` и ещё один файл, всего 62. Те же проверки и сборку пакета запускает `.github/workflows/ci.yml` | |
 
 Запуск и тесты (из корня репозитория):
 
@@ -34,11 +38,11 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r <lock без хэшей + colorama>   # см. раздел 9
 .venv\Scripts\python -m pip install -r requirements-v2.txt
 .venv\Scripts\python -m pip install -r requirements-v2-e5.txt   # поиск e5 (раздел 16); без него работает поиск по словам
-.venv\Scripts\python -m punkt_v2                    # http://127.0.0.1:8790/ (подробный интерфейс: /classic), модель Ollama
+.venv\Scripts\python -m punkt_v2                    # http://127.0.0.1:8790/, модель Ollama
 $env:PUNKT_V2_PROVIDER='dev_cloud'; $env:PUNKT_V2_MODEL='qwen3.5-9b'; .venv\Scripts\python -m punkt_v2  # облако (раздел 17)
 .venv\Scripts\python -m pytest -q tests_v2
 $env:PUNKT_READING_FONT='C:\Windows\Fonts\arial.ttf'; .venv\Scripts\python -m pytest -q tests   # раздел 9
-node scripts/test-drafts.cjs; node scripts/test-frontend.cjs; node scripts/test-quality-ui.cjs; node scripts/test-simple-ui.cjs
+node scripts/test-simple-ui.cjs
 .venv\Scripts\python -m punkt_v2.qa_graph          # печать схемы графа (mermaid)
 ```
 
@@ -46,7 +50,7 @@ node scripts/test-drafts.cjs; node scripts/test-frontend.cjs; node scripts/test-
 
 ## 2. Что берётся из модуля `app/`, что своё в `punkt_v2`
 
-Правило: чистые модули `app/` (без POSIX-вызовов и без глобального состояния) `punkt_v2` **импортирует**, а не копирует. Python-код `app/` используется как есть; где поведение нужно другое, `punkt_v2` работает поверх него: нарезка по пунктам после парсера (раздел 15), подготовка сканов до парсера, приведение записи чисел перед проверкой (раздел 20), своя проверка правовых слов (раздел 22).
+Правило: чистые модули `app/` (без POSIX-вызовов и без глобального состояния) `punkt_v2` **импортирует**, а не копирует. Общее для правил и модели (тип договора, состав условий, стороны, буквы-двойники) правится в самом `app/`; остальное `punkt_v2` делает поверх него: нарезка по пунктам после парсера (раздел 15), подготовка сканов до парсера, приведение записи чисел перед проверкой (раздел 20), своя проверка правовых слов (раздел 22).
 
 | Модуль | Как используется | Зачем |
 |---|---|---|
@@ -58,31 +62,33 @@ node scripts/test-drafts.cjs; node scripts/test-frontend.cjs; node scripts/test-
 | `app/analysis.py` | импорт отдельных функций | правила условий и рисков (`analyse_document`), защиты ответа (разделы 4 и 6), откат `_extractive_answer` |
 | `app/storage.py` (`Store`, SQLite) | импорт | хранилище документов; POSIX-вызовов нет |
 | `app/llm.py` | только `LocalLLM.health()` | проверка Ollama перед вызовом (раздел 6); сам вызов модели идёт через LangChain в `punkt_v2/models.py` |
+| `app/review_history.py`, `app/risk_help.py`, `app/observability.py`, `app/config.py`, `app/text_safety.py` | импорт | архив решений при смене стороны или типа, подсказки к замечаниям, журнал, лимиты и проверки адресов, запрет управляющих символов |
 | `app/tk_corpus.py` | только в `scripts/refresh_tk_corpus.py` | обновление снимка ТК РФ `data/legal/tk_corpus.json`, по которому сверены правовые опоры `punkt_v2/risks.py`; сервер его не загружает |
 
 Своё в `punkt_v2`: сервер `api.py` (адреса по контракту раздела 3), очередь `jobs.py` («прочитать → нарезать → индекс e5 → правила», затем шаги модели), замок каталога данных `locking.py` (раздел 9).
 
-## 3. Контракт API для интерфейсов
+## 3. Контракт API для интерфейса
 
-Оба интерфейса, простой (`punkt_v2/static`, адрес `/`) и подробный (`app/static`, адрес `/classic`, скрипты `drafts.js`, `ux.js`, `app.js`), работают с одним API. Ниже адреса на пути «загрузить → дождаться разбора → спросить → выгрузить DOCX». Все изменяющие запросы шлют заголовок `X-CSRF-Token` из `/api/health`; при 403 с `code: "csrf"` интерфейс перечитывает токен и повторяет запрос один раз. Ошибки: JSON `{"detail": ..., "code": ...}` или `{"detail": {"code", "message"}}`.
+Интерфейс один: `punkt_v2/static`, адрес `/`. Прежний подробный (`app/static`) отключён 14.12.2026 и удалён 24.12.2026 (есть в истории git): `/classic` отвечает 307 на `/`. API при удалении не менялся, поэтому в таблице есть поля и запросы, которые слал только он. Ниже адреса на пути «загрузить → дождаться разбора → спросить → выгрузить DOCX». Все изменяющие запросы шлют заголовок `X-CSRF-Token` из `/api/health`; при 403 с `code: "csrf"` интерфейс перечитывает токен и повторяет запрос один раз. Ошибки: JSON `{"detail": ..., "code": ...}` или `{"detail": {"code", "message"}}`.
 
 | # | Метод и адрес | Что шлёт интерфейс | Что ждёт в ответе | Обработчик в `punkt_v2/api.py` |
 |---|---|---|---|---|
-| 1 | `GET /api/health` | ничего | `csrf_token`, `engine: "v2"`, `mode` (`rules` даёт зелёный «Базовый разбор»), `model`, `model_available`, `model_check`, `model_error`, `fields_model`, `risks_model`, `retriever`, `ocr`, `limits{max_file_mb,max_files,max_request_mb,max_documents}`, `preview` | `health` |
-| 2 | `GET /api/documents` | ничего | `{"documents": [...]}`: `id,title,created_at,updated_at,version,parent_id,profile,party,status,stage,synthetic,file_count,finding_count`. **Ошибка здесь ломает запуск подробного интерфейса** | `documents` → `doc_summary` (`documents.py`) |
-| 3 | `GET /api/legal`, `GET /api/settings` | ничего | при запуске через `allSettled`: отказ не ломает интерфейс. Правовая база: `review_status: "unavailable"`; настройки только для чтения | `legal`, `read_settings` |
+| 1 | `GET /api/health` | ничего | `csrf_token`, `engine: "v2"`, `mode` (`rules` даёт зелёный «Базовый разбор»), `model`, `model_available`, `model_check`, `model_error`, `fields_model`, `risks_model`, `retriever`, `cloud_any_document`, `ocr`, `limits{max_file_mb,max_files,max_request_mb,max_documents}`, `preview` | `health` |
+| 2 | `GET /api/documents` | ничего | `{"documents": [...]}`: `id,title,created_at,updated_at,version,parent_id,profile,party,status,stage,synthetic,file_count,finding_count` | `documents` → `doc_summary` (`documents.py`) |
+| 3 | `GET /api/legal`, `GET /api/settings` | ничего | остались от удалённого подробного интерфейса. Правовая база: `review_status: "unavailable"`; настройки здесь только читаются, меняется одно место модели (п. 13) | `legal`, `read_settings` |
 | 4 | `POST /api/documents` (multipart) | `files` (1–12), `profile`, `party`, `operation_id`; для новой редакции `parent_id` | 202 и документ целиком (как п. 6) | `upload_documents` |
 | 4а | `POST /api/samples/{employment\|services}` | ничего | 202 и документ | `sample`; удобно для демо |
-| 5 | `GET /api/documents/{id}` с `If-None-Match` | ETag прошлого ответа | 200 + `ETag` или 304. Опрос идёт, пока `status` ∈ `queued, parsing, analyzing, cancelling` (простой интерфейс опрашивает и пока шаг модели `pending`, раздел 18); конец: `ready`, `partial`, `error`, `cancelled` | `document` → `present_document` (`documents.py`) |
-| 6 | (тело документа) | | поля, которые читает интерфейс: `id, status, stage, progress, source_revision, files[]{id,name,pages,…}, spans[]{id,text,clause,page,file_id,…,text_reviewed}, title, profile, party, version, synthetic, fields, findings[], suggestions[], analysis{fields_model,risks_model,…}, brief, messages[], notes, questions, chat_draft, edit_tokens{title,profile,party,notes,questions,chat_draft}, updated_at, created_at, run_id, error_code, processing_started_at, coverage, legal_snapshot`. Для скрытых экранов: `sol_report: null`, `sol_messages: []`, `clause_audit` и `clause_audit_variants` отсутствуют | |
-| 7 | `PATCH /api/documents/{id}` | **перед каждым вопросом**: `{"chat_draft": {question, selection, source_revision, client_request_id}, "expected": {"chat_draft": <токен>}}` | документ с новыми `chat_draft` и `edit_tokens.chat_draft`; 409 `edit_conflict` при чужой правке | `patch_document` |
-| 8 | `POST /api/documents/{id}/ask` | `{question, client_request_id}`; при выделении ещё `selection{source_ids,text}` и `source_revision` | ответ (схема `qa_schemas.Answer`): `id, question, answer, citations[]{source_id,text,clause,page,file_name}, mode (llm\|extractive\|unavailable), limitations[]`, плюс `source_scope, source_revision, client_request_id, model, provider, retriever, trace_id`. Ответ **сохраняется** в `messages` документа: интерфейс показывает историю из документа. Повтор с тем же `client_request_id` возвращает сохранённый ответ | `ask` |
+| 5 | `GET /api/documents/{id}` с `If-None-Match` | ETag прошлого ответа | 200 + `ETag` или 304. Опрос идёт, пока `status` ∈ `queued, parsing, analyzing, cancelling` или шаг модели `pending` (раздел 18); конец: `ready`, `partial`, `error`, `cancelled` | `document` → `present_document` (`documents.py`) |
+| 6 | (тело документа) | | поля, которые читает интерфейс: `id, status, stage, progress, source_revision, files[]{id,name,pages,…}, spans[]{id,text,clause,page,file_id,…,text_reviewed}, title, profile, party, version, synthetic, fields, findings[], suggestions[], analysis{fields_model,risks_model,…}, brief, messages[], notes, questions, chat_draft, edit_tokens{title,profile,party,notes,questions,chat_draft}, updated_at, created_at, run_id, error_code, processing_started_at, coverage, legal_snapshot`. От удалённого подробного интерфейса остались `sol_report: null`, `sol_messages: []`, `clause_audit` отсутствует | |
+| 7 | `PATCH /api/documents/{id}` | изменённые поля и их токены: `{"party": …, "expected": {"party": <токен>}}`; так меняются сторона, тип, название и заметки. Подробный интерфейс перед каждым вопросом слал ещё `chat_draft` | документ с новыми `edit_tokens`; 409 `edit_conflict` при чужой правке | `patch_document` |
+| 8 | `POST /api/documents/{id}/ask` | `{question}`; можно передать `client_request_id` и `source_revision` | ответ (схема `qa_schemas.Answer`): `id, question, answer, citations[]{source_id,text,clause,page,file_name}, mode (llm\|extractive\|unavailable), limitations[]`, плюс `source_scope, source_revision, client_request_id, model, provider, retriever, trace_id`. Ответ **сохраняется** в `messages` документа: интерфейс показывает историю из документа. Повтор с тем же `client_request_id` возвращает сохранённый ответ | `ask` |
 | 9 | `POST /api/documents/{id}/cancel` | ничего | документ со `status: "cancelling"` | `cancel` |
 | 10 | `GET /api/documents/{id}/files/{file_id}/pages/{n}.png`, `…/original` | ссылка | картинка страницы, исходный файл; нужны, чтобы показать цитату на странице | `page_image`, `original` |
 | 11 | `GET /api/documents/{id}/export?format=docx\|html\|json` и `?view=brief&format=docx\|html\|txt` | ссылка | файл, `Content-Disposition: attachment; filename="punkt-report-v{version}.docx"` | `export` → `export_report` / `export_brief` |
 | 12 | `POST /api/documents/{id}/spans/{span_id}/confirm`, `POST /api/documents/{id}/ocr-review` | `source_revision` (и `expected_revision` у фрагмента, необязательный `file_id` у всего документа) | документ с подтверждённым распознанным текстом (раздел 20) | `confirm_span`, `review_ocr` |
+| 13 | `PATCH /api/settings` | `{"place": "none" \| "local" \| "cloud", "cloud_consent": …}`, переключатель «где работает модель» (раздел 26) | то же, что `/api/health`; 409 без согласия, ключа, цены или на потолке расходов | `switch_model` |
 
-Неготовые разделы подписаны «Скоро» в самом подробном интерфейсе: `app/static/app.js` смотрит на `engine: "v2"` в `/api/health` и отключает вкладки аудита по ТК, Sol и правок (`SOON_TABS`), кнопку «Предложить правку», «Спросить о фрагменте», исправление распознанного текста, добавление файлов к договору и смену настроек модели (список в разделе 11). Адреса этих разделов (`/clause-audit*`, `/sol-*`, `/suggestions*`, `PATCH /spans/*`, `PATCH /api/settings`) и любой другой неизвестный `/api/*` отвечают 501 `not_in_v2`; в обычной работе интерфейс их не вызывает. Решения и заметки к замечаниям в `/classic` работают через `PATCH /api/documents/{id}/findings/{finding_id}` (раздел «Адреса» в разделе 12).
+Чего в v2 нет (список в разделе 11), то отвечает 501 `not_in_v2`, как и любой неизвестный `/api/*`: `/clause-audit*`, `/sol-*`, `/suggestions*`, `PATCH /spans/*`. Интерфейс эти адреса не вызывает. Решения и заметки к замечаниям идут через `PATCH /api/documents/{id}/findings/{finding_id}` (раздел 12).
 
 ## 4. Граф вопроса (LangGraph)
 
@@ -128,13 +134,13 @@ graph TD;
 
 | Узел | Что делает | Защита (модуль `app/` или `punkt_v2`) |
 |---|---|---|
-| `scope` | какие файлы и фрагменты можно использовать; подтверждённый распознанный текст помечается `quality=reviewed` (раздел 20) | `capture_source_scope` (`app/chat_scope.py:11`), `confirmed_view` |
-| `retrieve` | поиск фрагментов (e5 или по словам, раздел 16), подмешивание пунктов по теме; решает, можно ли звать модель | `retrieve_spans` (`app/retrieval.py:86`) или `E5Search`, фильтр `_INJECTION`, запрет модели при неподтверждённом распознавании и спорной сумме (`ocr_unconfirmed`, `money_conflict`, раздел 19) |
-| `ask_model` | вызов модели по схеме с ID найденных фрагментов; перед вызовом проверка «облако только для открытых данных» | `_alias_sources` (`app/analysis.py:698`), промпт из `answer_question` (`:1047`) |
-| `verify` | проверка текста модели кодом | `model_text_supported`: `_safe_model_text` (`:692`) на приведённой записи чисел (раздел 20), `_monetary_claims_supported` (`:606`), `legal_words_supported` (раздел 22) |
-| `compose` | ответ модели + цитаты из хранилища | `_answer` → `_citation` (`:877`, `:872`) |
-| `extract` | откат без модели: найденные фрагменты дословно | `_extractive_answer` (`:883`) |
-| `finalize` | все цитаты из разрешённой области; версия промпта (`qa-answer-v2.0`) и поиск в ответ | `validate_answer_scope` (`app/chat_scope.py:36`) |
+| `scope` | какие файлы и фрагменты можно использовать; подтверждённый распознанный текст помечается `quality=reviewed` (раздел 20) | `capture_source_scope` (`app/chat_scope.py`), `confirmed_view` |
+| `retrieve` | поиск фрагментов (e5 или по словам, раздел 16), подмешивание пунктов по теме; решает, можно ли звать модель | `retrieve_spans` (`app/retrieval.py`) или `E5Search`, фильтр `_INJECTION`, запрет модели при неподтверждённом распознавании и спорной сумме (`ocr_unconfirmed`, `money_conflict`, раздел 19); у короткого договора модель получает все условия (раздел 36) |
+| `ask_model` | вызов модели по схеме с ID найденных фрагментов; перед вызовом облака проверка, можно ли отдать ему документ (раздел 6) | `open_data_gate`, `_alias_sources` (`app/analysis.py`), `make_answer_schema` |
+| `verify` | проверка текста модели кодом | `strip_source_marks` (раздел 23), `model_text_supported`: `_safe_model_text` на приведённой записи чисел (раздел 20), `_monetary_claims_supported`, `legal_words_supported` (раздел 22) |
+| `compose` | ответ модели + цитаты из хранилища | `_answer` → `_citation` (`app/analysis.py`) |
+| `extract` | откат без модели: найденные фрагменты дословно | `_extractive_answer` (`app/analysis.py`) |
+| `finalize` | все цитаты из разрешённой области; версия промпта (`qa-answer-v2.1`) и поиск в ответ | `validate_answer_scope` (`app/chat_scope.py`) |
 
 Условные рёбра и куда ведёт каждая ошибка:
 
@@ -144,7 +150,7 @@ graph TD;
 | `retrieve` | нет модели (режим правил), поиск пуст, инструкция для ИИ в вопросе, неподтверждённое распознавание, спорная сумма | `extract` |
 | `retrieve` | иначе | `ask_model` |
 | `ask_model` | ошибка схемы или JSON (`retryable`), попыток < 2 | `ask_model` (один повтор с подсказкой) |
-| `ask_model` | обрезан ответ, отказ, лишний вызов инструмента, сеть, любое исключение, облако для закрытого документа, вторая ошибка схемы | `extract` |
+| `ask_model` | обрезан ответ, отказ, лишний вызов инструмента, сеть, любое исключение, запрет облака для документа (строгий режим, раздел 6), вторая ошибка схемы | `extract` |
 | `ask_model` | модель ответила `status: not_found` | `extract` (честный отказ: показываем фрагменты) |
 | `ask_model` | ответ по схеме | `verify` |
 | `verify` | нет цитат, URL, инструкция, номер пункта или число не из цитат, сумма с чужой оговоркой, правовая оценка | `extract` |
@@ -154,6 +160,8 @@ graph TD;
 Состояние `QAState`: поле `limitations` с reducer `operator.add`, оговорки копятся со всех узлов и попадают в ответ.
 
 Подмешивание по теме (`TOPICS`, `topic_spans` в `qa_graph.py`): для трудового договора и вопросов про сроки выплаты, размер оплаты (раздел 20), место работы, срок договора, испытательный срок и режим работы узел `retrieve` ставит впереди выдачи поиска до двух фрагментов, которые правила уже нашли по этой теме (заголовки разделов не берутся). Без модели ответ начинается словами «Ближайшие фрагменты договора; прямого условия может не быть», а не «Найдены следующие условия»: отказ «в договоре этого нет» говорит только модель (`status=not_found`).
+
+С 25.12 поиск даёт два списка: `nearest` (найденное, показывается под отказом) и `candidates` (что видит модель); `disputed` это спорные суммы, о которых не спрашивали. Повтор после ответа не по схеме называет модели саму ошибку. Под отклонённым ответом первыми идут пункты, на которые сослалась модель (раздел 36).
 
 Чего в графе нет: вопроса по выделенному фрагменту (`selection`, API отвечает 501) и правовых норм (`legal_refs`), см. раздел 11. Сохранение ответа и повтор по `client_request_id` сделаны в API (`punkt_v2/api.py`, `ask`), трассы в разделе 13.
 
@@ -175,30 +183,31 @@ graph TD;
 
 | Провайдер | Когда | Куда ходит | Какие документы |
 |---|---|---|---|
-| `ollama` (по умолчанию, модель `qwen3.5:9b`) | продукт | только `http://127.0.0.1:…` или `[::1]` (`PUNKT_V2_OLLAMA_URL`, по умолчанию `http://127.0.0.1:11434`), проверка `validate_local_url` (`app/config.py:49`) при чтении настроек | любые |
-| `dev_cloud` | только разработка и оценка | OpenAI-совместимый сервер (AITunnel или Neural Deep), ключ из окружения или `.env` | только открытые наборы и локальный список владельца |
+| `ollama` (по умолчанию, модель `qwen3.5:9b`) | продукт | только `http://127.0.0.1:…` или `[::1]` (`PUNKT_V2_OLLAMA_URL`, по умолчанию `http://127.0.0.1:11434`), проверка `validate_local_url` (`app/config.py`) при чтении настроек | любые |
+| `dev_cloud` | облако: включают на странице с согласием (раздел 26), кнопкой 2 или при запуске; оценка | OpenAI-совместимый сервер (AITunnel или Neural Deep), ключ из окружения или `.env` | любые; с `PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1` только открытые наборы и локальный список владельца |
 
 Как это обеспечено кодом:
 
 1. `PUNKT_V2_PROVIDER=dev_cloud` включается только явно и только с явной `PUNKT_V2_MODEL`. Сервер выбирается `PUNKT_V2_CLOUD=aitunnel|neuraldeep` (по умолчанию `aitunnel`), адреса зашиты в `models.CLOUDS` (произвольный URL из окружения не принимается), ключ `AITUNNEL_KEY` или `NEURAL_DEEP_API_KEY` из окружения или `.env` проекта.
-2. `OpenDataRegistry.from_dirs()` при старте считает SHA-256 **содержимого** всех файлов `data/samples`, `data/goszakupki`, `data/labor` и добавляет хэши из локального списка владельца `%LOCALAPPDATA%\punkt-private\cloud_allowlist.txt` (путь меняется `PUNKT_V2_CLOUD_ALLOWLIST`; строка `sha256 комментарий`; нет файла: только открытые наборы; строка не по формату: запуск отказывает). Узел `ask_model` и шаги условий и рисков перед вызовом облачной модели вызывают `open_data_gate`: каждый файл документа (`files[].sha256`, его считает загрузка) должен быть в этом списке, пустой список тоже отказ. Переименованный договор пользователя не пройдёт: сверяется содержимое, а не имя. При отказе модель не вызывается, ответ строится извлечением с оговоркой.
-3. При старте `disable_remote_tracing()` выставляет `LANGSMITH_TRACING`, `LANGCHAIN_TRACING`, `LANGSMITH_TRACING_V2`, `LANGCHAIN_TRACING_V2` в `false`: `langsmith` ставится вместе с `langchain-core` и умеет слать трассы в облако.
-4. `accept_structured_reply` принимает ответ `with_structured_output(..., include_raw=True)` только если он не обрезан (`done_reason` / `finish_reason` = `length`), без `refusal` и `content_filter`, без лишних вызовов инструментов (в `json_schema` ни одного, в `function_calling` ровно один) и разобран по схеме. Ошибка схемы помечена `retryable`, граф даёт один повтор.
+2. По умолчанию облаку уходит **любой загруженный документ** (решение 14.12.2026: облако заменяет локальную модель, пока идёт разработка). Интерфейс об этом говорит: `/api/health` отдаёт `cloud_any_document`. До 14.12 действовал только строгий режим, сейчас его включает `PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1`.
+3. Строгий режим. `OpenDataRegistry.from_dirs()` при старте считает SHA-256 **содержимого** всех файлов `data/samples`, `data/goszakupki`, `data/labor`, `data/lease`, `data/real` и добавляет хэши из локального списка владельца `%LOCALAPPDATA%\punkt-private\cloud_allowlist.txt` (путь меняется `PUNKT_V2_CLOUD_ALLOWLIST`; строка `sha256 комментарий`; нет файла: только открытые наборы; строка не по формату: запуск с облаком отказывает, на странице облако не включается с объяснением). Узел `ask_model` и шаги условий и рисков перед вызовом облачной модели вызывают `open_data_gate`: каждый файл документа (`files[].sha256`, его считает загрузка) должен быть в этом списке, пустой список тоже отказ. Переименованный договор пользователя не пройдёт: сверяется содержимое, а не имя. При отказе модель не вызывается, ответ строится извлечением с оговоркой.
+4. При старте `disable_remote_tracing()` выставляет `LANGSMITH_TRACING`, `LANGCHAIN_TRACING`, `LANGSMITH_TRACING_V2`, `LANGCHAIN_TRACING_V2` в `false`: `langsmith` ставится вместе с `langchain-core` и умеет слать трассы в облако.
+5. `accept_structured_reply` принимает ответ `with_structured_output(..., include_raw=True)` только если он не обрезан (`done_reason` / `finish_reason` = `length`), без `refusal` и `content_filter`, без лишних вызовов инструментов (в `json_schema` ни одного, в `function_calling` ровно один) и разобран по схеме. Ошибка схемы помечена `retryable`, граф даёт один повтор.
 
 Защиты вызова модели: где они в `app/` и как сделаны в `punkt_v2`.
 
 | Защита | В `app/` | В `punkt_v2` |
 |---|---|---|
-| только loopback, без пароля, параметров, пути | `app/config.py:49` `validate_local_url` | `Settings.from_env` |
-| запрет облачных моделей Ollama (`:cloud` в имени, `remote_host` в `/api/show`) | `app/llm.py:112` `_remote_model`, `app/llm.py:191` `LocalLLM.health` | `models.make_ollama_model`: перед каждым вызовом `LocalLLM(...).health()`; модель не установлена или облачная → `ModelBoundaryError` с кодом из health |
-| без прокси и редиректов | `app/llm.py:158` `LocalLLM._request` (`trust_env=False`, `follow_redirects=False`) | `ChatOllama(client_kwargs={"trust_env": False, "follow_redirects": False})`: клиент `ollama` по умолчанию **следует** редиректам и берёт прокси из окружения (проверено по исходнику `ollama/_client.py` 0.6.5); для облака `ChatOpenAI(http_client=httpx.Client(trust_env=False, follow_redirects=False))` |
+| только loopback, без пароля, параметров, пути | `app/config.py`: `validate_local_url` | `Settings.from_env` |
+| запрет облачных моделей Ollama (`:cloud` в имени, `remote_host` в `/api/show`) | `app/llm.py`: `_remote_model`, `LocalLLM.health` | `models.make_ollama_model`: перед каждым вызовом `LocalLLM(...).health()`; модель не установлена или облачная → `ModelBoundaryError` с кодом из health |
+| без прокси и редиректов | `app/llm.py`: `LocalLLM._request` (`trust_env=False`, `follow_redirects=False`) | `ChatOllama(client_kwargs={"trust_env": False, "follow_redirects": False})`: клиент `ollama` по умолчанию **следует** редиректам и берёт прокси из окружения (проверено по исходнику `ollama/_client.py` 0.6.5); для облака `ChatOpenAI(http_client=httpx.Client(trust_env=False, follow_redirects=False))` |
 | явный адрес | | всегда передавать `base_url`: без него клиент берёт `OLLAMA_HOST` из окружения и подставляет `OLLAMA_API_KEY` |
-| отказ от обрезанного ответа, tool call, отказа | `app/llm.py:235` `_completion` | `accept_structured_reply` |
-| thinking у Qwen выключен | `app/llm.py:245` `payload["think"] = False` | `ChatOllama(reasoning=False)`: передаёт `think=False` (исходник `langchain_ollama/chat_models.py`, 1.2.0) |
-| откат без модели при любом сбое | `app/analysis.py:1066` | узел `ask_model` ловит любое исключение → `extract` |
-| цитата из источника, проверка чисел и сумм | `app/analysis.py:872`, `:692`, `:606` | узлы `verify`, `compose` |
-| область файлов до и после ответа | `app/chat_scope.py:11`, `:36` | узлы `scope`, `finalize` |
-| одна генерация за раз (память ноутбука) | `app/llm.py:24` `_GENERATION_LOCK` | `models._OLLAMA_LOCK` |
+| отказ от обрезанного ответа, tool call, отказа | `app/llm.py`: `_completion` | `accept_structured_reply` |
+| thinking у Qwen выключен | `app/llm.py`: `payload["think"] = False` | `ChatOllama(reasoning=False)`: передаёт `think=False` (исходник `langchain_ollama/chat_models.py`, 1.2.0) |
+| откат без модели при любом сбое | `app/analysis.py`: `answer_question` | узел `ask_model` ловит любое исключение → `extract` |
+| цитата из источника, проверка чисел и сумм | `app/analysis.py`: `_citation`, `_safe_model_text`, `_monetary_claims_supported` | узлы `verify`, `compose` |
+| область файлов до и после ответа | `app/chat_scope.py` | узлы `scope`, `finalize` |
+| одна генерация за раз (память ноутбука) | `app/llm.py`: `_GENERATION_LOCK` | `models._OLLAMA_LOCK` |
 
 ## 7. Поиск
 
@@ -213,7 +222,7 @@ graph TD;
 
 ## 8. Трейсы
 
-Свой JSONL, наружу ничего. Пишет обработчик колбэков LangChain (`BaseCallbackHandler`, `on_chain_start/end/error`, `on_chat_model_start`, `on_llm_end`). LangGraph сам вызывает его на каждый узел и передаёт `run_id` и `parent_run_id`, так что дерево спанов получается без ручной разметки узлов. Журнал `logs/events.jsonl` в каталоге данных, тот же, куда пишет события `app/observability.py`; только разрешённые поля.
+Свой JSONL, наружу ничего. Пишет обработчик колбэков LangChain (`BaseCallbackHandler`, `on_chain_start/end/error`, `on_llm_end`). LangGraph сам вызывает его на каждый узел и передаёт `run_id` и `parent_run_id`, так что дерево спанов получается без ручной разметки узлов. Журнал `logs/events.jsonl` в каталоге данных, тот же, куда пишет события `app/observability.py`; только разрешённые поля.
 
 Формат строки (одна строка на завершённый спан):
 
@@ -232,18 +241,18 @@ graph TD;
 
 **Установка.** `pip install --require-hashes -r requirements.lock` на Windows падает: pytest требует `colorama`, его в lock нет. Поэтому ставятся те же версии без хэшей плюс `colorama==0.4.6` (`grep -E "^[a-zA-Z].*==" requirements.lock | sed 's/ .*//'`, команда в `README.md`). Правильное исправление: пересобрать lock с маркером `colorama; sys_platform == "win32"`.
 
-**Модуль `app/` на Windows.** Тесты `tests/` (13.12.2026, Tesseract 5 установлен, `PUNKT_READING_FONT=C:/Windows/Fonts/arial.ttf`): 639 прошли, 3 не рассчитаны на Windows. Не рассчитаны на Windows два теста: `test_parsing.py::test_spawned_parser_and_tesseract_never_inherit_model_credentials` подменяет `tesseract` shell-скриптом, а `test_engine_audit.py::test_diff_is_lossless_for_unicode_whitespace_empty_and_bounded_long_input` с очень длинной строкой даёт две ошибки на запуске (по одной на параметр): pytest кладёт имя теста в переменную окружения, а на Windows она не длиннее 32 767 знаков. На Linux проходят все: `tests_v2` и `tests` вместе 989 прошли, 2 пропущены (нет пакетов поиска по смыслу), Ubuntu 24.04, Python 3.12, Tesseract с `rus` и `eng`, LibreOffice (13.12.2026).
+**Модуль `app/` на Windows.** Тесты `tests/` (13.12.2026, Tesseract 5 установлен, `PUNKT_READING_FONT=C:/Windows/Fonts/arial.ttf`): 639 прошли, 3 не рассчитаны на Windows. Не рассчитаны на Windows два теста: `test_parsing.py::test_spawned_parser_and_tesseract_never_inherit_model_credentials` подменяет `tesseract` shell-скриптом, а `test_engine_audit.py::test_diff_is_lossless_for_unicode_whitespace_empty_and_bounded_long_input` с очень длинной строкой даёт две ошибки на запуске (по одной на параметр): pytest кладёт имя теста в переменную окружения, а на Windows она не длиннее 32 767 знаков. На Linux проходят все: `tests_v2` и `tests` вместе 989 прошли, 2 пропущены (нет пакетов поиска по смыслу), Ubuntu 24.04, Python 3.12, Tesseract с `rus` и `eng`, LibreOffice (13.12.2026). На 24.12.2026 на Windows все тесты `tests/` проходят, один пропущен (подменяет `tesseract` shell-скриптом).
 
 **Что в `app/` завязано на POSIX и как это обходит `punkt_v2`:**
 
 | Место | Проблема | Как в `punkt_v2` |
 |---|---|---|
 | замок каталога данных | `fcntl` на Windows нет | `punkt_v2/locking.py`: `msvcrt.locking(fd, LK_NBLCK, 1)` на Windows, `fcntl.flock` на POSIX; обе блокировки снимает ОС при падении процесса |
-| `app/parsing.py:118` `_stop_worker` | `os.killpg` только под `os.name == "posix"`, на Windows `terminate()` убивает только процесс чтения; запущенный им `tesseract` доживает сам | отмена через `threading.Event` и `process.terminate()` из `parse_file`; остановка дерева процессов (`taskkill /T`) не сделана (раздел 11) |
-| `app/parsing.py:203` `_parse_worker` | лимиты `resource` (CPU, память) только на POSIX | на Windows остаётся тайм-аут `parse_timeout` |
-| `app/parsing.py:734` `_find_font` | нет путей Windows | `settings.ensure_reading_font()` при старте ставит `PUNKT_READING_FONT` на `%WINDIR%\Fonts\arial.ttf` (или `DejaVuSans.ttf`), если переменная не задана |
-| `app/tk_corpus.py:109` `ZoneInfo("Europe/Moscow")` | без пакета `tzdata` падает `ZoneInfoNotFoundError` | `tzdata` в `requirements-v2.txt` |
-| `app/config.py:43` `default_data_dir` | на Windows `~\.local\share\punkt` | `settings.default_data_dir`: Windows `%LOCALAPPDATA%\Punkt\v2`, macOS `~/Library/Application Support/Punkt-v2`, Linux `$XDG_DATA_HOME/punkt-v2` или `~/.local/share/punkt-v2`; переопределяется `PUNKT_V2_DATA_DIR` |
+| `app/parsing.py`: `_stop_worker` | `os.killpg` только под `os.name == "posix"`, на Windows `terminate()` убивает только процесс чтения; запущенный им `tesseract` доживает сам | отмена через `threading.Event` и `process.terminate()` из `parse_file`; остановка дерева процессов (`taskkill /T`) не сделана (раздел 11) |
+| `app/parsing.py`: `_parse_worker` | лимиты `resource` (CPU, память) только на POSIX | на Windows остаётся тайм-аут `parse_timeout` |
+| `app/parsing.py`: `_find_font` | нет путей Windows | `settings.ensure_reading_font()` при старте ставит `PUNKT_READING_FONT` на `%WINDIR%\Fonts\arial.ttf` (или `DejaVuSans.ttf`), если переменная не задана |
+| `app/tk_corpus.py`: `ZoneInfo("Europe/Moscow")` | без пакета `tzdata` падает `ZoneInfoNotFoundError` | `tzdata` в `requirements-v2.txt` |
+| `app/config.py`: `default_data_dir` | на Windows `~\.local\share\punkt` | `settings.default_data_dir`: Windows `%LOCALAPPDATA%\Punkt\v2`, macOS `~/Library/Application Support/Punkt-v2`, Linux `$XDG_DATA_HOME/punkt-v2` или `~/.local/share/punkt-v2`; переопределяется `PUNKT_V2_DATA_DIR` |
 
 Блокировка и отмена: один процесс uvicorn (`workers=1`), блокировка каталога данных на `msvcrt`, очередь разбора в одном рабочем потоке, шаги модели в своём потоке, отмена через `threading.Event`, который проверяется между шагами разбора; чтение файла идёт в отдельном процессе `spawn` (`app/parsing.py`).
 
@@ -272,7 +281,7 @@ graph TD;
 
 ## 11. Что не реализовано
 
-В подробном интерфейсе (`/classic`) эти разделы подписаны «Скоро», их адреса отвечают 501 `not_in_v2` (раздел 3):
+Адреса этих разделов отвечают 501 `not_in_v2` (раздел 3); экраны к ним были только в удалённом подробном интерфейсе:
 
 - аудит по ТК РФ (вкладка «tk», `/clause-audit*`);
 - отчёт и чат Sol (вкладка «sol», получатель Sol в чате, `/sol-*`);
@@ -280,13 +289,13 @@ graph TD;
 - «Спросить о фрагменте» и вопрос по выделенной фразе (`selection` в `/ask` → 501 с просьбой снять выделение);
 - исправление распознанного текста («Уточнить текст», `PATCH /spans/*`); подтвердить распознанный текст можно (раздел 20);
 - добавление файлов к комплекту (`document_id` в загрузке → 501); новая редакция (`parent_id`) работает;
-- смена настроек модели из интерфейса (`PATCH /api/settings`): настройки задаются переменными `PUNKT_V2_*` при запуске.
+- смена из интерфейса имени модели, адресов и сроков: они задаются переменными `PUNKT_V2_*` при запуске. На странице меняется только место модели: без неё, на компьютере или в облаке (`PATCH /api/settings`, раздел 26).
 
 Кроме того:
 
 - правовая база не подключена: `/api/legal` отвечает «не подключена», у ответов на вопросы нет `legal_refs`; правовую опору рисков задаёт код тем (раздел 21);
 - `include_legal`, `require_model`, `expected_model` в вопросе принимаются; `require_model=true` без модели: 503;
-- смысл ответа кодом не проверяется: судья (лекция 7) не подключён;
+- смысл ответа при работе приложения не проверяется: судья (лекция 7) есть только в оценке, `scripts/eval_meaning.py`;
 - Ollama живьём не проверялась, только тестами на подменённом сервере (раздел 17);
 - отмена чтения останавливает процесс чтения, но не дерево процессов: запущенный им `tesseract` на Windows доживает сам (раздел 9).
 
@@ -298,14 +307,15 @@ graph TD;
 
 | Адрес | Где | Как |
 |---|---|---|
-| `GET /`, `/ui/*` | `api.py`, конец `create_app` | простой интерфейс `punkt_v2/static` |
-| `GET /classic`, `/static/*` | `api.py`, конец `create_app` | подробный интерфейс `app/static` |
-| `GET /api/health` | `api.py: health` | поля раздела 3 плюс `engine: "v2"` (по нему подробный интерфейс подписывает неготовое «Скоро»), `ocr` (`tesseract` в PATH и языки `rus`, `eng`, проверка не чаще раза в минуту), `retriever`, поля проверки модели (раздел 17), `fields_model`, `risks_model`, `cloud_allowlisted` |
+| `GET /`, `/ui/*` | `api.py`, конец `create_app` | интерфейс `punkt_v2/static` |
+| `GET /classic` | `api.py: classic` | 307 на `/`: подробный интерфейс отключён 14.12.2026, удалён 24.12.2026 |
+| `GET /static/favicon.svg` | `api.py: favicon` | значок из `punkt_v2/static`; других файлов под `/static` нет |
+| `GET /api/health` | `api.py: health` | поля раздела 3, в том числе `ocr` (`tesseract` в PATH и языки `rus`, `eng`, проверка не чаще раза в минуту), `retriever`, поля проверки модели (раздел 17), `fields_model`, `risks_model`, `cloud_allowlisted`, `cloud_any_document` |
 | `GET /api/settings`, `GET /api/legal` | `api.py: read_settings`, `legal` | только чтение: настройки из `PUNKT_V2_*`, правовая база «не подключена» |
 | `GET /api/documents` | `api.py: documents` | `doc_summary` (`documents.py`) |
 | `POST /api/documents`, `POST /api/samples/{kind}` | `api.py: upload_documents`, `sample` | файлы пишутся в `documents/<док>/<файл>/original.*`, документ и квитанция `operation_id` в одной транзакции (`Store.commit_upload`), затем разбор в очередь |
 | `GET /api/documents/{id}` | `api.py: document` | `present_document` (`documents.py`), ETag и 304 |
-| `PATCH /api/documents/{id}/findings/{finding_id}` | `api.py: patch_finding` | решение по замечанию (`status`: `open`, `discuss`, `accepted`, `resolved`) и личная заметка (`note`, до 6000 знаков); хотя бы одно из двух, иначе 422; токены `expected` как у PATCH документа, после переразбора старый токен даёт 409; идёт и пока работает шаг рисков моделью; решения и заметки попадают в «Мой итог» |
+| `PATCH /api/documents/{id}/findings/{finding_id}` | `api.py: patch_finding` | решение по замечанию (`status`: `open`, `discuss`, `accepted`; прежнее `resolved` принимается и значит то же, что `accepted`) и личная заметка (`note`, до 6000 знаков); хотя бы одно из двух, иначе 422; токены `expected` как у PATCH документа, после переразбора старый токен даёт 409; идёт и пока работает шаг рисков моделью; решения и заметки попадают в «Мой итог» |
 | `PATCH /api/documents/{id}` | `api.py: patch_document` | токены правки сверяются внутри транзакции; смена стороны или типа: ответы в архив, разбор заново |
 | `POST /api/documents/{id}/ask` | `api.py: ask` | граф вопроса; ответ сохраняется в `messages`; повтор с тем же `client_request_id` возвращает сохранённый ответ, тот же id с другим вопросом: 409 |
 | `POST …/spans/{span_id}/confirm`, `POST …/ocr-review` | `api.py: confirm_span`, `review_ocr` | подтверждение распознанного текста (раздел 20) |
@@ -329,7 +339,7 @@ graph TD;
 ### Проверка
 
 - `tests_v2/test_documents_api.py`: путь загрузка → разбор → вопрос → DOCX на `data/samples/employment.txt`, картинка страницы и исходник, ETag, повтор загрузки с тем же `operation_id` (тот же документ, новых файлов нет; другие файлы: 409), один файл дважды (два независимых документа), токен правки и `source_revision`, защиты, 8 вопросов одновременно (все сохранены), 4 потока по 25 записей в `Store`, отмена во время чтения (сервер отвечает, статус `cancelled`), замок каталога (тот же и другой процесс), шрифт.
-- Браузер (Playwright, Chromium), подробный интерфейс: синтетический `data/samples/employment.docx` и договор услуг `data/goszakupki/raw/egov66/223_ohrana.docx`. Скриншоты в `reports/v2_screens/`: 01 и 05 документ после разбора, 02 и 06 ответ с цитатами, 03 «Мой итог», 04 окно выгрузки. В скачанных DOCX: в полном отчёте вопрос и цитата «employment.docx, стр. 1, п. 2.2: «2.2. Испытательный срок составляет 6 месяцев.»» и «223_ohrana.docx, стр. 7, п. 3.7: …»; в «Моём итоге» адреса «п. 2.2, стр. 1» и «п. 3.7, стр. 7».
+- Браузер (Playwright, Chromium), подробный интерфейс, до его отключения: синтетический `data/samples/employment.docx` и договор услуг `data/goszakupki/raw/egov66/223_ohrana.docx`. Снимки удалены вместе с этим интерфейсом. В скачанных DOCX: в полном отчёте вопрос и цитата «employment.docx, стр. 1, п. 2.2: «2.2. Испытательный срок составляет 6 месяцев.»» и «223_ohrana.docx, стр. 7, п. 3.7: …»; в «Моём итоге» адреса «п. 2.2, стр. 1» и «п. 3.7, стр. 7».
 
 ## 13. Трейсы: как устроены
 
@@ -414,7 +424,7 @@ qa.request  15 мс  mode=llm question_chars=53 answer_chars=43 cited_ids=[s-2]
 
 ### Ограничения
 
-- Выбор файла в обоих интерфейсах (`accept` в `punkt_v2/static/index.html` и `app/static/index.html`) перечисляет `.odt`, `.rtf`, `.doc` и `.pages`. Сообщения об ошибках из `detail.message` интерфейс показывает.
+- Выбор файла (`accept` в `punkt_v2/static/index.html`) перечисляет `.odt`, `.rtf`, `.doc` и `.pages`. Сообщения об ошибках из `detail.message` интерфейс показывает.
 - К файлам `.pages` добавляется совет сохранить PDF-экспорт (`PAGES_NOTE`): после конвертации Pages стартовые номера списков теряются чаще, чем у других форматов («3.» становится «1.»).
 - Нумерация, автоматические списки и вёрстка после конвертации могут отличаться от исходной; для точной раскладки лучше загрузить PDF-экспорт.
 - Ограничения LibreOffice: `.doc` с паролем и RTF с повреждённой структурой дают `conversion_failed`.
@@ -496,22 +506,24 @@ qa.request  15 мс  mode=llm question_chars=53 answer_chars=43 cited_ids=[s-2]
 ### Что нужно для e5
 
 1. Пакеты (один раз): `.venv\Scripts\python -m pip install -r requirements-v2-e5.txt` (torch 2.15 CPU, sentence-transformers 6.3, около 1 ГБ на диске вместе с зависимостями).
-2. Веса (один раз, около 470 МБ): `.venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('intfloat/multilingual-e5-small')"`.
+2. Веса (один раз, около 470 МБ): `.venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('intfloat/multilingual-e5-small', ignore_patterns=['onnx/*', 'openvino/*', 'pytorch_model.bin'])"`.
 3. Запуск: `.venv\Scripts\python -m punkt_v2` (поиск по словам: `$env:PUNKT_V2_RETRIEVER = "legacy"` перед запуском). В консоли строка «поиск: e5», через 8–17 с «поиск e5 готов». Состояние видно в `GET /api/health`, поле `retriever` (`state`: `loading`, `ready`, `unavailable`; при `unavailable` в `message` команда, что поставить).
 4. Документы, разобранные без e5, получают индекс при повторном анализе; до этого вопросы по ним идут поиском по словам с оговоркой.
 
 ### Как устроено
 
-- Интерфейс один (`punkt_v2/retrieval.py`): `retriever(вопрос, разрешённые фрагменты, лимит, документ) → Retrieved(spans, retriever, fallback)`. `legacy_search` вызывает `retrieve_spans` из `app/retrieval.py` (лимит 6 фрагментов, 18 000 знаков). `E5Search` ищет по смыслу. Документ передаётся, чтобы e5 нашёл свой индекс; поиск по словам его не читает.
+- Интерфейс один (`punkt_v2/retrieval.py`): `retriever(вопрос, разрешённые фрагменты, лимит, документ) → Retrieved(spans, retriever, fallback)`. `legacy_search` вызывает `retrieve_spans` из `app/retrieval.py` (лимит 10 фрагментов без заголовков, раздел 23; 18 000 знаков). `E5Search` ищет по смыслу. Документ передаётся, чтобы e5 нашёл свой индекс; поиск по словам его не читает.
 - Узел `retrieve` (`punkt_v2/qa_graph.py`) зовёт этот интерфейс, фильтр инъекций и блокировки модели работают при любом поиске. `build_qa_graph(model, registry=None, retriever=None)`: `None` означает поиск по словам (так граф строят скрипты без e5), сервер передаёт `E5Search`, если выбран e5. Тот же интерфейс зовут шаги условий и рисков (разделы 18 и 21).
-- Модель грузится один раз на процесс (`E5Encoder`), в фоновом потоке при старте сервера (lifespan в `api.py`), только из локального кэша: `snapshot_download(..., local_files_only=True)`, `SentenceTransformer(путь, local_files_only=True)`, `HF_HUB_OFFLINE=1`, если пользователь не задал своё значение. При вопросе сетевых вызовов нет. Пакеты импортируются только внутри загрузчика: без них сервер работает с поиском по словам.
+- Модель грузится один раз на процесс (`E5Encoder`), в фоновом потоке при старте сервера (lifespan в `api.py`), только из локального кэша: `snapshot_download(..., local_files_only=True, ignore_patterns=E5_SKIP)`, `SentenceTransformer(путь, local_files_only=True)`, `HF_HUB_OFFLINE=1`, если пользователь не задал своё значение. При вопросе сетевых вызовов нет. Пакеты импортируются только внутри загрузчика: без них сервер работает с поиском по словам.
 - Векторы фрагментов считаются при разборе (`jobs.py`, шаг «Готовим поиск по смыслу», спан `jobs.embed`) сразу после нарезки и сохраняются в `documents/<id>/e5_index.npz` (ID фрагмента, хэш текста, вектор; запись через временный файл). Текст для индекса: `context` (заголовок раздела и начало пункта-владельца из `segment.py`) + текст фрагмента, с префиксом `passage: `; цитатой остаётся сам фрагмент. При повторном анализе векторы фрагментов с тем же текстом берутся из файла. Тексты идут в модель пачками близкой длины: со смешанными пачками векторы того же договора считаются 15,5 с, а не 7.
-- При вопросе считается только вектор вопроса (префикс `query: `); векторы нормированы, поэтому балл = скалярное произведение = косинус. Берутся лучшие 6 под тот же предел 18 000 знаков. Соседние абзацы, как у поиска по словам, не добавляются: в опыте поиск мерился без них.
+- При вопросе считается только вектор вопроса (префикс `query: `); векторы нормированы, поэтому балл = скалярное произведение = косинус. Берутся лучшие 10 (`qa_graph.SEARCH_LIMIT`) под тот же предел 18 000 знаков. Соседние абзацы, как у поиска по словам, не добавляются: в опыте поиск мерился без них.
 - Индекс помечен моделью и ревизией весов (хэш снимка в кэше), `SEGMENT_VERSION` и форматом текста индекса. Не совпало что-то одно или у фрагмента другой текст: индекс устарел, при вопросе он не пересчитывается, а поиск откатывается на поиск по словам до повторного анализа.
 - Откат: `retriever="legacy_fallback"` с кодом причины (`loading`, `packages_missing`, `weights_missing`, `load_failed`, `index_missing`, `index_stale`, `query_failed`). Виден в ответе (поле `retriever` и оговорка «Поиск по смыслу (e5) сейчас недоступен: …») и в трассе (`qa.retrieve`: `retriever`, `fallback`). При обычной работе `retriever` = `legacy` или `e5`.
 - Порога «ответа нет» у e5 нет: косинус вопросов без ответа и с ответом перекрывается (0,815–0,858 против 0,813 и выше на первом наборе). Отказ остаётся за моделью (`status=not_found`).
 
 ### Оценка ответов без модели (`scripts/eval_answers.py --model none`)
+
+Таблица снята, когда поиск отдавал 6 фрагментов. С десятью (раздел 23) строка e5 не изменилась: `reports/answers_eval_none_e5_fix.md`, 23.12.2026.
 
 По умолчанию `--retriever e5` (как в приложении); `--retriever legacy` даёт поиск по словам. Для e5 скрипт строит индекс тем же `build_index` при разборе каждого документа. Если e5 недоступен, скрипт останавливается, а не откатывается молча.
 
@@ -541,7 +553,9 @@ qa.request  15 мс  mode=llm question_chars=53 answer_chars=43 cited_ids=[s-2]
 
 ## 17. Модель: адаптеры, выбор, оценка
 
-Для разработки и оценки модель облачная (AITunnel). Ollama на компьютере разработки не ставилась; вместо неё взяты модели того класса, что пошли бы на ноутбуке 16 ГБ без видеокарты, и эталон сильнее. Свой обезличенный трудовой договор владелец явно разрешил облачной модели (локальный список, раздел 6).
+Числа ниже сняты до итогового замера 23.12.2026, новые: [reports/final_eval_final.md](../reports/final_eval_final.md).
+
+Для разработки и оценки модель облачная (AITunnel). Ollama на компьютере разработки не ставилась; вместо неё взяты модели того класса, что пошли бы на ноутбуке 16 ГБ без видеокарты, и эталон сильнее. Свой обезличенный трудовой договор владелец разрешил облачной модели ещё в строгом режиме (локальный список, раздел 6).
 
 ### Как устроено
 
@@ -550,8 +564,8 @@ qa.request  15 мс  mode=llm question_chars=53 answer_chars=43 cited_ids=[s-2]
 - **Повтор**: при 429, 5xx и обрыве связи до двух повторов с паузой 2 и 4 с; тайм-аут не повторяется (он уже стоил минуту ожидания). Повтор после ошибки схемы делает граф (раздел 4), не адаптер.
 - **Метод** по факту проверки каждой модели (`models.CLOUD_METHODS`, таблица ниже); `PUNKT_V2_MODEL_METHOD` переопределяет. Ollama всегда `json_schema` (ограниченная генерация).
 - **Запуск**: `python -m punkt_v2` собирает модель по `PUNKT_V2_PROVIDER` (`ollama` по умолчанию, `dev_cloud`), `PUNKT_V2_MODEL`, `PUNKT_V2_CLOUD` (`aitunnel` по умолчанию или `neuraldeep`). Нет ключа, неверное значение или ошибка в списке разрешённых: запуск отказывает с понятным сообщением. Модель недоступна: вопросы отвечаются извлечением, интерфейс пишет «Модель пока недоступна».
-- **`/api/health`**: `model_available`, `model_error`, `model_check` (`ok`, `failed`, `not_checked`), `model_method`, `cloud_allowlisted` (число документов из списка владельца). Проверка без генерации: у облака `GET /models` (ключ принят, модель есть в каталоге), у Ollama `LocalLLM.health()`; результат кэшируется на 60 с. `/api/settings` показывает настоящего провайдера.
-- **Ворота облака**: `create_app` передаёт графу и шагам модели `OpenDataRegistry` (раздел 6). Кроме открытых наборов в реестр входят хэши из `%LOCALAPPDATA%\punkt-private\cloud_allowlist.txt` (`PUNKT_V2_CLOUD_ALLOWLIST`), файл вне репозитория. Сервер хранит SHA-256 загруженного файла как есть, а не DOCX-копии после конвертации, поэтому в список вносится хэш того файла, который загружают.
+- **`/api/health`**: `model_available`, `model_error`, `model_check` (`ok`, `failed`, `not_checked`), `model_method`, `cloud_allowlisted` (число документов из списка владельца), `cloud_any_document`. Проверка без генерации: у облака `GET /models` (ключ принят, модель есть в каталоге), у Ollama `LocalLLM.health()`; результат кэшируется на 60 с. `/api/settings` показывает настоящего провайдера.
+- **Ворота облака**: `create_app` передаёт графу и шагам модели `OpenDataRegistry` (раздел 6). По умолчанию он пропускает любой документ (`any_document`). В строгом режиме сверяются хэши; кроме открытых наборов в реестр входят хэши из `%LOCALAPPDATA%\punkt-private\cloud_allowlist.txt` (`PUNKT_V2_CLOUD_ALLOWLIST`), файл вне репозитория. Сервер хранит SHA-256 загруженного файла как есть, а не DOCX-копии после конвертации, поэтому в список вносится хэш того файла, который загружают.
 - **Трейсы**: `TraceHandler.on_llm_end` прибавляет `input_tokens` и `output_tokens` к спану `qa.ask_model` (LangGraph передаёт колбэк в вызов модели внутри узла); текст ответа не пишется.
 - **Оценка**: `scripts/eval_answers.py` принимает `--model <имя>`, `--provider`, `--cloud`, `--method`, `--ids`, `--tag`; в отчёте раздел «Граница модели» (схема, verify, токены, стоимость) и таблица вопросов без ответа. `scripts/probe_models.py`: пробный прогон кандидатов, `reports/model_probe.md`.
 
@@ -588,21 +602,23 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 | answered/partial прошли verify | | 46/48 | 41/47 | 111/132 |
 | вызовов модели, ошибок границы | 0 | 60, 0 | 56, 0 | 168, 0 |
 | секунд на ответ | | 2,4 | 1,8 | 1,6 |
-| стоимость прогона | | 1,70 ₽ | 6,47 ₽ | 4,65 ₽ |
+| стоимость прогона | | 1,70 ₽ | 16,10 ₽ | 4,65 ₽ |
 
 Прогоны `gpt-5.4-mini` и `qwen3.5-9b` с k=3 сняты 12.12.2026, на коде без денежного блока раздела 19 и проверки правовых слов раздела 22, и не перепрогонялись: с основной строкой они прямо не сравнимы.
 
+Отчёт `reports/answers_eval_qwen3.5-9b_e5.md` с тех пор переснят 23.12.2026 (58 из 60, recall 0,884, precision 0,869), поэтому столбец от 13.12 с ним немного расходится. После исправлений раздела 23 прошли 60 из 60: `reports/fixes_2026-12-23.md`.
+
 Что видно:
 
-- Отказ через `not_found` работает: основная модель отказала на всех 11 вопросах без ответа (и 33 из 33 при k=3), ни разу не «натянула» ответ. Порог владельца (не меньше 8 из 11) выполнен, проверка фрагментов моделью (CRAG) по этой причине не нужна. Эталон «натянул» 2 ответа со статусом `partial` (`guard_insurance_none`, `svc_warranty_none`): частичный ответ на вопрос, которого в договоре нет.
+- Отказ через `not_found` работает: основная модель отказала на всех 11 вопросах без ответа (и 33 из 33 при k=3), ни разу не «натянула» ответ. Наш порог (не меньше 8 из 11) выполнен, проверка фрагментов моделью (CRAG) по этой причине не нужна. Эталон «натянул» 2 ответа со статусом `partial` (`guard_insurance_none`, `svc_warranty_none`): частичный ответ на вопрос, которого в договоре нет.
 - pass@3 = pass^3: при температуре 0 ответы от прогона к прогону не меняются, k=3 здесь мерит стабильность, а не разброс.
-- Precision опоры 0,32 без модели и 0,86 с моделью: модель ссылается на 2–3 нужных фрагмента вместо шести найденных.
+- Precision опоры 0,32 без модели и 0,86 с моделью: модель ссылается на 2–3 нужных фрагмента, а извлечение показывает до четырёх ближайших.
 - Оба провала основной модели от поиска: `ads_small_business_share` (процитирован не тот пункт, промах e5 из `reports/retrieval_exp_v2.md`) и `lab_d_contact_silence` (нужные пункты 1.10 и 7.3.1 в выдаче e5 на местах 37 и 25, модель ответила `not_found`, показаны фрагменты).
 - Эталон не лучше основной модели на этом наборе: проверки кодом и узкая схема выравнивают модели, разница уходит в отказы.
 
-### Договор владельца
+### Настоящий договор
 
-Проверено одним вопросом через API (загружен обезличенный трудовой договор, его хэш в списке разрешённых): `cloud_allowlisted=2`, облако вызвано один раз, ответ `mode=llm`, `provider=dev_cloud`. Тот же файл без списка: облако не вызвано, ответ извлечением с оговоркой «Документ не из открытого набора». Каталог данных проверки удалён; ответы и текст договора в репозиторий и отчёты не попали.
+Проверка 12.12.2026, строгий режим. Проверено одним вопросом через API (загружен обезличенный трудовой договор, его хэш в списке разрешённых): `cloud_allowlisted=2`, облако вызвано один раз, ответ `mode=llm`, `provider=dev_cloud`. Тот же файл без списка: облако не вызвано, ответ извлечением с оговоркой «Документ не из открытого набора». Каталог данных проверки удалён; ответы и текст договора в репозиторий и отчёты не попали.
 
 ### Проверка
 
@@ -612,9 +628,12 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 
 - Ollama живьём не проверялась. Время на ноутбуке будет другим, облачные секунды его не предсказывают.
 - Облачная `qwen3.5-9b` у AITunnel может отличаться от `qwen3.5:9b` в Ollama квантованием и шаблоном чата.
-- Смысл ответа кодом не проверяется: судья (лекция 7) не подключён.
+- Смысл ответа кодом не проверяется. С 23.12.2026 его оценивает модель-судья (`scripts/eval_meaning.py`), 26.12 её сверили с человеком на 40 ответах: каппа 0,78 и 0,83 (`reports/meaning_judge_vs_people.md`).
+- `json_schema`, единственный метод у Ollama, до 23.12.2026 работал хуже: пояснения к полям схемы до модели не доходили. Теперь схема идёт и в промпт (раздел 23).
 
 ## 18. Условия моделью: structured output + SGR
+
+Числа ниже сняты до итогового замера 23.12.2026, новые: [reports/final_eval_final.md](../reports/final_eval_final.md).
 
 Правила (`app/analysis.py:_extract_fields`) ищут условия по словам и не отличают «условие есть» от «в шаблоне пропуск» и «условия нет»: «Цена договора: ______ рублей» для них найденная цена. Модуль `punkt_v2/fields.py` добавляет модель, но решения о том, что показать, остаются за кодом.
 
@@ -622,10 +641,10 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 
 1. **Правила** считаются всегда: это базовая линия и запасной результат.
 2. **Кандидаты** на каждое условие: поиск по описанию условия (`DESCRIPTIONS`, тот же e5 или поиск по словам, что у вопросов) до 4 фрагментов плюс до 3 фрагментов правил; фрагменты с инструкцией для ИИ отбрасываются.
-3. **Группы** (`GROUPS`): «стороны и предмет», «деньги», «сроки», «ответственность и споры». Один вызов модели на группу, итого **4 вызова на договор** (у услуг 10 условий, у трудового 16); при ошибке схемы один повтор на группу, всего не больше 8.
+3. **Группы** (`GROUPS`): «стороны и предмет», «деньги», «сроки», «ответственность и споры». Один вызов модели на группу, итого **4 вызова на договор** (у услуг 10 условий, у трудового 16); при ошибке схемы один повтор на группу, всего не больше 8. У аренды, поставки и подряда свои группы, 3 вызова (раздел 24).
 4. **Схема** собирается под документ (`create_model`): по полю на условие, порядок полей SGR: `source_ids` (один Literal из ID фрагментов группы) → `status` (`present | blank | absent | conflict`) → `value` (до 300 знаков) → `note` (вопрос контрагенту или оговорка). Literal один на группу, а не на условие: модель иногда ссылается на кандидата соседнего условия, и при своём Literal у каждого условия Pydantic отклонял бы ответ целиком.
-5. **Проверка кодом** (`check_condition`): `present` и `conflict` только с опорой и со значением, которое дословно лежит в опоре или проходит защиты ответов (числа, суммы с периодом и оговорками, номера пунктов, ссылки, инструкции); юридические слова («законодательство», «ТК РФ») допустимы, только если они есть в опоре, правовая оценка запрещена (общая проверка `punkt_v2/legal_words.py`, раздел 22). `conflict` требует двух фрагментов. `blank` требует пропуска («___», «(указать», «(дата)», «А/Б») в процитированном тексте, значение не показывается; `present`, у которого пропуск в самом значении, считается `blank`. `absent` без значения, опора отбрасывается; «нет» против однозначной суммы, найденной правилами, отклоняется. Неуверенный OCR в опоре: модель за человека не решает. Не прошло: `status=unclear`, `mode=rules`, показан результат правил с оговоркой и кодом причины.
-6. Облачной модели только открытые данные (`open_data_gate`, как в графе вопроса). Цитата, пункт, страница берутся из хранилища по ID.
+5. **Проверка кодом** (`check_condition`): `present` и `conflict` только с опорой и со значением, которое дословно лежит в опоре или проходит защиты ответов (числа, суммы с периодом и оговорками, номера пунктов, ссылки, инструкции); юридические слова («законодательство», «ТК РФ») допустимы, только если они есть в опоре, правовая оценка запрещена (общая проверка `punkt_v2/legal_words.py`, раздел 22). Цена не принимается, если опора состоит из одних заголовков (`title_is_not_price`). `conflict` требует двух фрагментов. `blank` требует пропуска («___», «(указать», «(дата)», «А/Б») в процитированном тексте, значение не показывается; `present`, у которого пропуск в самом значении, считается `blank`. `absent` без значения, опора отбрасывается; «нет» против однозначной суммы, найденной правилами, отклоняется. Неуверенный OCR в опоре: модель за человека не решает. Не прошло: `status=unclear`, `mode=rules`, показан результат правил с оговоркой и кодом причины.
+6. Перед облаком та же проверка документа, что в графе вопроса (`open_data_gate`, раздел 6). Цитата, пункт, страница берутся из хранилища по ID. С 25.12: у узких условий слово условия должно стоять в самом пункте, а не только в заголовке (`off_topic`); «Есть противоречие» остаётся, только если величины одного вида в пунктах расходятся, иначе это `present`; значение сверяется так же, как числа ответа (раздел 36).
 
 Версия промпта и схемы: `fields-v2.2` (`fields.PROMPT_VERSION`).
 
@@ -640,24 +659,25 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 | пункт верен | 88% (102/116) | 92% (107/116) | 95% (109/115) |
 | значение совпало | не сравнивается | 80% (20/25) | 78% (21/27) |
 | ответ модели принят проверкой | | 94% (126/134) | 90% |
-| вызовов / стоимость прогона | 0 | 44 / 2,49 ₽ | 49 / 9,91 ₽ |
+| вызовов / стоимость прогона | 0 | 44 / 2,49 ₽ | 49 / 29,65 ₽ |
 
-Потолок: эталонный пункт среди кандидатов в 93% (109/117). Отчёты: `reports/fields_eval_rules.md`, `reports/fields_eval_aitunnel_qwen3.5-9b.md` (`fields-v2.2`), `reports/fields_eval_aitunnel_gpt-5.4-mini.md` (снят на `fields-v2.1`, где подпись условия ещё бралась регуляркой правил, не перепрогонялся), обвязка на заглушке `reports/fields_eval_stub.md`. Эталон написал ИИ-исполнитель, человек его не проверял.
+Потолок: эталонный пункт среди кандидатов в 93% (109/117). Отчёты: `reports/fields_eval_rules.md`, `reports/fields_eval_aitunnel_qwen3.5-9b.md` (`fields-v2.2`), `reports/fields_eval_aitunnel_gpt-5.4-mini.md` (снят на `fields-v2.1`, где подпись условия ещё бралась регуляркой правил, не перепрогонялся), обвязка на заглушке `reports/fields_eval_stub.md`. Эталон написал ИИ, человек его не проверял.
 
 Что видно по ошибкам:
-- У gpt-5.4-mini остаются ошибки схемы (11 из 49 вызовов); причина не разобрана (вероятно, длина `value` или больше 4 `source_ids`).
+- У gpt-5.4-mini остаются ошибки схемы (11 из 49 вызовов); вероятная причина та же, что у `qwen3.5-9b` 24.12 (раздел 23, «Пределы схемы»), замер на этой модели не повторяли.
 - Правовые слова в значении условия («руководствуется законодательством») допустимы, только если то же слово стоит в пункте (раздел 22); слово из соседнего корня («законодательными актами») не проходит, и такое значение показывается от правил.
 - Пропуски моделей: «есть» в неполных документах (`44_ddd_usloviya`, `44_ventilyaciya_usloviya`) модель находит там, где эталон считает «нет»; у 223-х договоров эталон считает начало действия заполненным («с момента заключения»), а модель видит пропуск в «начале оказания услуг»: спорная разметка, эталон человек не проверял.
 
 ### Как встроено в разбор
 
 - **Отдельный шаг после правил, а не внутри разбора.** `punkt_v2/jobs.py`: разбор заканчивается условиями и замечаниями правил, документ сразу `partial` («Готово с ограничениями»), вопросы и выгрузка доступны. Если модель настроена и `PUNKT_V2_FIELDS_MODEL` не `0` (по умолчанию `1`), `analysis.fields_model.state = "pending"` и документ ставится в свою очередь (поток `punkt-v2-fields`). Почему так: на ноутбуке с Ollama четыре вызова занимают минуты, ждать их ради результата правил незачем; очередь разбора следующих документов тоже не ждёт. Синхронный вариант проще, но держал бы документ в «Разбираем» и блокировал вопросы (409) всё это время.
-- **Облачные ворота** проверяются до постановки в очередь (`_model_plan`): не пустили, значит `state = "skipped"`, `reason = "cloud_not_allowed"`, модель не вызывается. Причина любого отказа (нет модели, флаг `0`, ворота, профиль без тем рисков) пишется в спан `jobs.model_gate` трассы разбора.
+- **Облачные ворота** (строгий режим, раздел 6) проверяются до постановки в очередь (`_model_plan`): не пустили, значит `state = "skipped"`, `reason = "cloud_not_allowed"`, модель не вызывается. Причина любого отказа (нет модели, флаг `0`, ворота, профиль без тем рисков) пишется в спан `jobs.model_gate` трассы разбора.
 - **Запись только в свой запуск.** Шаг пишет `doc["fields"]`, только если у документа тот же `run_id`, статус готов и не менялись текст (`source_revision`), тип и сторона. Новый разбор («Повторить анализ», смена стороны) или удаление: шаг останавливается перед следующей группой (`stop()` → `document_changed`) и ничего не пишет.
 - **Срок** `FIELDS_DEADLINE_SECONDS`: облако 180 с, Ollama 900 с (иначе 300 с); проверяется перед каждой группой, идущий вызов ограничен тайм-аутом адаптера (60 и 120 с). Условия групп, до которых не дошло, остаются от правил (`model_reason = "timeout"`).
 - **Итог** в `analysis.fields_model`: `state` (`pending`, `done`, `failed` если модель ни разу не ответила из-за ошибок, `skipped`, `interrupted` если сервер остановили во время шага: это выставляется при следующем старте), `reason`, `calls`, `llm_count`, `rules_count`, токены, `duration_ms`. Предупреждение «Ключевые условия уточняет модель» меняется на «уточнила» или на «найдены правилами, без модели».
-- **Поля документа** (`fields.to_document_fields`): состав и порядок как у правил, статусы словаря правил (`present` → `found`, `blank` → `unclear` со значением «В шаблоне не заполнено», `absent` → `missing` со значением «В договоре такого условия нет», `conflict` → `conflict`), поэтому `app/brief.py`, подробный интерфейс `/classic` и выгрузки `app/exporting.py` читают их как есть. Свои ключи поля: `fill` (статус модели; `unclear`, если проверка кодом отклонила ответ), `found_by` (`model` или `rules`), `note` (вопрос контрагенту), `model_reason`.
-- **Интерфейс** (`punkt_v2/static/simple.js`, `termView`, `fieldsNote`): подписи «Найдено», «В шаблоне не заполнено» (с текстом пункта, где пропуск), «В договоре нет», «Есть противоречие», «Неясно»; под условием пункт и страница и «нашла модель» или «нашли правила». Пока шаг идёт, строка «Модель уточняет условия» и опрос раз в 3 с, обновляется только блок «Главное в договоре».
+- **Поля документа** (`fields.to_document_fields`): состав и порядок как у правил, статусы словаря правил (`present` → `found`, `blank` → `unclear` со значением «В шаблоне не заполнено», `absent` → `missing` со значением «В договоре такого условия нет», `conflict` → `conflict`), поэтому `app/brief.py` и выгрузки `app/exporting.py` читают их как есть. Свои ключи поля: `fill` (статус модели; `unclear`, если проверка кодом отклонила ответ), `found_by` (`model` или `rules`), `note` (вопрос контрагенту), `model_reason`, `other_sums`.
+- **Вторая сумма** (`punkt_v2/other_sums.py`): модель назвала один оклад, премию или цену, а правила видят в другом пункте, на который она не сослалась, другую сумму. Значение и статус остаются, пункты идут в `other_sums`; на странице, в «Моём итоге» и полном отчёте у условия «Нужно уточнить» и «В п. 9.2 указана другая сумма». Суммы с разным периодом, с налогом и без, доплаты, авансы, штрафы, цена этапа или единицы второй суммой не считаются. Проверка кодом, модель не вызывается, на замеры не влияет. Если модель сослалась на оба пункта, а назвала одну сумму, признака нет.
+- **Интерфейс** (`punkt_v2/static/simple.js`, `termView`, `fieldsNote`): подписи «Найдено», «В шаблоне не заполнено» (с текстом пункта, где пропуск), «В договоре нет», «Есть противоречие», «Нужно уточнить»; под условием пункт и страница и «нашла модель» или «нашли правила». Пока шаг идёт, строка «Модель уточняет условия» и опрос раз в 3 с, обновляется только блок «Главное в договоре».
 - **Трассы**: корень `jobs.fields` (провайдер, модель, версия промпта, `llm_count`, `rules_count`, токены, `fallback`) и спан `fields.group` на каждую группу (`group`, `condition_count`, `candidate_count`, `attempt`, `input_tokens`, `output_tokens`, `error_code`, `llm_count`). Токены берутся из `ChatStructuredModel.last_usage`, он свой у каждого потока: вопросы и условия зовут одну модель параллельно.
 - **Время** на живой проверке (qwen3.5-9b через AITunnel, форма ПП 858 из `data/labor`): правила готовы за 13 с, условия моделью ещё 22 с, 4 вызова, около 14,4 тыс. входных токенов. Подтверждено моделью 14 условий из 16; 7 незаполненных граф формы показаны как «В шаблоне не заполнено», правила все их считают найденными. Скриншот: `reports/v2_screens/conditions_model_pp858.png`.
 
@@ -675,7 +695,7 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 
 ### Как устроено (`punkt_v2/qa_graph.py`)
 
-- `money_conflict`: блок, только если у оклада, премии или цены статус `unclear` и в источниках поля есть суммы (разные или с разным периодом и налогом) или неподтверждённое распознавание. Пустая графа формы модель не блокирует. Защита «модель не выбирает одну сумму из противоречащих» действует: при спорной сумме блок срабатывает и на вопрос о сроках, потому что модель могла бы назвать одну из сумм.
+- `money_conflict`: блок, только если у оклада, премии или цены статус `unclear` и в источниках поля есть суммы (разные или с разным периодом и налогом) или неподтверждённое распознавание. Пустая графа формы модель не блокирует. Защита «модель не выбирает одну сумму из противоречащих» действует: при спорной сумме блок срабатывает и на вопрос о сроках, потому что модель могла бы назвать одну из сумм. С 25.12 вопрос только о премии спорный оклад не блокирует (и наоборот), но ответ с суммой спорного условия отклоняется (`pay_asked`, `disputed`).
 - Узел `extract`: денежный вопрос трудового договора без слов о сумме (`_AMOUNT_QUESTION`: сколько, размер, оклад, премия…) получает найденные фрагменты, а не ответ «Оклад / Премия».
 - Тема «сроки выплаты» (`TOPICS`) узнаёт пустые дни формы («____ и ____ числа») и формулу «плату в порядке и в сроки» (ст. 22 ТК РФ).
 
@@ -691,22 +711,22 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 
 ## 20. Подтверждение распознанного текста, запись чисел в verify, тема оклада
 
-Договоры владельца для этих проверок (обезличенный `.pages` и скан) и ответы по ним лежат вне репозитория (`%LOCALAPPDATA%\punkt-private\`).
+Настоящие договоры для этих проверок (обезличенный `.pages` и скан) и ответы по ним лежат вне репозитория (`%LOCALAPPDATA%\punkt-private\`).
 
 ### Подтверждение распознанного текста
 
-Фрагменты скана с низкой уверенностью Tesseract получают пометку `needs_review` (порог в `app/parsing.py`), и граф не зовёт модель по такому тексту: на скане договора владельца (7 страниц) с пометкой 80 из 94 фрагментов. Пометка остаётся (осторожно для денег), но человек может её снять.
+Фрагменты скана с низкой уверенностью Tesseract получают пометку `needs_review` (порог в `app/parsing.py`), и граф не зовёт модель по такому тексту: на скане настоящего договора (7 страниц) с пометкой 80 из 94 фрагментов. Пометка остаётся (осторожно для денег), но человек может её снять.
 
 Кроме низкой уверенности, пометку `needs_review` с признаком `ocr_latin` получает фрагмент скана, где в русской строке есть слово с подменой букв (`punkt_v2/segment.py: mark_latin_in_russian`): Tesseract в таких словах уверен, и порог уверенности их не ловит. Ловится смесь алфавитов в слове, слово целиком из латинских двойников русских букв («He» вместо «не», «ero»), строчное «3a» с цифрой и «BI» вместо «Ы». Не помечаются сокращения без русских двойников (KPI, HR), коды заглавными с цифрами (DEMO-01), римские номера разделов, адреса почты и сайтов, строки, где латиницы больше половины от кириллицы (английский текст). Подтверждение человеком снимает пометку, как у остальных.
 
 - API (`punkt_v2/api.py`): `POST /api/documents/{id}/spans/{span_id}/confirm` (поля `expected_revision`, `source_revision`) и `POST /api/documents/{id}/ocr-review` (`source_revision`, необязательный `file_id`): все фрагменты с пометкой в документе или одном файле. Отметка `_ocr_review` в формате модуля `app/` (ревизия и SHA-256 текста фрагмента), её проверяет `app/source_coverage.py:ocr_text_reviewed` по текущему тексту. CSRF, «тот же сайт» и лимиты общие для всех изменяющих запросов. Устаревшая `source_revision` или ревизия фрагмента: 409; чужой файл: 404.
 - Граф (`punkt_v2/qa_graph.py`): узел `scope` пропускает фрагменты через `confirmed_view`: подтверждённый текст скана идёт дальше как `quality=reviewed`. Блок `ocr_needs_review` в `retrieve` ставит только неподтверждённое распознавание (`ocr_unconfirmed`). `money_conflict` тоже смотрит на подтверждённый текст: одна сумма модель не блокирует, две разные суммы блокируют.
 - Сброс: новая загрузка даёт новый документ без отметок; повторное чтение файла создаёт новые фрагменты; другой текст фрагмента не совпадает с хэшем отметки.
-- Интерфейс (`app/static/app.js`, только для `engine: v2`): в обзоре блок «Проверка распознавания» под условиями, в нём предупреждение, кнопка «Я проверил распознанный текст» (окно подтверждения на весь документ) и список «Проверить по одному». Окно сверки фрагмента («Проверить текст») открывается, текст в нём только для чтения: исправить текст нельзя (раздел 11), подтвердить можно. Замечание «Нужно подтвердить распознанный текст» не показывается, когда все его фрагменты подтверждены (`punkt_v2/documents.py`); в хранилище и выгрузке DOCX оно остаётся. Снимок: `reports/v2_screens/11_ocr_confirm_button.png` (копия открытого `employment_scan.pdf` с добавленным шумом: чистый образец распознаётся без пометок).
+- Интерфейс (`simple.js`: `renderOcr`, `confirmOcr`): предупреждение с числом неуверенных фрагментов, кнопка «Я проверил распознанный текст» на весь документ и ссылка на оригинал. Подтверждать по одному фрагменту умел только подробный интерфейс, адрес `/confirm` остался. Исправить текст нельзя (раздел 11). Замечание «Нужно подтвердить распознанный текст» не показывается, когда все его фрагменты подтверждены (`punkt_v2/documents.py`); в хранилище и выгрузке DOCX оно остаётся. Снимки: `reports/v2_screens/simple_08_scan.png` (копия открытого `employment_scan.pdf` с добавленным шумом: чистый образец распознаётся без пометок).
 
 ### Запись чисел в verify
 
-`_numeric_claims_supported` (`app/analysis.py`) сравнивает числа ответа и цитат как набор фактов и отклонил бы верный ответ, где модель пишет то же число иначе: «40-часов» и «40 часов», «09 час. 00 мин.» и «09:00», «за месяц» и «за один месяц». `number_writing` приводит оба текста к одной записи: убирает прописную копию «28 (двадцать восемь)», дефис между числом и единицей, время «09:00» пишет как «9 час 00 мин», «два»…«десять» перед словом цифрой (кроме составных «двадцать восемь»), «один/одну» только перед единицей времени, «за/через/в течение месяц» как «1 месяц». `model_text_supported` зовёт `_safe_model_text` на приведённых текстах, а цитаты в кавычках и денежную проверку на исходных. Отрицательные тесты: другое число часов, другое время, другой срок, другая сумма, другой период суммы, недословная цитата отклоняются. Ответ «за месяц» при «за 2 месяца» в договоре отклоняется.
+`_numeric_claims_supported` (`app/analysis.py`) сравнивает числа ответа и цитат как набор фактов и отклонил бы верный ответ, где модель пишет то же число иначе: «40-часов» и «40 часов», «09 час. 00 мин.» и «09:00», «за месяц» и «за один месяц». `number_writing` приводит оба текста к одной записи: убирает прописную копию «28 (двадцать восемь)», дефис между числом и единицей, время «09:00» пишет как «9 час 00 мин», «два»…«десять» перед словом цифрой (кроме составных «двадцать восемь»), «один/одну» только перед единицей времени, «за/через/в течение месяц» как «1 месяц». `model_text_supported` зовёт `_safe_model_text` на приведённых текстах, а цитаты в кавычках и денежную проверку на исходных. Отрицательные тесты: другое число часов, другое время, другой срок, другая сумма, другой период суммы, недословная цитата отклоняются. Ответ «за месяц» при «за 2 месяца» в договоре отклоняется. Сроки, которых `_safe_model_text` не видит («тремя месяцами», «трёхмесячный», «полгода»), ловит `number_check.numbers_supported`; она же проверяет значение и вопрос условия, в том числе дословное: «6 дней» не проходит как кусок «16 дней».
 
 ### Тема «размер оплаты»
 
@@ -714,29 +734,31 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 
 ### Оценка
 
-На 60 вопросах набора тема оклада не срабатывает; общие цифры в разделах 17 и 22. Договоры владельца, `qwen3.5-9b`, k=3, после подтверждения скана: нужный пункт процитирован в 9 из 9 вопросов с ответом у обоих договоров; ответ моделью прошёл verify в 9 из 11 вопросов у `.pages` (во всех трёх прогонах) и в 7, 8 и 8 из 11 у скана; отказы на вопросах без ответа у скана 2 из 2. Вопрос о зарплате на скане блокирует `money_conflict`: в пункте об окладе две разные суммы.
+На 60 вопросах набора тема оклада не срабатывает; общие цифры в разделах 17 и 22. Настоящие договоры, `qwen3.5-9b`, k=3, после подтверждения скана: нужный пункт процитирован в 9 из 9 вопросов с ответом у обоих договоров; ответ моделью прошёл verify в 9 из 11 вопросов у `.pages` (во всех трёх прогонах) и в 7, 8 и 8 из 11 у скана; отказы на вопросах без ответа у скана 2 из 2. Вопрос о зарплате на скане блокирует `money_conflict`: в пункте об окладе две разные суммы.
 
 ### Проверка
 
-`tests_v2/test_qa_graph.py`: подтверждённый и неподтверждённый скан, изменённый текст, деньги, запись чисел с отрицательными случаями, тема оклада. `tests_v2/test_ocr_review.py`: маршруты, CSRF и чужой сайт, файл и фрагмент, 409 и 404, сброс при новой загрузке и новом чтении, вопрос до и после подтверждения на заглушке. `node scripts/test-frontend.cjs`: кнопка подтверждения показывается только при `engine: v2`.
+`tests_v2/test_qa_graph.py`: подтверждённый и неподтверждённый скан, изменённый текст, деньги, запись чисел с отрицательными случаями, тема оклада. `tests_v2/test_ocr_review.py`: маршруты, CSRF и чужой сайт, файл и фрагмент, 409 и 404, сброс при новой загрузке и новом чтении, вопрос до и после подтверждения на заглушке.
 
 ## 21. Риски моделью: темы из кода, правовая опора от кода
+
+Числа ниже сняты до итогового замера 23.12.2026, новые: [reports/final_eval_final.md](../reports/final_eval_final.md).
 
 Правила (`app/analysis.py:_risks`) знают несколько формулировок: одностороннее изменение, автопродление, испытание дольше трёх месяцев, разные ставки неустойки. Штрафы работнику, отпуск короче 28 дней, полную материальную ответственность, запрет конкуренции они не видят. Модуль `punkt_v2/risks.py` добавляет модель, но список проверок и правовые нормы задаёт код.
 
 ### Как устроено
 
-1. **Темы** (`TOPICS`): трудовой договор 11 тем (взгляд работника), услуги 7 тем. У темы описание с критерием риска (запрос поиска и подсказка модели), слова темы (регулярка), правовая опора одной-двумя фразами со ссылкой на статью, URL источника сверки, вопрос контрагенту по умолчанию. Опоры сверены 13.12.2026: ТК РФ по официальному снимку `data/legal/tk_corpus.json` (actual.pravo.gov.ru, редакция от 25.05.2026, действует до 01.03.2027), ГК РФ и АПК РФ по consultant.ru (официального снимка этих кодексов в репозитории нет). Автопродление в темы не вошло: общей нормы нет, его проверяют правила. Ст. 783 ГК РФ текстом не подтвердилась и не используется.
+1. **Темы** (`TOPICS`) есть у пяти типов: трудовой договор 14 тем (11 с позиции работника и 3 для работодателя), услуги 9, аренда, поставка и подряд по 10 (последние три в разделе 24, темы второй стороны в разделе 35). У типа `other` тем нет. У темы описание с критерием риска (запрос поиска и подсказка модели), слова темы (регулярка), правовая опора одной-двумя фразами со ссылкой на статью, URL источника сверки, вопрос контрагенту по умолчанию. Опоры трудовых и услуг сверены 13.12.2026: ТК РФ по официальному снимку `data/legal/tk_corpus.json` (actual.pravo.gov.ru, редакция от 25.05.2026, действует до 01.03.2027), ГК РФ и АПК РФ по consultant.ru (официального снимка этих кодексов в репозитории нет). Автопродление в темы не вошло: общей нормы нет, его проверяют правила. Ст. 783 ГК РФ текстом не подтвердилась и не используется.
 2. **Кандидаты** на тему: поиск по описанию (e5 или поиск по словам) до 4 фрагментов, до 3 фрагментов со словами темы, до 2 фрагментов замечаний правил той же темы (`RULE_TOPICS`).
-3. **Группы** (`GROUPS`): у трудового 3 вызова модели, у услуг 2. Схема под документ, порядок полей SGR: `source_ids` (Literal группы) → `verdict` (`risk | no_risk | unclear`) → `severity` → `why` → `question`. Модели опора темы даётся без номеров статей (`model_basis`): иначе она переписывает их в свой текст.
-4. **Проверка кодом** (`check_risk`): у «риска» есть опора, хотя бы один процитированный фрагмент со словами темы (иначе `sources_off_topic`), без неуверенного OCR. Текст `why` и `question` проходит `safe_text`: каждое число есть в процитированных фрагментах или в сверенной опоре темы (числительные опоры словами тоже считаются, «трёх» = 3; единицы не сверяются: «за 3 дня» при «за 3 календарных дня» проходит), номера пунктов только из фрагментов, без ссылок, инструкций и правовых утверждений (`_LEGAL_ASSERTION`). Правовой вывод внутри фразы («…, что противоречит ст. 72 ТК РФ») код отрезает, фразы с иероглифами выбрасывает (`clean_model_text`, отметка `why_repaired`). Если от `why` ничего не осталось, замечание не показывается. Плохой вопрос заменяется вопросом темы из кода.
-5. **Встраивание** (`punkt_v2/jobs.py`): тот же фоновый поток, что у условий, шаг идёт за условиями (`_run_step` общий для обоих). Ворота облака, срок, проверка запуска (`same_run`), трассы (`jobs.risks` и `risks.group` с токенами), флаг `PUNKT_V2_RISKS_MODEL` (по умолчанию 1). Профили кроме трудового и услуг: `risks_model.state = skipped`, `reason = profile_not_supported`. Причина отказа обоих шагов в спане `jobs.model_gate` трассы разбора.
-6. **Замечание модели** (`to_document_findings`): `id = rule_id = model:<тема>`, `title` из темы, `explanation` = почему, `action` = вопрос контрагенту, `severity`, `source_ids`, `legal_refs` (ссылки опоры: в полном DOCX строка «Правовая ссылка: …»), `status`, `note`; свои ключи `found_by`, `topic`, `legal_basis`, `legal_source`, `legal_checked_on`. Замечания правил остаются, у них `found_by = rules`; замечание правил той же темы с общей опорой получает `superseded_by`, простой интерфейс его не повторяет (в `/classic` и выгрузках оно есть). Решения пользователя по замечаниям модели переносятся по id: разбор правилами сохраняет их в `_model_decisions`, шаг рисков подставляет.
+3. **Группы** (`GROUPS`): у трудового 4 вызова модели, у остальных 3, последняя группа «вторая сторона»; негодный ответ делит группу (раздел 23). Схема под документ, порядок полей SGR: `source_ids` (Literal группы) → `verdict` (`risk | no_risk | unclear`) → `severity` → `why` → `worse_for` (кому невыгодно, раздел 34) → `question`. Модели опора темы даётся без номеров статей (`model_basis`): иначе она переписывает их в свой текст.
+4. **Проверка кодом** (`check_risk`): у «риска» есть опора, хотя бы один процитированный фрагмент со словами темы (иначе `sources_off_topic`), без неуверенного OCR. Текст `why` и `question` проходит `safe_text`: каждое число с той же единицей есть в процитированных фрагментах (`punkt_v2/number_check.py`: «за 3 дня» при «за 3 календарных дня», «10%» при «10 процентов» и «500 тыс.» при «500 000» проходят, «6 лет» при «6 месяцев» нет); число правовой опоры темы разрешено только с её единицей и только там, где его не принять за условие договора: в верном сравнении («6 месяцев дольше 3 месяцев»), рядом с числом договора и словами «вместо», «допустимо не более», а в вопросе ещё и в просьбе («сократить до 3 месяцев»); номера статей и даты опоры ничего не разрешают; номера пунктов только из фрагментов, без ссылок, инструкций и правовых утверждений (`_LEGAL_ASSERTION`). Правовой вывод внутри фразы («…, что противоречит ст. 72 ТК РФ») код отрезает, фразы с иероглифами выбрасывает (`clean_model_text`, отметка `why_repaired`). Если от `why` ничего не осталось, замечание показывается с готовым текстом темы (`why_replaced`, раздел 31). Плохой вопрос заменяется вопросом темы из кода.
+5. **Встраивание** (`punkt_v2/jobs.py`): тот же фоновый поток, что у условий, шаг идёт за условиями (`_run_step` общий для обоих). Ворота облака, срок, проверка запуска (`same_run`), трассы (`jobs.risks` и `risks.group` с токенами), флаг `PUNKT_V2_RISKS_MODEL` (по умолчанию 1). Тип без тем (`other`): `risks_model.state = skipped`, `reason = profile_not_supported`. Причина отказа обоих шагов в спане `jobs.model_gate` трассы разбора.
+6. **Замечание модели** (`to_document_findings`): `id = rule_id = model:<тема>`, `title` из кода (предмет и кому невыгодно, раздел 35), `explanation` = почему, `action` = вопрос контрагенту, `severity`, `source_ids`, `legal_refs` (ссылки опоры; в полном DOCX печатается сам текст нормы, `legal_basis`: «Что говорит закон: …»), `status`, `note`; свои ключи `found_by`, `topic`, `legal_basis`, `legal_source`, `legal_checked_on`. Замечания правил остаются, у них `found_by = rules`; замечание правил той же темы с общей опорой получает `superseded_by`, интерфейс и выгрузки его не повторяют (в полном отчёте остаётся, если по нему есть решение или заметка). Решения пользователя по замечаниям модели переносятся по id: разбор правилами сохраняет их в `_model_decisions`, шаг рисков подставляет.
 7. **Интерфейс** (`simple.js`: `findingView`, `risksNote`): заголовок и важность («Важно», «Стоит уточнить», «Мелочь»), почему это важно, «Спросите контрагента: …», пункт и страница, «нашла модель» или «нашли правила», «Что говорит закон: …» (текст опоры из кода). Пока шаг идёт: «Модель проверяет риски по списку тем»; если рисков нет: «Модель проверила 11 тем рисков и не нашла замечаний». Скриншоты: `reports/v2_screens/risks_employment_risky.png`, `risks_services.png`.
 
 ### Оценка (`scripts/eval_risks.py`, эталон `data/eval/risks_v2.json`)
 
-Эталон: 18 договоров, 174 записи (риск 28, нет 110, нельзя понять 36): 3 формы Роструда, 6 трудовых из `data/labor`, 5 договоров госзакупок, учебные `employment.txt` и `services.txt`, 2 синтетических договора с заложенными нарушениями и ловушками (`data/samples/employment_risky_a.txt`, `_b.txt`, `generate_risky.py`). Разметку сделали ИИ-исполнители, человек не проверял; 64 спорных места выписаны отдельно для проверки человеком (вне репозитория).
+Эталон: 18 договоров, 174 записи (риск 28, нет 110, нельзя понять 36): 3 формы Роструда, 6 трудовых из `data/labor`, 5 договоров госзакупок, учебные `employment.txt` и `services.txt`, 2 синтетических договора с заложенными нарушениями и ловушками (`data/samples/employment_risky_a.txt`, `_b.txt`, `generate_risky.py`). Разметку сделал ИИ, человек не проверял; 64 спорных места выписаны отдельно для проверки человеком (вне репозитория).
 
 | | правила | qwen3.5-9b, `risks-v1.1` |
 |---|---|---|
@@ -749,15 +771,17 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 | pass^3 на 5 договорах | | 89% (42/47), прогоны не расходились |
 | стоимость прогона с повторами | 0 | 4,54 ₽ (74 вызова) |
 
-Промпт рисков (`risks-v1.1`: критерии риска в описаниях тем услуг, сверка числительных опоры цифрами) правился после разбора ошибок на этом же эталоне, отдельного отложенного набора нет, поэтому цифры оптимистичны: на новых договорах они будут ниже. Отчёт `reports/risks_eval_aitunnel_qwen3.5-9b.md`.
+Промпт рисков (`risks-v1.1`: критерии риска в описаниях тем услуг, сверка числительных опоры цифрами) правился после разбора ошибок на этом же эталоне, отдельного отложенного набора нет, поэтому цифры оптимистичны: на новых договорах они будут ниже. Отчёт `reports/risks_eval_aitunnel_qwen3.5-9b.md` от 13.12.2026. На 23.12.2026: найдено 20 из 28, точность 20 из 22, ложных тревог 2 из 110 (`reports/fixes_2026-12-23.md`).
 
 ### Проверка
 
-`tests_v2/test_risks.py`: темы (опора со ссылкой, источник, каждая тема в одной группе, модели опора без статей), порядок полей SGR и Literal; проверка кодом по всем причинам отказа, вырезание правового вывода, числительные, иероглифы; путь на заглушке (группы, токены в спанах, срок), ошибки модели и ворота облака; поля замечания, перенос решения, `superseded_by`; через API: шаг рисков, сводка, оба DOCX, `/classic`, трасса без текста договора, перенос решения при повторном разборе, флаг 0, профиль без тем, сбой модели. `node scripts/test-simple-ui.cjs`: `findingView`, `risksNote`. Живая проверка через API (qwen3.5-9b): `employment_risky_a.txt` 5 замечаний модели (испытание, зарплата раз в месяц, премия, удержания, полная ответственность), правила по испытанию и премии помечены `superseded_by`; `services.txt` замечание о подсудности; закрытый трудовой договор 1 замечание (результаты вне репозитория).
+`tests_v2/test_risks.py`: темы (опора со ссылкой, источник, каждая тема в одной группе, модели опора без статей), порядок полей SGR и Literal; проверка кодом по всем причинам отказа, вырезание правового вывода, числительные, иероглифы; путь на заглушке (группы, токены в спанах, срок), ошибки модели и ворота облака; поля замечания, перенос решения, `superseded_by`; через API: шаг рисков, сводка, оба DOCX, трасса без текста договора, перенос решения при повторном разборе, флаг 0, профиль без тем, сбой модели. `node scripts/test-simple-ui.cjs`: `findingView`, `risksNote`. Живая проверка через API (qwen3.5-9b): `employment_risky_a.txt` 5 замечаний модели (испытание, зарплата раз в месяц, премия, удержания, полная ответственность), правила по испытанию и премии помечены `superseded_by`; `services.txt` замечание о подсудности; закрытый трудовой договор 1 замечание (результаты вне репозитория).
 
 ## 22. Правовые слова в ответах и условиях: слово из пункта можно, оценку нельзя
 
-Правило (решение владельца, строгий вариант): правовое слово из процитированного пункта повторять можно; оценки закона и номера статей модель своими словами не пишет никогда.
+Числа ниже сняты до итогового замера 23.12.2026, новые: [reports/final_eval_final.md](../reports/final_eval_final.md).
+
+Правило (выбран строгий вариант): правовое слово из процитированного пункта повторять можно; оценки закона и номера статей модель своими словами не пишет никогда.
 
 ### Зачем
 
@@ -780,7 +804,7 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 
 Сознательно строго: сокращение «ТК РФ» при «Трудовым кодексом» в пункте не проходит (другое слово).
 
-### Оценка (`qwen3.5-9b`, AITunnel)
+### Оценка (`qwen3.5-9b`, AITunnel, 13.12.2026)
 
 | | значение | отчёт |
 |---|---|---|
@@ -790,15 +814,291 @@ Neural Deep проверен одним вызовом (`qwen3.6-35b-a3b-noreaso
 | условия: статус из четырёх | 74% (99/134) | `reports/fields_eval_aitunnel_qwen3.5-9b.md` |
 | условия: пропуск в шаблоне → blank | 38/46 | там же |
 | условия: пункт верен | 92% (107/116) | там же |
-| договор владельца `.pages`, k=3: verify прошли | 9/11 во всех трёх | вне репозитория |
+| настоящий договор `.pages`, k=3: verify прошли | 9/11 во всех трёх | вне репозитория |
 | скан после подтверждения, k=3: verify прошли | 7, 8, 8 из 11 | вне репозитория |
 
 Примеры ответов на 60 вопросах, которые повторяют правовое слово из пункта и проходят verify: `guard_rosgvardia`, `lab_m_liability` («законодательством»), `ads_unilateral_refusal` («Гражданским кодексом РФ», ст. 95 закона № 44-ФЗ из пункта), `lab_b_dismissal_grounds` («Трудовому кодексу РФ»). В `guard_damage` слово «уничтожение» не принимается за «ничтожно». Все они пересказывают пункт, оценок нет. Оба провала (`ads_small_business_share`, `lab_d_contact_silence`) от поиска (раздел 17).
 
 Условия: значение `rostrud_td_bessrochnyj`, local_acts («руководствуется законодательством» при пункте «законодательными актами») отклоняется, и условие показывается от правил: слово модели должно стоять в пункте. Подробно в `reports/fields_eval_aitunnel_qwen3.5-9b.md`.
 
-На скане договора владельца при повторе с теми же кандидатами один и тот же вопрос то проходит verify, то нет: это разброс модели (текст ответа в трассу не пишется).
+На скане настоящего договора при повторе с теми же кандидатами один и тот же вопрос то проходит verify, то нет: это разброс модели (текст ответа в трассу не пишется).
 
 ### Проверка
 
 `tests_v2/test_legal_words.py`: слово из пункта, падежи, разные слова, только опора, обрезка с «не», термин, статьи, защиты чисел, ссылок и инструкций при `has_law=True`, условие и вопрос контрагенту.
+
+## 23. Исправления после замера 23.12.2026
+
+Числа ниже сняты до итогового замера 23.12.2026, новые: [reports/final_eval_final.md](../reports/final_eval_final.md).
+
+Замер: `reports/metrics_baseline.md`, было и стало: `reports/fixes_2026-12-23.md`.
+
+- **Рассуждения облачной модели** (`models.AITUNNEL_REASONING_OFF`). AITunnel включил их у `qwen3.5-9b` по умолчанию, ответы обрезались. Адаптер шлёт `reasoning: {"effort": "none"}`, как `reasoning=False` у Ollama. Список по проверенным моделям: у моделей с обязательными рассуждениями `none` вернёт ошибку. `gpt-5.4-mini` и `gpt-oss-20b` параметр не получают.
+- **Схема в промпте для `json_schema`** (`models.with_schema_text`). Сервер только ограничивает генерацию схемой, пояснений к полям модель не видит. `function_calling` не изменился.
+- **Пометки «s1»** (`source_marks.py`). Вырезаются из ответа, пояснения к риску и вопроса контрагенту. Берутся только ID этого вызова; если такое слово есть в самом пункте, текст не трогается. Голую пометку («как указано в s1») не вырезать, не сломав фразу: ответ не показывается, у пояснения выбрасывается вся фраза.
+- **Негодный ответ на группу тем рисков** (`risks._ask_topics`). После ошибки схемы, обрезания или лишнего вызова группа делится пополам, до отдельных тем, не больше `MAX_GROUP_CALLS` (8) вызовов на группу. Сеть и тайм-аут так не повторяются. Срок шага проверяется перед каждым вызовом.
+- **Непроверенные темы.** `analysis.risks_model.unchecked`: список `{topic, label}`. Простой интерфейс пишет «Модель не проверила: …», выгрузки получают предупреждение. Тема, для которой в договоре нет ни одного фрагмента, непроверенной не считается.
+- **Места под отказом** (`qa_graph.has_content`). Заголовки, вводные строки списков и бланк подписи не показываются и в поиск не идут. Если показать нечего, интерфейс так и пишет.
+- **Пределы схемы** (`model_boundary.told_limit`, правка 24.12). В итоговом замере 21 условие из 134 осталось без ответа модели: она назвала 5–9 фрагментов вместо 4 или написала значение длиннее 300 знаков, и Pydantic отклонял ответ на всю группу; повтор давал то же. Теперь модель видит прежний предел в схеме (запрос не изменился ни на байт), но за лишний фрагмент или длинный текст ответ не бракуется: ID всё равно из `Literal`, значение сверяет код. Было и стало: [до](../reports/fields_eval_aitunnel_qwen3.5-9b_final.md), [после](../reports/fields_eval_aitunnel_qwen3.5-9b_final_fix.md). Так же у ответа на вопрос, а с 25.12 и у рисков.
+- **Десять фрагментов вместо шести** (`qa_graph.SEARCH_LIMIT`). Выбрано на dev: все нужные пункты среди показанных в 27 вопросах из 29 против 23.
+
+## 24. Аренда, поставка и подряд
+
+Числа ниже сняты до итогового замера 23.12.2026, новые: [reports/final_eval_final.md](../reports/final_eval_final.md).
+
+Темы, условия и нормы: `docs/NEW_TYPES.md`. Замер на dev: `reports/types_dev_2026-12-23.md`.
+
+### Как устроено
+
+1. **Тип договора** (`app/analysis.py:_profile`). Сначала название в первых 1500 знаках («контракт на поставку», «договор найма»), и только если его нет, подсчёт слов-признаков `PROFILE_WORDS`. «Заказчик» больше не признак услуг. Подряд стал отдельным типом `works`. Приказ, акт, претензия и похожие бумаги, а также договоры займа, страхования и другие, которых мы не знаем, получают `other`. Приказ с приложенной формой договора остаётся договором: его выдаёт представление сторон («именуемый»).
+2. **Буквы-двойники** (`app/retrieval.py:fold_lookalikes`). В формах Мурманска внутри русских слов стоят латинские буквы. Для поиска, индекса e5, слов тем и промпта они заменяются на русские, длина текста не меняется. Хранилище и цитаты остаются как в файле.
+3. **Условия**. Состав у каждого типа свой (`_PROFILE_FIELDS`, по десять), описания для модели и группы в `fields.py` (`TYPE_DESCRIPTIONS`, `TYPE_GROUPS`, 3 вызова; у рисков тоже 3 вместе с группой второй стороны). Чего у типа не бывает, того нет ни у правил, ни в промпте, ни на странице.
+4. **Темы рисков** лежат данными в `punkt_v2/type_topics.py`. Код темы бывает общий (`penalty`, `acceptance`), норма у типа своя, поэтому тема ищется по паре: `TOPIC[тип, код]`.
+5. **Чей закон** решает код (`risks.variant_of`), а не модель. Наём жилья: глава 35 ГК РФ и ГПК РФ; аренда: глава 34 и АПК РФ. Бытовой подряд (заказчик гражданин, подрядчик организация или предприниматель) получает ещё и закон о защите прав потребителей. Для улучшений в найме ссылки на закон нет: применимость ст. 623 ГК РФ не проверена.
+6. **Нормы, которые договор может изменить**, так и описаны: «Договор может установить другое». Замечание говорит о невыгодном условии, а не о нарушении закона.
+7. **Стороны**. Коды прежние (`client`, `provider`), подписи зависят от договора: подрядчик вместо исполнителя, наниматель и наймодатель вместо арендатора и арендодателя (`app/brief.py:party_names`).
+8. **Тип без списка рисков** (`other`): над замечаниями написано, что модель риски не проверяла.
+
+### Ограничения
+
+- Гражданин сторона или нет, код понимает по отчеству, паспорту и слову «гражданин» в представлении стороны. Если там пропуск, для подряда берётся общая норма ГК РФ.
+- Название договора ищется по списку слов. Смешанный договор («поставка и монтаж») получит тип по первому слову названия. Тип можно сменить на странице.
+- Другие бумаги узнаются по первым словам. Незнакомая бумага, где много слов «поставщик» или «работник», всё ещё может сойти за договор.
+
+### Проверка
+
+`tests_v2/test_new_types.py`: названия и подсчёт слов, приказы, двойники, состав условий, нормы по типам и вариантам (каждая статья есть в `NEW_TYPES.md`), стороны, хэши старых тем и промптов, скрипты оценки не берут test без флага.
+
+## 25. Договор рядом, вопросы для письма, название
+
+- **Договор рядом** (`simple.js`: `openContract`, `renderContract`, `showInContract`). Один `<dialog id="contract">`: от 900 px панель справа (`show`), уже окно на весь экран (`showModal`). В нём весь текст из `doc.spans` по порядку. Пока панель открыта, «Показать в договоре» прокручивает её к пункту и подсвечивает его; закрыта: прежнее окно места с картинкой страницы. Esc закрывает, фокус возвращается на кнопку; если человек пишет в поле, курсор остаётся в поле.
+- **Вопросы контрагенту** (`questionsText`). В письмо идёт только отмеченное «Спрошу контрагента»: сколько отметок, столько и вопросов. Не отмечено ничего: все замечания модели без решения; замечания правил без отметки не идут (раздел 33). Отбор на экране на копирование не влияет: забытый отбор иначе молча урезал бы письмо. Поле `action` у замечания правил это совет читателю, вопрос к нему составляет код.
+- **Отбор замечаний** (`findingFilters`): важность, написанная на карточке, и ваше решение. Карточка, по которой только что решили, остаётся на экране до следующего выбора.
+- **Название** (`saveRename`): прежний `PATCH /api/documents/{id}` с полем `title` и токеном. Сервер сводит пробелы, требует хотя бы одну букву или цифру, не больше 180 знаков. `files[].name` не меняется и виден под названием.
+- **Цена** (`app/analysis.py:bare_title`). Слово «цена» есть и в заголовке раздела. Если цена названа только там, берутся пункты этого раздела, сначала с суммой, со статусом «Нужно уточнить». Рядом с настоящими пунктами заголовок не печатается, `source_ids` прежние, поэтому промпты условий не изменились. Ответ модели, где опора цены один заголовок, отклоняется (`title_is_not_price`).
+- **Заголовок раздела рядом с пунктом** (`app/analysis.py:_section_titles`). «3. Срок» рядом с «3.1. Договор действует до…» в значении условия не печатается: у любого условия, если показан пункт этого же раздела. Источники и статус прежние. Если пункта раздела среди найденного нет, заголовок остаётся: он единственная подсказка, где искать. Без номера раздела или со словами по существу («Ремонт за счёт арендатора», «Срок аренды одиннадцать месяцев») строка заголовком не считается.
+- **Метки «s5»** (`source_marks.clean_saved`). Новые разборы чистятся сразу, в том числе значение условия. В разобранных раньше метки лежат в базе: их убирает показ и выгрузка, хранилище не меняется. Метка, которая встречается в тексте договора, не трогается.
+
+Проверка: `scripts/test-simple-ui.cjs`, `tests_v2/test_documents_api.py::test_rename_keeps_file_name`, `test_new_types.py` (цена, заголовки), `test_source_marks.py`, `test_fields.py`. Снимки: `reports/v2_screens/contract_beside_*.png`, `findings_filter_copy.png`, `rename_*.png`. На них и на `types_lease`, `types_supply`, `types_works` показаны сохранённые ответы `qwen3.5-9b` из `reports/*_types_dev.json`, на `types_other` разбор без модели: короткий придуманный договор хранения из семи пунктов (`hran.txt`, в наборы и репозиторий не входит).
+
+## 26. Модель на этом компьютере или в облаке, потолок расходов
+
+Одна программа и один интерфейс, модель меняется на странице без перезапуска. Файлы: `modes.py`, `cloud_guard.py`, `запуск/служебное/local_model.py`.
+
+### Переключатель
+
+- **Один выбор = одна `ModelSession`**: модель, граф вопроса и шаг разбора. Запрос с договором берёт сессию один раз, в начале (`api.pick_session`), и работает с ней до конца. Загрузка кладёт шаг разбора прямо в очередь (`Jobs.submit(identifier, step)`).
+- **«Без модели»** (`place="none"`): сессия без модели, только правила и поиск. Нужна там, где Ollama стартует вместе с Windows, а памяти мало. Останавливает и локальный разбор, в том числе начатый до включения облака: начатый вызов закончится, следующих не будет.
+- **Выбор хранит сервер, в памяти.** После перезапуска снова то, с чем запустили. `PATCH /api/settings {"place": "none" | "local" | "cloud", "cloud_consent": true}`, защита та же, что у других изменений: CSRF, `Origin`. Без `cloud_consent` облако не включается (409), без ключа, без цены и на потолке тоже.
+- **С компьютера в облако.** Начатый разбор заканчивает локальная модель.
+- **Из облака на компьютер.** У облачной сессии отзывается `CloudPermit`. Он проверяется в транспорте httpx, под SDK и LangChain, перед каждым куском тела запроса (16 КБ), поэтому его не обойдёт ни повтор при 429, ни повтор схемы. Отзыв ждёт, пока допишется текущий кусок, и только потом сервер отвечает «переключено». После этого ответа ни один байт договора в облако не уходит. Новое включение выдаёт новое разрешение, остановленный разбор не оживает.
+- **Что с остановленным разбором.** `state="interrupted"` (модель ничего не успела) или `"done"`, `reason="mode_changed"` и готовая фраза в `message`. Проверенное до остановки остаётся с именем модели. На другую модель разбор сам не перескакивает: человек нажимает «Разобрать заново».
+- **Чей это результат.** `analysis.fields_model` и `risks_model` хранят `provider` и `model`, ответ на вопрос тоже. Если модель не та, что выбрана сейчас, страница пишет, кто проверял.
+- **Две вкладки.** Страница шлёт в `X-Punkt-Place`, что она показывает. При включённом облаке запрос с договором принимается, только если там `cloud`. Другая вкладка, страница прежней версии и прямой вызов API без этого заголовка получают 409, договор не уходит.
+- **Сторона, выбранная самим «Пунктом»** (`simple.js`: `newToCloud`). Она запускает разбор заново. Если договор загрузили без облака, а потом облако включили, сторону выбирает человек: иначе договор ушёл бы в облако без его просьбы.
+
+### Потолок расходов
+
+- Каждая HTTP-попытка идёт через `GuardedTransport`. До вызова в `cloud_spending.sqlite3` пишется резерв: токен на каждый байт запроса (больше токенов, чем байтов, не бывает), ответ на весь лимит, цена с запасом 1,5. Проверка потолка и запись идут одной транзакцией `BEGIN IMMEDIATE`, поэтому параллельные вызовы и процессы вместе потолок не превысят.
+- После ответа резерв заменяется суммой `usage.cost_rub`: столько AITunnel списал (aitunnel.ru/docs/payments, 23.12.2026). Поля нет: токены по цене с запасом 1,5. Тайм-аут, обрыв, 5xx, падение программы: остаётся резерв. 4xx и 429, а также неотправленный запрос: ноль.
+- Учёт не записался, удалён или подменён старой копией, пока «Пункт» работает: облако не вызывается (`cloud_ledger_error`), страница называет файл. Удалили файл и перезапустили: учёт начинается с нуля.
+- Шлюз списал больше резерва (цена выросла больше чем в полтора раза): потолок превысят только уже начатые вызовы, следующие остановятся.
+- Асинхронный клиент, который LangChain создал бы сам, заменён заглушкой с отказом, прокси из `OPENAI_PROXY` не берётся.
+- Цены: `settings.CLOUD_PRICES` с датой и источником. Модели в таблице нет: облако не включается, пока цену не зададут явно.
+- Потолок общий за всё время, сам не обнуляется. Один на каталог данных: общий ключ на нескольких компьютерах он не ограничит, для этого есть бюджет ключа в кабинете AITunnel.
+- Скрипты оценки ведут свой счёт и в этот учёт не пишут.
+
+### Установка локальной модели
+
+`local_model.offer()` после обычной установки: нет согласия или любой сбой, «Пункт» всё равно установлен. Папка спрашивается до установки Ollama. Заданная `OLLAMA_MODELS` не меняется. Скачивание через `POST /api/pull` работающей Ollama, повтор продолжает прерванное. Сколько уже скачано, видно по полю `Completed` в файлах `…-partial-N`: сам файл `…-partial` сразу полного размера.
+
+### Проверка
+
+`tests_v2/test_modes.py` (переключение во время разбора, вопроса, очереди, гонка из шести потоков, две вкладки, потолок в работе), `tests_v2/test_cloud_guard.py` (стоимость, потолок, 16 потоков, 3 процесса, перезапуск, отзыв посреди отправки, настоящий сокет), `tests_v2/test_local_model_setup.py` (установка на заглушках, формат кнопок). С настоящими облаком и моделью Ollama эта часть не прогонялась. Весь экран вместе: `reports/v2_screens/all_together.png` (модель заменена заглушкой, замечания условные).
+
+## 27. Спокойная страница договора (24.12.2026)
+
+Владелец посмотрел страницу и сказал: слишком много текста. В разделах выше подписи прежние; сейчас так:
+
+- **На странице остаётся то, что нужно для решения**, служебное ушло в окно «О разборе» (`aboutRows`): кто проверил условия и замечания, что выбрано сейчас, память, расход, файл, страницы, «Разобрать заново».
+- **Под переключателем одна строка** (`modeNote`): уходит договор в облако или нет. Причины отказа модели и остановки облака стоят отдельно (`mode-why`) и видны всегда.
+- **Строка о модели** (`originText`) появляется, только если разбирала не та модель, что выбрана, или разбор остановлен.
+- **Сторона и тип** в одной строке, оба настоящие `<select>` (`renderContext`, `fillChoice`): «Аренда или наём · вы – наниматель», «читаю за обе стороны» (`sideWord`). Отдельной кнопки «Изменить» и знака вопроса нет. Что сторону выбрал «Пункт», а человек её не подтвердил (список `punkt.guessedSide` в localStorage), написано в «О разборе». Смена типа сама подбирает сторону, поэтому пометка появляется снова.
+- **Когда выбор срабатывает** (`setupChoice`): в открытом списке сразу. В закрытом Chrome на Windows меняет значение на каждую стрелку и букву, поэтому такой выбор ждёт Enter или ухода с поля (`state.stepping`), а Esc возвращает прежнее. На Esc в открытом списке Chrome тоже присылает `change`; его отличает отпущенная Esc сразу следом, поэтому без события `click` выбор ждёт 0,3 с. Пока идёт разбор, списки с `aria-disabled` и отвечают «Дождитесь окончания разбора»: `disabled` сбросил бы фокус.
+- **Сторона и облако.** Если сторону выбрать самим нельзя (`newToCloud`), первым в списке стоит выделенное «выберите» (`needsSide`), и договор без человека в облако не уходит: выбор и есть просьба разобрать. О сбросе ответов и решений спрашивает окно `reset`, только когда есть что терять (`hasWork`); отказ и ошибка сервера возвращают прежнее значение (`resetContext`).
+- **Замечание** (`findingCard`): видна первая фраза целиком (`firstSentence`: сокращения и номера статей её не обрывают), остальное под «Подробнее». Раскрытое хранится в `state.openFindings`, поэтому обновление данными с сервера его не сворачивает.
+- **Почему ответу нельзя верить как обычному** (`trustNote`): над местами из договора одна фраза, если сервер прислал в `limitations` неоднозначную сумму, неподтверждённый скан, договор не для облака или откат поиска с e5 на слова; ещё о цене, которую не определили правила. Не показываем постоянную оговорку о правовых нормах, «ответ построен правилами» и «показаны найденные фрагменты»: доверия они не меняют, а были бы под каждым ответом.
+- **Другая вкладка** (`pollFields`, `replaceDocument`): сменились `run_id`, сторона, тип или текст: договор на странице заменяется целиком. Набранный вопрос, заметки и раскрытые карточки остаются. Заметка к замечанию, которого больше нет, переносится в «Мои заметки» (`rescueDrafts`). Токены названия и заметок без смены разбора не берём: они относятся к тексту, которого человек не видел.
+- **Остаток облака** (`leftover`): `exhausted` при расходе меньше потолка значит, что не поместился крупный запрос. Короткий вопрос облако ещё примет, поэтому строка «Договор уходит в облако» остаётся.
+- **Остальные условия** (`otherTerms`, `brief.other_fields`): «Ещё условия: N», только найденные и без дословных повторов. О ненайденных одно число: молчать нельзя, а важные пропуски (стороны, предмет, цена, срок) перечисляет замечание «Не все ключевые условия найдены».
+- **Метки условий** только необычные (`termView`). Номер пункта сам ссылка (`placeLinks`).
+- **Правки не теряются** (`saveDraft`, `flushDrafts`, `failText`). Текст, дописанный во время отправки, уходит следующим запросом с новым токеном, и «Сохранено» стоит, только когда на сервере всё. Не отправленная заметка ждёт в своём договоре. На 409 `edit_conflict` чужая правка не затирается: про заметку сказано скопировать текст, потому что обновление страницы его сотрёт. Опоздавшие ответы (вопрос, подтверждение скана) в другой договор не попадают.
+
+Тесты: `scripts/test-simple-ui.cjs`. Снимки: `reports/v2_screens/calm_*.png`, живой проход в облаке 24.12: `live_cloud_*.png`, `second_sum.png`.
+
+## 28. Демо на сервере (24.12.2026)
+
+Инструкция для владельца сервера: [DEPLOY.md](DEPLOY.md). Здесь то, что важно в коде.
+
+- **Включение** (`settings.Demo`): `PUNKT_V2_DEMO_URL` и `PUNKT_V2_DEMO_PASSWORD_HASH` вместе. Одна без другой, адрес без HTTPS или испорченный хэш: сервер не запускается. Без них `settings.demo` пуст и поведение прежнее: только loopback, прежние проверки `Host`, `Origin` и CSRF, `model_server` и `none` не принимаются.
+- **Пароль** проверяет Caddy (`basic_auth`) и прикладывает его хэш заголовком `X-Punkt-Demo-Key`. Приложение без этого заголовка отвечает 403 на любой адрес (`demo.refuse`), поэтому открытый по ошибке порт ничего не отдаст. `X-Forwarded-*` не читаются совсем: внешний адрес известен из настройки.
+- **Список договоров общий.** Учётных записей и раздельных списков нет намеренно: страница говорит об этом прямо, а загруженное стирается.
+- **Учебные договоры** (`demo.DemoSamples`): пять синтетических, разбираются один раз, результат лежит в `demo_samples.json` каталога данных. Он годится, пока не сменились файлы, промпты, нарезка и модель. Неполный разбор (модель не ответила, кончился потолок) показывается, но не сохраняется: следующий запуск попробует снова.
+- **Очистка** (`DemoSamples.clean`): при запуске и в 04:00 по Москве. Удаляет чужие строки и папки, возвращает учебные договоры, затем `VACUUM`: файл базы не растёт. Удалённый текст стирает `secure_delete` (раздел 29).
+- **Модель** одна на запуск (`modes._first_place`), `PATCH /api/settings` отвечает 403. Свой сервер модели (`models.make_server_model`) идёт через ту же границу ответа, что облако, но без учёта денег; одновременные вызовы ограничены семафором.
+- **Согласия на облако в окне нет:** вместо него постоянная строка на странице говорит, что договоры обрабатывает модель и какая.
+
+Тесты: `tests_v2/test_demo.py` (вход, адреса, очистка, модель) и `tests_v2/demo-ui.cjs` (что говорит страница).
+
+## 29. Исправления после аудита: сервер (24.12.2026)
+
+Промпты, схемы, отбор фрагментов и правила не менялись, замер остаётся в силе.
+
+- **Файл не прочитался** (`jobs.ERROR_MESSAGES`): фраза есть на каждый код `app/parsing.py`. Раньше PDF с паролем, картинка не того формата и слишком большая страница отвечали одинаково: «Не удалось обработать документ».
+- **Удалённый договор исчезает и из файла базы** (`Store.connect`): `PRAGMA secure_delete=ON` заполняет нулями место удалённых и изменённых строк. Настройка действует на одно соединение, поэтому стоит там, где соединение открывается. Удалённое прежними версиями она не стирает: для этого нужен один `VACUUM` или новая папка данных.
+- **Негодный JSON своего сервера модели** (`models._Chat`): в `json_schema` ответ разбирает SDK и поднимает `ValidationError`. Приложение считало это сбоем сервера и не повторяло вопрос, а замер повторял. Обёртка перенесена из `scripts/eval_server.py`, теперь она одна на приложение и замер, и ещё для облачных моделей с `json_schema`. `qwen3.5-9b` в облаке идёт через `function_calling` без неё: запрос закреплён тестом байт в байт.
+- **Следы посетителя в учебном договоре** (`demo._capture`): пока идёт первый разбор, договор можно переименовать, задать вопрос, решить по замечанию, сменить сторону. Когда всё разобрано, это сбрасывается (`_original`), а договор с другой стороной, типом или остановленным разбором разбирается заново (`_changed`). Запрещать правки на это время не стали: посетитель видел бы отказы без понятной ему причины.
+- **Защита от указаний для ИИ** проверяется там, где без неё модель была бы вызвана: указание внутри настоящего вопроса, в пункте при вопросе и в пункте при поиске рисков. Прежний тест проходил и без защиты.
+
+Тесты: `test_documents_api.py` (коды чтения, удаление), `test_demo.py` (посетитель, повтор вопроса), `test_models.py`, `test_cloud_guard.py` (запрос и расход), `test_qa_graph.py`, `test_risks.py`.
+
+## 30. Исправления после аудита: что не прочитано (24.12.2026)
+
+Фрагменты, условия и замечания не изменились (30 файлов прогнаны старым и новым кодом), замер остаётся в силе.
+
+- **Страница говорит, что прочитано не всё** (`simple.js`, `readingGaps`). Раньше сервер знал о неполноте, а страница молчала. Причину она берёт из кода (`source_limitations`), а не из слов предупреждения; для DOCX общий код разделён на `docx_tracked_changes` (с раздела 31 это только правки, которые не удалось принять), `docx_text_box`, `docx_embedded_object` и `docx_shape_without_text` (линия без текста, о ней страница молчит).
+- **Пункт с обращением к ИИ** по-прежнему не входит в условия, риски и ответы, но теперь назван на странице ссылкой (`addressed_to_ai` в `documents.py`).
+- **Автоматические номера Word** не восстанавливаются. `segment.lost_numbers` считает потерянные, от двух страница советует загрузить PDF.
+- **Отказ** звучит «Модель не нашла этого в договоре»: модель видит отобранные места, а не весь текст. Если разобрано не всё, страница об этом напоминает.
+
+Договоры, разобранные раньше, хранят прежний общий код: причина названа общими словами, номера не упомянуты, нужна новая загрузка.
+
+Тесты: `tests_v2/test_reading_gaps.py`, `scripts/test-simple-ui.cjs`.
+
+## 31. Верные замечания не прячутся, правки Word читаются (24.12.2026)
+
+Владелец проверил программу и увидел два неверных результата. Модель в обоих случаях отвечала верно, ошибался код. Промпты, схемы, темы и отбор фрагментов не менялись.
+
+- **Негодное объяснение не прячет замечание** (`risks.check_risk`). Опора есть, она по теме и распознана уверенно, а от `why` после `clean_model_text` ничего не осталось: замечание показывается, вместо слов модели стоит `CHECK_TEXTS[тема]`. Это фраза «Проверьте, …»: на что смотреть в пункте, без утверждений о договоре. Норма, как и раньше, идёт отдельно из `Topic.basis`. Причина `why_replaced`; в замечании признак `why_replaced`, под «Подробнее» страница пишет «Пояснение общее: слова модели не прошли проверку.» Отклонённый текст никуда не записывается. Защита текста не ослаблена. Без опоры, с пунктом не по теме, с неуверенным OCR и с пустым объяснением модели замечания по-прежнему нет. С 25.12 пояснение, опустевшее после вырезания пометок «s6», и пояснение, потерявшее первую фразу («Кроме того, …»), тоже заменяются готовым текстом темы.
+- **Договор с правками Word** (`parsing.accept_changes`). Перед чтением разметка меняется так, как после «Принять все»: `w:ins` и `w:moveTo` входят в текст, `w:del` и `w:moveFrom` нет; удалённые строки и ячейки таблиц убираются; абзац с удалённым знаком конца сливается со следующим. Прежнее оформление (`*Change`) отбрасывается, одна смена оформления правкой текста не считается. Та же функция читает сноски и колонтитулы (`segment.read_docx_notes`); сноска, ссылку на которую удалили, не читается.
+- **Два кода.** `docx_changes_accepted` лежит в `source_notes` файла: прочитано всё, страница пишет, что разобран текст с принятыми правками (с раздела 32 ещё и список правок). `docx_tracked_changes` в `source_limitations` по-прежнему значит «не прочитано»: он у договоров, разобранных раньше, и у вставленных формул и правок внутри формул.
+- **Демо.** `CHECK_VERSION` входит в отпечаток сохранённого разбора (`demo._stamp`): после обновления учебные договоры один раз разберутся заново.
+
+Замер. В 20 DOCX наборов правок Word нет, их текст, фрагменты и отметки совпали до и после правки, поэтому запросы к модели те же. Отказ `why_unsupported` в итоговых отчётах рисков встречается дважды, оба раза с эталоном «риск», в отложенной части новых типов ни разу. Пересчёт услуг и трудовых по сохранённым ответам: найдено 22 из 28 (было 20), верных 22 из 24 (было 20 из 22), ложных 2 из 110 (без изменений), новых обращений 0. Правка сделана после просмотра этих двух промахов, рост нельзя переносить на новые договоры. Отчёт: `reports/risks_eval_aitunnel_qwen3.5-9b_final_why_replaced.md`.
+
+Тесты: `tests_v2/test_risks.py`, `tests_v2/test_number_check.py`, `tests_v2/test_reading_gaps.py`, `tests_v2/test_demo.py`, `scripts/test-simple-ui.cjs`. Снимки: `reports/v2_screens/finding_replaced_*.png`, `notice_edits_*.png`, `notice_all_*.png`.
+
+## 32. Список правок Word «было / стало» (24.12.2026)
+
+Владелец попросил показать, что именно изменил контрагент. Список собирает код, модель в нём не участвует. Это перечень: выгодна ли правка, «Пункт» не говорит.
+
+- **Сбор** (`app/word_edits.py`, `list_edits`) идёт по разметке до `accept_changes`: потом удалённого текста уже нет. Каждый кусок абзаца помечен: осталось, удалено, добавлено, переместили. Правкой считается непрерывный ряд изменённых слов, поэтому куски одной правки склеены, а «10» → «100» показано целыми числами. Абзац или строка таблицы, удалённые или добавленные целиком, это одна правка. Удалённый и добавленный рядом абзац с тем же номером (или оба без номера) это замена.
+- **Перемещение** узнаётся по отметкам Word (`moveFrom`, `moveTo` с общим именем) или по тому же тексту целого абзаца в другом месте: так пишет LibreOffice. Показано один раз, на новом месте. Правка внутри перемещённого текста видна отдельно.
+- **Не в списке:** смена оформления, правки из одних пробелов и знаков абзаца, текст, который вставили и тут же удалили, колонтитулы, рамки и формулы.
+- **Место** (`segment.place_edits`) находится по тексту рядом, из одинаковых мест берётся ближайшее. Удалённого пункта в договоре нет: его номер берётся из удалённого текста и ссылкой не служит, без номера стоит «после п. N».
+- **Хранение.** `files[].edits = {total, items}` внутри документа, поэтому удаление договора стирает и список. Не больше 300 правок и 1000 знаков на «было» и «стало». В фрагменты удалённый текст не попадает, поэтому его не видят поиск, условия, риски, вопросы и модель.
+- **Автор** хранится и показывается, только если авторов несколько: тогда видно, чья правка. Один автор ничего не добавляет, а имя это персональные данные. Дата не хранится.
+- **Страница** (`simple.js`, `editsLine`): в том же блоке над разбором строка «Разобран текст с принятыми правками Word. Правки в файле: N», список свёрнут. Сначала 10 правок и «Показать все», длинный текст сокращён. «Было» и «стало» названы словами. У договора, разобранного раньше, списка нет и строка прежняя.
+- **«Полный отчёт»** (`exporting._word_edit_sections`): тот же список после ограничений проверки.
+
+Проверка на независимом файле: LibreOffice через UNO сделал четыре DOCX с записанными правками (замена, удаление, вставка, новый и удалённый пункт, перемещение, строка таблицы, два автора). Во всех четырёх текст «Пункта» совпал с его «Принять все», а каждое «было» нашлось в исходном тексте. Один файл лежит в `tests_v2/files/libreoffice_edits.docx`. На файле, который правил сам Word, не проверяли.
+
+Текст и фрагменты 20 DOCX наборов не изменились, пересчёт рисков по сохранённым ответам совпал построчно, новых запросов 0: замер остаётся в силе.
+
+Тесты: `tests_v2/test_word_edits.py`, `scripts/test-simple-ui.cjs`. Снимки: `reports/v2_screens/edits_*.png`, `notice_edits_*.png`, `notice_all_*.png`.
+
+## 33. Две кнопки решения, вопрос у каждого замечания, сверка с «Главным» (24.12.2026)
+
+Владелец прошёл программу сам: не понял разницу между «Согласен» и «Не важно» и увидел замечание «не нашлось: предмет, срок» рядом с найденными предметом и сроком.
+
+- **Решений два** (`DECISIONS`, `decision` в `simple.js`; `FINDING_STATUS` в `app/brief.py`): «Спрошу контрагента» и «Меня устраивает». Прежние «Согласен» и «Не важно» делали одно и то же. Сохранённый `resolved` в базе остаётся, а на кнопках, в отборе и в обеих выгрузках читается как «Меня устраивает».
+- **Заметка** открывается ссылкой «Добавить заметку» (`findingCard`, `state.openNotes`). Если заметка сохранена или недописана, поле с текстом видно сразу.
+- **Замечание «Не все ключевые условия найдены»** правила пишут до модели. `documents.shown_document` при показе берёт список из тех же полей, что «Главное в договоре»: найденное уходит, а если нашлось всё, замечания нет. Запись в базе не меняется, поэтому решение и заметка сохраняются при повторном разборе, а сохранённые раньше договоры показываются правильно без нового разбора. Модель не ответила или выключена: поля остались от правил, замечание прежнее. Снятое замечание решений не принимает (404), недописанную к нему заметку страница переносит в «Мои заметки».
+- **Вопрос контрагенту есть у каждого замечания** (`risks.counterparty_question`, поле `question`). У модели это её вопрос. У правил вопрос составляет код: из темы того же смысла или из `RULE_QUESTIONS`. Темы аренды, поставки и подряда не берутся: они уже правила (про плату, про смету) и написаны от лица одной стороны.
+
+Правила, промпты, схемы и замер не менялись: `scripts/eval_*.py` берут ответ `analyse_document` и моделей напрямую, а это замечание не связано ни с одной темой рисков.
+
+Тесты: `tests_v2/test_findings_shown.py`, `scripts/test-simple-ui.cjs`.
+
+## 34. Кому невыгодно условие (24.12.2026)
+
+Владелец проверил договор услуг за исполнителя и увидел: «Неустойка 10% в день для заказчика невыгодна исполнителю». Платит заказчик, исполнителю это выгодно. Запрос говорил модели «проверь для стороны: исполнитель», а описания неустойки и суда «риск для любой из сторон», и код сторону не сверял. Опыты и числа: [reports/prompt_exp_2026-12-25.md](../reports/prompt_exp_2026-12-25.md).
+
+### Правило
+
+Риск, если условие хуже именно для выбранной стороны. Одинаковое для обеих условие само по себе не риск. Условие против закона, но выгодное стороне, для неё не риск. Темы, написанные от лица одной стороны, для другой читаются зеркально.
+
+### Как устроено (`punkt_v2/risks.py`, `risks-v2.0`)
+
+1. **Модель не знает, какую сторону выбрал человек.** В запросе только «Стороны договора: заказчик и исполнитель». Названная сторона подсказывала ответ: за арендодателя модель писала «невыгодно арендодателю» почти про всё.
+2. **Поле `worse_for`**: закрытый список из двух сторон договора, «обе стороны» и «никто». Стоит после `why`: сторона выводится из объяснения. Вердикт остаётся первым: когда объяснение шло раньше, модель находила вред и в обычных условиях.
+3. **Подсказка темы** (`WHO_LOSES` в `type_topics.py`, ключ `who` в запросе): какой вариант условия кому невыгоден. В поиске фрагментов не участвует.
+4. **Сторону применяет код** (`check_risk`): условие невыгодно только другой стороне, и замечания нет, причина `other_side`. При стороне «Обе» видны все. Отказом проверки это не считается.
+5. **Неустойка** (`penalty_loser`): если по тексту платит одна сторона или её ставка за день выше, бремя на ней, что бы ни написала модель. Есть любой след второй стороны, а ставки не сравнить: решает модель.
+6. **Слова тем** дополнены оборотами «считаются принятыми», «вправе без согласования повысить», «ответственность … ограничена», «продлить срок»: верные замечания отбрасывались как «пункт не по теме».
+7. **Вопрос контрагенту.** «Без вашего согласия», «я назову», приказ вместо вопроса заменяются вопросом темы: модель путала, кто у кого спрашивает.
+8. **Замечание для второй стороны** в темах, написанных от лица первой, получает свой заголовок («Депозит: невыгодно арендодателю») и общий вопрос.
+
+С 25.12 смена стороны после законченного разбора модель не вызывает (раздел 35). Заметка к замечанию, которое другой стороне не показано, хранится и возвращается вместе с ним. Договоры, разобранные раньше, показываются как были, новые правила действуют после «Разобрать заново». Учебные договоры демо разберутся заново сами (`CHECK_VERSION`).
+
+### Условия: ответ не спорит сам с собой (`fields.without_contradiction`)
+
+«Дата начала не указана. Срок действия начинается с 01.02.2027» с припиской «требуется уточнение»: слова «не указана» убираются, если дальше стоит сама дата. Осталось что-то другое, например срок окончания: ответ модели отклонён, показан результат правил. Действует только на дату начала. Если «не установлен» написано в самом договоре, ничего не меняется. Запрос условий прежний (`fields-v2.2`): на 230 сохранённых ответах правило не изменило ни одного, случай владельца повторить не удалось.
+
+### Ограничения
+
+- Замечание правил «Условия могут менять в одностороннем порядке» с 25.12 скрыто от стороны, у которой это право (`risks.rule_for_other_side`). Остальные замечания правил сторону не учитывают.
+- Набор «стороны» выдуман, эталон писал ИИ, по нему выбирали запрос. Настоящих договоров с размеченной второй стороной нет.
+- Пропуски в зеркальных темах частично закрыты темами второй стороны (раздел 35).
+- В настоящем договоре исполнителю показано лишнее замечание об отказе, хотя право уйти за 30 дней есть у обеих сторон.
+
+Тесты: `tests_v2/test_sides.py`, `tests_v2/test_risks.py`, `tests_v2/test_new_types.py`. Набор и замер: `data/eval/risks_sides.json`, `scripts/check_sides_set.py`, `scripts/eval_sides.py`.
+
+## 35. Темы второй стороны и смена стороны без модели (25.12.2026)
+
+### Темы второй стороны
+
+Почти все прежние темы написаны с позиции первой стороны типа, поэтому работодатель, исполнитель, арендодатель, поставщик и подрядчик видели «замечаний нет», хотя в договоре было невыгодное им. Добавлены 14 тем отдельной последней группой «вторая сторона» (`type_topics.SECOND_TOPICS`), это плюс один вызов модели на договор. Запросы прежних групп не изменились.
+
+| Тип | Темы второй стороны |
+|---|---|
+| трудовой | `quit_notice`, `severance`, `training_return` |
+| услуги | `extra_work`, `customer_delay` |
+| аренда | `tenant_leaves`, `nonpayment`, `sublease` |
+| поставка | `goods_return`, `payment_terms`, `buyer_refusal` |
+| подряд | `extra_work`, `payment_terms`, `customer_delay` |
+
+- Показываются только второй стороне и при выборе «Обе». Риск, который модель приписала первой стороне, не показывается никому (`first_side`): о нём говорят прежние темы.
+- В пункте должен стоять сам невыгодный оборот (`MUST_SAY`, исключения `RULED_OUT`), иначе причина `no_risk_words`, и страница пишет, что проверка тему не подтвердила. Слова узкие: другие формулировки не проходят.
+- Если прежняя тема уже показала те же пункты (`TWINS`) и тем же сторонам, второй карточки нет (`twin`).
+- Нормы с цитатами, ссылками и датой сверки: `data/legal/second_side_articles.json`. Юрист их не смотрел.
+- Настроечный набор: `data/eval/risks_second_side.json`. Слова и описания подбирали по нему, отложенного набора нет.
+
+### Заголовок замечания
+
+`Topic.title` («Отпуск короче 28 дней») звучит как факт, который код не проверял, поэтому его видит только модель. Человеку показывается предмет и кому невыгодно: «Отказ от договора: невыгодно арендатору»; за обе стороны «…: проверьте условие» (`risks.finding_title`, `shown_title` для разобранных раньше). Действует на странице, в обеих выгрузках DOCX и в истории решений.
+
+### Что сказано о скрытом
+
+`jobs.side_summary` отдаёт странице `other_side` (сколько условий невыгодно только другой стороне) и `rejected` (темы, которые модель назвала рисковыми, а проверка не подтвердила). `simple.js:risksNote` пишет это под замечаниями.
+
+### Смена стороны без модели
+
+Запрос о рисках выбранной стороны не содержит, поэтому проверенные ответы по темам хранятся в документе под ключом `_model_risks` (без отклонённого текста; в API и выгрузки не идёт, удаляется вместе с договором). `risks.saved_result` применяет к ним `for_side`. Условия от стороны не зависят и переносятся. Ответы на вопросы и решения по замечаниям сбрасываются, как и раньше.
+
+Полный разбор с моделью нужен, если шаги модели не закончены, есть непроверенные темы, сменились тип договора, текст (в том числе после подтверждения скана), версия запроса или проверок, а также если договор разобран раньше. Первая автоматическая смена стороны сразу после загрузки идёт полным разбором: ответов к этому моменту ещё нет.
+
+Тесты: `tests_v2/test_second_side.py`, `tests_v2/test_side_switch.py`.
+
+## 36. Исправления после двух проверок: ответы, условия, скан (25.12.2026)
+
+- **Даты** сверяются целиком: «30 июня 2027 года», «30.06.2027» и «30 июня 2027 г.» одно и то же, другой день, месяц или год отклоняются. Дату можно назвать короче («в 2027 году»), но не полнее и не иначе. Запись общая для обеих проверок (`number_check.one_writing`).
+- **Счётные слова.** «Указаны два разных срока» не число 2, если пункт сам так не считает и счёт не больше числа процитированных мест (`without_own_count`). «14 дней» и «14 календарных дней» одно и то же, рабочие дни отдельно. «Часть» больше не читается как «час».
+- **Число из вопроса** принимается только при отрицании: «5 000 рублей, а не 10 000», если 10 000 есть в вопросе и нет нигде в договоре (`without_denied`).
+- **Противоречия.** Запрос `qa-answer-v2.1` просит назвать оба расходящихся пункта. Если ответ назвал дату окончания договора или работ, а в другом пункте для того же окончания стоит другая, код дописывает её с цитатой (`qa_graph.other_end_dates`); сроки гарантии, лицензии, полиса и доверенности не в счёт.
+- **Короткий договор** (условия вместе до 12 000 знаков, `WHOLE_CONTRACT_CHARS`) модель получает целиком: сначала найденное поиском, затем остальное. Неподтверждённый скан и обращения к ИИ в добавку не попадают. Под отказом показаны только найденные пункты и те, на которые сослалась модель.
+- **Бытовой подряд.** Представление стороны в преамбуле главнее строки подписи (`party_kind`).
+- **Подтверждённый скан** теперь участвует в правилах, условиях и рисках после «Разобрать заново» (`app/source_coverage.confirmed_view`); до этого его видели только ответы на вопросы.
+- **Формула Word** с текстом даёт «Прочитано не всё» (`docx_formula`).
+
+Числа разделов выше сняты до этих исправлений.

@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import io
+import sys
+import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -151,11 +153,13 @@ def test_timeout_kills_converter(tmp_path):
 
 @needs_office
 def test_convert_does_not_leave_temp_dirs(tmp_path, monkeypatch):
-    monkeypatch.setattr(convert.tempfile, "tempdir", str(tmp_path / "tmp"))
-    (tmp_path / "tmp").mkdir()
-    convert.convert_to_docx(ODT, ".odt", tmp_path / "out.docx")
-    assert (tmp_path / "out.docx").stat().st_size > 1000
-    assert list((tmp_path / "tmp").iterdir()) == []
+    # Профиль LibreOffice добавляет к пути около 140 знаков, и от временной папки длиннее примерно 110 он не запускается.
+    # Папка pytest бывает длиннее, системная (её берёт программа) около 50, поэтому здесь тоже системная.
+    with tempfile.TemporaryDirectory(prefix="ptc-") as short:
+        monkeypatch.setattr(convert.tempfile, "tempdir", short)
+        convert.convert_to_docx(ODT, ".odt", tmp_path / "out.docx")
+        assert (tmp_path / "out.docx").stat().st_size > 1000
+        assert list(Path(short).iterdir()) == []
 
 
 # --- Pages (задача 1.10) ------------------------------------------------------------------
@@ -193,3 +197,44 @@ def test_broken_pages_gives_clear_error(server, tmp_path):
     response = post(server, "td.pages", fake_pages(tmp_path / "td.pages").read_bytes())
     assert response.status_code == 422 and response.json()["detail"]["code"] == "conversion_failed"
     assert server.get("/api/documents").json()["documents"] == []
+
+
+def test_external_programs_get_no_credentials(tmp_path, monkeypatch):
+    """Ни LibreOffice, ни процесс разбора не видят ключей облака; остальное окружение на месте."""
+    names = ("AITUNNEL_KEY", "NEURAL_DEEP_API_KEY", "PUNKT_LLM_API_KEY", "HF_TOKEN")
+    for name in names:
+        monkeypatch.setenv(name, "secret-value")
+    seen = {}
+
+    class FakeOffice:
+        returncode = 1
+
+        def __init__(self, command, **options):
+            seen.update(options.get("env") or convert.os.environ)
+
+        def communicate(self, timeout=None):
+            return b"", b""
+    source = tmp_path / "a.rtf"
+    source.write_bytes(b"{\\rtf1 a}")
+    with monkeypatch.context() as patch:
+        patch.setattr(convert, "find_soffice", lambda: tmp_path / "soffice.exe")
+        patch.setattr(convert.subprocess, "Popen", FakeOffice)
+        with pytest.raises(convert.ConversionError):
+            convert.convert_to_docx(source, ".rtf", tmp_path / "a.docx")
+    assert not set(names) & set(seen) and "PATH" in {name.upper() for name in seen}
+
+    from app import parsing
+    left = {}
+
+    class Pipe:
+        def send(self, message):
+            left.setdefault("env", dict(parsing.os.environ))
+
+        def close(self):
+            pass
+    # Чтение идёт прямо в процессе тестов: предел памяти 2 ГБ остался бы на все следующие тесты, и сканам её не хватает.
+    monkeypatch.setitem(sys.modules, "resource", None)
+    monkeypatch.setattr(parsing.os, "setsid", lambda: None, raising=False)
+    monkeypatch.setattr(parsing.os, "environ", dict(parsing.os.environ))
+    parsing._parse_worker(str(tmp_path / "нет.txt"), ".txt", "f", "d", str(tmp_path), dict(parsing.PARSER_LIMITS), Pipe())
+    assert left["env"] and not set(names) & set(left["env"])

@@ -1,5 +1,5 @@
 """Evidence/edge-case component tests. Stubs below are not model evaluations."""
-from datetime import date, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 
 import pytest
@@ -159,7 +159,7 @@ def test_reference_only_law_never_yields_a_confirmed_legal_finding():
 
 
 def test_norm_date_and_profile_gates():
-    today = date.today()
+    today = datetime.now(timezone.utc).date()  # как в app/analysis.py: вечером местная дата отстаёт
     norm = {"id": "tk_70", "text": "Испытание не превышает трех месяцев; для отдельных должностей предусмотрены исключения.",
             "status": "verified", "source_url": "http://publication.pravo.gov.ru/example", "valid_from": "2020-01-01", "valid_to": None, "verified_at": today.isoformat()}
     pack = {"id": "law", "review_status": "verified", "norms": [norm]}

@@ -1,0 +1,47 @@
+{
+ "created_at": "2026-12-25",
+ "synthetic": true,
+ "origin": "Написано ИИ для этого проекта. Людей, организаций, адресов и реквизитов таких нет.",
+ "files": [
+  {
+   "file": "td_tehnolog.txt",
+   "sha256": "9f3b27d16e983aa80f277f6447ed3ee5ef357082cfef2ad65591bebcd80045b6"
+  },
+  {
+   "file": "td_veterinar.docx",
+   "sha256": "2a3cc9b06596b80baaca927a95e1c6816e58eae4bd8ae0b5114b75d07cc45c93"
+  },
+  {
+   "file": "usl_konferenciya.docx",
+   "sha256": "ebf1c8cb64a0bcec178420fa0c48dbce0a0b891fef0868ba0cbb16b81b5b06bc"
+  },
+  {
+   "file": "usl_voda.txt",
+   "sha256": "7babacc349ff17e26b5218a28e9a90b027094c8f8eaf8a957aedcba26feed267"
+  },
+  {
+   "file": "ar_pekarnya.txt",
+   "sha256": "ba1516c8e1fd03c4098afd1595126c3863b11765b632b653e7528b4029823d30"
+  },
+  {
+   "file": "naem_dom.txt",
+   "sha256": "24e2f0e7a1a543f091148bece5a7db6d81995bab11a801097512f3a1718e5d56"
+  },
+  {
+   "file": "post_sazhency.docx",
+   "sha256": "94e6cac4a1f18960125100f13ff8c5ad2c8299a7941c48725a2a54c66e6d0abe"
+  },
+  {
+   "file": "post_nasosy.txt",
+   "sha256": "3c964ed94e43b23c1d2c59c99795b9f11b4c8e9bf44afffa8e59197837db02af"
+  },
+  {
+   "file": "podr_skvazhina.txt",
+   "sha256": "a191a1e8fc46a95b1d164062065462c1db4cb5ba2b604b63fede8610ebb41cca"
+  },
+  {
+   "file": "podr_asfalt.txt",
+   "sha256": "e16ceae6746b5149fe9d037cef12882d4b78b5bf796b2828193968b1df735f8b"
+  }
+ ]
+}

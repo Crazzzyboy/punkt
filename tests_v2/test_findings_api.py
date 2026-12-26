@@ -31,7 +31,7 @@ def test_decision_and_note_go_to_personal_summary(server):
     assert (stored["status"], stored["note"]) == ("discuss", "Спросить на собеседовании")
     brief = docx_text(server.get(f"/api/documents/{doc['id']}/export?view=brief&format=docx").content)
     assert "Моё решение: Спрошу контрагента" in brief
-    assert "Вопрос контрагенту: " + finding["action"] in brief
+    assert "Вопрос контрагенту: " + finding["question"] in brief
     assert "Моя заметка: Спросить на собеседовании" in brief
     # Снять решение: снова «Ещё не решил».
     again = decide(server, doc, body, status="open")

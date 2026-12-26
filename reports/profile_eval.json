@@ -1,0 +1,4030 @@
+{
+ "generated": "2026-12-23 16:45",
+ "split": "dev",
+ "seconds": 87.7,
+ "summary": {
+  "all": {
+   "files": 62,
+   "files_ok": 62,
+   "contracts": 45,
+   "contracts_ok": 45
+  },
+  "not_contracts": {
+   "files": 3,
+   "files_ok": 3,
+   "contracts": 3,
+   "contracts_ok": 3
+  },
+  "by_kind": {
+   "услуги": {
+    "files": 19,
+    "files_ok": 19,
+    "contracts": 15,
+    "contracts_ok": 15
+   },
+   "подряд": {
+    "files": 11,
+    "files_ok": 11,
+    "contracts": 7,
+    "contracts_ok": 7
+   },
+   "поставка": {
+    "files": 16,
+    "files_ok": 16,
+    "contracts": 7,
+    "contracts_ok": 7
+   },
+   "аренда или наём": {
+    "files": 4,
+    "files_ok": 4,
+    "contracts": 4,
+    "contracts_ok": 4
+   },
+   "трудовой": {
+    "files": 12,
+    "files_ok": 12,
+    "contracts": 12,
+    "contracts_ok": 12
+   },
+   "приказ (не договор)": {
+    "files": 3,
+    "files_ok": 3,
+    "contracts": 3,
+    "contracts_ok": 3
+   }
+  },
+  "matrix": {
+   "услуги": {
+    "employment": 0,
+    "services": 19,
+    "supply": 0,
+    "lease": 0,
+    "works": 0,
+    "other": 0
+   },
+   "подряд": {
+    "employment": 0,
+    "services": 0,
+    "supply": 0,
+    "lease": 0,
+    "works": 11,
+    "other": 0
+   },
+   "поставка": {
+    "employment": 0,
+    "services": 0,
+    "supply": 16,
+    "lease": 0,
+    "works": 0,
+    "other": 0
+   },
+   "аренда или наём": {
+    "employment": 0,
+    "services": 0,
+    "supply": 0,
+    "lease": 4,
+    "works": 0,
+    "other": 0
+   },
+   "трудовой": {
+    "employment": 12,
+    "services": 0,
+    "supply": 0,
+    "lease": 0,
+    "works": 0,
+    "other": 0
+   },
+   "приказ (не договор)": {
+    "employment": 0,
+    "services": 0,
+    "supply": 0,
+    "lease": 0,
+    "works": 0,
+    "other": 3
+   }
+  }
+ },
+ "rows": [
+  {
+   "doc": "data/goszakupki/interim/txt/223_aerodinamika.txt",
+   "name": "223_aerodinamika",
+   "kind": "услуги",
+   "contract": "223_aerodinamika",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 148,
+     "top": [
+      [
+       "оказания услуг",
+       35
+      ],
+      [
+       "исполнителе",
+       35
+      ],
+      [
+       "исполнитель",
+       19
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 13,
+     "top": [
+      [
+       "подрядчик",
+       11
+      ],
+      [
+       "выполнения работ",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_ddd.txt",
+   "name": "223_ddd",
+   "kind": "услуги",
+   "contract": "223_ddd",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 150,
+     "top": [
+      [
+       "оказания услуг",
+       36
+      ],
+      [
+       "исполнителе",
+       33
+      ],
+      [
+       "исполнитель",
+       18
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 11,
+     "top": [
+      [
+       "подрядчик",
+       11
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_ohrana.txt",
+   "name": "223_ohrana",
+   "kind": "услуги",
+   "contract": "223_ohrana",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 1,
+     "top": [
+      [
+       "работник",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 162,
+     "top": [
+      [
+       "исполнителе",
+       38
+      ],
+      [
+       "оказания услуг",
+       30
+      ],
+      [
+       "исполнителя",
+       28
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 14,
+     "top": [
+      [
+       "подрядчик",
+       14
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_pitanie.txt",
+   "name": "223_pitanie",
+   "kind": "услуги",
+   "contract": "223_pitanie",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       6
+      ]
+     ]
+    },
+    "services": {
+     "count": 159,
+     "top": [
+      [
+       "исполнителе",
+       37
+      ],
+      [
+       "оказания услуг",
+       29
+      ],
+      [
+       "исполнитель",
+       26
+      ]
+     ]
+    },
+    "supply": {
+     "count": 3,
+     "top": [
+      [
+       "поставки",
+       2
+      ],
+      [
+       "поставко",
+       1
+      ]
+     ]
+    },
+    "lease": {
+     "count": 1,
+     "top": [
+      [
+       "в аренду",
+       1
+      ]
+     ]
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_postavka_produktov.txt",
+   "name": "223_postavka_produktov",
+   "kind": "поставка",
+   "contract": "223_postavka_produktov",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 2,
+     "top": [
+      [
+       "работник",
+       2
+      ]
+     ]
+    },
+    "services": {
+     "count": 11,
+     "top": [
+      [
+       "исполнителе",
+       9
+      ],
+      [
+       "исполнителя",
+       2
+      ]
+     ]
+    },
+    "supply": {
+     "count": 229,
+     "top": [
+      [
+       "поставщик",
+       143
+      ],
+      [
+       "поставки",
+       33
+      ],
+      [
+       "поставка",
+       16
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 11,
+     "top": [
+      [
+       "подрядчик",
+       11
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_to_medizdeliy.txt",
+   "name": "223_to_medizdeliy",
+   "kind": "услуги",
+   "contract": "223_to_medizdeliy",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "испытательн",
+       6
+      ]
+     ]
+    },
+    "services": {
+     "count": 150,
+     "top": [
+      [
+       "исполнителе",
+       37
+      ],
+      [
+       "оказания услуг",
+       35
+      ],
+      [
+       "исполнитель",
+       22
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 14,
+     "top": [
+      [
+       "подрядчик",
+       13
+      ],
+      [
+       "выполнения работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_to_sps.txt",
+   "name": "223_to_sps",
+   "kind": "услуги",
+   "contract": "223_to_sps",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 140,
+     "top": [
+      [
+       "исполнителе",
+       36
+      ],
+      [
+       "оказания услуг",
+       29
+      ],
+      [
+       "исполнитель",
+       20
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 15,
+     "top": [
+      [
+       "подрядчик",
+       11
+      ],
+      [
+       "выполнения работ",
+       2
+      ],
+      [
+       "текущий ремонт",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_ventilyaciya.txt",
+   "name": "223_ventilyaciya",
+   "kind": "услуги",
+   "contract": "223_ventilyaciya",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 174,
+     "top": [
+      [
+       "оказания услуг",
+       39
+      ],
+      [
+       "исполнителе",
+       37
+      ],
+      [
+       "исполнитель",
+       28
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 2,
+     "top": [
+      [
+       "подрядчик",
+       1
+      ],
+      [
+       "выполнение работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_ddd_usloviya.txt",
+   "name": "44_ddd_usloviya",
+   "kind": "услуги",
+   "contract": "44_ddd_usloviya",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 49,
+     "top": [
+      [
+       "оказания услуг",
+       13
+      ],
+      [
+       "исполнителя",
+       9
+      ],
+      [
+       "оказании услуг",
+       8
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_gotovye_blyuda_v1.txt",
+   "name": "44_gotovye_blyuda_v1",
+   "kind": "поставка",
+   "contract": "44_gotovye_blyuda",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 30,
+     "top": [
+      [
+       "исполнителе",
+       20
+      ],
+      [
+       "исполнителя",
+       8
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 253,
+     "top": [
+      [
+       "поставщик",
+       173
+      ],
+      [
+       "поставки",
+       31
+      ],
+      [
+       "отгрузочн",
+       11
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 27,
+     "top": [
+      [
+       "подрядчик",
+       27
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_gotovye_blyuda_v2.txt",
+   "name": "44_gotovye_blyuda_v2",
+   "kind": "поставка",
+   "contract": "44_gotovye_blyuda",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       16
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 220,
+     "top": [
+      [
+       "поставщик",
+       140
+      ],
+      [
+       "поставки",
+       31
+      ],
+      [
+       "отгрузочн",
+       11
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 24,
+     "top": [
+      [
+       "подрядчик",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_gotovye_blyuda_v3.txt",
+   "name": "44_gotovye_blyuda_v3",
+   "kind": "поставка",
+   "contract": "44_gotovye_blyuda",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       16
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 218,
+     "top": [
+      [
+       "поставщик",
+       138
+      ],
+      [
+       "поставки",
+       31
+      ],
+      [
+       "отгрузочн",
+       11
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 24,
+     "top": [
+      [
+       "подрядчик",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_gotovye_blyuda_v4.txt",
+   "name": "44_gotovye_blyuda_v4",
+   "kind": "поставка",
+   "contract": "44_gotovye_blyuda",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       16
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 218,
+     "top": [
+      [
+       "поставщик",
+       138
+      ],
+      [
+       "поставки",
+       31
+      ],
+      [
+       "отгрузочн",
+       11
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 24,
+     "top": [
+      [
+       "подрядчик",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_kap_remont_v1.txt",
+   "name": "44_kap_remont_v1",
+   "kind": "подряд",
+   "contract": "44_kap_remont",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 30,
+     "top": [
+      [
+       "исполнителе",
+       19
+      ],
+      [
+       "исполнителя",
+       8
+      ],
+      [
+       "исполнитель",
+       2
+      ]
+     ]
+    },
+    "supply": {
+     "count": 14,
+     "top": [
+      [
+       "поставщик",
+       5
+      ],
+      [
+       "поставки",
+       4
+      ],
+      [
+       "спецификаци",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 192,
+     "top": [
+      [
+       "подрядчик",
+       146
+      ],
+      [
+       "выполнения работ",
+       20
+      ],
+      [
+       "выполнение работ",
+       8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_kap_remont_v2.txt",
+   "name": "44_kap_remont_v2",
+   "kind": "подряд",
+   "contract": "44_kap_remont",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 12,
+     "top": [
+      [
+       "поставки",
+       4
+      ],
+      [
+       "поставщик",
+       3
+      ],
+      [
+       "спецификаци",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 158,
+     "top": [
+      [
+       "подрядчик",
+       112
+      ],
+      [
+       "выполнения работ",
+       20
+      ],
+      [
+       "выполнение работ",
+       8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_neft_v1.txt",
+   "name": "44_neft_v1",
+   "kind": "поставка",
+   "contract": "44_neft",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 25,
+     "top": [
+      [
+       "исполнителе",
+       18
+      ],
+      [
+       "исполнителя",
+       5
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 149,
+     "top": [
+      [
+       "поставщик",
+       121
+      ],
+      [
+       "поставки",
+       13
+      ],
+      [
+       "поставку",
+       5
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 19,
+     "top": [
+      [
+       "подрядчик",
+       19
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_neft_v2.txt",
+   "name": "44_neft_v2",
+   "kind": "поставка",
+   "contract": "44_neft",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 21,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       5
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 119,
+     "top": [
+      [
+       "поставщик",
+       91
+      ],
+      [
+       "поставки",
+       13
+      ],
+      [
+       "поставку",
+       5
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 17,
+     "top": [
+      [
+       "подрядчик",
+       17
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_neft_v3.txt",
+   "name": "44_neft_v3",
+   "kind": "поставка",
+   "contract": "44_neft",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 21,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       5
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 117,
+     "top": [
+      [
+       "поставщик",
+       89
+      ],
+      [
+       "поставки",
+       13
+      ],
+      [
+       "поставку",
+       5
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 17,
+     "top": [
+      [
+       "подрядчик",
+       17
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_neft_v4.txt",
+   "name": "44_neft_v4",
+   "kind": "поставка",
+   "contract": "44_neft",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 21,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       5
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 117,
+     "top": [
+      [
+       "поставщик",
+       89
+      ],
+      [
+       "поставки",
+       13
+      ],
+      [
+       "поставку",
+       5
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 17,
+     "top": [
+      [
+       "подрядчик",
+       17
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_pitanie_v1.txt",
+   "name": "44_pitanie_v1",
+   "kind": "услуги",
+   "contract": "44_pitanie",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 12,
+     "top": [
+      [
+       "работник",
+       11
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 187,
+     "top": [
+      [
+       "исполнителе",
+       66
+      ],
+      [
+       "исполнитель",
+       28
+      ],
+      [
+       "исполнителя",
+       24
+      ]
+     ]
+    },
+    "supply": {
+     "count": 5,
+     "top": [
+      [
+       "поставщик",
+       3
+      ],
+      [
+       "поставку",
+       1
+      ],
+      [
+       "поставка",
+       1
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 3,
+     "top": [
+      [
+       "подрядчик",
+       3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_pitanie_v2.txt",
+   "name": "44_pitanie_v2",
+   "kind": "услуги",
+   "contract": "44_pitanie",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 12,
+     "top": [
+      [
+       "работник",
+       11
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 155,
+     "top": [
+      [
+       "исполнителе",
+       44
+      ],
+      [
+       "исполнитель",
+       24
+      ],
+      [
+       "исполнителя",
+       20
+      ]
+     ]
+    },
+    "supply": {
+     "count": 3,
+     "top": [
+      [
+       "поставку",
+       1
+      ],
+      [
+       "поставка",
+       1
+      ],
+      [
+       "поставщик",
+       1
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 1,
+     "top": [
+      [
+       "подрядчик",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_postavka_tovarov_v1.txt",
+   "name": "44_postavka_tovarov_v1",
+   "kind": "поставка",
+   "contract": "44_postavka_tovarov",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 30,
+     "top": [
+      [
+       "исполнителе",
+       19
+      ],
+      [
+       "исполнителя",
+       8
+      ],
+      [
+       "исполнитель",
+       2
+      ]
+     ]
+    },
+    "supply": {
+     "count": 261,
+     "top": [
+      [
+       "поставщик",
+       181
+      ],
+      [
+       "поставки",
+       30
+      ],
+      [
+       "поставка",
+       12
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 24,
+     "top": [
+      [
+       "подрядчик",
+       23
+      ],
+      [
+       "выполнении работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_postavka_tovarov_v2.txt",
+   "name": "44_postavka_tovarov_v2",
+   "kind": "поставка",
+   "contract": "44_postavka_tovarov",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 228,
+     "top": [
+      [
+       "поставщик",
+       148
+      ],
+      [
+       "поставки",
+       30
+      ],
+      [
+       "поставка",
+       12
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 21,
+     "top": [
+      [
+       "подрядчик",
+       20
+      ],
+      [
+       "выполнении работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_postavka_tovarov_v3.txt",
+   "name": "44_postavka_tovarov_v3",
+   "kind": "поставка",
+   "contract": "44_postavka_tovarov",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 226,
+     "top": [
+      [
+       "поставщик",
+       146
+      ],
+      [
+       "поставки",
+       30
+      ],
+      [
+       "поставка",
+       12
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 21,
+     "top": [
+      [
+       "подрядчик",
+       20
+      ],
+      [
+       "выполнении работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_postavka_tovarov_v4.txt",
+   "name": "44_postavka_tovarov_v4",
+   "kind": "поставка",
+   "contract": "44_postavka_tovarov",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 226,
+     "top": [
+      [
+       "поставщик",
+       146
+      ],
+      [
+       "поставки",
+       30
+      ],
+      [
+       "поставка",
+       12
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 21,
+     "top": [
+      [
+       "подрядчик",
+       20
+      ],
+      [
+       "выполнении работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_reklama_v1.txt",
+   "name": "44_reklama_v1",
+   "kind": "услуги",
+   "contract": "44_reklama",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 186,
+     "top": [
+      [
+       "исполнителе",
+       75
+      ],
+      [
+       "исполнителя",
+       32
+      ],
+      [
+       "исполнитель",
+       25
+      ]
+     ]
+    },
+    "supply": {
+     "count": 4,
+     "top": [
+      [
+       "поставщик",
+       4
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 7,
+     "top": [
+      [
+       "подрядчик",
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_reklama_v2.txt",
+   "name": "44_reklama_v2",
+   "kind": "услуги",
+   "contract": "44_reklama",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 149,
+     "top": [
+      [
+       "исполнителе",
+       50
+      ],
+      [
+       "исполнителя",
+       27
+      ],
+      [
+       "исполнитель",
+       20
+      ]
+     ]
+    },
+    "supply": {
+     "count": 2,
+     "top": [
+      [
+       "поставщик",
+       2
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 6,
+     "top": [
+      [
+       "подрядчик",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_reklama_v3.txt",
+   "name": "44_reklama_v3",
+   "kind": "услуги",
+   "contract": "44_reklama",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 148,
+     "top": [
+      [
+       "исполнителе",
+       49
+      ],
+      [
+       "исполнителя",
+       27
+      ],
+      [
+       "исполнитель",
+       20
+      ]
+     ]
+    },
+    "supply": {
+     "count": 3,
+     "top": [
+      [
+       "поставщик",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 6,
+     "top": [
+      [
+       "подрядчик",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_reklama_v4.txt",
+   "name": "44_reklama_v4",
+   "kind": "услуги",
+   "contract": "44_reklama",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 148,
+     "top": [
+      [
+       "исполнителе",
+       49
+      ],
+      [
+       "исполнителя",
+       27
+      ],
+      [
+       "исполнитель",
+       20
+      ]
+     ]
+    },
+    "supply": {
+     "count": 3,
+     "top": [
+      [
+       "поставщик",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 6,
+     "top": [
+      [
+       "подрядчик",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_tek_remont_v1.txt",
+   "name": "44_tek_remont_v1",
+   "kind": "подряд",
+   "contract": "44_tek_remont",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 30,
+     "top": [
+      [
+       "исполнителе",
+       19
+      ],
+      [
+       "исполнителя",
+       8
+      ],
+      [
+       "исполнитель",
+       2
+      ]
+     ]
+    },
+    "supply": {
+     "count": 13,
+     "top": [
+      [
+       "поставщик",
+       4
+      ],
+      [
+       "поставки",
+       4
+      ],
+      [
+       "спецификаци",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 188,
+     "top": [
+      [
+       "подрядчик",
+       144
+      ],
+      [
+       "выполнения работ",
+       19
+      ],
+      [
+       "выполнение работ",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_tek_remont_v2.txt",
+   "name": "44_tek_remont_v2",
+   "kind": "подряд",
+   "contract": "44_tek_remont",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 6,
+     "top": [
+      [
+       "работник",
+       5
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 11,
+     "top": [
+      [
+       "поставки",
+       4
+      ],
+      [
+       "спецификаци",
+       3
+      ],
+      [
+       "поставщик",
+       2
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 154,
+     "top": [
+      [
+       "подрядчик",
+       110
+      ],
+      [
+       "выполнения работ",
+       19
+      ],
+      [
+       "выполнение работ",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_tek_remont_v3.txt",
+   "name": "44_tek_remont_v3",
+   "kind": "подряд",
+   "contract": "44_tek_remont",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 12,
+     "top": [
+      [
+       "поставки",
+       4
+      ],
+      [
+       "поставщик",
+       3
+      ],
+      [
+       "спецификаци",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 153,
+     "top": [
+      [
+       "подрядчик",
+       109
+      ],
+      [
+       "выполнения работ",
+       19
+      ],
+      [
+       "выполнение работ",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_tek_remont_v4.txt",
+   "name": "44_tek_remont_v4",
+   "kind": "подряд",
+   "contract": "44_tek_remont",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 3,
+     "top": [
+      [
+       "работник",
+       2
+      ],
+      [
+       "должностным оклад",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 24,
+     "top": [
+      [
+       "исполнителе",
+       15
+      ],
+      [
+       "исполнителя",
+       7
+      ],
+      [
+       "исполнителю",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 12,
+     "top": [
+      [
+       "поставки",
+       4
+      ],
+      [
+       "поставщик",
+       3
+      ],
+      [
+       "спецификаци",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 153,
+     "top": [
+      [
+       "подрядчик",
+       109
+      ],
+      [
+       "выполнения работ",
+       19
+      ],
+      [
+       "выполнение работ",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_ventilyaciya_usloviya.txt",
+   "name": "44_ventilyaciya_usloviya",
+   "kind": "услуги",
+   "contract": "44_ventilyaciya_usloviya",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 91,
+     "top": [
+      [
+       "оказания услуг",
+       22
+      ],
+      [
+       "исполнитель",
+       13
+      ],
+      [
+       "оказании услуг",
+       13
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 1,
+     "top": [
+      [
+       "выполнение работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44t_kap_remont_2021.txt",
+   "name": "44t_kap_remont_2021",
+   "kind": "подряд",
+   "contract": "44t_kap_remont_2021",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 5,
+     "top": [
+      [
+       "исполнитель",
+       3
+      ],
+      [
+       "исполнителе",
+       2
+      ]
+     ]
+    },
+    "supply": {
+     "count": 18,
+     "top": [
+      [
+       "поставки",
+       8
+      ],
+      [
+       "поставщик",
+       4
+      ],
+      [
+       "отгрузочн",
+       4
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 222,
+     "top": [
+      [
+       "подрядчик",
+       143
+      ],
+      [
+       "выполнения работ",
+       25
+      ],
+      [
+       "капитальному ремонт",
+       21
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44t_tek_remont_2021.txt",
+   "name": "44t_tek_remont_2021",
+   "kind": "подряд",
+   "contract": "44t_tek_remont_2021",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 3,
+     "top": [
+      [
+       "исполнителе",
+       2
+      ],
+      [
+       "исполнитель",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 14,
+     "top": [
+      [
+       "поставки",
+       6
+      ],
+      [
+       "отгрузочн",
+       4
+      ],
+      [
+       "поставщик",
+       2
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 216,
+     "top": [
+      [
+       "подрядчик",
+       134
+      ],
+      [
+       "выполнения работ",
+       24
+      ],
+      [
+       "текущему ремонт",
+       19
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_niokr.txt",
+   "name": "fed_niokr",
+   "kind": "подряд",
+   "contract": "fed_niokr",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 127,
+     "top": [
+      [
+       "исполнителе",
+       59
+      ],
+      [
+       "исполнитель",
+       31
+      ],
+      [
+       "исполнителя",
+       28
+      ]
+     ]
+    },
+    "supply": {
+     "count": 4,
+     "top": [
+      [
+       "поставщик",
+       4
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 43,
+     "top": [
+      [
+       "выполнения работ",
+       28
+      ],
+      [
+       "выполнении работ",
+       6
+      ],
+      [
+       "подрядчик",
+       4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_obuchenie_ot.txt",
+   "name": "fed_obuchenie_ot",
+   "kind": "услуги",
+   "contract": "fed_obuchenie_ot",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 21,
+     "top": [
+      [
+       "работник",
+       12
+      ],
+      [
+       "работодател",
+       9
+      ]
+     ]
+    },
+    "services": {
+     "count": 189,
+     "top": [
+      [
+       "исполнителе",
+       57
+      ],
+      [
+       "оказания услуг",
+       47
+      ],
+      [
+       "оказанных услуг",
+       25
+      ]
+     ]
+    },
+    "supply": {
+     "count": 5,
+     "top": [
+      [
+       "поставщик",
+       5
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 5,
+     "top": [
+      [
+       "подрядчик",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_postavka_medizdeliy.txt",
+   "name": "fed_postavka_medizdeliy",
+   "kind": "поставка",
+   "contract": "fed_postavka_medizdeliy",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 81,
+     "top": [
+      [
+       "исполнителе",
+       26
+      ],
+      [
+       "оказания услуг",
+       22
+      ],
+      [
+       "исполнителя",
+       8
+      ]
+     ]
+    },
+    "supply": {
+     "count": 195,
+     "top": [
+      [
+       "поставщик",
+       141
+      ],
+      [
+       "поставки",
+       15
+      ],
+      [
+       "поставку",
+       12
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 10,
+     "top": [
+      [
+       "подрядчик",
+       9
+      ],
+      [
+       "выполнение работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/raw/egov66/fed_postavka_tsr.docx",
+   "name": "fed_postavka_tsr",
+   "kind": "поставка",
+   "contract": "fed_postavka_tsr",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 51,
+     "top": [
+      [
+       "исполнителе",
+       27
+      ],
+      [
+       "исполнитель",
+       12
+      ],
+      [
+       "исполнителя",
+       10
+      ]
+     ]
+    },
+    "supply": {
+     "count": 243,
+     "top": [
+      [
+       "поставщик",
+       180
+      ],
+      [
+       "поставки",
+       33
+      ],
+      [
+       "поставку",
+       11
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 6,
+     "top": [
+      [
+       "подрядчик",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_restavraciya.txt",
+   "name": "fed_restavraciya",
+   "kind": "подряд",
+   "contract": "fed_restavraciya",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 138,
+     "top": [
+      [
+       "подрядчик",
+       118
+      ],
+      [
+       "выполнения работ",
+       15
+      ],
+      [
+       "выполнение работ",
+       4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_sout.txt",
+   "name": "fed_sout",
+   "kind": "услуги",
+   "contract": "fed_sout",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 36,
+     "top": [
+      [
+       "работник",
+       28
+      ],
+      [
+       "испытательн",
+       7
+      ],
+      [
+       "трудовому договор",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 228,
+     "top": [
+      [
+       "исполнителе",
+       67
+      ],
+      [
+       "оказания услуг",
+       51
+      ],
+      [
+       "исполнителя",
+       32
+      ]
+     ]
+    },
+    "supply": {
+     "count": 5,
+     "top": [
+      [
+       "поставщик",
+       5
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 6,
+     "top": [
+      [
+       "подрядчик",
+       5
+      ],
+      [
+       "выполнения работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_to_pb.txt",
+   "name": "fed_to_pb",
+   "kind": "услуги",
+   "contract": "fed_to_pb",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 229,
+     "top": [
+      [
+       "исполнителе",
+       62
+      ],
+      [
+       "оказания услуг",
+       41
+      ],
+      [
+       "исполнителя",
+       37
+      ]
+     ]
+    },
+    "supply": {
+     "count": 3,
+     "top": [
+      [
+       "поставщик",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 5,
+     "top": [
+      [
+       "подрядчик",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/prikaz_165-OD_2023.txt",
+   "name": "prikaz_165-OD_2023",
+   "kind": "приказ (не договор)",
+   "contract": "prikaz_165-OD_2023",
+   "expected": "other",
+   "got": "other",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 1,
+     "top": [
+      [
+       "работник",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 3,
+     "top": [
+      [
+       "оказание услуг",
+       2
+      ],
+      [
+       "исполнитель",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 26,
+     "top": [
+      [
+       "поставку",
+       13
+      ],
+      [
+       "поставщик",
+       12
+      ],
+      [
+       "отгрузочн",
+       1
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 8,
+     "top": [
+      [
+       "выполнение работ",
+       2
+      ],
+      [
+       "текущему ремонт",
+       2
+      ],
+      [
+       "текущий ремонт",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/prikaz_44-OD_2023.txt",
+   "name": "prikaz_44-OD_2023",
+   "kind": "приказ (не договор)",
+   "contract": "prikaz_44-OD_2023",
+   "expected": "other",
+   "got": "other",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 1,
+     "top": [
+      [
+       "работник",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 4,
+     "top": [
+      [
+       "оказание услуг",
+       4
+      ]
+     ]
+    },
+    "supply": {
+     "count": 6,
+     "top": [
+      [
+       "поставку",
+       6
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 8,
+     "top": [
+      [
+       "выполнение работ",
+       4
+      ],
+      [
+       "капитальному ремонт",
+       2
+      ],
+      [
+       "текущему ремонт",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/prikaz_68-OD_2024.txt",
+   "name": "prikaz_68-OD_2024",
+   "kind": "приказ (не договор)",
+   "contract": "prikaz_68-OD_2024",
+   "expected": "other",
+   "got": "other",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 1,
+     "top": [
+      [
+       "работник",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 2,
+     "top": [
+      [
+       "оказание услуг",
+       2
+      ]
+     ]
+    },
+    "supply": {
+     "count": 6,
+     "top": [
+      [
+       "поставку",
+       6
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 4,
+     "top": [
+      [
+       "выполнение работ",
+       2
+      ],
+      [
+       "текущему ремонт",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/git27_obrazec_td_habarovsk.txt",
+   "name": "git27_obrazec_td_habarovsk",
+   "kind": "трудовой",
+   "contract": "git27_obrazec_td_habarovsk",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 83,
+     "top": [
+      [
+       "работник",
+       45
+      ],
+      [
+       "работодател",
+       31
+      ],
+      [
+       "трудового договор",
+       3
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza.txt",
+   "name": "minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza",
+   "kind": "трудовой",
+   "contract": "minobr2002_srochnyj_td_nauchnyj_rabotnik_vuza",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 49,
+     "top": [
+      [
+       "работник",
+       21
+      ],
+      [
+       "работодател",
+       12
+      ],
+      [
+       "трудового договор",
+       8
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 1,
+     "top": [
+      [
+       "выполнении работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/minobr2002_srochnyj_td_prepodavatel_vuza.txt",
+   "name": "minobr2002_srochnyj_td_prepodavatel_vuza",
+   "kind": "трудовой",
+   "contract": "minobr2002_srochnyj_td_prepodavatel_vuza",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 24,
+     "top": [
+      [
+       "работодател",
+       8
+      ],
+      [
+       "трудового договор",
+       7
+      ],
+      [
+       "трудовой договор",
+       5
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/mintrud_td_effektivnyj_kontrakt_2190r.txt",
+   "name": "mintrud_td_effektivnyj_kontrakt_2190r",
+   "kind": "трудовой",
+   "contract": "mintrud_td_effektivnyj_kontrakt_2190r",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 111,
+     "top": [
+      [
+       "работник",
+       53
+      ],
+      [
+       "работодател",
+       23
+      ],
+      [
+       "трудовым договор",
+       13
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/mintrud_td_rukovoditel_uchrezhdeniya_pp329.txt",
+   "name": "mintrud_td_rukovoditel_uchrezhdeniya_pp329",
+   "kind": "трудовой",
+   "contract": "mintrud_td_rukovoditel_uchrezhdeniya_pp329",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 73,
+     "top": [
+      [
+       "работодател",
+       27
+      ],
+      [
+       "трудовой договор",
+       13
+      ],
+      [
+       "трудового договор",
+       12
+      ]
+     ]
+    },
+    "services": {
+     "count": 1,
+     "top": [
+      [
+       "исполнитель",
+       1
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/rostrud_td_bessrochnyj.txt",
+   "name": "rostrud_td_bessrochnyj",
+   "kind": "трудовой",
+   "contract": "rostrud_td_bessrochnyj",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 107,
+     "top": [
+      [
+       "работник",
+       59
+      ],
+      [
+       "работодател",
+       33
+      ],
+      [
+       "трудовой договор",
+       5
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 1,
+     "top": [
+      [
+       "выполнении работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/rostrud_td_distancionnyj.txt",
+   "name": "rostrud_td_distancionnyj",
+   "kind": "трудовой",
+   "contract": "rostrud_td_distancionnyj",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 172,
+     "top": [
+      [
+       "работник",
+       84
+      ],
+      [
+       "работодател",
+       46
+      ],
+      [
+       "трудового договор",
+       21
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 2,
+     "top": [
+      [
+       "выполнения работ",
+       1
+      ],
+      [
+       "выполнение работ",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/rostrud_td_mikropredpriyatie_pp858.txt",
+   "name": "rostrud_td_mikropredpriyatie_pp858",
+   "kind": "трудовой",
+   "contract": "rostrud_td_mikropredpriyatie_pp858",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 129,
+     "top": [
+      [
+       "работник",
+       59
+      ],
+      [
+       "работодател",
+       29
+      ],
+      [
+       "трудового договор",
+       16
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 1,
+     "top": [
+      [
+       "поставщик",
+       1
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 2,
+     "top": [
+      [
+       "выполнения работ",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/labor/txt/vladimir_td_rabotodatel_fizlico_pp1057.txt",
+   "name": "vladimir_td_rabotodatel_fizlico_pp1057",
+   "kind": "трудовой",
+   "contract": "vladimir_td_rabotodatel_fizlico_pp1057",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 27,
+     "top": [
+      [
+       "работник",
+       15
+      ],
+      [
+       "работодател",
+       9
+      ],
+      [
+       "трудового договор",
+       2
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/lease/txt/belogorsk_kommercheskij_najm_2025.txt",
+   "name": "belogorsk_kommercheskij_najm_2025",
+   "kind": "аренда или наём",
+   "contract": "belogorsk_kommercheskij_najm_2025",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 64,
+     "top": [
+      [
+       "нанимател",
+       36
+      ],
+      [
+       "наймодател",
+       21
+      ],
+      [
+       "договор найма",
+       2
+      ]
+     ]
+    },
+    "works": {
+     "count": 1,
+     "top": [
+      [
+       "текущий ремонт",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/lease/txt/murmansk_arenda_nezhilogo_2024.txt",
+   "name": "murmansk_arenda_nezhilogo_2024",
+   "kind": "аренда или наём",
+   "contract": "murmansk_arenda_nezhilogo_2024",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 11,
+     "top": [
+      [
+       "поставщик",
+       11
+      ]
+     ]
+    },
+    "lease": {
+     "count": 108,
+     "top": [
+      [
+       "арендатор",
+       58
+      ],
+      [
+       "арендодател",
+       37
+      ],
+      [
+       "в аренду",
+       7
+      ]
+     ]
+    },
+    "works": {
+     "count": 4,
+     "top": [
+      [
+       "текущий ремонт",
+       3
+      ],
+      [
+       "капитальный ремонт",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/lease/txt/murmansk_arenda_zhilogo_2025.txt",
+   "name": "murmansk_arenda_zhilogo_2025",
+   "kind": "аренда или наём",
+   "contract": "murmansk_arenda_zhilogo_2025",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 75,
+     "top": [
+      [
+       "арендатор",
+       35
+      ],
+      [
+       "арендодател",
+       22
+      ],
+      [
+       "арендной плат",
+       5
+      ]
+     ]
+    },
+    "works": {
+     "count": 1,
+     "top": [
+      [
+       "текущий ремонт",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/samples/employment.txt",
+   "name": "employment",
+   "kind": "трудовой",
+   "contract": "employment",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 14,
+     "top": [
+      [
+       "работник",
+       6
+      ],
+      [
+       "работодател",
+       5
+      ],
+      [
+       "трудовой договор",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/samples/employment_risky_a.txt",
+   "name": "employment_risky_a",
+   "kind": "трудовой",
+   "contract": "employment_risky_a",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 20,
+     "top": [
+      [
+       "работник",
+       10
+      ],
+      [
+       "работодател",
+       7
+      ],
+      [
+       "трудовой договор",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/samples/employment_risky_b.txt",
+   "name": "employment_risky_b",
+   "kind": "трудовой",
+   "contract": "employment_risky_b",
+   "expected": "employment",
+   "got": "employment",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 25,
+     "top": [
+      [
+       "работник",
+       14
+      ],
+      [
+       "работодател",
+       8
+      ],
+      [
+       "трудовой договор",
+       1
+      ]
+     ]
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/samples/services.txt",
+   "name": "services",
+   "kind": "услуги",
+   "contract": "services",
+   "expected": "services",
+   "got": "services",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 13,
+     "top": [
+      [
+       "исполнитель",
+       5
+      ],
+      [
+       "оказания услуг",
+       3
+      ],
+      [
+       "исполнителя",
+       3
+      ]
+     ]
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/samples/lease_risky_a.txt",
+   "name": "lease_risky_a",
+   "kind": "аренда или наём",
+   "contract": "lease_risky_a",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 27,
+     "top": [
+      [
+       "нанимател",
+       14
+      ],
+      [
+       "наймодател",
+       12
+      ],
+      [
+       "договор найма",
+       1
+      ]
+     ]
+    },
+    "works": {
+     "count": 2,
+     "top": [
+      [
+       "текущий ремонт",
+       1
+      ],
+      [
+       "капитальный ремонт",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "doc": "data/samples/supply_risky_a.txt",
+   "name": "supply_risky_a",
+   "kind": "поставка",
+   "contract": "supply_risky_a",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 21,
+     "top": [
+      [
+       "покупател",
+       10
+      ],
+      [
+       "поставщик",
+       8
+      ],
+      [
+       "поставки",
+       3
+      ]
+     ]
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 0,
+     "top": []
+    }
+   }
+  },
+  {
+   "doc": "data/samples/works_risky_a.txt",
+   "name": "works_risky_a",
+   "kind": "подряд",
+   "contract": "works_risky_a",
+   "expected": "works",
+   "got": "works",
+   "ok": true,
+   "words": {
+    "employment": {
+     "count": 0,
+     "top": []
+    },
+    "services": {
+     "count": 0,
+     "top": []
+    },
+    "supply": {
+     "count": 0,
+     "top": []
+    },
+    "lease": {
+     "count": 0,
+     "top": []
+    },
+    "works": {
+     "count": 17,
+     "top": [
+      [
+       "подрядчик",
+       11
+      ],
+      [
+       "смете",
+       2
+      ],
+      [
+       "смету",
+       2
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "description": "Эталон ключевых условий (этап 0.10). Размечено ИИ-исполнителем строго по тексту договоров, человек не проверял (checked_by_human: false). Описание и проверка: data/eval/RETRIEVAL_V2.md, scripts/check_fields_set.py.",
+ "description": "Эталон ключевых условий (этап 0.10). Размечено ИИ строго по тексту договоров, человек не проверял (checked_by_human: false). Описание и проверка: data/eval/RETRIEVAL_V2.md, scripts/check_fields_set.py.",
  "keys": {
   "services": [
    "parties",

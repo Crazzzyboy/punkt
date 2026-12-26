@@ -1,9 +1,8 @@
-"""FastAPI-приложение v2 для интерфейса app/static.
+"""FastAPI-приложение v2 для простого интерфейса punkt_v2/static.
 
-Адреса и поля ответов совместимы со старым app/main.py (контракт:
-docs/V2_DESIGN.md, раздел 3). Реализован путь «загрузить → дождаться разбора →
+Адреса и поля ответов: docs/V2_DESIGN.md, раздел 3. Реализован путь «загрузить → дождаться разбора →
 спросить → выгрузить DOCX». Экраны, которых в v2 пока нет (аудит ТК РФ, Sol,
-правки, исправление текста OCR, настройки модели), отвечают
+правки, исправление текста OCR), отвечают
 501 с понятным текстом: интерфейс показывает его и не ломается.
 """
 from __future__ import annotations
@@ -16,20 +15,22 @@ import secrets
 import shutil
 import time
 import uuid
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from copy import deepcopy
+from functools import cache
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
-from app.config import PACKAGE_DIR, PARTIES, PROFILES, RESOURCE_DIR, Config
+from app.config import PARTIES, PROFILES, RESOURCE_DIR, Config
 from app.exporting import export_brief, export_report, public
 from app.observability import event
 from app.parsing import ocr_status
@@ -39,11 +40,15 @@ from app.storage import UploadOperationError, now
 from app.text_safety import valid_text
 
 from . import __version__
-from .convert import CONVERTIBLE, PAGES_NOTE, ConversionError, check_signature, convert_to_docx
+from .cloud_guard import LEDGER_NAME, Spending
+from .convert import CONVERTIBLE, PAGES_NOTE, ConversionError, check_signature, convert_to_docx, find_soffice
+from .demo import SAMPLE_REFUSAL, DemoSamples, refuse
 from .documents import (ACTIVE_STATUSES, doc_summary, document_tokens, etag_matches, new_document,
-                        present_document, present_finding, review_tokens)
-from .jobs import DEFAULT_FIELDS_DEADLINE, FIELDS_DEADLINE_SECONDS, JobBusy, ModelStep
+                        present_document, present_finding, review_tokens, shown_document)
+from .jobs import ANSWERS_KEY, DEFAULT_FIELDS_DEADLINE, FIELDS_DEADLINE_SECONDS, JobBusy, ModelStep, side_ready
 from .model_boundary import OpenDataRegistry, StructuredModel
+from .models import ModelFactory
+from .modes import ModeError, ModelModes, ModelSession, Place
 from .qa_graph import PROMPT_VERSION, build_qa_graph
 from .retrieval import E5Encoder, E5Search, report_status
 from .runtime import Runtime
@@ -65,7 +70,6 @@ SECURITY_HEADERS = {
 # Лимиты загрузки: значения по умолчанию из app/config.py:Config.
 # Конструктор Config каталог не создаёт, путь-заглушка ничего не трогает на диске.
 LIMITS = Config(data_dir=Path("unused"))
-STATIC_DIR = PACKAGE_DIR / "static"
 SIMPLE_DIR = Path(__file__).resolve().parent / "static"
 SUFFIXES = {".pdf", ".docx", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".txt"} | CONVERTIBLE
 CONVERSION_NOTE = "Текст получен конвертацией из {} через LibreOffice: нумерация и вёрстка могут отличаться от исходного файла."
@@ -75,7 +79,7 @@ MAX_MESSAGES = 200
 NOT_IN_V2 = "В версии 2 этот раздел пока недоступен. Он вернётся в следующих этапах."
 
 
-# --- Входные данные (как в app/main.py) ------------------------------------------
+# --- Входные данные ----------------------------------------------------------------
 
 class Input(BaseModel):
     """Лишние поля запрещены, управляющие символы в тексте тоже."""
@@ -119,14 +123,14 @@ class DocumentPatch(Input):
 
 
 class FindingPatch(Input):
-    """Решение и заметка по замечанию (как app/main.py:FindingPatch). Попадают в «Мой итог»."""
+    """Решение и заметка по замечанию. Попадают в «Мой итог»."""
     status: Literal["open", "discuss", "accepted", "resolved"] | None = None
     note: str | None = Field(default=None, max_length=6000)
     expected: dict[Literal["status", "note"], EditToken] | None = None
 
 
 class SpanConfirmation(Input):
-    """Подтверждение одного фрагмента скана (как app/main.py:SpanConfirmation)."""
+    """Подтверждение одного фрагмента скана."""
     expected_revision: int = Field(ge=1, strict=True)
     source_revision: int = Field(ge=1, strict=True)
 
@@ -144,15 +148,33 @@ class Question(Input):
     selection: Selection | None = None
     source_revision: int | None = Field(default=None, ge=1)
     client_request_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{8,100}$")
-    # Поля старого интерфейса. Правовые нормы в v2 не подключены (include_legal не влияет).
+    # Поля удалённого подробного интерфейса. Правовые нормы в v2 не подключены (include_legal не влияет).
     include_legal: bool = Field(default=True, strict=True)
     require_model: bool = Field(default=False, strict=True)
     expected_model: str | None = Field(default=None, min_length=1, max_length=500)
     expected_provider: str | None = Field(default=None, min_length=1, max_length=40)
 
 
+class SettingsPatch(Input):
+    """Где работает модель. Облако включается только вместе с согласием (cloud_consent=true)."""
+    place: Place
+    cloud_consent: bool = Field(default=False, strict=True)
+
+
+def pick_session(request: Request) -> ModelSession:
+    """Модель для запроса, который отправит ей договор: одна на весь запрос (modes.py).
+    X-Punkt-Place: что показывает переключатель на странице."""
+    try:
+        return request.app.state.modes.pick(request.headers.get("x-punkt-place"))
+    except ModeError as exc:
+        raise HTTPException(exc.status, {"code": exc.code, "message": exc.message}) from exc
+
+
+Session = Annotated[ModelSession, Depends(pick_session)]
+
+
 def check_expected(expected: dict | None, actual: dict, fields: set[str]) -> None:
-    """Сверка токенов правки (как app/main.py:check_expected). Без токенов: запись без условий."""
+    """Сверка токенов правки. Без токенов: запись без условий."""
     if expected is None:
         return
     if set(expected) != fields:
@@ -164,8 +186,10 @@ def check_expected(expected: dict | None, actual: dict, fields: set[str]) -> Non
 
 
 def create_app(settings: Settings, model: StructuredModel | None = None,
-               encoder: E5Encoder | None = None) -> FastAPI:
+               encoder: E5Encoder | None = None, models: ModelFactory | None = None) -> FastAPI:
     """Собрать приложение. model=None: режим без модели (ответы извлечением).
+
+    models: модель собирает фабрика по settings.provider (так запускает __main__), model тогда не нужна.
 
     Хранилище и очередь разбора открываются при старте (lifespan), поэтому
     TestClient без `with` видит только /api/health и статику.
@@ -175,15 +199,21 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     async def lifespan(app: FastAPI):
         ensure_reading_font()
         best = ensure_tessdata_best()  # точные модели Tesseract для сканов, если установлены
-        app.state.runtime = Runtime(settings.resolved_data_dir(), semantic=semantic, model_step=model_step,
-                                    has_model=model is not None)
+        app.state.runtime = Runtime(settings.resolved_data_dir(), semantic=semantic, has_model=modes.current.model is not None)
         event(app.state.runtime.logger, "ocr_models", model="tessdata_best" if best else "tessdata")
         if semantic is not None:
             # Модель e5 грузится в фоне (около 17 с): сервер отвечает сразу, до готовности поиск legacy.
             semantic.encoder.start(notify=lambda enc: report_status(enc, app.state.runtime.logger))
+        if settings.demo:
+            app.state.samples = DemoSamples(app.state.runtime, modes.current.model and modes.current.model.name,
+                                            modes.current.step)
         try:
+            if settings.demo:
+                await app.state.samples.start(add_sample)
             yield
         finally:
+            if settings.demo:
+                app.state.samples.stop()
             app.state.runtime.close()
 
     app = FastAPI(title="Пункт v2", version=__version__, docs_url=None, redoc_url=None, openapi_url=None,
@@ -196,19 +226,28 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     semantic = (E5Search(encoder or E5Encoder(), settings.resolved_data_dir() / "documents")
                 if settings.retriever == "e5" else None)
     app.state.semantic = semantic
-    # Граф собирается при старте: ошибка в графе видна сразу, а не на первом вопросе.
+    # Граф собирается при старте и при переключении модели: ошибка в графе видна сразу, а не на первом вопросе.
     # Облачной модели нужен реестр (open_data_gate): без него граф откажет облаку для любого
     # документа. По умолчанию реестр пропускает любой документ, строгий режим сверяет хэши.
-    registry = (OpenDataRegistry.from_dirs(allowlist=settings.cloud_allowlist,
-                                           any_document=not settings.cloud_open_data_only)
-                if model is not None and model.provider == "dev_cloud" else None)
-    app.state.qa_graph = build_qa_graph(model, registry=registry, retriever=semantic)
-    app.state.model = model
-    # Условия и риски моделью после разбора (jobs.ModelStep): тот же реестр и поиск, что у вопросов.
-    model_step = (ModelStep(model, registry, semantic,
-                            FIELDS_DEADLINE_SECONDS.get(model.provider, DEFAULT_FIELDS_DEADLINE),
-                            fields=settings.fields_model, risks=settings.risks_model)
-                  if model is not None and (settings.fields_model or settings.risks_model) else None)
+    @cache
+    def cloud_registry() -> OpenDataRegistry:
+        return OpenDataRegistry.from_dirs(allowlist=settings.cloud_allowlist,
+                                          any_document=not settings.cloud_open_data_only)
+
+    def connect(model: StructuredModel | None, stop_reason: Callable[[], str | None]):
+        """Граф вопроса и шаг разбора для выбранной модели (modes.ModelSession)."""
+        registry = cloud_registry() if model is not None and model.provider == "dev_cloud" else None
+        graph = build_qa_graph(model, registry=registry, retriever=semantic)
+        # Условия и риски моделью после разбора (jobs.ModelStep): тот же реестр и поиск, что у вопросов.
+        step = (ModelStep(model, registry, semantic,
+                          FIELDS_DEADLINE_SECONDS.get(model.provider, DEFAULT_FIELDS_DEADLINE),
+                          fields=settings.fields_model, risks=settings.risks_model, stop_reason=stop_reason)
+                if model is not None and (settings.fields_model or settings.risks_model) else None)
+        return graph, step
+
+    spending = Spending(settings.resolved_data_dir() / LEDGER_NAME, settings.cloud_limit_rub)
+    modes = ModelModes(settings, connect, spending, model=model, models=models)
+    app.state.modes = modes
     app.state.ocr = (0.0, None)  # (когда проверяли, ответ ocr_status)
 
     def ocr_now() -> dict:
@@ -219,19 +258,17 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             app.state.ocr = (time.monotonic(), status)
         return status
 
-    app.state.model_health = (0.0, None)  # (когда проверяли, ответ model.check())
-
-    def model_now() -> dict:
+    def model_now(session: ModelSession) -> dict:
         """Проверка модели без генерации (models.ChatStructuredModel.check), не чаще раза в минуту.
         Ollama: установлена и не облачная; облако: ключ принят и модель есть в каталоге."""
-        current = app.state.model
+        current = session.model
         if current is None or not hasattr(current, "check"):
             return {"available": False, "error": None, "check": "not_checked"}
-        checked, status = app.state.model_health
+        checked, status = session.checked
         if status is None or time.monotonic() - checked > MODEL_CHECK_SECONDS:
             status = {**current.check()}
             status["check"] = "ok" if status.get("available") else "failed"
-            app.state.model_health = (time.monotonic(), status)
+            session.checked = (time.monotonic(), status)
         return status
 
     def rt() -> Runtime:
@@ -249,10 +286,11 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         if rt().jobs.busy(identifier):
             raise HTTPException(409, "Дождитесь завершения обработки или отмените её.")
 
-    def submit(identifier: str) -> dict:
-        """Поставить в очередь и вернуть документ в состоянии «в очереди» (см. Jobs.submit)."""
+    def submit(identifier: str, session: ModelSession | None) -> dict:
+        """Поставить в очередь и вернуть документ в состоянии «в очереди» (см. Jobs.submit).
+        session=None: сменилась только сторона, модель не нужна (jobs.side_ready)."""
         try:
-            return rt().jobs.submit(identifier)
+            return rt().jobs.submit(identifier, session and session.step, side_only=session is None)
         except JobBusy as exc:
             raise HTTPException(409, str(exc)) from exc
 
@@ -268,7 +306,10 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     @app.middleware("http")
     async def security(request: Request, call_next):
         """Только локальный адрес, CSRF-токен и тот же сайт на изменяющих запросах, лимит размера."""
-        if request.url.hostname not in {"127.0.0.1", "localhost", "::1"}:
+        if settings.demo:
+            if refusal := refuse(settings.demo, request):
+                return JSONResponse({"detail": refusal[1], "code": refusal[0]}, status_code=403)
+        elif request.url.hostname not in {"127.0.0.1", "localhost", "::1"}:
             return JSONResponse({"detail": "Доступ по этому адресу не разрешён.", "code": "invalid_host"},
                                 status_code=403)
         if request.method in {"POST", "PATCH", "PUT", "DELETE"}:
@@ -295,26 +336,33 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
 
     @app.get("/api/health")
     def health():
-        """Состояние сервиса. Поля совпадают с теми, что читает app/static/app.js."""
-        current = app.state.model
-        checked = model_now()
+        """Состояние сервиса для интерфейса punkt_v2/static."""
+        session = modes.current
+        current, step = session.model, session.step
+        checked = model_now(session)
+        block = None if settings.demo else modes.cloud_block()  # в демо переключателя нет, а в тексте советы владельцу
         return {
             "status": "ok",
             "version": __version__,
             "engine": "v2",
             # rules: интерфейс показывает «Базовый разбор» и не ждёт модель.
             "mode": "llm" if current else "rules",
-            "provider": settings.provider,
+            "provider": "dev_cloud" if session.place == "cloud" else "ollama",
             "model": current.name if current else settings.model,
+            # Переключатель «Без модели / На этом компьютере / В облаке» (modes.py); block: почему облако не включить.
+            "place": session.place,
+            "cloud": {"model": settings.cloud_model, "service": settings.cloud,
+                      "block": {"code": block[0], "message": block[1]} if block else None,
+                      "any_document": not settings.cloud_open_data_only, **spending.state()},
             # Живая проверка модели без генерации; ответы всё равно идут через проверки графа.
             "model_available": bool(checked.get("available")),
             "model_error": checked.get("error"),
             "model_check": checked["check"],  # ok | failed | not_checked (нет модели или заглушка)
             "model_method": getattr(current, "method", None),
-            "qa_graph": app.state.qa_graph.name,
+            "qa_graph": session.graph.name,
             # Уточняет ли модель условия и риски после разбора (PUNKT_V2_FIELDS_MODEL, PUNKT_V2_RISKS_MODEL).
-            "fields_model": bool(model_step and model_step.fields),
-            "risks_model": bool(model_step and model_step.risks),
+            "fields_model": bool(step and step.fields),
+            "risks_model": bool(step and step.risks),
             # Поиск фрагментов: выбранный и состояние модели e5 (ready, loading, unavailable + что сделать).
             "retriever": {"requested": settings.retriever,
                           **(semantic.encoder.status() if semantic else {"state": "ready"})},
@@ -324,21 +372,38 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             # Реальная проверка: tesseract в PATH и языки rus+eng (TESSDATA_PREFIX).
             "ocr": ocr_now(),
             "preview": False,
-            "local_only": settings.provider == "ollama",
+            "local_only": session.place != "cloud" and not settings.demo,
             # Сколько документов владелец разрешил облаку локальным списком (только число).
-            "cloud_allowlisted": registry.allowlisted if registry else 0,
+            "cloud_allowlisted": cloud_registry().allowlisted if session.place == "cloud" else 0,
             # Облачная модель получает любой документ (по умолчанию) или только открытые и разрешённые.
-            "cloud_any_document": bool(registry and registry.any_document),
+            "cloud_any_document": session.place == "cloud" and not settings.cloud_open_data_only,
             "csrf_token": app.state.csrf,
+            # Демо на сервере: страница прячет переключатель и пишет, что договоры видят все.
+            **({"demo": {"converts": find_soffice() is not None}} if settings.demo else {}),
         }
 
     @app.get("/api/settings")
     def read_settings():
-        """Только чтение: в v2 настройки задаются переменными PUNKT_V2_* при запуске."""
-        return {"provider": settings.provider,
-                "base_url": settings.ollama_url if settings.provider == "ollama" else settings.cloud,
-                "model": settings.model, "timeout": 120,
-                "mode": "llm" if app.state.model else "rules", "ocr_engine": "tesseract"}
+        """Остальное, кроме места модели (PATCH), задаётся переменными PUNKT_V2_* при запуске."""
+        session = modes.current
+        local = session.place != "cloud"
+        return {"provider": "ollama" if local else "dev_cloud", "place": session.place,
+                "base_url": settings.ollama_url if local else settings.cloud,
+                "model": settings.local_model if local else settings.cloud_model, "timeout": 120,
+                "cloud_limit_rub": settings.cloud_limit_rub,
+                "mode": "llm" if session.model else "rules", "ocr_engine": "tesseract"}
+
+    @app.patch("/api/settings")
+    def switch_model(body: SettingsPatch):
+        """Переключить модель без перезапуска. Ответ «не cloud» приходит, когда отправка в облако
+        уже невозможна. Возвращает то же, что /api/health."""
+        try:
+            session = modes.switch(body.place, cloud_consent=body.cloud_consent)
+        except ModeError as exc:
+            raise HTTPException(exc.status, {"code": exc.code, "message": exc.message}) from exc
+        event(rt().logger, "model_place", stage=session.place,
+              model=session.model and session.model.name)
+        return health()
 
     @app.get("/api/legal")
     def legal():
@@ -363,7 +428,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     def documents():
         return {"documents": [doc_summary(d) for d in rt().store.all()]}
 
-    async def ingest(files: list[UploadFile], *, profile: str, party: str, parent_id: str | None = None,
+    async def ingest(files: list[UploadFile], session: ModelSession, *, profile: str, party: str, parent_id: str | None = None,
                      synthetic: bool = False, operation_id: str | None = None) -> dict:
         """Сохранить файлы, создать документ и поставить разбор в очередь.
 
@@ -459,8 +524,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
                     if creator:
                         try:
                             # Ответ берём из submit: отдельное чтение после него ловило бы
-                            # уже «parsing» от рабочего потока (гонка, задача 1.12).
-                            return present(runtime.jobs.submit(result["id"]))
+                            # уже «parsing» от рабочего потока.
+                            return present(runtime.jobs.submit(result["id"], session.step))
                         except JobBusy:
                             # Файлы уже сохранены: документ остаётся с понятной ошибкой,
                             # разбор можно повторить кнопкой «Повторить анализ».
@@ -486,7 +551,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
                 await upload.close()
 
     @app.post("/api/documents", status_code=202)
-    async def upload_documents(files: Annotated[list[UploadFile], File()], profile: Annotated[str, Form()] = "auto",
+    async def upload_documents(session: Session, files: Annotated[list[UploadFile], File()], profile: Annotated[str, Form()] = "auto",
                                party: Annotated[str, Form()] = "neutral",
                                parent_id: Annotated[str | None, Form()] = None,
                                document_id: Annotated[str | None, Form()] = None,
@@ -494,10 +559,10 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         if document_id:
             raise HTTPException(501, {"code": "not_in_v2", "message": "Добавление файлов к комплекту в v2 пока недоступно. "
                                                                       "Загрузите комплект заново одним разом."})
-        return await ingest(files, profile=profile, party=party, parent_id=parent_id, operation_id=operation_id)
+        return await ingest(files, session, profile=profile, party=party, parent_id=parent_id, operation_id=operation_id)
 
     @app.post("/api/samples/{kind}", status_code=202)
-    async def sample(kind: str):
+    async def sample(kind: str, session: Session):
         """Учебный пример из data/samples (синтетический договор)."""
         if kind not in {"employment", "services"}:
             raise HTTPException(404, "Учебный пример не найден.")
@@ -507,12 +572,17 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             raise HTTPException(503, "Учебные примеры не установлены.")
         title = "Учебный трудовой договор" if kind == "employment" else "Учебный договор услуг"
         upload = UploadFile(file=io.BytesIO(path.read_bytes()), filename=title + path.suffix)
-        return await ingest([upload], profile=kind, party="employee" if kind == "employment" else "client",
+        return await ingest([upload], session, profile=kind, party="employee" if kind == "employment" else "client",
                             synthetic=True)
+
+    async def add_sample(sample, content: bytes) -> dict:
+        """Учебный договор демо (demo.DemoSamples): тот же путь, что у загрузки."""
+        upload = UploadFile(file=io.BytesIO(content), filename=sample.title + Path(sample.file).suffix)
+        return await ingest([upload], modes.current, profile=sample.profile, party=sample.party, synthetic=True)
 
     @app.get("/api/documents/{identifier}")
     def document(identifier: str, request: Request):
-        """Документ целиком. Интерфейс опрашивает его с If-None-Match: без изменений → 304."""
+        """Документ целиком. Повтор с If-None-Match без изменений → 304."""
         response = JSONResponse(present(get_doc(identifier)))
         etag = '"' + hashlib.sha256(response.body).hexdigest() + '"'
         if etag_matches(",".join(request.headers.getlist("if-none-match")), etag):
@@ -521,16 +591,20 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         return response
 
     @app.patch("/api/documents/{identifier}")
-    def patch_document(identifier: str, body: DocumentPatch):
-        """Правка полей документа с токенами. Перед каждым вопросом сюда приходит chat_draft."""
+    def patch_document(identifier: str, body: DocumentPatch, request: Request):
+        """Правка полей документа с токенами. Перед каждым вопросом сюда приходит chat_draft.
+
+        Место модели (pick_session) сверяем, только когда договор разбирается заново и может уйти в облако: сменился
+        тип или сторона, а сохранённых ответов модели нет. Есть ответы (jobs.side_ready): сторону применяет код,
+        модель не вызывается. Заметка и название остаются в базе на этом компьютере."""
         runtime = rt()
         get_doc(identifier)
         values = body.model_dump(exclude_none=True)
         expected = values.pop("expected", None)
         edited = set(values)
         if "title" in values:
-            values["title"] = values["title"].strip()
-            if not values["title"]:
+            values["title"] = " ".join(values["title"].split())
+            if not any(c.isalnum() for c in values["title"]):  # пробелы, невидимые знаки, одни точки
                 raise HTTPException(422, "Название не может быть пустым.")
         if values.get("profile", "auto") not in PROFILES or values.get("party", "neutral") not in PARTIES:
             raise HTTPException(422, "Неизвестный тип договора или сторона.")
@@ -541,6 +615,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             current = get_doc(identifier)
             changed_context = any(key in values and values[key] != current[key] for key in ("profile", "party"))
             if changed_context:
+                side_only = values.get("profile", current["profile"]) == current["profile"] and side_ready(current)
+                session = None if side_only else pick_session(request)  # до записи: отказ ничего не меняет
                 idle(identifier)
 
             def update(d):
@@ -550,17 +626,22 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
                     archive_review(d, "Изменены сторона или тип договора", archive_messages=True)
                     d["analysis"]["stale"] = True
                     d["messages"] = []
+                    # Решения по замечаниям модели, которых сейчас нет в документе (идёт повторный разбор),
+                    # приняты за прежнюю сторону: сбрасываем, как остальные; заметки остаются.
+                    for kept in d.get("_model_decisions", {}).values():
+                        kept["status"] = "open"
                 d.update(values)
             result = runtime.store.update(identifier, update)
             if result is None:
                 raise HTTPException(404, "Документ не найден.")
             if changed_context:
-                result = submit(identifier)  # новая сторона или тип → разбор заново по сохранённому тексту
+                result = submit(identifier, session)  # новая сторона: по сохранённым ответам; новый тип → разбор заново
         return present(result)
 
     @app.patch("/api/documents/{identifier}/findings/{finding_id}")
     def patch_finding(identifier: str, finding_id: str, body: FindingPatch):
-        """Решение по замечанию («Спрошу контрагента», «Согласен», «Не важно») и заметка к нему.
+        """Решение по замечанию («Спрошу контрагента», «Меня устраивает») и заметка к нему.
+        resolved: прежнее «Не важно», читается как «Меня устраивает».
 
         Токены как у PATCH документа: review_tokens зависят от стороны, типа и запуска разбора,
         поэтому после переразбора старый токен даёт 409, а не запись в чужое замечание.
@@ -576,7 +657,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
 
         def update(d):
             target = next((f for f in d["findings"] if f["id"] == finding_id), None)
-            if target is None:
+            if finding_id not in {f["id"] for f in shown_document(d)["findings"]}:  # нет или модель его сняла
                 raise HTTPException(404, "Замечание не найдено. Обновите страницу.")
             check_expected(expected, review_tokens(target, d), set(values))
             target.update(values)
@@ -616,7 +697,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
                 raise HTTPException(404, "Источник не найден.")
             if body.source_revision != d["source_revision"] or body.expected_revision != span["revision"]:
                 raise stale_sources()
-            mark_reviewed(span)
+            if mark_reviewed(span):
+                d.pop(ANSWERS_KEY, None)  # ответы о рисках были без этого текста: смене стороны нужен новый разбор
         with runtime.mutations:
             get_doc(identifier)
             idle(identifier)
@@ -641,6 +723,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             for span in d["spans"]:
                 if span.get("quality") == "needs_review" and body.file_id in (None, span.get("file_id")):
                     marked += mark_reviewed(span)
+            if marked:
+                d.pop(ANSWERS_KEY, None)
         with runtime.mutations:
             doc = get_doc(identifier)
             idle(identifier)
@@ -655,6 +739,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     @app.delete("/api/documents/{identifier}")
     def delete_document(identifier: str):
         runtime = rt()
+        if settings.demo and identifier in app.state.samples.ids:
+            raise HTTPException(403, {"code": "demo_sample", "message": SAMPLE_REFUSAL})
         with runtime.mutations:
             get_doc(identifier)
             idle(identifier)
@@ -664,11 +750,11 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         return {"deleted": True}
 
     @app.post("/api/documents/{identifier}/analyse", status_code=202)
-    def analyse(identifier: str):
+    def analyse(identifier: str, session: Session):
         """Повторить разбор («Повторить анализ» в интерфейсе)."""
         with rt().mutations:
             get_doc(identifier)
-            return present(submit(identifier))
+            return present(submit(identifier, session))
 
     @app.post("/api/documents/{identifier}/cancel")
     def cancel(identifier: str):
@@ -679,7 +765,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     # --- Вопрос ------------------------------------------------------------------
 
     @app.post("/api/documents/{identifier}/ask")
-    def ask(identifier: str, body: Question):
+    def ask(identifier: str, body: Question, session: Session):
         """Вопрос по договору через граф punkt_v2/qa_graph.py.
 
         Без модели граф уходит в извлечение: ответ = найденные пункты дословно,
@@ -694,7 +780,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         if body.selection is not None:
             raise HTTPException(501, {"code": "not_in_v2", "message": "Вопрос по выделенной фразе в v2 пока недоступен. "
                                                                       "Снимите выделение и задайте вопрос по всему договору."})
-        if body.require_model and app.state.model is None:
+        if body.require_model and session.model is None:
             raise HTTPException(503, {"code": "model_required", "message": "Модель в v2 пока не подключена."})
         fingerprint = hashlib.sha256(json.dumps([question, body.file_ids, body.source_revision],
                                                 ensure_ascii=False).encode()).hexdigest()
@@ -732,12 +818,12 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
             # Трасса вопроса (punkt_v2/traces.py): спан на каждый узел графа. Сбой журнала ответ не роняет.
             handler = None
             try:
-                model = app.state.model
+                model = session.model
                 handler = TraceHandler(runtime.logger, document_id=identifier, prompt_version=PROMPT_VERSION,
                                        provider=model and model.provider, model=model and model.name)
             except Exception:  # noqa: BLE001
                 pass
-            state = app.state.qa_graph.invoke(
+            state = session.graph.invoke(
                 {"question": question, "document": doc, "file_ids": body.file_ids,
                  "source_revision": body.source_revision},
                 config={"callbacks": [handler]} if handler else None)
@@ -809,7 +895,7 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         «Мой итог» по замыслу без чата: условия, замечания, решения, заметки со
         ссылками «файл, п. N, стр. M». Ответы на вопросы с цитатами входят в полный отчёт.
         """
-        doc = get_doc(identifier)
+        doc = shown_document(get_doc(identifier))
         idle(identifier)
         if format == "txt" and view != "brief":
             raise HTTPException(422, "Текстовый формат доступен для личного итога.")
@@ -826,18 +912,22 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
 
     # --- Интерфейс ---------------------------------------------------------------
 
-    # Главная: простой интерфейс punkt_v2/static. Из /static (app/static) берётся значок favicon.svg.
-    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+    # Главная: простой интерфейс punkt_v2/static.
     app.mount("/ui", StaticFiles(directory=SIMPLE_DIR), name="ui")
+
+    @app.get("/static/favicon.svg", include_in_schema=False)
+    def favicon():
+        return FileResponse(SIMPLE_DIR / "favicon.svg", media_type="image/svg+xml")
 
     @app.get("/", include_in_schema=False)
     def index():
+        if settings.demo:  # до ответа /api/health страница уже знает, что она демо: лишнее не мелькнёт
+            page = (SIMPLE_DIR / "index.html").read_text(encoding="utf-8")
+            return HTMLResponse(page.replace("<body>", '<body class="demo">')
+                                .replace("разбор договора на вашем компьютере", "учебное демо, разбор договора"))
         return FileResponse(SIMPLE_DIR / "index.html", media_type="text/html")
 
-    # ОТКЛЮЧЕНО 14.12.2026: подробный интерфейс app/static («Расширенный режим») сбивал пользователей.
-    # Ссылки на него в простом интерфейсе нет, старый адрес ведёт на главную. Код app/static и его тесты
-    # оставлены (README, «Оставлено на всякий случай»). Вернуть: отдавать здесь
-    # FileResponse(STATIC_DIR / "index.html") и вернуть ссылку в подвал punkt_v2/static/index.html.
+    # Адрес удалённого подробного интерфейса («Расширенный режим») ведёт на главную: старые закладки не ломаются.
     @app.get("/classic", include_in_schema=False)
     def classic():
         return RedirectResponse("/", status_code=307)

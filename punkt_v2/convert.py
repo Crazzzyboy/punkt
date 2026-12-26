@@ -17,7 +17,7 @@ import time
 import zipfile
 from pathlib import Path
 
-from app.parsing import PARSER_LIMITS, ParseError, _preflight
+from app.parsing import PARSER_LIMITS, ParseError, _preflight, without_credentials
 
 CONVERTIBLE = {".odt", ".rtf", ".doc", ".pages"}
 CONVERT_TIMEOUT = 180  # секунд на один файл: RTF от Роструда на этом ПК конвертируется около 50 с
@@ -133,7 +133,7 @@ def convert_to_docx(source: Path, suffix: str, destination: Path, *, timeout: fl
                    "--nologo", "--nodefault", "--nolockcheck", "--convert-to", "docx:MS Word 2007 XML",
                    "--outdir", str(outgoing), str(incoming / ("input" + suffix))]
         process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                   start_new_session=(os.name != "nt"))
+                                   env=without_credentials(os.environ), start_new_session=(os.name != "nt"))
         try:
             process.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:

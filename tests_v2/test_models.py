@@ -108,6 +108,15 @@ def test_reply_outside_schema_is_retryable():
     assert error.value.code == "model_schema_invalid" and error.value.retryable
 
 
+def test_bad_json_in_json_schema_is_retryable_too():
+    """Негодный JSON здесь разбирает SDK и поднимает своё исключение: это ответ модели, а не сбой сервера."""
+    for content in (json.dumps({**GOOD, "status": "yes"}), "```json\n" + json.dumps(GOOD) + "\n```", "Оклад 5"):
+        model, _ = cloud(Server(completion({"content": content})), method="json_schema")
+        with pytest.raises(ModelBoundaryError) as error:
+            ask(model)
+        assert error.value.code == "model_schema_invalid" and error.value.retryable
+
+
 # --- Облако: повтор при 429 и 5xx, ошибки без повтора ------------------------------
 
 def test_rate_limit_and_server_error_are_retried():
@@ -321,3 +330,39 @@ def test_health_reports_model_check(tmp_path):
 def test_health_without_model_is_not_checked(tmp_path):
     health = TestClient(create_app(Settings(retriever="legacy", data_dir=tmp_path)), base_url="http://127.0.0.1").get("/api/health").json()
     assert (health["mode"], health["model_available"], health["model_check"]) == ("rules", False, "not_checked")
+
+
+# --- Рассуждения облачной модели и схема в промпте ---------------------------------
+
+@pytest.mark.parametrize("cloud_name,name,off", [
+    ("aitunnel", "qwen3.5-9b", True),       # рассуждает по умолчанию: ответ обрезался, вызов инструмента терялся
+    ("aitunnel", "gpt-5.4-mini", False),    # остальным параметр не посылаем
+    ("aitunnel", "gpt-oss-20b", False),
+    ("neuraldeep", "qwen3.5-9b", False),    # параметр AITunnel, у другого сервера его нет
+])
+def test_reasoning_is_turned_off_only_where_checked(cloud_name, name, off):
+    server = Server(completion({"tool_calls": [tool_call(GOOD)]}, "tool_calls"))
+    model = make_cloud_model(cloud_name, name, method="function_calling", key="k", transport=httpx.MockTransport(server))
+    assert ask(model).model_dump() == GOOD
+    assert server.bodies[0].get("reasoning") == ({"effort": "none"} if off else None)
+    assert "extra_body" not in server.bodies[0]
+
+
+def test_json_schema_shows_field_descriptions_to_the_model():
+    server = Server(completion({"content": json.dumps(GOOD)}), completion({"tool_calls": [tool_call(GOOD)]}, "tool_calls"))
+    ask(cloud(server, method="json_schema")[0])
+    system = server.bodies[0]["messages"][0]["content"]
+    assert system.startswith("system\n") and "answered: ответ есть в фрагментах" in system and '"s2"' in system
+    ask(cloud(server)[0])  # function_calling: схему показывает провайдер, промпт прежний
+    assert server.bodies[1]["messages"][0]["content"] == "system"
+
+
+@pytest.mark.parametrize("name", ["kimi-k2:cloud", "gpt-oss:120b-cloud", "Qwen:CLOUD"])
+def test_cloud_name_in_ollama_is_blocked_before_any_request(name):
+    """Ollama сама отправила бы такой запрос в своё облако."""
+    server = Server()
+    model = make_ollama_model("http://127.0.0.1:9", name, transport=httpx.MockTransport(server))
+    assert model.check() == {"available": False, "error": "cloud_model_blocked"}
+    with pytest.raises(ModelBoundaryError, match="cloud_model_blocked"):
+        ask(model)
+    assert server.requests == []

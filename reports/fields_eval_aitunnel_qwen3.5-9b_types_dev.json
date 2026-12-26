@@ -1,0 +1,4309 @@
+{
+ "model": "aitunnel:qwen3.5-9b",
+ "retriever": "e5",
+ "summary": {
+  "overall": {
+   "n": 100,
+   "status4": [
+    78,
+    100
+   ],
+   "found": [
+    98,
+    100
+   ],
+   "absent_ok": [
+    3,
+    5
+   ],
+   "blank_ok": [
+    30,
+    35
+   ],
+   "clause": [
+    90,
+    95
+   ],
+   "clause_precise": [
+    44,
+    81
+   ],
+   "value": [
+    39,
+    44
+   ],
+   "candidates": [
+    92,
+    95
+   ],
+   "llm": 84,
+   "no_answer": 10
+  },
+  "by_key": {
+   "parties": {
+    "n": 10,
+    "status4": [
+     9,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     6,
+     7
+    ],
+    "clause": [
+     9,
+     10
+    ],
+    "clause_precise": [
+     7,
+     10
+    ],
+    "value": [
+     3,
+     3
+    ],
+    "candidates": [
+     9,
+     10
+    ],
+    "llm": 10,
+    "no_answer": 0
+   },
+   "subject": {
+    "n": 10,
+    "status4": [
+     9,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     5,
+     6
+    ],
+    "clause": [
+     10,
+     10
+    ],
+    "clause_precise": [
+     4,
+     9
+    ],
+    "value": [
+     4,
+     4
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 9,
+    "no_answer": 0
+   },
+   "price": {
+    "n": 10,
+    "status4": [
+     10,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     7,
+     7
+    ],
+    "clause": [
+     10,
+     10
+    ],
+    "clause_precise": [
+     6,
+     10
+    ],
+    "value": [
+     3,
+     3
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 10,
+    "no_answer": 0
+   },
+   "payments": {
+    "n": 10,
+    "status4": [
+     8,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     3,
+     3
+    ],
+    "clause": [
+     9,
+     10
+    ],
+    "clause_precise": [
+     4,
+     9
+    ],
+    "value": [
+     5,
+     5
+    ],
+    "candidates": [
+     9,
+     10
+    ],
+    "llm": 9,
+    "no_answer": 0
+   },
+   "term": {
+    "n": 4,
+    "status4": [
+     3,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     2,
+     3
+    ],
+    "clause": [
+     4,
+     4
+    ],
+    "clause_precise": [
+     2,
+     3
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 3,
+    "no_answer": 1
+   },
+   "deposit": {
+    "n": 4,
+    "status4": [
+     4,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     3,
+     3
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     1,
+     1
+    ],
+    "clause_precise": [
+     1,
+     1
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     1,
+     1
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "repairs": {
+    "n": 4,
+    "status4": [
+     4,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     4,
+     4
+    ],
+    "clause_precise": [
+     2,
+     4
+    ],
+    "value": [
+     4,
+     4
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "rent_change": {
+    "n": 4,
+    "status4": [
+     4,
+     4
+    ],
+    "found": [
+     4,
+     4
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     4,
+     4
+    ],
+    "clause_precise": [
+     4,
+     4
+    ],
+    "value": [
+     4,
+     4
+    ],
+    "candidates": [
+     4,
+     4
+    ],
+    "llm": 4,
+    "no_answer": 0
+   },
+   "termination": {
+    "n": 10,
+    "status4": [
+     4,
+     10
+    ],
+    "found": [
+     10,
+     10
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     10,
+     10
+    ],
+    "clause_precise": [
+     2,
+     5
+    ],
+    "value": [
+     4,
+     4
+    ],
+    "candidates": [
+     10,
+     10
+    ],
+    "llm": 5,
+    "no_answer": 1
+   },
+   "jurisdiction": {
+    "n": 7,
+    "status4": [
+     5,
+     7
+    ],
+    "found": [
+     7,
+     7
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     1,
+     1
+    ],
+    "clause": [
+     7,
+     7
+    ],
+    "clause_precise": [
+     5,
+     6
+    ],
+    "value": [
+     4,
+     4
+    ],
+    "candidates": [
+     7,
+     7
+    ],
+    "llm": 6,
+    "no_answer": 1
+   },
+   "deadline": {
+    "n": 6,
+    "status4": [
+     4,
+     6
+    ],
+    "found": [
+     6,
+     6
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     2,
+     3
+    ],
+    "clause": [
+     6,
+     6
+    ],
+    "clause_precise": [
+     1,
+     4
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     6,
+     6
+    ],
+    "llm": 4,
+    "no_answer": 2
+   },
+   "acceptance": {
+    "n": 6,
+    "status4": [
+     4,
+     6
+    ],
+    "found": [
+     6,
+     6
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     2,
+     3
+    ],
+    "clause": [
+     6,
+     6
+    ],
+    "clause_precise": [
+     2,
+     4
+    ],
+    "value": [
+     2,
+     2
+    ],
+    "candidates": [
+     6,
+     6
+    ],
+    "llm": 4,
+    "no_answer": 2
+   },
+   "warranty": {
+    "n": 6,
+    "status4": [
+     3,
+     6
+    ],
+    "found": [
+     5,
+     6
+    ],
+    "absent_ok": [
+     0,
+     1
+    ],
+    "blank_ok": [
+     2,
+     2
+    ],
+    "clause": [
+     5,
+     5
+    ],
+    "clause_precise": [
+     0,
+     4
+    ],
+    "value": [
+     1,
+     1
+    ],
+    "candidates": [
+     5,
+     5
+    ],
+    "llm": 4,
+    "no_answer": 2
+   },
+   "liability": {
+    "n": 6,
+    "status4": [
+     5,
+     6
+    ],
+    "found": [
+     6,
+     6
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     3,
+     6
+    ],
+    "clause_precise": [
+     2,
+     6
+    ],
+    "value": [
+     0,
+     4
+    ],
+    "candidates": [
+     5,
+     6
+    ],
+    "llm": 6,
+    "no_answer": 0
+   },
+   "materials": {
+    "n": 3,
+    "status4": [
+     2,
+     3
+    ],
+    "found": [
+     2,
+     3
+    ],
+    "absent_ok": [
+     0,
+     1
+    ],
+    "blank_ok": [
+     0,
+     0
+    ],
+    "clause": [
+     2,
+     2
+    ],
+    "clause_precise": [
+     2,
+     2
+    ],
+    "value": [
+     1,
+     2
+    ],
+    "candidates": [
+     2,
+     2
+    ],
+    "llm": 2,
+    "no_answer": 1
+   }
+  },
+  "by_type": {
+   "lease": {
+    "n": 40,
+    "status4": [
+     34,
+     40
+    ],
+    "found": [
+     40,
+     40
+    ],
+    "absent_ok": [
+     3,
+     3
+    ],
+    "blank_ok": [
+     10,
+     12
+    ],
+    "clause": [
+     37,
+     37
+    ],
+    "clause_precise": [
+     21,
+     32
+    ],
+    "value": [
+     21,
+     21
+    ],
+    "candidates": [
+     37,
+     37
+    ],
+    "llm": 35,
+    "no_answer": 3
+   },
+   "supply": {
+    "n": 30,
+    "status4": [
+     22,
+     30
+    ],
+    "found": [
+     30,
+     30
+    ],
+    "absent_ok": [
+     0,
+     0
+    ],
+    "blank_ok": [
+     11,
+     14
+    ],
+    "clause": [
+     27,
+     30
+    ],
+    "clause_precise": [
+     13,
+     24
+    ],
+    "value": [
+     9,
+     11
+    ],
+    "candidates": [
+     29,
+     30
+    ],
+    "llm": 24,
+    "no_answer": 3
+   },
+   "works": {
+    "n": 30,
+    "status4": [
+     22,
+     30
+    ],
+    "found": [
+     28,
+     30
+    ],
+    "absent_ok": [
+     0,
+     2
+    ],
+    "blank_ok": [
+     9,
+     9
+    ],
+    "clause": [
+     26,
+     28
+    ],
+    "clause_precise": [
+     10,
+     25
+    ],
+    "value": [
+     9,
+     12
+    ],
+    "candidates": [
+     26,
+     28
+    ],
+    "llm": 25,
+    "no_answer": 4
+   }
+  },
+  "matrix": {
+   "present": {
+    "present": 45,
+    "unclear": 10,
+    "blank": 3,
+    "conflict": 2
+   },
+   "blank": {
+    "blank": 30,
+    "unclear": 4,
+    "present": 1
+   },
+   "absent": {
+    "absent": 3,
+    "unclear": 2
+   },
+   "conflict": {}
+  },
+  "reasons": {
+   "model_error:model_output_truncated": 10,
+   "value_unsupported": 5,
+   "blank_without_gap": 1
+  }
+ },
+ "usage": {
+  "calls": 30,
+  "input_tokens": 102975,
+  "output_tokens": 18977,
+  "model_seconds": 0.1,
+  "prompt_version": "fields-v2.2",
+  "price_rub_per_mtok": [
+   17.0,
+   25.0
+  ],
+  "cost_rub": 2.23
+ },
+ "docs": [
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "profile": "lease",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 18789,
+   "errors": [
+    "model_output_truncated"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "profile": "lease",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 23660,
+   "errors": [],
+   "seconds": 0.3
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "profile": "lease",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 20768,
+   "errors": [],
+   "seconds": 0.3
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "profile": "lease",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 12459,
+   "errors": [],
+   "seconds": 0.2
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "profile": "supply",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 36071,
+   "errors": [
+    "model_output_truncated"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "profile": "supply",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 30632,
+   "errors": [],
+   "seconds": 0.5
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "profile": "supply",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 11716,
+   "errors": [],
+   "seconds": 0.3
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "profile": "works",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 28281,
+   "errors": [],
+   "seconds": 0.4
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "profile": "works",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 28602,
+   "errors": [
+    "model_output_truncated"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "profile": "works",
+   "calls": 3,
+   "groups": 3,
+   "prompt_chars": 12491,
+   "errors": [],
+   "seconds": 0.2
+  }
+ ],
+ "rows": [
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Не указаны ФИО и основания полномочий сторон.",
+   "clauses": [
+    "",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.3",
+    "2.2.2",
+    "6.1",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Не указаны адрес, площадь и кадастровый номер помещения.",
+   "clauses": [
+    "1.1",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.2.3",
+    "2.2.9",
+    "",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Сумма оплаты в месяц не указана, пропуск в таблице (s2) и в тексте (s5).",
+   "clauses": [
+    "1.2",
+    "1.2",
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "1.2",
+    "1.2",
+    "2.2.8",
+    "3",
+    "3.1",
+    "6.4",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "ежемесячно, не позднее последнего числа текущего месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ежемесячно не позднее последнего числа текущего месяца",
+   "note": "",
+   "clauses": [
+    "3.1",
+    "6.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1",
+    "3.3",
+    "4.1",
+    "5.2.3",
+    "6.2",
+    "6.4",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "1.3",
+    "2.1.1",
+    "2.2.7",
+    "2.2.8"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "2.1.1",
+    "2.2.7",
+    "5.4",
+    "",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "absent",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "6.2",
+    "6.4",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.6"
+   ],
+   "gold_value": "текущий ремонт за счёт арендатора",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Текущий ремонт — за счёт Арендатора. При досрочном освобождении — оплатить не произведённый ремонт или сделать его за свой счет. Расходы на содержание и ремонт общего имущества — за счёт Арендатора.",
+   "note": "",
+   "clauses": [
+    "2.2.6",
+    "2.2.7",
+    "6.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.6",
+    "2.2.7",
+    "2.2.9",
+    "6.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "gold_value": "арендодатель меняет в одностороннем порядке по решению органов местного самоуправления",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "пересматривается Арендодателем в одностороннем порядке по решению органов местного самоуправления",
+   "note": "",
+   "clauses": [
+    "3.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.8",
+    "3.1",
+    "3.2",
+    "6.2",
+    "6.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.3",
+    "5.1"
+   ],
+   "gold_value": "арендодатель с предупреждением за месяц; арендатор по заявлению",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "2.2.4",
+    "2.2.9",
+    "5",
+    "5.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.4",
+    "2.2.9",
+    "5",
+    "5.1",
+    "5.2.1",
+    "5.2.3",
+    "5.2.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "в судебном порядке",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "4.4",
+    "5.1",
+    "7.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.4",
+    "5",
+    "5.1",
+    "7.1",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [
+    "",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "1.5.2",
+    "1.6.1",
+    "3",
+    "3.1",
+    "5.2.11",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Пропущены: основание, адрес, номер помещения, округ, площадь, назначение.",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.6.2",
+    "3.3",
+    "3.6",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Сумма не указана, пропуск в шаблоне",
+   "clauses": [
+    "1.2",
+    "6.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "1.2",
+    "6.1",
+    "6.2",
+    "6.4",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "gold_value": "не позднее последнего числа текущего месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "не позднее последнего числа текущего месяца",
+   "note": "",
+   "clauses": [
+    "6.1",
+    "3.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.5",
+    "4.3",
+    "4.3",
+    "6.1",
+    "",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Даты начала и окончания срока не указаны (пропуски в s1). Срок уведомления о продлении — 2 месяца (s6).",
+   "clauses": [
+    "1.3",
+    "7.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.4",
+    "3.4",
+    "5.1.2",
+    "7.1",
+    "7.6",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "absent",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "2.5",
+    "6.3",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2.4",
+    "5.2.8"
+   ],
+   "gold_value": "текущий ремонт и содержание инженерных сетей за счёт арендатора",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Арендатор за свой счет производит текущий ремонт, согласовав объем с Арендодателем.",
+   "note": "",
+   "clauses": [
+    "5.2.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.3",
+    "5.2.2",
+    "5.2.4",
+    "5.2.9",
+    "5.2.12"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.4"
+   ],
+   "gold_value": "арендодатель меняет в одностороннем порядке по решению органов местного самоуправления",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "может пересматриваться Арендодателем в одностороннем порядке в соответствии с решением органов местного самоуправления",
+   "note": "",
+   "clauses": [
+    "6.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6.1",
+    "6.4",
+    "7.2.4",
+    "7.5",
+    "7.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "9.4",
+    "7.1"
+   ],
+   "gold_value": "арендодатель с предупреждением за месяц; арендатор по заявлению",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Договор прекращается по окончании срока, по заявлению Арендатора, решению суда. Досрочное расторжение по основаниям и порядку законодательства. Уведомление ЭСО о расторжении — 5 рабочих дней.",
+   "note": "",
+   "clauses": [
+    "7.1",
+    "7.6",
+    "1.6.1",
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.6.1",
+    "3.1",
+    "4.1",
+    "5.1.2",
+    "7",
+    "7.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.1"
+   ],
+   "gold_value": "суд по месту исполнения договора",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Споры решаются переговорами, затем в суде по месту исполнения Договора.",
+   "note": "",
+   "clauses": [
+    "10.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "7.1",
+    "10.1",
+    "",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Наймодатель (собственник/уполномоченный орган) и Наниматель (гражданин)",
+   "note": "",
+   "clauses": [
+    "",
+    "8"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "5.2.1",
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "8",
+    "8"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Пропущены адрес и площадь помещения в п. 1.1 и акте (с7).",
+   "clauses": [
+    "1.1",
+    "8"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "2.1.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Сумма платы не указана, пропуск «_______».",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.2.6",
+    "3",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "ежемесячно, не позднее десятого числа следующего месяца",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "2.2.5",
+    "3.1",
+    "3.5",
+    "5.2.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.7",
+    "3",
+    "3.1",
+    "3.5",
+    "5.2.3"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Дата начала и окончания срока не указаны, пропуски в шаблоне.",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "2.1.1",
+    "2.1.2",
+    "2.2.8",
+    "3",
+    "5.2.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "absent",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "",
+   "clauses": [],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "3",
+    "3.5",
+    "5.2.3",
+    "5.2.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.4"
+   ],
+   "gold_value": "текущий ремонт за счёт нанимателя",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Наниматель за свой счет: текущий ремонт, при досрочном освобождении. Наймодатель: общее имущество дома.",
+   "note": "",
+   "clauses": [
+    "2.2.4",
+    "2.2.5",
+    "2.2.7",
+    "3.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.7",
+    "3.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.4",
+    "3.3"
+   ],
+   "gold_value": "наймодатель меняет без согласия нанимателя",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Изменяется Наймодателем в одностороннем порядке без согласия Нанимателя согласно нормативному акту из п. 3.2.",
+   "note": "",
+   "clauses": [
+    "3.3",
+    "3.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.3",
+    "3.4",
+    "3.5",
+    "5.2.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2",
+    "5.1"
+   ],
+   "gold_value": "по соглашению сторон; по требованию наймодателя за нарушения",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Расторжение по соглашению сторон и по требованию Наймодателя при нарушении Нанимателем обязательств.",
+   "note": "",
+   "clauses": [
+    "5",
+    "5.1",
+    "5.2",
+    "5.2.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.8",
+    "5",
+    "5.1",
+    "5.2",
+    "5.2.4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "gold_value": "в порядке, установленном законодательством",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Разногласия рассматриваются в порядке, предусмотренном законодательством РФ.",
+   "note": "",
+   "clauses": [
+    "7.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.4",
+    "5.1",
+    "5.2.2",
+    "7.2",
+    "8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "наймодатель Образцов Пётр Ильич, наниматель Примерова Ольга Викторовна",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Наймодатель — Образцов Пётр Ильич, наниматель — Примерова Ольга Викторовна",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "3.1",
+    "4.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "двухкомнатная квартира 54 кв. м",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "двухкомнатную квартиру 54 кв. м, г. Примерск, ул. Учебная, д. 1, кв. 10",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "1.4",
+    "3.1",
+    "4.1",
+    "5.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "45 000 рублей в месяц",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "45 000 рублей в месяц",
+   "note": "",
+   "clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "3.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "gold_value": "ежемесячно, не позднее 5-го числа текущего месяца",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "ежемесячно, не позднее 5-го числа текущего месяца, переводом на счёт наймодателя",
+   "note": "",
+   "clauses": [
+    "2.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "3.1",
+    "4.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "11 месяцев, с 01.02.2027 по 31.12.2027",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "11 месяцев, с 01.02.2027 по 31.12.2027",
+   "note": "",
+   "clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.4",
+    "3.2",
+    "4.3",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "gold_value": "90 000 рублей; при досрочном выезде не возвращается",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "90 000 рублей при подписании договора",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2",
+    "2.3",
+    "3.1",
+    "3.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "gold_value": "текущий ремонт делает наниматель, капитальный наймодатель",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Капитальный ремонт — наймодатель, текущий ремонт — наниматель",
+   "note": "",
+   "clauses": [
+    "4.2",
+    "4.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4",
+    "4.1",
+    "4.2",
+    "4.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.3"
+   ],
+   "gold_value": "наймодатель меняет в любое время, сообщив за 5 дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "в любое время наймодателем, уведомление за 5 дней, согласие нанимателя не требуется",
+   "note": "",
+   "clauses": [
+    "2.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "4.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "gold_value": "наймодатель за 3 календарных дня; наниматель за три месяца",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "5.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "3.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "суд по правилам подсудности, установленным законом",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Суд по правилам подсудности, установленным законом",
+   "note": "",
+   "clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.4",
+    "2.3",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить полные наименования сторон и реквизиты",
+   "clauses": [
+    "",
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1",
+    "4.1.7",
+    "4.3.1",
+    "4.4.13",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Указать наименование товара",
+   "clauses": [
+    "1.1",
+    "4.4.1",
+    "4.4.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "1.3",
+    "4.4.1",
+    "4.4.1",
+    "8.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Указать сумму цены договора и НДС",
+   "clauses": [
+    "3.1",
+    "3.6",
+    ""
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "3",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.6",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Указать сроки оплаты и способ",
+   "clauses": [
+    "3.6",
+    "3.7",
+    "3.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.6",
+    "3.7",
+    "3.7",
+    "4.1.8",
+    "4.2.1",
+    "4.3.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "1.3",
+    "12.10.1",
+    "2",
+    "2.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "2",
+    "2.1",
+    "2.1",
+    "2.1",
+    "3.8",
+    "12.10.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.2"
+   ],
+   "gold_value": "",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "4.1.10",
+    "5.2",
+    "5.6.4.3",
+    "5.9"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5.1",
+    "5.2",
+    "5.6.1",
+    "5.6.4",
+    "5.6.4.3",
+    "5.9"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.5"
+   ],
+   "gold_value": "качество гарантируется в течение остаточного срока годности",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "5.6.4",
+    "5.6.4.3",
+    "5.7",
+    "7.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5.6.4.3",
+    "5.7",
+    "7",
+    "7.1",
+    "7.2",
+    "7.5"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2.2"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "В п. 6 и 7 есть пропуски для суммы неустойки и итоговой суммы.",
+   "clauses": [
+    "9",
+    "6",
+    "7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "4.2.2",
+    "4.4.9",
+    "9",
+    "6",
+    "7"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.8"
+   ],
+   "gold_value": "по соглашению, по суду или при одностороннем отказе",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "10.2",
+    "12",
+    "4.1.9",
+    "5.6.4.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.1.9",
+    "5.6.4.3",
+    "10.2",
+    "12.8",
+    "12.9",
+    "12.10"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.4"
+   ],
+   "gold_value": "Арбитражный суд Свердловской области",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "В п. 11.3 пропущен срок рассмотрения претензий.",
+   "clauses": [
+    "11",
+    "11.1",
+    "11.2",
+    "11.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "5.6.2",
+    "11",
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить полные наименования Заказчика и Поставщика, должности и реквизиты представителей",
+   "clauses": [
+    ""
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.5",
+    "11.2",
+    "3",
+    "",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "blank_without_gap",
+   "model_status": "blank",
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "1",
+    "2.5",
+    "3.1.6",
+    "3.1.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "2.5",
+    "3.1.6",
+    "3.1.11",
+    "3.3.1",
+    "",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить сумму цены Контракта и НДС",
+   "clauses": [
+    "2.2"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "2.1",
+    "2.2",
+    "3.1.11",
+    "11.7",
+    "11.16",
+    "",
+    "4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "9.5"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить сроки и проценты аванса, сроки оплаты",
+   "clauses": [
+    "9.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1.12.3",
+    "3.1.12.3б",
+    "3.1.12.4",
+    "3.3.3",
+    "9.2",
+    "9.3",
+    "7"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Срок поставки не указан, пропуск в тексте.",
+   "clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.4.4",
+    "5.1",
+    "5.2",
+    "8.4",
+    "4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "6.3"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Срок направления Акта или мотивированного отказа не указан, пропуск в тексте.",
+   "clauses": [
+    "6.1",
+    "6.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "8.4"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Сроки гарантий Поставщика и производителя не указаны, пропуски в тексте.",
+   "clauses": [
+    "8.4",
+    "5.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5.3",
+    "8.3",
+    "8.4",
+    "8.5",
+    "4"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.9",
+    "11.4"
+   ],
+   "gold_value": "пени обеим сторонам, одна трёхсотая ставки за день",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Ответственность за неустойки, убытки, штраф, пени. Лимит неустойки — цена Контракта.",
+   "note": "",
+   "clauses": [
+    "10.4",
+    "11.3",
+    "11.7",
+    "11.8"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "8.6",
+    "10.4",
+    "11",
+    "11.3",
+    "11.7",
+    "11.8",
+    "11.17"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.3"
+   ],
+   "gold_value": "по соглашению, по суду или при одностороннем отказе",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "12",
+    "12.3",
+    "12.4",
+    "12.5"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "12",
+    "12.3",
+    "12.4",
+    "",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "17.3"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Необходимо указать суд или орган для разрешения споров.",
+   "clauses": [
+    "17.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "12.3",
+    "13.2",
+    "17.3",
+    "",
+    "",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "поставщик ООО «Учебный склад», покупатель ООО «Примерная кофейня»",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Поставщик — ООО «Учебный склад», покупатель — ООО «Примерная кофейня»",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "3.2",
+    "3.3",
+    "7.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "две кофемашины модели «Образец-200»",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "две кофемашины модели «Образец-200»",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "1.2",
+    "2.2",
+    "3.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "640 000 рублей, включая НДС",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "640 000 рублей, включая НДС",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2",
+    "3.1",
+    "3.3",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3"
+   ],
+   "gold_value": "100% предоплата в течение 3 рабочих дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "100% цены товара в течение 3 рабочих дней после подписания договора",
+   "note": "",
+   "clauses": [
+    "3.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "2.1",
+    "3.2",
+    "3.3",
+    "5.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "ориентировочно 30 дней",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "30 дней, перенос без согласия покупателя",
+   "note": "Перенос срока без ограничения и без согласия покупателя",
+   "clauses": [
+    "2.1",
+    "3.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "3.2",
+    "4.1",
+    "5.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "gold_value": "10 рабочих дней после доставки",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "10 рабочих дней после доставки, мотивированный отказ",
+   "note": "",
+   "clauses": [
+    "4.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "4.1",
+    "4.2",
+    "5.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "12 месяцев",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "12 месяцев со дня подписания накладной, устранение/замена в 14 дней",
+   "note": "",
+   "clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "gold_value": "0,1% за день, не более 10%, одинаково для сторон",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "0,1% от цены неисполненного обязательства за каждый день просрочки, но не более 10% этой цены",
+   "note": "",
+   "clauses": [
+    "6.1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "4.2",
+    "5.1",
+    "6.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "по соглашению сторон или по решению суда",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "по соглашению сторон или по решению суда",
+   "note": "",
+   "clauses": [
+    "7.1"
+   ],
+   "rules_status": "missing",
+   "candidate_clauses": [
+    "",
+    "4.2",
+    "6.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "gold_value": "Арбитражный суд Образцовской области по месту поставщика",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Арбитражный суд Образцовской области по месту нахождения поставщика",
+   "note": "",
+   "clauses": [
+    "7.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.2",
+    "6.1",
+    "7.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить полные реквизиты сторон, должности, основания и способ определения подрядчика.",
+   "clauses": [
+    "3",
+    "3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3",
+    "3",
+    "2.2.4",
+    "2.3.3",
+    "2.4.2",
+    "2.4.5",
+    "2.4.13"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": false
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить наименование работ, место и сроки их выполнения.",
+   "clauses": [
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1",
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.3.1",
+    "2.4.2"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить общую сумму контракта, ставку и сумму НДС.",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "1.1",
+    "2.4.5",
+    "3.1",
+    "3.4",
+    "3.5"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить срок оплаты после подписания акта приемки.",
+   "clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4.6.4",
+    "3.7",
+    "4.4",
+    "4.6",
+    "4.11",
+    "4.11",
+    "7.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Сроки начала и окончания работ не указаны, пропуски в тексте.",
+   "clauses": [
+    "1.3",
+    "2.4.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "1.3.1",
+    "2.4.2",
+    "4",
+    "4.6",
+    ""
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "4.6"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Срок приемки не указан (пропуск в s5), сроки подписания документов не заполнены (пропуски в s9, s10).",
+   "clauses": [
+    "4.6",
+    "6.1",
+    "6.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4",
+    "4.6",
+    "4.10",
+    "4.11",
+    "6.1",
+    "6.2",
+    "6.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Гарантийный срок не указан (пропуск в s19), срок устранения недостатков не указан (пропуски в s18, s20).",
+   "clauses": [
+    "4.9",
+    "7.2",
+    "7.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "4.9",
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4.4",
+    "1.1"
+   ],
+   "gold_value": "материалы подрядчика, входят в цену",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Цена контракта включает стоимость всех материалов, работ и расходов.",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.1.1",
+    "2.1.2",
+    "2.4.4",
+    "4.6",
+    "7.1",
+    "7.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.3"
+   ],
+   "gold_value": "",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Ответственность за неисполнение/ненадлежащее исполнение, неустойки, убытки, недостатки работ",
+   "note": "",
+   "clauses": [
+    "2.2.3",
+    "2.4.6.5",
+    "7.3",
+    "8.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2.3",
+    "2.4.6.5",
+    "7.3",
+    "8.6",
+    "9",
+    "11.3"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.2"
+   ],
+   "gold_value": "по соглашению, по суду или при одностороннем отказе",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "value_unsupported",
+   "model_status": "present",
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "10.2",
+    "12",
+    "12.2",
+    "12.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.6",
+    "10.2",
+    "12",
+    "12.2",
+    "12.3",
+    "12.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить полные наименования сторон и реквизиты подписывающих лиц",
+   "clauses": [
+    "",
+    "XIII"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1",
+    "III",
+    "3.1.8",
+    "3.3.1",
+    "3.3.2",
+    "XIII"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "реставрация музейных предметов",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Реставрация музейных предметов по Техническому заданию (Приложение 1) по Графику (Приложение 2)",
+   "note": "",
+   "clauses": [
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "I",
+    "1.1",
+    "1.2",
+    "1.3",
+    "3.1",
+    "3.1.8"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Заполнить общую цену и сумму аванса",
+   "clauses": [
+    "2.1",
+    "2.4"
+   ],
+   "rules_status": "unclear",
+   "candidate_clauses": [
+    "II",
+    "2.1",
+    "2.2",
+    "2.4",
+    "6.9"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4"
+   ],
+   "gold_value": "окончательный расчёт в течение 5 календарных дней после акта",
+   "status": "blank",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "",
+   "note": "Уточнить процент аванса и сроки оплаты субподрядчика",
+   "clauses": [
+    "2.4",
+    "3.1.9",
+    "4.1",
+    "4.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4",
+    "3.1.8",
+    "3.1.9",
+    "4.1",
+    "4.7",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "gold_value": "по графику выполнения работ",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "1.3",
+    "10.3",
+    "11.4",
+    "3.1.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.3",
+    "3.1.4",
+    "IV",
+    "4.4",
+    "10.3",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2",
+    "4.3"
+   ],
+   "gold_value": "5 календарных дней, есть мотивированный отказ",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "2.4",
+    "4.2",
+    "4.3",
+    "4.7"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4",
+    "3.2.2",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.4"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "3.4.1",
+    "4.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.4.1",
+    "4.4",
+    "4.4",
+    "6.1",
+    ""
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "gold_value": "",
+   "status": "unclear",
+   "mode": "rules",
+   "reason": "model_error:model_output_truncated",
+   "model_status": null,
+   "value": "",
+   "note": "Модель не подтвердила условие; показан результат поиска по правилам.",
+   "clauses": [
+    "3.1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1.2",
+    "3.2.1",
+    "4.1",
+    "4.5",
+    "6.1"
+   ],
+   "status_ok": false,
+   "found_ok": false,
+   "clause_ok": null,
+   "clause_precise": null,
+   "value_ok": null,
+   "candidate_ok": null
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.7",
+    "6.9"
+   ],
+   "gold_value": "пени одна трёхсотая ключевой ставки, штрафы не больше цены контракта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Ответственность за неисполнение обязательств, неустойки, штрафы, пени, освобождение от неустойки при непреодолимой силе или вине другой стороны.",
+   "note": "",
+   "clauses": [
+    "3.1.10",
+    "3.3.1",
+    "6.2",
+    "6.11"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.2",
+    "3.1.10",
+    "3.3",
+    "3.3.1",
+    "VI",
+    "6.2",
+    "6.11"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": false,
+   "clause_precise": false,
+   "value_ok": false,
+   "candidate_ok": false
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.1"
+   ],
+   "gold_value": "по соглашению, по суду или при одностороннем отказе",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Расторжение по соглашению, решению суда, одностороннему отказу при нарушениях сроков, несоответствии работ требованиям.",
+   "note": "",
+   "clauses": [
+    "X",
+    "10.1",
+    "10.3",
+    "10.6"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.4",
+    "X",
+    "10.1",
+    "10.3",
+    "10.6"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "gold_value": "подрядчик ООО «Учебный ремонт», заказчик Примеров Илья Андреевич",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Подрядчик — ООО «Учебный ремонт», заказчик — Примеров Илья Андреевич",
+   "note": "",
+   "clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.1",
+    "2.1",
+    "3.3",
+    "4.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "gold_value": "ремонт ванной комнаты и кухни в квартире",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Ремонт ванной комнаты и кухни в квартире по адресу: г. Примерск, ул. Учебная, д. 1, кв. 25",
+   "note": "",
+   "clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "2.1",
+    "4.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "gold_value": "приблизительно 480 000 рублей",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Приблизительная стоимость работ по смете составляет 480 000 рублей",
+   "note": "",
+   "clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.1",
+    "3.3",
+    "4.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3",
+    "3.4"
+   ],
+   "gold_value": "аванс 80%, остаток в течение 3 дней после акта",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Аванс 80% сметной стоимости до начала работ, остаток в течение 3 дней после подписания акта",
+   "note": "",
+   "clauses": [
+    "3.3",
+    "3.4"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "1.2",
+    "3.3",
+    "3.4",
+    "4.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "gold_value": "срок окончания не определён",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Срок окончания работ не определен, зависит от загрузки подрядчика.",
+   "note": "Нет фиксированной даты окончания.",
+   "clauses": [
+    "2.1",
+    "3.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "3.3",
+    "4.1",
+    "5.1",
+    "6.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "gold_value": "5 рабочих дней, есть мотивированный отказ",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "5 рабочих дней после сообщения о готовности, акт или мотивированный отказ.",
+   "note": "",
+   "clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "2.1",
+    "5.1",
+    "6.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "gold_value": "1 месяц",
+   "status": "conflict",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "1 месяц, но устранение недостатков за отдельную плату.",
+   "note": "s5: 1 месяц, s8: устранение за отдельную плату (противоречие с бесплатным устранением).",
+   "clauses": [
+    "6.1",
+    "6.2"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "5.1",
+    "6.1",
+    "6.2",
+    "7.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "gold_value": "материалы подрядчика, входят в смету",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Из материалов подрядчика, стоимость включена в смету.",
+   "note": "",
+   "clauses": [
+    "4.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "3.2",
+    "4.1",
+    "5.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": true,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "gold_value": "не больше 10% цены работ для каждой стороны",
+   "status": "present",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "0,1% от суммы долга/цены работ за день, макс. 10% цены работ",
+   "note": "",
+   "clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "6.2",
+    "7.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": true,
+   "value_ok": false,
+   "candidate_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.1"
+   ],
+   "gold_value": "заказчик в любое время с оплатой выполненной части",
+   "status": "conflict",
+   "mode": "llm",
+   "reason": null,
+   "model_status": null,
+   "value": "Заказчик вправе отказаться, оплатив фактическую часть; подрядчик не определяет срок; при прекращении аванс не возвращается",
+   "note": "Противоречие: односторонний отказ (s4) vs неопределённый срок (s5) vs штраф за прекращение (s6).",
+   "clauses": [
+    "8.1",
+    "2.1",
+    "3.3"
+   ],
+   "rules_status": "found",
+   "candidate_clauses": [
+    "",
+    "2.1",
+    "3.3",
+    "8.1"
+   ],
+   "status_ok": false,
+   "found_ok": true,
+   "clause_ok": true,
+   "clause_precise": false,
+   "value_ok": null,
+   "candidate_ok": true
+  }
+ ]
+}

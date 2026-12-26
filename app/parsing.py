@@ -136,6 +136,15 @@ def _stop_worker(process) -> None:
             process.join(timeout=1)
 
 
+def _has_message(connection) -> bool:
+    """Осталось ли что-то в канале завершившегося процесса. Результат мог прийти уже после последней
+    проверки канала: на загруженной машине он терялся, и чтение считалось неудачным."""
+    try:
+        return connection.poll()
+    except (EOFError, OSError):  # канал пуст и закрыт
+        return False
+
+
 def parse_file(path, file_id, document_id, output_dir, progress=None, cancelled=None, *, allow_empty_ocr=False) -> dict:
     """Parse a file and write page-N.png files. All boxes use PNG coordinates.
 
@@ -177,7 +186,7 @@ def parse_file(path, file_id, document_id, output_dir, progress=None, cancelled=
                 elif message["kind"] == "result":
                     result = message["value"]
                     break
-            elif not process.is_alive():
+            elif not process.is_alive() and not _has_message(receive):
                 break
         if result is None:
             raise ParseError("Процесс чтения файла завершился без результата", "parser_failed")
@@ -200,9 +209,15 @@ def parse_file(path, file_id, document_id, output_dir, progress=None, cancelled=
         shutil.rmtree(staging, ignore_errors=True)
 
 
+def without_credentials(environment) -> dict[str, str]:
+    """Окружение для внешних программ и разбора файлов: без ключей и паролей (AITUNNEL_KEY, PUNKT_LLM_API_KEY…)."""
+    return {name: value for name, value in environment.items()
+            if not re.search(r"(?:KEY|TOKEN|SECRET|PASSWORD)$", name, re.I)}
+
+
 def _parse_worker(path, extension, file_id, document_id, output_dir, limits, connection):
     try:
-        for credential in ("PUNKT_LLM_API_KEY", "MLX_VLM_SERVER_API_KEY"):
+        for credential in set(os.environ) - set(without_credentials(os.environ)):
             os.environ.pop(credential, None)
         os.environ["OPENBLAS_NUM_THREADS"] = "1"
         os.environ["OMP_THREAD_LIMIT"] = "2"
@@ -231,6 +246,8 @@ def _parse_worker(path, extension, file_id, document_id, output_dir, limits, con
             raise ParseError("Читаемый текст не найден. Загрузите более чёткий документ", "no_text")
         value = {"spans": parser.spans, "pages": len(parser.page_sizes), "page_sizes": parser.page_sizes, "warnings": list(dict.fromkeys(parser.warnings)), "mime": _MIMES[extension],
                  "ocr_pages": parser.ocr_pages, "source_complete": not parser.source_limitations, "source_limitations": list(dict.fromkeys(parser.source_limitations))}
+        if extension == ".docx":
+            value.update(auto_numbered=parser.auto_numbered, source_notes=parser.source_notes, word_edits=parser.word_edits)
         connection.send({"kind": "result", "value": value})
     except ParseError as exc:
         connection.send({"kind": "error", "message": str(exc), "code": exc.code})
@@ -243,12 +260,72 @@ def _parse_worker(path, extension, file_id, document_id, output_dir, limits, con
         connection.close()
 
 
+_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+_ADDED, _DROPPED = (_W + "ins", _W + "moveTo"), (_W + "del", _W + "moveFrom")
+_OLD_FORMATTING = tuple(_W + name + "Change" for name in ("rPr", "pPr", "sectPr", "tblPr", "tblPrEx", "tblGrid", "trPr", "tcPr", "numbering"))
+
+
+def accept_changes(root) -> bool:
+    """Принять правки в разметке Word, как кнопка «Принять все»: вставленное входит в текст, удалённое нет.
+
+    Меняет дерево на месте. True, если правили текст (одна смена оформления не в счёт). Правки внутри
+    формул и вставленные формулы остаются неразобранными: формул парсер не читает и честно об этом скажет.
+    """
+    def drop(node):
+        if node.getparent() is not None:
+            node.getparent().remove(node)
+
+    for node in list(root.iter(*_OLD_FORMATTING)):  # раньше остального: в прежнем оформлении лежат и старые отметки
+        drop(node)
+    edited, open_ended = False, {}  # open_ended: абзацы с удалённым знаком конца, они сливаются со следующими
+    for node in list(root.iter(*_ADDED, *_DROPPED, _W + "cellIns", _W + "cellDel")):
+        holder, removed = node.getparent(), node.tag in (*_DROPPED, _W + "cellDel")
+        if holder.tag == _W + "numPr":
+            drop(node)  # вставлен номер списка, а не текст
+            continue
+        if holder.tag in (_W + "trPr", _W + "tcPr"):
+            drop(holder.getparent() if removed else node)
+        elif holder.tag == _W + "rPr" and holder.getparent().tag == _W + "pPr":
+            if removed:
+                open_ended[holder.getparent().getparent()] = True
+            drop(node)
+        elif holder.tag == _W + "rPr" or holder.tag.startswith(_M) or not removed and next(node.iter(_M + "t"), None) is not None:
+            continue
+        else:
+            if not removed:
+                for child in list(node):
+                    node.addprevious(child)
+            drop(node)
+        edited = True
+    for paragraph in open_ended:
+        while paragraph.getparent() is not None:
+            following = paragraph.getnext()
+            while following is not None and following.tag != _W + "p" and not len(following):
+                following = following.getnext()  # закладки и границы примечаний между абзацами
+            if following is None or following.tag != _W + "p":
+                break  # дальше таблица или конец ячейки: сливать не с чем
+            if not any((t.text or "").strip() for t in paragraph.iter(_W + "t")):  # от абзаца ничего не осталось
+                for properties in paragraph.findall(_W + "pPr"):
+                    paragraph.remove(properties)
+                paragraph[:0] = following.findall(_W + "pPr")
+            for child in list(following):
+                if child.tag != _W + "pPr":
+                    paragraph.append(child)
+            drop(following)
+            if following not in open_ended:
+                break
+    return edited
+
+
 class _Parser:
     def __init__(self, path, file_id, document_id, output_dir, limits, connection):
         self.path, self.file_id, self.document_id = path, file_id, document_id
         self.output_dir, self.limits, self.connection = output_dir, limits, connection
         self.spans, self.page_sizes, self.warnings = [], [], []
         self.source_limitations = []
+        self.source_notes = []  # что учесть, хотя прочитано всё
+        self.auto_numbered = []  # начала абзацев DOCX, у которых номер ставит Word
         self.ocr_pages = []
         self.total_pixels = self.total_chars = 0
         self._ocr_checked = False
@@ -483,7 +560,8 @@ class _Parser:
         if len(data) > self.limits["max_text_chars"] * 4:
             raise ParseError("Слишком большой текстовый файл", "text_limit")
         try:
-            content = data.decode("utf-8-sig")
+            # Блокнот сохраняет «Юникод» как UTF-16, с меткой порядка байтов в начале файла.
+            content = data.decode("utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
         except UnicodeDecodeError:
             try:
                 content = data.decode("cp1251")
@@ -511,18 +589,62 @@ class _Parser:
         from docx import Document
         from docx.text.paragraph import Paragraph
         from docx.oxml.ns import qn
+        from .word_edits import list_edits
         document = Document(self.path)
+        self.word_edits = list_edits(document.element.body, self.path)  # до принятия правок: потом удалённого уже нет
+        edited = accept_changes(document.element)
         blocks = []
         incomplete = "DOCX содержит исправления или неподдерживаемые текстовые блоки. Анализ неполный: загрузите согласованный PDF-экспорт."
-        excluded_tags = {qn("w:" + name) for name in ("ins", "del", "moveFrom", "moveTo", "txbxContent", "altChunk", "object", "pict")}
+        tracked_tags = {qn("w:" + name) for name in ("ins", "del", "moveFrom", "moveTo")}
+        object_tags = {qn("w:altChunk"), qn("w:object")}
+        excluded_tags = tracked_tags | object_tags | {qn("w:txbxContent"), qn("w:pict")}
         ignored_tags = {qn("w:" + name) for name in ("pPr", "rPr", "sdtPr", "sdtEndPr", "tblPr", "tblGrid", "trPr", "tcPr", "sectPr")}
         transparent = {qn("w:" + name) for name in ("customXml", "smartTag")}
+
+        numbering = next((rel.target_part.element for rel in document.part.rels.values()
+                          if rel.reltype.endswith("/numbering") and not rel.is_external), None)
+        list_kinds = {}  # абстрактный список → {уровень: вид номера}
+        lists = {}       # numId абзаца → виды номеров по уровням
+        if numbering is not None:
+            for abstract in numbering.findall(qn("w:abstractNum")):
+                list_kinds[abstract.get(qn("w:abstractNumId"))] = {
+                    level.get(qn("w:ilvl")): kind.get(qn("w:val"))
+                    for level in abstract.findall(qn("w:lvl")) if (kind := level.find(qn("w:numFmt"))) is not None}
+            for item in numbering.findall(qn("w:num")):
+                if (link := item.find(qn("w:abstractNumId"))) is not None:
+                    lists[item.get(qn("w:numId"))] = list_kinds.get(link.get(qn("w:val")), {})
+
+        def omit(node):
+            """Что пропущено, отдельным кодом: по нему страница говорит, что делать (simple.js, readingLines)."""
+            if node.tag in tracked_tags:
+                code = "docx_tracked_changes"
+            elif any((item.text or "").strip() for item in node.iter(qn("w:t"))):
+                code = "docx_text_box"
+            elif node.tag in object_tags or any(item.tag.endswith(("}blip", "}imagedata")) for item in node.iter()):
+                code = "docx_embedded_object"
+            else:
+                code = "docx_shape_without_text"  # линия или рамка: текста не потеряно
+            self.incomplete(code, incomplete)
+
+        def numbered_by_word(paragraph):
+            """Номер есть только в разметке: у самого абзаца или у его стиля. Маркеры и снятая нумерация не в счёт."""
+            number = level = None
+            holder, style = paragraph._p, paragraph.style
+            for _ in range(10):  # стили наследуются; предел на случай круга в испорченном файле
+                found = holder.find(qn("w:pPr") + "/" + qn("w:numPr"))
+                if found is not None:
+                    values = {child.tag: child.get(qn("w:val")) for child in found}
+                    number, level = number or values.get(qn("w:numId")), level or values.get(qn("w:ilvl"))
+                if number or style is None:
+                    break
+                holder, style = style.element, style.base_style
+            return number in lists and lists[number].get(level or "0", "decimal") not in {"bullet", "none"}
 
         def content_children(element):
             """Unwrap content controls without interpreting their metadata."""
             for child in element:
                 if child.tag in excluded_tags:
-                    self.incomplete("unsupported_docx_content", incomplete)
+                    omit(child)
                 elif child.tag == qn("w:sdt"):
                     content = child.find(qn("w:sdtContent"))
                     if content is not None:
@@ -556,13 +678,18 @@ class _Parser:
                     elif child.tag.endswith("}AlternateContent"):
                         # Both Choice and Fallback can contain the same visible
                         # text. Do not silently duplicate or select a variant.
-                        self.incomplete("alternate_docx_content", incomplete)
+                        omit(child)
+                    elif child.tag.startswith(_M) and any((t.text or "").strip() for t in child.iter(_M + "t")):
+                        self.incomplete("docx_formula", incomplete)
                     elif child.tag == qn("w:sym"):
                         self.incomplete("unsupported_docx_symbol", incomplete)
                     else:
                         visit(child)
             visit(element)
-            return "".join(text), images
+            text = "".join(text)
+            if text.strip() and numbered_by_word(paragraph):
+                self.auto_numbered.append("".join(text.split())[:40])
+            return text, images
 
         def table_parts(table):
             rows, images = [], []
@@ -618,8 +745,14 @@ class _Parser:
             excluded = [name for name in names if re.match(r"word/(header\d+|footer\d+|footnotes|endnotes)\.xml$", name)]
             if excluded:
                 self.incomplete("headers_footnotes_excluded", "Колонтитулы и сноски DOCX не входят в основную копию для чтения; для их анализа загрузите PDF-экспорт.")
-            if any(node.tag in excluded_tags for node in document.element.body.iter()):
-                self.incomplete("unsupported_docx_content", incomplete)
+            for node in document.element.body.iter():
+                if node.tag in excluded_tags:
+                    omit(node)
+            # Сноски читает punkt_v2/segment.py, тоже с принятыми правками.
+            if edited or any(re.search(rb"<w:(?:ins|del|moveFrom|moveTo)\b", archive.read(name))
+                             for name in names if name in ("word/footnotes.xml", "word/endnotes.xml")):
+                self.source_notes.append("docx_changes_accepted")
+                self.warnings.append("В файле есть правки Word. Разобран текст с принятыми правками.")
         self._reading_copy(blocks, "docx")
 
     def _reading_copy(self, blocks, method):

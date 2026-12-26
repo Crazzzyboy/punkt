@@ -1,0 +1,19 @@
+# Вход в демо: HTTPS и один пароль на всех (имя demo). Приложение наружу не смотрит.
+{
+	admin off
+}
+
+{$PUNKT_DEMO_LISTEN} {
+	header X-Robots-Tag "noindex, nofollow"
+	basic_auth {
+		demo {$PUNKT_V2_DEMO_PASSWORD_HASH}
+	}
+	request_body {
+		max_size 81MiB
+	}
+	reverse_proxy app:8790 {
+		# По этому заголовку приложение узнаёт, что пароль проверен (punkt_v2/demo.py).
+		header_up X-Punkt-Demo-Key {$PUNKT_V2_DEMO_PASSWORD_HASH}
+		header_up -Authorization
+	}
+}

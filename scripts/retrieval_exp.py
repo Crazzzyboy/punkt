@@ -342,10 +342,9 @@ def build_index(name: str, doc: str) -> None:
 
 
 def measure_cost(name: str) -> dict:
-    import statistics
     import psutil
     import eval_retrieval as ev
-    ev.set_reading_font()
+    ev.ensure_reading_font()
     search = ev.SEARCHES[name]
     items = json.loads(ev.DATASET.read_text(encoding="utf-8"))
     docs = sorted({i["doc"] for i in items})
@@ -445,7 +444,7 @@ def main_exp(ev, scope: str) -> None:
     if scope == "labor":
         main_labor(ev)
         return
-    ev.set_reading_font()
+    ev.ensure_reading_font()
     items = json.loads(ev.DATASET.read_text(encoding="utf-8"))
     dev_items = [i for i in items if i["split"] == "dev"]
     started = time.monotonic()
@@ -503,7 +502,7 @@ def main_labor(ev) -> None:
     """Проверка на новом наборе (--set data/eval/retrieval_labor.json): все варианты с
     настройками и порогами, выбранными на dev основного набора, без нового подбора.
     Результат дописывается в reports/retrieval_exp_v2.json ключом "labor"."""
-    ev.set_reading_font()
+    ev.ensure_reading_font()
     report = json.loads(REPORT_JSON.read_text(encoding="utf-8"))
     items = json.loads(ev.DATASET.read_text(encoding="utf-8"))
     results = {}

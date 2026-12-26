@@ -11,6 +11,22 @@ def ocr_text_reviewed(span: dict) -> bool:
             and review.get("text_sha256") == hashlib.sha256(str(span.get("text") or "").encode()).hexdigest())
 
 
+def ocr_unconfirmed(span: dict) -> bool:
+    """Неуверенное распознавание, которое человек ещё не подтвердил."""
+    return span.get("quality") == "needs_review" and not ocr_text_reviewed(span)
+
+
+def confirmed_view(spans: list[dict]) -> list[dict]:
+    """Подтверждённый человеком текст скана идёт дальше как обычный (quality=reviewed).
+
+    Правила app/analysis.py, ответы, условия и риски смотрят только на quality. Подтверждение
+    (_ocr_review) привязано к ревизии и хэшу текста (app/source_coverage.py):
+    другой текст фрагмента снова считается неподтверждённым.
+    """
+    return [{**s, "quality": "reviewed"} if s.get("quality") == "needs_review" and ocr_text_reviewed(s) else s
+            for s in spans]
+
+
 def source_reading_state(document: dict) -> dict:
     """True means no known parser omission, not perfect OCR or legal coverage.
 

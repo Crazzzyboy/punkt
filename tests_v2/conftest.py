@@ -1,7 +1,17 @@
 """Общие данные тестов v2: маленький синтетический трудовой договор в формате хранилища."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
+
+# ARCHIVE.json есть только в архиве для сокомандника (scripts/make_team_archive.py). В репозитории эти тесты обязаны идти:
+# пропажа файла там ошибка, а не повод пропустить.
+IN_ARCHIVE = (Path(__file__).resolve().parents[1] / "ARCHIVE.json").is_file()
+
+
+def repo_only(what: str):
+    return pytest.mark.skipif(IN_ARCHIVE, reason=f"в архиве для сокомандника нет: {what}")
 
 
 def make_document() -> dict:

@@ -35,8 +35,25 @@ _GROUPS = [
 ]
 
 
+# Латинские буквы, неотличимые на вид от русских: «аpенда», «договоp» в официальных формах Мурманска.
+_LOOKALIKE = str.maketrans("ABCEHKMOPTXYaceopxyk", "АВСЕНКМОРТХУасеорхук")
+_MIXED_WORD = re.compile(r"[A-Za-zА-Яа-яЁё]*(?:[A-Za-z][А-Яа-яЁё]|[А-Яа-яЁё][A-Za-z])[A-Za-zА-Яа-яЁё]*")
+
+
+def fold_lookalikes(text: str) -> str:
+    """Латинские двойники внутри русских слов заменены на русские буквы, длина текста та же.
+
+    Только для поиска, сопоставления и промпта: цитата показывается как в файле. Не меняются чисто
+    латинские слова и слова, где латинский кусок настоящий: в нём три буквы подряд («HTTPсервер»)
+    или есть буква без двойника («wifiроутер»)."""
+    def fold(match: re.Match) -> str:
+        word = match[0].translate(_LOOKALIKE)
+        return match[0] if re.search(r"[A-Za-z]", word) or re.search(r"[A-Za-z]{3}", match[0]) else word
+    return _MIXED_WORD.sub(fold, text)
+
+
 def normalise(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", text).lower().replace("ё", "е").split())
+    return " ".join(fold_lookalikes(unicodedata.normalize("NFKC", text)).lower().replace("ё", "е").split())
 
 
 def _stem(word: str) -> str:

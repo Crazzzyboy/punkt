@@ -14,7 +14,7 @@ from .text_safety import valid_text
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_DIR = Path(__file__).resolve().parent
 RESOURCE_DIR = ROOT / "data" if (ROOT / "data" / "legal").is_dir() else PACKAGE_DIR / "resources"
-PROFILES = {"auto", "employment", "services", "supply", "lease", "other"}
+PROFILES = {"auto", "employment", "services", "supply", "lease", "works", "other"}
 PARTIES = {"employee", "employer", "client", "provider", "buyer", "seller", "tenant", "landlord", "neutral"}
 _SETTING_DEFAULTS = {"provider": "ollama", "base_url": "http://127.0.0.1:11434",
                      "model": "qwen3.5:9b", "timeout": 120, "mode": "auto", "ocr_engine": "tesseract"}

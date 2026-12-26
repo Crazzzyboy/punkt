@@ -1,0 +1,14 @@
+# Всё закрыто, открыто только нужное приложению: ключи (.env), data/eval, reports и notebooks в образ не попадут.
+*
+!app/**
+!punkt_v2/**
+!requirements.lock
+!requirements-v2.txt
+!requirements-v2-e5.txt
+# Учебные договоры демо (punkt_v2/demo.py: SAMPLES)
+!data/samples/employment_risky_a.txt
+!data/samples/lease_risky_a.txt
+!data/samples/supply_risky_a.txt
+!data/samples/works_risky_a.txt
+!data/samples/services.docx
+**/__pycache__

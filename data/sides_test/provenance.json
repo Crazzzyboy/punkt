@@ -1,0 +1,62 @@
+[
+  {
+    "file": "otkr_ocenka_truda.txt",
+    "synthetic": false,
+    "source": "data/goszakupki/interim/txt/fed_sout.txt",
+    "sha256": "3461bde04f8c65398b00820867e2964d45ecc8f388385a6afcac1b81894ff778"
+  },
+  {
+    "file": "otkr_pozharnye_sistemy.txt",
+    "synthetic": false,
+    "source": "data/goszakupki/interim/txt/fed_to_pb.txt",
+    "sha256": "af298b4031438b131742a5842adbb417e7d234d443a8a6a35df0f532dbad3b57"
+  },
+  {
+    "file": "otkr_nauchnye_raboty.txt",
+    "synthetic": false,
+    "source": "data/goszakupki/interim/txt/fed_niokr.txt",
+    "sha256": "c7cd4130fca24ca17d9e0e0b199141e5a7fb0467467cbf89a0ab5b5b815919d7"
+  },
+  {
+    "file": "otkr_sredstva_reabilitacii.txt",
+    "synthetic": false,
+    "source": "data/goszakupki/interim/txt/fed_postavka_tsr.txt",
+    "sha256": "325cb5f3a6bb85e9a154edab8000fa0aad33625e71cf01f947bf523b95fc2b69"
+  },
+  {
+    "file": "vyd_uborka.txt",
+    "synthetic": true,
+    "source": "",
+    "sha256": "006b79512dfa2dc1e99d8c94ad62990e3fce167d8ddeb90c3af03855c277c634"
+  },
+  {
+    "file": "vyd_upakovka.txt",
+    "synthetic": true,
+    "source": "",
+    "sha256": "c68865c02e7a81892824db2be65a99bb11376f39fbdcc4cb36b1d88b23993371"
+  },
+  {
+    "file": "vyd_krovlya.txt",
+    "synthetic": true,
+    "source": "",
+    "sha256": "288a4f01fd695520c4f9f884233543e39da894c5d2461cabe687100a507c91a2"
+  },
+  {
+    "file": "vyd_magazin.txt",
+    "synthetic": true,
+    "source": "",
+    "sha256": "316ad1123323184eb438ba945f9d7203432837a651352188bc3b811de5c69b33"
+  },
+  {
+    "file": "vyd_kvartira.txt",
+    "synthetic": true,
+    "source": "",
+    "sha256": "080c171e08020567243ee58ea4facd6dc2bfbb6d0a9f18db3929efb6d87e2200"
+  },
+  {
+    "file": "vyd_kladovshchik.txt",
+    "synthetic": true,
+    "source": "",
+    "sha256": "ee4bd7c6ce3dffa95f7214893d234dea2ab10aca36d42c508a26ba09b98a2e35"
+  }
+]

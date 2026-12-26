@@ -23,12 +23,12 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import eval_answers as ea  # noqa: E402
-from eval_retrieval import set_reading_font  # noqa: E402
 
 from punkt_v2.model_boundary import OpenDataRegistry  # noqa: E402
 from punkt_v2.retrieval import E5Encoder, E5Search  # noqa: E402
+from punkt_v2.settings import ensure_reading_font  # noqa: E402
 
-# Класс «пошла бы на ноутбуке 16 ГБ без видеокарты» и эталон сильнее (решение владельца 12.12).
+# Модели, которые пошли бы на ноутбуке 16 ГБ без видеокарты, и две сильнее для сравнения.
 LOCAL_CLASS = ("qwen3.5-9b", "gpt-oss-20b", "mistral-nemo", "llama-3.2-3b-instruct")
 REFERENCE = ("qwen3.7-plus", "gpt-5.4-mini")
 PROBE_IDS = ("emp_salary_dates", "svc_prepayment", "ads_acceptance_deadline", "lab_b_probation", "emp_vacation_none")
@@ -78,7 +78,7 @@ def write_md(results: list[dict], path: Path) -> None:
                      f"{r['passed']}/{r['questions']} | {r['unanswerable_not_found']}/1 | "
                      f"{', '.join(r['errors']) or 'нет'} | {ea.fmt(r['seconds_per_answer'])} | "
                      f"{r['tokens']['input_tokens']} / {r['tokens']['output_tokens']} | {r['cost_rub']} |")
-    lines += ["", "Цены AITunnel, ₽ за 1 млн токенов (ввод / вывод), aitunnel.ru/models на 12.12.2026:", ""]
+    lines += ["", "Цены AITunnel, ₽ за 1 млн токенов (ввод / вывод), из punkt_v2/settings.py:", ""]
     lines += [f"- `{m}`: {p[0]} / {p[1]}" for m, p in ea.PRICES_RUB.items()]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
@@ -88,7 +88,7 @@ def main() -> None:
     parser.add_argument("--models", default=",".join(LOCAL_CLASS + REFERENCE))
     parser.add_argument("--methods", default=",".join(METHODS))
     args = parser.parse_args()
-    set_reading_font()
+    ensure_reading_font()
     encoder = E5Encoder().load_now()
     if encoder.state != "ready":
         sys.exit(f"e5 недоступен: {encoder.message}")

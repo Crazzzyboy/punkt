@@ -50,6 +50,18 @@
       "derivative": true
     },
     {
+      "path": "lease_risky_a.txt",
+      "sha256": "7bb639095272adcd17b44fffe892e24b20353c6ac1da8916db262efb5e6e1100",
+      "source_family": "lease_risky",
+      "derivative": false
+    },
+    {
+      "path": "lease_risky_b.txt",
+      "sha256": "39e1ae7430be00a8ac6786182bc400c68d937fee668cfa32d84aecf51aae21f8",
+      "source_family": "lease_risky",
+      "derivative": false
+    },
+    {
       "path": "services.docx",
       "sha256": "841f71b67dff085767ee9e64fd8cf431b305e5d59796f4f9dc48ad30efb342e8",
       "source_family": "services_demo",
@@ -66,8 +78,33 @@
       "sha256": "fb86d39d7378c7378b3394a75687e2a4a77718b053b94297f78d1df4f53e7a6d",
       "source_family": "services_demo",
       "derivative": false
+    },
+    {
+      "path": "supply_risky_a.txt",
+      "sha256": "72e193183e61757daf3d9d81fa9d2073e50aa04e19e82556731003002cce83e8",
+      "source_family": "supply_risky",
+      "derivative": false
+    },
+    {
+      "path": "supply_risky_b.txt",
+      "sha256": "5feda348c0002a5d77a5395a2fe68e8c55c87c125263d075322f43604c99efb5",
+      "source_family": "supply_risky",
+      "derivative": false
+    },
+    {
+      "path": "works_risky_a.txt",
+      "sha256": "8b166761731e084622c13664fdafafe6505012117809d8a57a07ba89634753c9",
+      "source_family": "works_risky",
+      "derivative": false
+    },
+    {
+      "path": "works_risky_b.txt",
+      "sha256": "c5777827053ef0a2513987b87976beba1b58e224397bd4e85fc5891ca8136732",
+      "source_family": "works_risky",
+      "derivative": false
     }
   ],
   "scan_note": "employment_scan contains only the first page of the synthetic employment PDF. Its purpose is OCR format coverage, not full-contract extraction accuracy.",
-  "risky_note": "employment_risky_a.txt и employment_risky_b.txt (13.12.2026, generate_risky.py): синтетические трудовые договоры с заложенными нарушениями и условиями-ловушками для оценки рисков (data/eval/risks_v2.json); написаны ИИ-исполнителем, юристом не проверены."
+  "risky_note": "employment_risky_a.txt и employment_risky_b.txt (13.12.2026, generate_risky.py): синтетические трудовые договоры с заложенными нарушениями и условиями-ловушками для оценки рисков (data/eval/risks_v2.json); написаны ИИ, юристом не проверены.",
+  "risky_types_note": "lease_risky_*, supply_risky_*, works_risky_* (23.12.2026, generate_risky_types.py): синтетические договоры аренды, поставки и подряда с заложенными нарушениями и условиями-ловушками для data/eval/*_types.json; написаны ИИ, юристом не проверены."
 }

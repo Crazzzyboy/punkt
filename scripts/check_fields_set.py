@@ -37,7 +37,6 @@ from check_retrieval_set import clause_texts, norm, read_text  # noqa: E402
 DEFAULT_SET = ROOT / "data" / "eval" / "fields_v2.json"
 QUESTION_SETS = (ROOT / "data" / "eval" / "retrieval_v2.json", ROOT / "data" / "eval" / "retrieval_labor.json")
 STATUSES = ("present", "blank", "absent", "conflict")
-WITH_QUOTES = ("present", "blank", "conflict")
 PREAMBLE = "преамбула"
 MIN_WORDS, MAX_WORDS = 5, 30
 FIELD_KEYS = ("key", "status", "clauses", "quotes", "value", "note", "checked_by_human")

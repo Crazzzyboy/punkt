@@ -43,6 +43,17 @@ def test_schema_order_is_sgr_and_literal_of_group_sources():
         schema.model_validate({"salary": {**good, "quote": "..."}, "bonus": good})
 
 
+def test_extra_sources_and_long_value_do_not_reject_the_group():
+    """Замер 24.12.2026: пятый фрагмент у одного условия отнимал ответ у всей группы."""
+    schema = make_group_schema(["obligations", "subject"], [f"s{n}" for n in range(1, 10)])
+    field = schema.model_json_schema()["$defs"]["Condition_obligations"]["properties"]
+    assert (field["source_ids"]["maxItems"], field["value"]["maxLength"]) == (4, 300)  # модель предел видит
+    good = {"source_ids": ["s1"], "status": "present", "value": "x", "note": ""}
+    many = {**good, "source_ids": ["s1", "s2", "s3", "s4", "s5"], "value": "я" * 400}
+    parsed = schema.model_validate({"obligations": many, "subject": good})
+    assert parsed.obligations.source_ids == many["source_ids"] and parsed.subject.value == "x"
+
+
 def test_every_condition_has_description_and_one_group():
     grouped = [k for _, keys in GROUPS for k in keys]
     assert sorted(grouped) == sorted(DESCRIPTIONS) and len(grouped) == len(set(grouped))
@@ -91,6 +102,14 @@ def test_present_needs_sources_and_value():
     assert check_condition(draft("present", ""), [SALARY], None).reason == "present_without_value"
 
 
+def test_title_is_not_a_price():
+    title = {"id": "t", "text": "Договор займа № 5", "clause": "", "quality": "ok"}
+    price = {"id": "p", "text": "2.1. Плата 15 000 рублей в месяц.", "clause": "2.1", "quality": "ok"}
+    assert check_condition(draft("present", "Договор займа № 5"), [title], None, "price").reason == "title_is_not_price"
+    assert check_condition(draft("present", "15 000 рублей в месяц"), [title, price], None, "price").reason is None
+    assert check_condition(draft("present", "Договор займа № 5"), [title], None, "subject").reason is None
+
+
 def test_blank_needs_gap_in_cited_text():
     checked = check_condition(draft("blank", "_______ рублей"), [GAP], None)
     assert checked.status == "blank" and checked.value == ""  # значение пропуска не показываем
@@ -112,12 +131,92 @@ def test_conflict_needs_two_sources():
     assert check_condition(draft("conflict", "80 000 рублей"), [SALARY], None).reason == "conflict_needs_two_sources"
 
 
+def clause(number, text):
+    return {"id": number, "clause": number, "text": f"{number}. {text}", "quality": "ok"}
+
+
+def reason(status, value, *cited, key=""):
+    return check_condition(draft(status, value), list(cited), None, key).reason
+
+
+def test_value_in_other_writing_of_the_same_numbers():
+    term = clause("6.2", "Договор действует до 31 декабря 2029 г.")
+    assert reason("present", "до 31.12.2029", term) is None
+    assert reason("present", "до 31.11.2029", term) == reason("present", "до 31 января 2029 года", term) == "value_unsupported"
+    notice = clause("7.1", "Работник предупреждает за 3 (три) календарных дня.")
+    assert reason("present", "Расторжение работником за 3 дня", notice) is None
+    assert reason("present", "Расторжение работником за 3 рабочих дня", notice) == "value_unsupported"
+    assert reason("present", "Уйти за 3 дня", clause("7.1", "Предупредить за 3 рабочих дня.")) == "value_unsupported"
+    week = clause("4.1", "Пятидневная рабочая неделя продолжительностью 40 часов.")
+    assert reason("present", "5-дневная неделя, 40 часов", week) is None
+    assert reason("present", "6-дневная неделя, 40 часов", week) == "value_unsupported"
+    rent = clause("2.1", "Арендная плата составляет 95 000 рублей в месяц.")
+    assert reason("present", "95 000 руб/мес", rent) is None
+    assert reason("present", "95 000 руб/год", rent) == reason("present", "96 000 руб/мес", rent) == "value_unsupported"
+
+
+def test_narrow_condition_needs_its_word_in_the_cited_clause():
+    office = clause("1.3", "Место работы: офис по адресу г. Тверь.")
+    assert reason("present", "Место работы: офис", office, key="local_acts") == "off_topic"
+    assert reason("present", "Место работы: офис", office, key="workplace") is None
+    rules = clause("1.5", "Работник ознакомлен с правилами внутреннего трудового распорядка.")
+    assert reason("present", "Правила внутреннего трудового распорядка", rules, key="local_acts") is None
+    prepaid = clause("3.3", "При отказе Покупателя от товара предоплата не возвращается.")
+    heading = {**clause("4", "КАЧЕСТВО И ПРИЁМКА")}
+    value = "Предоплата не возвращается при отказе от товара"
+    assert reason("present", value, prepaid, heading, key="acceptance") == "off_topic"  # слово только в заголовке
+    check = clause("4.1", "Покупатель проверяет товар в течение 20 рабочих дней с даты получения.")
+    assert reason("present", "20 рабочих дней с даты получения", check, key="acceptance") is None
+    assert reason("present", "предоплата не возвращается", prepaid, key="deposit") == "off_topic"
+    assert reason("present", "предоплата не возвращается", prepaid, key="warranty") == "off_topic"
+
+
+def test_conflict_needs_clauses_that_disagree():
+    def status(value, *cited, key):
+        checked = check_condition(draft("conflict", value), list(cited), None, key)
+        return checked.reason or checked.status
+    # Настоящий спор: разные сроки, даты, суммы, доли; место работы числом не измерить.
+    long, short = clause("5.1", "Гарантийный срок 24 месяца."), clause("9.2", "Гарантийный срок 12 месяцев.")
+    assert status("", long, short, key="warranty") == "conflict"
+    march, june = clause("1.3", "Срок: до 31.03.2027."), clause("8.1", "Услуги оказываются в срок до 30 июня 2027 г.")
+    assert status("", march, june, key="term") == "conflict"
+    assert status("", clause("3.2", "Аванс 80% цены."), clause("3.6", "Аванс 30% цены."), key="payments") == "conflict"
+    home = clause("7.4", "Работник работает дистанционно, из дома.")
+    assert status("", clause("2.1", "Место работы: офис."), home, key="workplace") == "conflict"
+    # Спора нет: одна и та же величина, разные стороны, разные вещи.
+    assert status("", long, clause("9.2", "Гарантия 24 (двадцать четыре) месяца."), key="warranty") == "present_without_value"
+    week, irregular = clause("2.2", "Рабочая неделя 40 часов."), clause("2.3", "Устанавливается ненормированный рабочий день.")
+    assert status("", week, irregular, key="work_schedule") == "present_without_value"
+    tenant = clause("5.1", "Арендатор вправе отказаться от договора, уведомив за 3 календарных дня.")
+    landlord = clause("5.2", "Арендодатель не вправе отказаться от договора.")
+    assert status("Арендатор вправе отказаться за 3 дня; Арендодатель не вправе", tenant, landlord, key="termination") == "present"
+    owner, lodger = clause("5.1", "Наймодатель вправе отказаться за 3 дня."), clause("5.2", "Наниматель предупреждает за 3 месяца.")
+    assert status("Наймодатель: 3 дня; наниматель: 3 месяца", owner, lodger, key="termination") == "present"
+    claimed = check_condition(draft("conflict", "3 дня; 3 месяца", "Противоречие в сроках."), [owner, lodger], None, "termination")
+    assert claimed.status == "present" and claimed.note == ""
+    again = clause("8.4", "Наниматель вправе уйти, предупредив за 10 дней.")
+    assert status("3 месяца или 10 дней", lodger, again, key="termination") == "conflict"  # одна сторона, разные сроки
+    # Спор об окладе не делает спорными обязанности.
+    first, second = clause("1.3", "Оклад 85 000 рублей в месяц."), clause("4.1", "За выполнение обязанностей оклад 90 000 рублей в месяц.")
+    assert status("", first, second, key="obligations") == "present_without_value"
+    assert status("", first, second, key="salary") == "conflict"
+
+
 def test_ocr_needs_review_and_bad_note():
     unsure = {**SALARY, "quality": "needs_review"}
     assert check_condition(draft("present", "80 000 рублей"), [unsure], None).reason == "ocr_needs_review"
     # Вопрос со ссылкой убирается, статус остаётся.
     checked = check_condition(draft("present", "80 000 рублей", "см. https://example.com"), [SALARY], None)
     assert checked.reason is None and checked.note == ""
+
+
+def test_source_marks_are_cut_from_note(document):
+    replies = [{"salary": {"note": "Уточните срок (s1)."}}] * 6
+    fields = {f["key"]: f for f in extract_conditions(document, StubConditionsModel(replies)).fields}
+    assert fields["salary"]["note"] == "Уточните срок."
+    replies = [{"salary": {"value": "80 000 рублей (s1)"}}] * 6
+    fields = {f["key"]: f for f in extract_conditions(document, StubConditionsModel(replies)).fields}
+    assert "s1" not in fields["salary"]["value"]
 
 
 # --- Кандидаты -----------------------------------------------------------------

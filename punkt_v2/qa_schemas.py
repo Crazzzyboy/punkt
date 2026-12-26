@@ -11,6 +11,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
+from .model_boundary import told_limit
+
 
 def make_answer_schema(source_aliases: Sequence[str]) -> type[BaseModel]:
     """Схема ответа модели, собранная под конкретный вопрос.
@@ -30,13 +32,13 @@ def make_answer_schema(source_aliases: Sequence[str]) -> type[BaseModel]:
         "ContractAnswer",
         __config__=ConfigDict(extra="forbid"),
         source_ids=(list[alias], Field(
-            max_length=8,
+            **told_limit(maxItems=8),
             description="ID фрагментов, на которые опирается ответ. Только из списка источников.")),
         status=(Literal["answered", "partial", "not_found"], Field(
             description="answered: ответ есть в фрагментах; partial: ответ неполный; "
                         "not_found: в фрагментах ответа нет (это честный отказ, не ошибка).")),
         answer=(str, Field(
-            max_length=2500,
+            **told_limit(maxLength=2500),
             description="Ответ своими словами без цитат, ссылок и номеров пунктов: их покажет интерфейс.")),
     )
 
@@ -54,7 +56,7 @@ class Citation(BaseModel):
 
 
 class Answer(BaseModel):
-    """Ответ на POST /api/documents/{id}/ask. Совместим с app/main.py:ask.
+    """Ответ на POST /api/documents/{id}/ask.
 
     mode: llm (модель ответила и прошла проверку кодом), extractive (модели нет
     или ответ не прошёл проверку: показаны найденные фрагменты),

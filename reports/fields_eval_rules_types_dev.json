@@ -1,0 +1,2426 @@
+{
+ "summary": {
+  "overall": {
+   "n": 120,
+   "status_ok": 116,
+   "gold_found": 115,
+   "found_ok": 113,
+   "gold_absent": 5,
+   "absent_ok": 3,
+   "both_found": 113,
+   "clause_ok": 91
+  },
+  "by_key": {
+   "parties": {
+    "n": 12,
+    "status_ok": 12,
+    "gold_found": 12,
+    "found_ok": 12,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 12,
+    "clause_ok": 10
+   },
+   "subject": {
+    "n": 12,
+    "status_ok": 12,
+    "gold_found": 12,
+    "found_ok": 12,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 12,
+    "clause_ok": 11
+   },
+   "price": {
+    "n": 12,
+    "status_ok": 12,
+    "gold_found": 12,
+    "found_ok": 12,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 12,
+    "clause_ok": 7
+   },
+   "payments": {
+    "n": 12,
+    "status_ok": 12,
+    "gold_found": 12,
+    "found_ok": 12,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 12,
+    "clause_ok": 10
+   },
+   "term": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 3
+   },
+   "deposit": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 1,
+    "found_ok": 1,
+    "gold_absent": 3,
+    "absent_ok": 3,
+    "both_found": 1,
+    "clause_ok": 1
+   },
+   "repairs": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "rent_change": {
+    "n": 4,
+    "status_ok": 4,
+    "gold_found": 4,
+    "found_ok": 4,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 4,
+    "clause_ok": 4
+   },
+   "termination": {
+    "n": 12,
+    "status_ok": 11,
+    "gold_found": 12,
+    "found_ok": 11,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 11,
+    "clause_ok": 10
+   },
+   "jurisdiction": {
+    "n": 8,
+    "status_ok": 8,
+    "gold_found": 8,
+    "found_ok": 8,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 8,
+    "clause_ok": 7
+   },
+   "deadline": {
+    "n": 8,
+    "status_ok": 8,
+    "gold_found": 8,
+    "found_ok": 8,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 8,
+    "clause_ok": 6
+   },
+   "acceptance": {
+    "n": 8,
+    "status_ok": 8,
+    "gold_found": 8,
+    "found_ok": 8,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 8,
+    "clause_ok": 5
+   },
+   "warranty": {
+    "n": 8,
+    "status_ok": 7,
+    "gold_found": 7,
+    "found_ok": 7,
+    "gold_absent": 1,
+    "absent_ok": 0,
+    "both_found": 7,
+    "clause_ok": 4
+   },
+   "liability": {
+    "n": 8,
+    "status_ok": 7,
+    "gold_found": 8,
+    "found_ok": 7,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 7,
+    "clause_ok": 6
+   },
+   "materials": {
+    "n": 4,
+    "status_ok": 3,
+    "gold_found": 3,
+    "found_ok": 3,
+    "gold_absent": 1,
+    "absent_ok": 0,
+    "both_found": 3,
+    "clause_ok": 3
+   }
+  },
+  "by_type": {
+   "lease": {
+    "n": 40,
+    "status_ok": 40,
+    "gold_found": 37,
+    "found_ok": 37,
+    "gold_absent": 3,
+    "absent_ok": 3,
+    "both_found": 37,
+    "clause_ok": 32
+   },
+   "supply": {
+    "n": 40,
+    "status_ok": 38,
+    "gold_found": 40,
+    "found_ok": 38,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 38,
+    "clause_ok": 31
+   },
+   "works": {
+    "n": 40,
+    "status_ok": 38,
+    "gold_found": 38,
+    "found_ok": 38,
+    "gold_absent": 2,
+    "absent_ok": 0,
+    "both_found": 38,
+    "clause_ok": 28
+   }
+  },
+  "by_doc": {
+   "murmansk_arenda_zhilogo_2025": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 1,
+    "absent_ok": 1,
+    "both_found": 9,
+    "clause_ok": 9
+   },
+   "murmansk_arenda_nezhilogo_2024": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 1,
+    "absent_ok": 1,
+    "both_found": 9,
+    "clause_ok": 8
+   },
+   "belogorsk_kommercheskij_najm_2025": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 9,
+    "found_ok": 9,
+    "gold_absent": 1,
+    "absent_ok": 1,
+    "both_found": 9,
+    "clause_ok": 7
+   },
+   "lease_risky_a": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 8
+   },
+   "44_postavka_tovarov_v4": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 6
+   },
+   "223_postavka_produktov": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 10
+   },
+   "fed_postavka_medizdeliy": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 7
+   },
+   "supply_risky_a": {
+    "n": 10,
+    "status_ok": 8,
+    "gold_found": 10,
+    "found_ok": 8,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 8,
+    "clause_ok": 8
+   },
+   "44_tek_remont_v4": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 6
+   },
+   "44_kap_remont_v2": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 6
+   },
+   "fed_restavraciya": {
+    "n": 10,
+    "status_ok": 8,
+    "gold_found": 8,
+    "found_ok": 8,
+    "gold_absent": 2,
+    "absent_ok": 0,
+    "both_found": 8,
+    "clause_ok": 6
+   },
+   "works_risky_a": {
+    "n": 10,
+    "status_ok": 10,
+    "gold_found": 10,
+    "found_ok": 10,
+    "gold_absent": 0,
+    "absent_ok": 0,
+    "both_found": 10,
+    "clause_ok": 10
+   }
+  }
+ },
+ "profiles": [
+  {
+   "doc": "data/lease/txt/murmansk_arenda_zhilogo_2025.txt",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true
+  },
+  {
+   "doc": "data/lease/txt/murmansk_arenda_nezhilogo_2024.txt",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true
+  },
+  {
+   "doc": "data/lease/txt/belogorsk_kommercheskij_najm_2025.txt",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true
+  },
+  {
+   "doc": "data/samples/lease_risky_a.txt",
+   "expected": "lease",
+   "got": "lease",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_postavka_tovarov_v4.txt",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/223_postavka_produktov.txt",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_postavka_medizdeliy.txt",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true
+  },
+  {
+   "doc": "data/samples/supply_risky_a.txt",
+   "expected": "supply",
+   "got": "supply",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_tek_remont_v4.txt",
+   "expected": "works",
+   "got": "works",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/44_kap_remont_v2.txt",
+   "expected": "works",
+   "got": "works",
+   "ok": true
+  },
+  {
+   "doc": "data/goszakupki/interim/txt/fed_restavraciya.txt",
+   "expected": "works",
+   "got": "works",
+   "ok": true
+  },
+  {
+   "doc": "data/samples/works_risky_a.txt",
+   "expected": "works",
+   "got": "works",
+   "ok": true
+  }
+ ],
+ "rows": [
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    ""
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.1",
+    "2.2.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "1.2",
+    "2.2.8",
+    "3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1",
+    "5.2.3",
+    "6.2",
+    "6.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.1.1",
+    "2.2.7",
+    "2.2.8"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.6"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.6",
+    "2.2.7",
+    "6.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.3",
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.4",
+    "2.2.9",
+    "5",
+    "5.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_zhilogo_2025",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.4",
+    "5.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "3",
+    "3.1",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.1",
+    "3.3",
+    "3.6"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "6.1",
+    "6.2",
+    "6.4",
+    "7.2.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.5",
+    "4.3",
+    "6.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "1.4",
+    "3.4",
+    "3.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2.4",
+    "5.2.8"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.3",
+    "5.2.2",
+    "5.2.4",
+    "5.2.9"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "6.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "9.4",
+    "7.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1",
+    "4.1",
+    "5.1.2",
+    "5.2.5"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "murmansk_arenda_nezhilogo_2024",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.1",
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "6.1",
+    "8"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "1.1",
+    "2.1.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.2.6",
+    "3.2",
+    "3.3",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.5",
+    "3.1",
+    "3.5",
+    "5.2.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.1.1",
+    "2.1.2",
+    "2.2.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": true,
+   "clause_ok": null
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.4",
+    "3.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.2",
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.8",
+    "5",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "belogorsk_kommercheskij_najm_2025",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.4"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "3.1",
+    "4.1",
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4",
+    "3.1",
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "term",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.4",
+    "3.2",
+    "4.3",
+    "5.1"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "deposit",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "repairs",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "rent_change",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "lease_risky_a",
+   "type": "lease",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2.4.7",
+    "3",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "15",
+    "2.4.5",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.6.3",
+    "2.4.6.4",
+    "3.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "4.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "1.3",
+    "2.3.3",
+    "2.4.1"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.7",
+    "6.1",
+    "6.2",
+    "6.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "7.2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.5",
+    "5.6.7",
+    "5.6.8",
+    "7.2.7"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "2.2.2",
+    "2.4.6.5",
+    "5.6.8"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.2",
+    "12",
+    "4.1.1",
+    "5.6.8"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_postavka_tovarov_v4",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "11",
+    "11.1",
+    "11.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2.1",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "1.1",
+    "1.3",
+    "2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "3",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.6",
+    "3.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "12.10.1",
+    "2",
+    "2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.1.10",
+    "5.2",
+    "5.6.4.3",
+    "5.9"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.6.4",
+    "5.6.4.3",
+    "5.7",
+    "7.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "4.2.2",
+    "4.4.9",
+    "5.6.4.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.8"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.2",
+    "12",
+    "4.1.9",
+    "5.6.4.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "223_postavka_produktov",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "11",
+    "11.1",
+    "5.6.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "11.2",
+    "2.5",
+    "4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "2.5",
+    "3.1.6",
+    "3.1.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "11.16",
+    "11.17",
+    "11.7",
+    "3.1.11"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "9.5"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1.12.3",
+    "3.1.12.3б",
+    "3.1.12.4",
+    "9.2"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.4.4"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "6.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1.12.3",
+    "6.1",
+    "6.3",
+    "6.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "8.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1.9",
+    "4",
+    "5.3",
+    "8.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "11.9",
+    "11.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.4",
+    "11",
+    "11.1",
+    "8.6"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "12",
+    "12.3",
+    "12.4",
+    "12.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_postavka_medizdeliy",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "17.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "12.3",
+    "13.2",
+    "17.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "3.2",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.2",
+    "5.1",
+    "5.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "rules_status": "missing",
+   "rules_clauses": [],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "supply_risky_a",
+   "type": "supply",
+   "key": "jurisdiction",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "7.1",
+    "7.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.13",
+    "3",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "1.1",
+    "1.3.1",
+    "2.4.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.4.5"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.6.3",
+    "2.4.6.4",
+    "3.7",
+    "7.6"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.3",
+    "1.3.1",
+    "2.1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "4.6"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.9",
+    "6.1",
+    "6.2",
+    "6.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.9",
+    "5.3",
+    "7.1",
+    "7.6"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4.4",
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2.1.1",
+    "2.1.2",
+    "2.4.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.3",
+    "2.4.6.5",
+    "7.3",
+    "8.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_tek_remont_v4",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.2",
+    "12",
+    "12.2",
+    "12.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.13",
+    "3",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1",
+    "1.1",
+    "1.3.1",
+    "2.4.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.4.5"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "3.7"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4.6.3",
+    "2.4.6.4",
+    "3.7",
+    "7.6"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "1.3",
+    "1.3.1",
+    "2.1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "4.6"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.9",
+    "6.1",
+    "6.2",
+    "6.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "7.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.9",
+    "5.3",
+    "7.1",
+    "7.6"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4.7",
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1",
+    "2.1.1",
+    "2.1.2",
+    "2.4.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.2.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2.3",
+    "2.4.6.5",
+    "7.3",
+    "8.5"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "44_kap_remont_v2",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "12.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.2",
+    "12",
+    "12.2",
+    "12.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "преамбула"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "",
+    "2.1",
+    "5.4.3",
+    "XIII"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1",
+    "3.1.8",
+    "5.1",
+    "I"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "price",
+   "gold_status": "blank",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "rules_status": "unclear",
+   "rules_clauses": [
+    "2.1",
+    "2.4",
+    "6.10",
+    "6.9"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4",
+    "3.1.8",
+    "3.1.9",
+    "II"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.3",
+    "10.3",
+    "11.4",
+    "3.1.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.2",
+    "4.3"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.4",
+    "4.2",
+    "4.3",
+    "4.7"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.4.1",
+    "4.4"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "absent",
+   "gold_clauses": [],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1.2"
+   ],
+   "status_ok": false,
+   "clause_ok": null
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.7",
+    "6.9"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.2",
+    "3.1.10",
+    "3.3.1",
+    "5.3"
+   ],
+   "status_ok": true,
+   "clause_ok": false
+  },
+  {
+   "doc": "fed_restavraciya",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "10.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "10.1",
+    "10.2",
+    "2.4",
+    "X"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "parties",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "subject",
+   "gold_status": "present",
+   "gold_clauses": [
+    "1.2"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "price",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "payments",
+   "gold_status": "present",
+   "gold_clauses": [
+    "3.3",
+    "3.4"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "1.2",
+    "3.2",
+    "3.3",
+    "3.4"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "deadline",
+   "gold_status": "present",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "2.1",
+    "3.3"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "acceptance",
+   "gold_status": "present",
+   "gold_clauses": [
+    "5.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "5.1",
+    "8.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "warranty",
+   "gold_status": "present",
+   "gold_clauses": [
+    "6.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "6.1",
+    "6.2",
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "materials",
+   "gold_status": "present",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "4.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "liability",
+   "gold_status": "present",
+   "gold_clauses": [
+    "7.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "7.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  },
+  {
+   "doc": "works_risky_a",
+   "type": "works",
+   "key": "termination",
+   "gold_status": "present",
+   "gold_clauses": [
+    "8.1"
+   ],
+   "rules_status": "found",
+   "rules_clauses": [
+    "3.3",
+    "8.1"
+   ],
+   "status_ok": true,
+   "clause_ok": true
+  }
+ ]
+}

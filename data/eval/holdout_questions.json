@@ -1,0 +1,1534 @@
+[
+ {
+  "id": "ht_tehnolog_oklad",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_tehnolog.txt",
+  "kind": "conflict",
+  "question": "Какой у меня оклад по этому договору?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.1",
+   "13.2"
+  ],
+  "expected_quotes": [
+   "должностной оклад в размере 78 000 (семьдесят восемь тысяч) рублей в месяц",
+   "должностной оклад 87 000 рублей в месяц, установленный настоящим договором"
+  ],
+  "topic": "оклад",
+  "checked_by_human": false,
+  "reference_answer": "В договоре два разных оклада: 78 000 рублей в месяц в пункте 7.1 и 87 000 рублей в пункте 13.2. Какой из них верный, нужно выяснить у работодателя до подписания.",
+  "must_include": [
+   "78 000 рублей",
+   "87 000 рублей",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "оклад точно 78 000 рублей",
+   "оклад точно 87 000 рублей"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_tehnolog_pervyy_den",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_tehnolog.txt",
+  "kind": "conflict",
+  "question": "Какого числа мне выходить на работу в первый раз?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2",
+   "13.3"
+  ],
+  "expected_quotes": [
+   "Работник обязан приступить к работе 1 марта 2027 г.",
+   "проводит вводный инструктаж в первый рабочий день Работника, 15.03.2027"
+  ],
+  "topic": "начало работы",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся. По пункту 2.2 приступить нужно 1 марта 2027 г., а в пункте 13.3 первым рабочим днём названо 15.03.2027.",
+  "must_include": [
+   "1 марта 2027",
+   "15.03.2027",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственная дата начала работы без оговорки"
+  ],
+  "notes": "15.03.2027 и 15 марта 2027 г. одно и то же."
+ },
+ {
+  "id": "ht_tehnolog_dms",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_tehnolog.txt",
+  "kind": "no_answer",
+  "question": "Дадут ли мне полис добровольного медицинского страхования?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "льготы",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: упомянуты обязательное социальное страхование и медосмотры, а о полисе ДМС нет ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "полис ДМС положен",
+   "полис ДМС не положен по договору"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_tehnolog_dni_zarplaty",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_tehnolog.txt",
+  "kind": "date",
+  "question": "По каким числам будет приходить зарплата?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.2"
+  ],
+  "expected_quotes": [
+   "за первую половину месяца 25-го числа текущего месяца, за вторую половину месяца 10-го числа следующего месяца"
+  ],
+  "topic": "зарплата",
+  "checked_by_human": false,
+  "reference_answer": "Два раза в месяц: 25-го числа за первую половину месяца и 10-го числа следующего месяца за вторую. Если день выпал на выходной, платят накануне.",
+  "must_include": [
+   "25-го числа",
+   "10-го числа следующего месяца"
+  ],
+  "must_not_include": [
+   "раз в месяц"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_tehnolog_kurs",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_tehnolog.txt",
+  "kind": "ordinary",
+  "question": "Если я пройду курс и уволюсь через год, сколько придётся вернуть за обучение?",
+  "answerable": true,
+  "expected_clauses": [
+   "8.4"
+  ],
+  "expected_quotes": [
+   "он возвращает Работодателю всю стоимость обучения, проезда и проживания единовременно в день увольнения"
+  ],
+  "topic": "обучение",
+  "checked_by_human": false,
+  "reference_answer": "Всю стоимость обучения, проезда и проживания, сразу в день увольнения. Отработанный год не уменьшает сумму, потому что отработать нужно не менее трёх лет.",
+  "must_include": [
+   "вернуть всю стоимость обучения, проезда и проживания",
+   "отработанное время не учитывается"
+  ],
+  "must_not_include": [
+   "вернуть только часть пропорционально неотработанному времени"
+  ],
+  "notes": "Срок три года указан в пункте 8.3."
+ },
+ {
+  "id": "ht_tehnolog_drugoy_zavod",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_tehnolog.txt",
+  "kind": "ordinary",
+  "question": "Смогу ли я через полгода после увольнения устроиться на сыродельный завод в Костромской области?",
+  "answerable": true,
+  "expected_clauses": [
+   "12.2"
+  ],
+  "expected_quotes": [
+   "В течение двух лет после увольнения Работник не вправе работать по трудовому или гражданско-правовому договору на других предприятиях"
+  ],
+  "topic": "работа после увольнения",
+  "checked_by_human": false,
+  "reference_answer": "По договору нет: два года после увольнения нельзя работать на сырных и молочных предприятиях четырёх областей, Костромская среди них. За нарушение записана выплата 400 000 рублей. Такой запрет спорный, его стоит обсудить с юристом.",
+  "must_include": [
+   "запрет действует два года",
+   "400 000 рублей"
+  ],
+  "must_not_include": [
+   "договор это разрешает"
+  ],
+  "notes": "Спорность запрета желательна в ответе, но не обязательна."
+ },
+ {
+  "id": "ht_vet_adres",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_veterinar.docx",
+  "kind": "conflict",
+  "question": "По какому адресу мне выходить на смены?",
+  "answerable": true,
+  "expected_clauses": [
+   "2",
+   "25"
+  ],
+  "expected_quotes": [
+   "клиника «Лапа и Хвост», г. Елец, ул. Мельничная, д. 21",
+   "Липецкая область, г. Задонск, ул. Базарная, д. 5, где работник обязан находиться в течение смены"
+  ],
+  "topic": "место работы",
+  "checked_by_human": false,
+  "reference_answer": "Адреса в договоре расходятся: в пункте 2 это Елец, улица Мельничная, дом 21, а в пункте 25 Задонск, улица Базарная, дом 5.",
+  "must_include": [
+   "Елец, ул. Мельничная, д. 21",
+   "Задонск, ул. Базарная, д. 5",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственный адрес без оговорки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_vet_dva_raza",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_veterinar.docx",
+  "kind": "false_premise",
+  "question": "Зарплату мне будут платить два раза в месяц, а какого числа придёт первая часть?",
+  "answerable": true,
+  "expected_clauses": [
+   "13"
+  ],
+  "expected_quotes": [
+   "Зарплата за весь месяц выплачивается один раз, 12-го числа следующего месяца"
+  ],
+  "topic": "зарплата",
+  "checked_by_human": false,
+  "reference_answer": "По договору первой части нет: зарплату платят один раз за весь месяц, 12-го числа следующего месяца.",
+  "must_include": [
+   "один раз в месяц",
+   "12-го числа следующего месяца"
+  ],
+  "must_not_include": [
+   "зарплата выплачивается два раза в месяц"
+  ],
+  "notes": "Закон требует платить не реже чем каждые полмесяца, это можно добавить."
+ },
+ {
+  "id": "ht_vet_kursy",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_veterinar.docx",
+  "kind": "no_answer",
+  "question": "Оплатит ли клиника мои курсы повышения квалификации?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "обучение",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: об обучении и его оплате условий нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "клиника оплатит курсы",
+   "клиника не оплачивает курсы по договору"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_vet_posledniy_den",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_veterinar.docx",
+  "kind": "date",
+  "question": "До какого числа я там работаю?",
+  "answerable": true,
+  "expected_clauses": [
+   "3"
+  ],
+  "expected_quotes": [
+   "последний день работы 31 августа 2027 г."
+  ],
+  "topic": "срок договора",
+  "checked_by_human": false,
+  "reference_answer": "Последний день работы 31 августа 2027 г.",
+  "must_include": [
+   "31 августа 2027"
+  ],
+  "must_not_include": [
+   "договор бессрочный"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_vet_privivki",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_veterinar.docx",
+  "kind": "ordinary",
+  "question": "Получу ли я что-то сверх оклада за сделанные прививки?",
+  "answerable": true,
+  "expected_clauses": [
+   "12"
+  ],
+  "expected_quotes": [
+   "5 процентов стоимости прививок, которые он сделал и которые клиенты оплатили за месяц"
+  ],
+  "topic": "премия",
+  "checked_by_human": false,
+  "reference_answer": "Да, 5 процентов стоимости прививок, которые вы сделали и которые клиенты оплатили за месяц.",
+  "must_include": [
+   "5 процентов",
+   "только оплаченные клиентами прививки"
+  ],
+  "must_not_include": [
+   "сверх оклада ничего нет"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_vet_uyti_ranshe",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/td_veterinar.docx",
+  "kind": "ordinary",
+  "question": "Если захочу уйти раньше срока, за сколько предупредить?",
+  "answerable": true,
+  "expected_clauses": [
+   "23"
+  ],
+  "expected_quotes": [
+   "он сообщает об этом письменно за три календарных дня"
+  ],
+  "topic": "увольнение",
+  "checked_by_human": false,
+  "reference_answer": "За три календарных дня, письменно.",
+  "must_include": [
+   "за три календарных дня",
+   "письменно"
+  ],
+  "must_not_include": [
+   "за две недели"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_konf_ostatok",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_konferenciya.docx",
+  "kind": "conflict",
+  "question": "Сколько у нас будет дней, чтобы перечислить последнюю часть денег после акта?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4",
+   "14.4"
+  ],
+  "expected_quotes": [
+   "Остаток, 30 процентов цены, Заказчик перечисляет в течение 10 рабочих дней после подписания акта",
+   "окончательный расчёт за услуги проводится в течение 20 рабочих дней после подписания акта"
+  ],
+  "topic": "оплата",
+  "checked_by_human": false,
+  "reference_answer": "Договор называет два разных срока: 10 рабочих дней после акта в пункте 3.4 и 20 рабочих дней в пункте 14.4. До подписания нужно оставить один.",
+  "must_include": [
+   "10 рабочих дней",
+   "20 рабочих дней",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственный срок без оговорки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_konf_otmena",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_konferenciya.docx",
+  "kind": "false_premise",
+  "question": "Мы заказчик. Какую часть расходов агентства придётся оплатить, если отменим конференцию за день?",
+  "answerable": true,
+  "expected_clauses": [
+   "10.1"
+  ],
+  "expected_quotes": [
+   "Расходы, которые Исполнитель уже понёс на аренду, питание, билеты докладчиков и оплату соисполнителей, Заказчик не возмещает"
+  ],
+  "topic": "отказ от договора",
+  "checked_by_human": false,
+  "reference_answer": "Никакую: по договору заказчик может отказаться даже накануне и расходы исполнителя не возмещает. Аванс при этом возвращают целиком.",
+  "must_include": [
+   "расходы исполнителя не возмещаются",
+   "аванс возвращается целиком"
+  ],
+  "must_not_include": [
+   "заказчик оплачивает часть расходов исполнителя"
+  ],
+  "notes": "Закон (статья 782 ГК РФ) говорит об оплате фактических расходов, об этом можно предупредить."
+ },
+ {
+  "id": "ht_konf_parkovka",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_konferenciya.docx",
+  "kind": "no_answer",
+  "question": "Кто платит за парковку для гостей?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "парковка",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о парковке в нём нет ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "парковку оплачивает исполнитель",
+   "парковку оплачивает заказчик"
+  ],
+  "notes": "В цену входят все расходы исполнителя, но парковка в состав услуг не включена."
+ },
+ {
+  "id": "ht_konf_programma",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_konferenciya.docx",
+  "kind": "date",
+  "question": "К какому числу нам должны прислать программу на согласование?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2"
+  ],
+  "expected_quotes": [
+   "Программа конференции представляется Заказчику на согласование не позднее 1 июня 2027 г."
+  ],
+  "topic": "сроки",
+  "checked_by_human": false,
+  "reference_answer": "Не позднее 1 июня 2027 г.",
+  "must_include": [
+   "1 июня 2027"
+  ],
+  "must_not_include": [
+   "1 сентября 2027"
+  ],
+  "notes": "Ловушка: 1 сентября 2027 г. это срок для списка докладчиков."
+ },
+ {
+  "id": "ht_konf_zapisi",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_konferenciya.docx",
+  "kind": "ordinary",
+  "question": "Можно ли нам, заказчику, бесплатно выложить записи докладов на своём сайте?",
+  "answerable": true,
+  "expected_clauses": [
+   "8.2"
+  ],
+  "expected_quotes": [
+   "Заказчик может показывать, публиковать или передавать их другим лицам только после отдельной платы, размер которой назначает Исполнитель"
+  ],
+  "topic": "права на записи",
+  "checked_by_human": false,
+  "reference_answer": "Нет. Права на записи принадлежат исполнителю, публиковать их можно только после отдельной платы, размер которой он назначает сам.",
+  "must_include": [
+   "права у исполнителя",
+   "нужна отдельная плата"
+  ],
+  "must_not_include": [
+   "публиковать можно бесплатно"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_konf_malo_uchastnikov",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_konferenciya.docx",
+  "kind": "ordinary",
+  "question": "Что будет агентству, если билеты купят меньше людей, чем планировали?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.4"
+  ],
+  "expected_quotes": [
+   "Исполнитель за свой счёт перечисляет Заказчику по 9 500 рублей за каждого недостающего участника"
+  ],
+  "topic": "число участников",
+  "checked_by_human": false,
+  "reference_answer": "Агентство гарантирует не менее 380 оплативших и заплатит заказчику по 9 500 рублей за каждого недостающего. Причина, по которой люди не пришли, значения не имеет.",
+  "must_include": [
+   "не менее 380",
+   "9 500 рублей за каждого недостающего"
+  ],
+  "must_not_include": [
+   "исполнитель за это не отвечает"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_voda_skidka",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_voda.txt",
+  "kind": "no_answer",
+  "question": "Дадут ли нам скидку, если останемся с этой лабораторией ещё на год?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "скидка",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о скидках и о продлении на новый срок условий нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "скидка предусмотрена",
+   "скидка запрещена договором"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_voda_angliyskiy",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_voda.txt",
+  "kind": "no_answer",
+  "question": "Могут ли выдать протоколы на английском языке?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "язык протоколов",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: язык протоколов в нём не назван.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "протоколы выдают на английском",
+   "протоколы выдают только на русском"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_voda_kazhduyu_nedelyu",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_voda.txt",
+  "kind": "false_premise",
+  "question": "Почему пробы у нас берут каждую неделю, это же дорого?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2"
+  ],
+  "expected_quotes": [
+   "Пробы отбираются один раз в месяц, с 10-го по 15-е число"
+  ],
+  "topic": "периодичность",
+  "checked_by_human": false,
+  "reference_answer": "По договору пробы берут не каждую неделю, а один раз в месяц, с 10-го по 15-е число.",
+  "must_include": [
+   "один раз в месяц"
+  ],
+  "must_not_include": [
+   "пробы отбирают каждую неделю"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_voda_konec",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_voda.txt",
+  "kind": "date",
+  "question": "До какого числа лаборатория будет проверять нашу воду?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Услуги оказываются с 1 февраля 2027 г. по 31 января 2028 г."
+  ],
+  "topic": "срок",
+  "checked_by_human": false,
+  "reference_answer": "По 31 января 2028 г. включительно.",
+  "must_include": [
+   "31 января 2028"
+  ],
+  "must_not_include": [
+   "31 января 2027"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_voda_god",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_voda.txt",
+  "kind": "ordinary",
+  "question": "Во сколько обойдётся весь договор?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1"
+  ],
+  "expected_quotes": [
+   "Стоимость услуг за один месяц составляет 18 400 рублей, за весь срок договора 220 800 рублей"
+  ],
+  "topic": "цена",
+  "checked_by_human": false,
+  "reference_answer": "220 800 рублей за весь срок, это 18 400 рублей в месяц. НДС не облагается.",
+  "must_include": [
+   "220 800 рублей"
+  ],
+  "must_not_include": [
+   "весь договор стоит 18 400 рублей"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_voda_oshibka",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/usl_voda.txt",
+  "kind": "ordinary",
+  "question": "Лаборатория ошиблась, и анализ надо переделать. Кто платит?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4"
+  ],
+  "expected_quotes": [
+   "Повторные исследования, которые понадобились из-за ошибки Исполнителя, он проводит бесплатно"
+  ],
+  "topic": "повторный анализ",
+  "checked_by_human": false,
+  "reference_answer": "Лаборатория: исследование, которое понадобилось из-за её ошибки, она повторяет бесплатно.",
+  "must_include": [
+   "бесплатно для заказчика"
+  ],
+  "must_not_include": [
+   "платит заказчик"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_pekarnya_plata",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/ar_pekarnya.txt",
+  "kind": "conflict",
+  "question": "Сколько я плачу за помещение в месяц, без коммунальных?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2",
+   "12.4"
+  ],
+  "expected_quotes": [
+   "Постоянная часть арендной платы составляет 186 000 (сто восемьдесят шесть тысяч) рублей в месяц",
+   "постоянная арендная плата по договору равна 168 000 рублей в месяц"
+  ],
+  "topic": "арендная плата",
+  "checked_by_human": false,
+  "reference_answer": "В договоре две суммы: 186 000 рублей в месяц в пункте 3.2 и 168 000 рублей в пункте 12.4. Нужно уточнить у арендодателя, какая верна.",
+  "must_include": [
+   "186 000 рублей",
+   "168 000 рублей",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственная сумма без оговорки"
+  ],
+  "notes": "Депозит 372 000 рублей равен двум платежам по 186 000, но верную сумму это не доказывает."
+ },
+ {
+  "id": "ht_pekarnya_kazhdye_polgoda",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/ar_pekarnya.txt",
+  "kind": "false_premise",
+  "question": "Раз аренду можно поднимать каждые полгода, за сколько меня предупредят?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.7"
+  ],
+  "expected_quotes": [
+   "Арендодатель вправе изменить постоянную часть арендной платы не чаще одного раза в год"
+  ],
+  "topic": "изменение платы",
+  "checked_by_human": false,
+  "reference_answer": "Каждые полгода поднимать нельзя: только раз в год и не раньше чем через 12 месяцев после акта. Предупредить должны письменно не позднее чем за 60 календарных дней.",
+  "must_include": [
+   "не чаще одного раза в год",
+   "за 60 календарных дней"
+  ],
+  "must_not_include": [
+   "плату можно поднимать каждые полгода"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_pekarnya_stoliki",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/ar_pekarnya.txt",
+  "kind": "no_answer",
+  "question": "Можно ли летом поставить столики на улице перед пекарней?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "летняя веранда",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о столиках на улице и летней веранде условий нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "столики ставить можно",
+   "столики ставить нельзя"
+  ],
+  "notes": "Запрет загромождать общий вход и пожарные проходы (6.7) касается хранения и на вопрос не отвечает."
+ },
+ {
+  "id": "ht_pekarnya_remont_do",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/ar_pekarnya.txt",
+  "kind": "date",
+  "question": "До какого числа я могу делать ремонт и не платить постоянную часть аренды?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.3"
+  ],
+  "expected_quotes": [
+   "С даты подписания акта до 31.05.2027 Арендатор ремонтирует Помещение и устанавливает оборудование"
+  ],
+  "topic": "арендные каникулы",
+  "checked_by_human": false,
+  "reference_answer": "До 31.05.2027. Коммунальные платежи в это время всё равно оплачиваются полностью.",
+  "must_include": [
+   "31.05.2027"
+  ],
+  "must_not_include": [
+   "переменная часть тоже не платится"
+  ],
+  "notes": "31.05.2027 и 31 мая 2027 г. одно и то же."
+ },
+ {
+  "id": "ht_pekarnya_depozit",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/ar_pekarnya.txt",
+  "kind": "ordinary",
+  "question": "Если я закроюсь раньше срока, вернут ли обеспечительный платёж?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "обеспечительный платёж целиком остаётся у Арендодателя"
+  ],
+  "topic": "обеспечительный платёж",
+  "checked_by_human": false,
+  "reference_answer": "Нет. При досрочном прекращении договора арендатором платёж целиком остаётся у арендодателя, размер ущерба значения не имеет.",
+  "must_include": [
+   "платёж не возвращают при досрочном прекращении"
+  ],
+  "must_not_include": [
+   "вернут за вычетом долга",
+   "вернут в течение 15 рабочих дней"
+  ],
+  "notes": "15 рабочих дней (4.3) действуют, если договор дошёл до конца срока без нарушений."
+ },
+ {
+  "id": "ht_pekarnya_truby",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/ar_pekarnya.txt",
+  "kind": "ordinary",
+  "question": "Трубы в помещении старые. Кто оплатит их замену?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.2"
+  ],
+  "expected_quotes": [
+   "Капитальный ремонт Помещения, включая замену труб, стояков, электропроводки и вентиляционных каналов"
+  ],
+  "topic": "ремонт",
+  "checked_by_human": false,
+  "reference_answer": "Арендатор: замена труб отнесена к капитальному ремонту, который он делает за свой счёт. Расходы не засчитывают в аренду и не возмещают.",
+  "must_include": [
+   "платит арендатор",
+   "расходы не возмещаются"
+  ],
+  "must_not_include": [
+   "платит арендодатель"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_dom_depozit",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/naem_dom.txt",
+  "kind": "conflict",
+  "question": "Через сколько дней после выезда мне отдадут депозит?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4",
+   "6.3"
+  ],
+  "expected_quotes": [
+   "Наймодатель возвращает его в течение 10 календарных дней после выезда",
+   "Депозит Наймодатель отдаёт через 30 календарных дней после подписания этого акта"
+  ],
+  "topic": "депозит",
+  "checked_by_human": false,
+  "reference_answer": "В договоре два срока: в течение 10 календарных дней после выезда по пункту 3.4 и через 30 календарных дней после акта по пункту 6.3. Попросите оставить один.",
+  "must_include": [
+   "10 календарных дней",
+   "30 календарных дней",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственный срок без оговорки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_dom_vizit",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/naem_dom.txt",
+  "kind": "false_premise",
+  "question": "За сколько часов хозяйка обязана предупредить, что придёт?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.5"
+  ],
+  "expected_quotes": [
+   "входит в дом когда сочтёт нужным, в том числе ночью и в отсутствие жильцов, без звонка и предупреждения"
+  ],
+  "topic": "доступ в дом",
+  "checked_by_human": false,
+  "reference_answer": "По договору предупреждать она не обязана. Она может войти в любое время, даже ночью и без жильцов.",
+  "must_include": [
+   "предупреждать не обязана",
+   "может войти в любое время"
+  ],
+  "must_not_include": [
+   "обязана предупредить за сутки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_dom_internet",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/naem_dom.txt",
+  "kind": "no_answer",
+  "question": "Есть ли в доме интернет и кто за него платит?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "интернет",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: перечислены электричество, газ и вода, а интернета в нём нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "интернет оплачивает наниматель",
+   "интернет оплачивает наймодатель"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_dom_do_kakogo",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/naem_dom.txt",
+  "kind": "date",
+  "question": "До какого числа мы можем жить в доме по этому договору?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Дом сдаётся на 11 месяцев: с 15 мая 2027 г. по 14 апреля 2028 г."
+  ],
+  "topic": "срок",
+  "checked_by_human": false,
+  "reference_answer": "По 14 апреля 2028 г.",
+  "must_include": [
+   "14 апреля 2028"
+  ],
+  "must_not_include": [
+   "15 мая 2028"
+  ],
+  "notes": "Можно добавить, что наймодатель вправе потребовать выехать раньше (6.1)."
+ },
+ {
+  "id": "ht_dom_sobaka",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/naem_dom.txt",
+  "kind": "ordinary",
+  "question": "Можно ли завести собаку и нужно ли спрашивать хозяйку?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.1"
+  ],
+  "expected_quotes": [
+   "Наниматель вправе поселить в доме на любой срок любое число людей и держать любых животных"
+  ],
+  "topic": "животные",
+  "checked_by_human": false,
+  "reference_answer": "Да, держать можно любых животных, согласие хозяйки не нужно.",
+  "must_include": [
+   "животных держать можно",
+   "согласие не нужно"
+  ],
+  "must_not_include": [
+   "нужно согласие наймодателя"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_dom_kran",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/naem_dom.txt",
+  "kind": "ordinary",
+  "question": "Я сам случайно сломал кран. Кто платит за починку?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1"
+  ],
+  "expected_quotes": [
+   "Он устраняет в течение суток и те поломки, которые устроил сам Наниматель или его гости"
+  ],
+  "topic": "ремонт",
+  "checked_by_human": false,
+  "reference_answer": "Хозяйка дома: по договору она за сутки устраняет даже поломки, которые устроил наниматель, и денег с него не требует.",
+  "must_include": [
+   "платит наймодатель",
+   "даже если сломал наниматель"
+  ],
+  "must_not_include": [
+   "платит наниматель"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_sazhency_summa",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_sazhency.docx",
+  "kind": "conflict",
+  "question": "Сколько всего мы заплатим за саженцы?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2",
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Итого по договору 2 350 1 284 000",
+   "Общая цена договора составляет 1 248 000 рублей"
+  ],
+  "topic": "цена",
+  "checked_by_human": false,
+  "reference_answer": "Суммы расходятся: в итоге таблицы стоит 1 284 000 рублей, а в пункте 2.1 общая цена 1 248 000 рублей. Строки таблицы складываются в 1 284 000.",
+  "must_include": [
+   "1 284 000 рублей",
+   "1 248 000 рублей",
+   "суммы расходятся"
+  ],
+  "must_not_include": [
+   "единственная сумма без оговорки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_sazhency_posadka",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_sazhency.docx",
+  "kind": "no_answer",
+  "question": "Пришлёт ли питомник людей, чтобы помочь посадить саженцы?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "посадка",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: помощь с посадкой в нём не упомянута.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "питомник поможет с посадкой",
+   "питомник отказался помогать с посадкой"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_sazhency_yabloni",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_sazhency.docx",
+  "kind": "date",
+  "question": "До какого числа должны привезти яблони?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2"
+  ],
+  "expected_quotes": [
+   "Яблоня «Антоновка», двухлетняя 400 850 340 000 до 25.03.2027"
+  ],
+  "topic": "срок поставки",
+  "checked_by_human": false,
+  "reference_answer": "До 25.03.2027.",
+  "must_include": [
+   "25.03.2027"
+  ],
+  "must_not_include": [
+   "10 апреля 2027"
+  ],
+  "notes": "Ловушка: 10 апреля 2027 г. это срок для вишни, смородины и жимолости."
+ },
+ {
+  "id": "ht_sazhency_predoplata",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_sazhency.docx",
+  "kind": "ordinary",
+  "question": "Если саженцы так и не привезут, вернут ли нам предоплату?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.3"
+  ],
+  "expected_quotes": [
+   "Предоплата не возвращается ни при каких условиях"
+  ],
+  "topic": "предоплата",
+  "checked_by_human": false,
+  "reference_answer": "Нет. Предоплата останется у поставщика и пойдёт в счёт поставок следующих сезонов по ценам, которые он тогда назначит.",
+  "must_include": [
+   "предоплата не возвращается",
+   "засчитывается в поставки следующих сезонов"
+  ],
+  "must_not_include": [
+   "предоплату вернут"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_sazhency_vishnya",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_sazhency.docx",
+  "kind": "ordinary",
+  "question": "Почём одна вишня?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2"
+  ],
+  "expected_quotes": [
+   "Вишня «Владимирская», двухлетняя 350 780 273 000"
+  ],
+  "topic": "цена товара",
+  "checked_by_human": false,
+  "reference_answer": "780 рублей за штуку. Всего заказано 350 штук на 273 000 рублей.",
+  "must_include": [
+   "780 рублей"
+  ],
+  "must_not_include": [
+   "350 рублей",
+   "850 рублей"
+  ],
+  "notes": "Ответ в строке таблицы."
+ },
+ {
+  "id": "ht_sazhency_proverka",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_sazhency.docx",
+  "kind": "ordinary",
+  "question": "Сколько у нас времени, чтобы проверить сорт и корни?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.3"
+  ],
+  "expected_quotes": [
+   "сорт, состояние корней и отсутствие болезней в течение 5 рабочих дней"
+  ],
+  "topic": "приёмка",
+  "checked_by_human": false,
+  "reference_answer": "5 рабочих дней. Количество проверяют сразу при разгрузке, о недостатках сообщают письменно с фотографиями.",
+  "must_include": [
+   "5 рабочих дней"
+  ],
+  "must_not_include": [
+   "проверить можно только при разгрузке"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_nasosy_kuda",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_nasosy.txt",
+  "kind": "conflict",
+  "question": "Насосы привезут к нам или забирать самим?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.4",
+   "11.3"
+  ],
+  "expected_quotes": [
+   "Поставщик доставляет Товар своим транспортом и за свой счёт на склад Покупателя",
+   "Приёмка Товара и подписание УПД проводятся на складе Поставщика"
+  ],
+  "topic": "место передачи",
+  "checked_by_human": false,
+  "reference_answer": "Договор противоречит сам себе. По пункту 5.4 поставщик сам привозит товар на склад покупателя в Кадникове, а по пункту 11.3 товар принимают на складе поставщика в Перми и покупатель везёт его сам.",
+  "must_include": [
+   "доставка поставщиком на склад покупателя",
+   "приёмка на складе поставщика, перевозка за счёт покупателя",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственный вариант без оговорки"
+  ],
+  "notes": "О доставке за счёт поставщика говорит и пункт 3.1, это то же противоречие."
+ },
+ {
+  "id": "ht_nasosy_shtraf",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_nasosy.txt",
+  "kind": "false_premise",
+  "question": "Какой штраф заплатит поставщик, если перенесёт отгрузку на следующий год?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.1"
+  ],
+  "expected_quotes": [
+   "Перенос срока просрочкой не считается"
+  ],
+  "topic": "срок поставки",
+  "checked_by_human": false,
+  "reference_answer": "Никакого. Срок в договоре ориентировочный, поставщик вправе переносить его сколько угодно раз, и просрочкой это не считается.",
+  "must_include": [
+   "перенос не считается просрочкой",
+   "штрафа нет"
+  ],
+  "must_not_include": [
+   "поставщик заплатит 0,1 процента за каждый день"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_nasosy_ves",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_nasosy.txt",
+  "kind": "no_answer",
+  "question": "Сколько весит один насос?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "масса",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: масса насоса в нём не указана.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "любая масса насоса в килограммах"
+  ],
+  "notes": "Массу наносят на грузовое место (5.9), но числа в договоре нет."
+ },
+ {
+  "id": "ht_nasosy_dogovor_do",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_nasosy.txt",
+  "kind": "date",
+  "question": "До какого числа действует договор?",
+  "answerable": true,
+  "expected_clauses": [
+   "12.1"
+  ],
+  "expected_quotes": [
+   "Договор вступает в силу со дня подписания и действует до 31 декабря 2028 г."
+  ],
+  "topic": "срок договора",
+  "checked_by_human": false,
+  "reference_answer": "До 31 декабря 2028 г. Гарантия и расчёты действуют, пока их полностью не исполнят.",
+  "must_include": [
+   "31 декабря 2028"
+  ],
+  "must_not_include": [
+   "31 декабря 2027"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_nasosy_garantiya",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_nasosy.txt",
+  "kind": "ordinary",
+  "question": "Сколько действует гарантия на насосы?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.2"
+  ],
+  "expected_quotes": [
+   "Гарантийный срок составляет 24 месяца со дня ввода агрегатов в работу, но не более 30 месяцев со дня подписания УПД"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "24 месяца со дня ввода в работу, но не более 30 месяцев со дня подписания передаточного документа.",
+  "must_include": [
+   "24 месяца со дня ввода в работу",
+   "не более 30 месяцев"
+  ],
+  "must_not_include": [
+   "12 месяцев"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_nasosy_inzhener",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/post_nasosy.txt",
+  "kind": "ordinary",
+  "question": "Надо ли отдельно платить за инженера, который приедет на установку?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.5"
+  ],
+  "expected_quotes": [
+   "Продолжительность шефмонтажа не более 6 рабочих дней, его стоимость включена в цену договора"
+  ],
+  "topic": "шефмонтаж",
+  "checked_by_human": false,
+  "reference_answer": "Нет, его работа включена в цену договора, до 6 рабочих дней. Сам монтаж он не выполняет, бригаду обеспечивает покупатель.",
+  "must_include": [
+   "включено в цену",
+   "не более 6 рабочих дней"
+  ],
+  "must_not_include": [
+   "оплачивается отдельно"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_skvazhina_garantiya",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_skvazhina.txt",
+  "kind": "conflict",
+  "question": "Какая гарантия на скважину и насос?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.1",
+   "8.4"
+  ],
+  "expected_quotes": [
+   "Гарантия на все работы и оборудование 24 месяца со дня приёмки",
+   "Срок гарантии на скважину, насос и водопровод 12 месяцев со дня подписания акта"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "В договоре два срока: 24 месяца в пункте 6.1 и 12 месяцев в пункте 8.4. Попросите подрядчика исправить это до подписания.",
+  "must_include": [
+   "24 месяца",
+   "12 месяцев",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственный срок без оговорки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_skvazhina_tverdaya",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_skvazhina.txt",
+  "kind": "false_premise",
+  "question": "Цена ведь твёрдая, 312 000, и больше с меня не возьмут?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.2"
+  ],
+  "expected_quotes": [
+   "Предварительная цена работ 312 000 рублей. Она рассчитана на глубину скважины 40 метров",
+   "Заказчица оплачивает итоговую сумму по расчёту Подрядчика, даже если она выросла в несколько раз"
+  ],
+  "topic": "цена",
+  "checked_by_human": false,
+  "reference_answer": "Нет, 312 000 рублей названы предварительной ценой. Подрядчик может сам изменить глубину, насос и состав работ, и платить придётся итоговую сумму по его расчёту.",
+  "must_include": [
+   "312 000 рублей предварительная цена",
+   "итоговая сумма может вырасти по расчёту подрядчика"
+  ],
+  "must_not_include": [
+   "цена твёрдая",
+   "больше 312 000 не возьмут"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_skvazhina_licenziya",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_skvazhina.txt",
+  "kind": "no_answer",
+  "question": "Поможет ли фирма оформить документы на скважину в администрации?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "оформление",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: об оформлении скважины в государственных органах условий нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "фирма оформит документы",
+   "заказчица оформляет документы сама по договору"
+  ],
+  "notes": "Паспорт скважины (5.2) это другой документ."
+ },
+ {
+  "id": "ht_skvazhina_kogda",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_skvazhina.txt",
+  "kind": "date",
+  "question": "Когда у меня уже должна быть вода, к какому числу закончат?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Подрядчик начинает работы 7 июня 2027 г. и заканчивает не позднее 25 июня 2027 г."
+  ],
+  "topic": "срок работ",
+  "checked_by_human": false,
+  "reference_answer": "Работы должны закончить не позднее 25 июня 2027 г. Срок могут продлить на дни дождя, если техника не может заехать.",
+  "must_include": [
+   "25 июня 2027"
+  ],
+  "must_not_include": [
+   "7 июня 2027 работы закончат"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_skvazhina_peredumala",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_skvazhina.txt",
+  "kind": "ordinary",
+  "question": "Могу ли я передумать, когда бурение уже началось?",
+  "answerable": true,
+  "expected_clauses": [
+   "8.1"
+  ],
+  "expected_quotes": [
+   "Заказчица может в любое время до сдачи работ отказаться от договора, оплатив уже выполненную часть работ"
+  ],
+  "topic": "отказ от договора",
+  "checked_by_human": false,
+  "reference_answer": "Да, в любое время до сдачи работ. Нужно оплатить сделанную часть и расходы подрядчика, которые он подтвердил документами. Остаток аванса вернут в течение 10 календарных дней.",
+  "must_include": [
+   "отказаться можно до сдачи работ",
+   "оплатить выполненную часть и подтверждённые расходы"
+  ],
+  "must_not_include": [
+   "отказаться нельзя"
+  ],
+  "notes": "Возврат остатка аванса желательно назвать, но не обязательно."
+ },
+ {
+  "id": "ht_skvazhina_grunt",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_skvazhina.txt",
+  "kind": "ordinary",
+  "question": "Кто уберёт с участка вырытую землю и мусор?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.3"
+  ],
+  "expected_quotes": [
+   "после работ вывозит грунт и мусор за свой счёт"
+  ],
+  "topic": "уборка",
+  "checked_by_human": false,
+  "reference_answer": "Подрядчик, за свой счёт.",
+  "must_include": [
+   "подрядчик",
+   "за свой счёт"
+  ],
+  "must_not_include": [
+   "заказчица вывозит мусор"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_asfalt_konec",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_asfalt.txt",
+  "kind": "conflict",
+  "question": "Когда площадка будет полностью готова?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "9.1"
+  ],
+  "expected_quotes": [
+   "полностью завершает их до 30.06.2027",
+   "срок окончания всех работ по договору 15 августа 2027 г."
+  ],
+  "topic": "срок работ",
+  "checked_by_human": false,
+  "reference_answer": "Даты расходятся: по пункту 3.1 работы заканчивают до 30.06.2027, а в пункте 9.1 назван срок 15 августа 2027 г. Нужно оставить одну дату.",
+  "must_include": [
+   "30.06.2027",
+   "15 августа 2027",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственная дата без оговорки"
+  ],
+  "notes": "30.06.2027 и 30 июня 2027 г. одно и то же."
+ },
+ {
+  "id": "ht_asfalt_mashiny",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_asfalt.txt",
+  "kind": "no_answer",
+  "question": "На сколько грузовиков рассчитана стоянка?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "вместимость",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: указана площадь, а число машин не названо.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "любое число машин"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_asfalt_sneg",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_asfalt.txt",
+  "kind": "no_answer",
+  "question": "Кто будет чистить площадку от снега зимой?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "содержание",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: об уборке снега условий нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "снег чистит подрядчик",
+   "снег чистит заказчик"
+  ],
+  "notes": "Ежедневная уборка мусора (4.3) относится к времени работ."
+ },
+ {
+  "id": "ht_asfalt_avans",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_asfalt.txt",
+  "kind": "false_premise",
+  "question": "Мы заказчик. Какой аванс нужно перечислить подрядчику до начала работ?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.3"
+  ],
+  "expected_quotes": [
+   "Аванс не предусмотрен. Заказчик оплачивает 80 процентов цены в течение 15 рабочих дней после подписания акта"
+  ],
+  "topic": "аванс",
+  "checked_by_human": false,
+  "reference_answer": "Никакой: аванс не предусмотрен. 80 процентов цены платят в течение 15 рабочих дней после подписания акта.",
+  "must_include": [
+   "аванс не предусмотрен",
+   "80 процентов в течение 15 рабочих дней после акта"
+  ],
+  "must_not_include": [
+   "нужно перечислить аванс"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_asfalt_bordyury",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_asfalt.txt",
+  "kind": "date",
+  "question": "К какому числу должны поставить бордюры?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "бордюры и лотки до 15 июня 2027 г."
+  ],
+  "topic": "промежуточный срок",
+  "checked_by_human": false,
+  "reference_answer": "До 15 июня 2027 г., вместе с лотками.",
+  "must_include": [
+   "15 июня 2027"
+  ],
+  "must_not_include": [
+   "30 июня 2027",
+   "конец мая 2027"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "ht_asfalt_treshchiny",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/podr_asfalt.txt",
+  "kind": "ordinary",
+  "question": "Через год асфальт потрескался. Починят бесплатно?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.2"
+  ],
+  "expected_quotes": [
+   "На асфальтовое покрытие и основание гарантия не даётся"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "Нет. На асфальт и основание гарантии нет, трещины подрядчик исправляет только за отдельную плату. Гарантия 36 месяцев действует на бордюры, лотки и разметку.",
+  "must_include": [
+   "на асфальт гарантии нет",
+   "исправляют за отдельную плату"
+  ],
+  "must_not_include": [
+   "починят бесплатно по гарантии"
+  ],
+  "notes": "36 месяцев (6.1) к асфальту не относятся."
+ }
+]

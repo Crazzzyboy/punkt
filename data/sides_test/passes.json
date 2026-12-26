@@ -1,0 +1,1929 @@
+{
+ "note": "Два прохода разметки одного ИИ: [вердикт, bears]. Итог после разбора расхождений в data/eval/risks_sides_test.json.",
+ "rows": [
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "unilateral_refusal",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "unilateral_refusal",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "unilateral_change_services",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "unilateral_change_services",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "jurisdiction",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "jurisdiction",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "penalty",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "penalty",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "payment_terms",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "payment_terms",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "liability_cap",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "liability_cap",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "acceptance",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_ocenka_truda",
+   "topic": "acceptance",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "unilateral_refusal",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "unilateral_refusal",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "unilateral_change_services",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "unilateral_change_services",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "jurisdiction",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "jurisdiction",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "penalty",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "penalty",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "payment_terms",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "payment_terms",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "liability_cap",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "liability_cap",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "acceptance",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_pozharnye_sistemy",
+   "topic": "acceptance",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "price_growth",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "price_growth",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "deadline",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "deadline",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "prepayment",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "prepayment",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "quality_warranty",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    "provider"
+   ],
+   "pass2": [
+    "unclear",
+    "provider"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "quality_warranty",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    "provider"
+   ],
+   "pass2": [
+    "unclear",
+    "provider"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "acceptance",
+   "party": "client",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "acceptance",
+   "party": "provider",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "penalty",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "penalty",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "unilateral_refusal",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_nauchnye_raboty",
+   "topic": "unilateral_refusal",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "deadline",
+   "party": "buyer",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "no_risk",
+    "seller"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "deadline",
+   "party": "seller",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "no_risk",
+    "seller"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "prepayment",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    ""
+   ],
+   "pass2": [
+    "no_risk",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "prepayment",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    ""
+   ],
+   "pass2": [
+    "no_risk",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "unilateral_change_services",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "unilateral_change_services",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "penalty",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "penalty",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "quality_warranty",
+   "party": "buyer",
+   "pass1": [
+    "unclear",
+    "seller"
+   ],
+   "pass2": [
+    "unclear",
+    "seller"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "quality_warranty",
+   "party": "seller",
+   "pass1": [
+    "unclear",
+    "seller"
+   ],
+   "pass2": [
+    "unclear",
+    "seller"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "acceptance",
+   "party": "buyer",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "acceptance",
+   "party": "seller",
+   "pass1": [
+    "unclear",
+    ""
+   ],
+   "pass2": [
+    "unclear",
+    ""
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "jurisdiction",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "otkr_sredstva_reabilitacii",
+   "topic": "jurisdiction",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "unilateral_refusal",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "unilateral_refusal",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "unilateral_change_services",
+   "party": "client",
+   "pass1": [
+    "risk",
+    "client"
+   ],
+   "pass2": [
+    "risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "unilateral_change_services",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "client"
+   ],
+   "pass2": [
+    "no_risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "jurisdiction",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "jurisdiction",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "penalty",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "penalty",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "payment_terms",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "payment_terms",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "liability_cap",
+   "party": "client",
+   "pass1": [
+    "risk",
+    "client"
+   ],
+   "pass2": [
+    "risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "liability_cap",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "client"
+   ],
+   "pass2": [
+    "no_risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "acceptance",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_uborka",
+   "topic": "acceptance",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "deadline",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "deadline",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "prepayment",
+   "party": "buyer",
+   "pass1": [
+    "risk",
+    "buyer"
+   ],
+   "pass2": [
+    "risk",
+    "buyer"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "prepayment",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "buyer"
+   ],
+   "pass2": [
+    "no_risk",
+    "buyer"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "unilateral_change_services",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "unilateral_change_services",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "penalty",
+   "party": "buyer",
+   "pass1": [
+    "risk",
+    "buyer"
+   ],
+   "pass2": [
+    "risk",
+    "buyer"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "penalty",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "buyer"
+   ],
+   "pass2": [
+    "no_risk",
+    "buyer"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "quality_warranty",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "seller"
+   ],
+   "pass2": [
+    "no_risk",
+    "seller"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "quality_warranty",
+   "party": "seller",
+   "pass1": [
+    "risk",
+    "seller"
+   ],
+   "pass2": [
+    "risk",
+    "seller"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "acceptance",
+   "party": "buyer",
+   "pass1": [
+    "no_risk",
+    "seller"
+   ],
+   "pass2": [
+    "no_risk",
+    "seller"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "acceptance",
+   "party": "seller",
+   "pass1": [
+    "risk",
+    "seller"
+   ],
+   "pass2": [
+    "risk",
+    "seller"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "jurisdiction",
+   "party": "buyer",
+   "pass1": [
+    "risk",
+    "buyer"
+   ],
+   "pass2": [
+    "risk",
+    "buyer"
+   ]
+  },
+  {
+   "doc": "vyd_upakovka",
+   "topic": "jurisdiction",
+   "party": "seller",
+   "pass1": [
+    "no_risk",
+    "buyer"
+   ],
+   "pass2": [
+    "no_risk",
+    "buyer"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "price_growth",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "price_growth",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "deadline",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "deadline",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "prepayment",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "prepayment",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "penalty",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "penalty",
+   "party": "provider",
+   "pass1": [
+    "risk",
+    "provider"
+   ],
+   "pass2": [
+    "risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "quality_warranty",
+   "party": "client",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "quality_warranty",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "provider"
+   ],
+   "pass2": [
+    "no_risk",
+    "provider"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "acceptance",
+   "party": "client",
+   "pass1": [
+    "risk",
+    "client"
+   ],
+   "pass2": [
+    "risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "acceptance",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "client"
+   ],
+   "pass2": [
+    "no_risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "unilateral_refusal",
+   "party": "client",
+   "pass1": [
+    "risk",
+    "client"
+   ],
+   "pass2": [
+    "risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_krovlya",
+   "topic": "unilateral_refusal",
+   "party": "provider",
+   "pass1": [
+    "no_risk",
+    "client"
+   ],
+   "pass2": [
+    "no_risk",
+    "client"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "rent_change",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "rent_change",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "deposit",
+   "party": "tenant",
+   "pass1": [
+    "risk",
+    "tenant"
+   ],
+   "pass2": [
+    "risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "deposit",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "tenant"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "penalty",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "landlord"
+   ],
+   "pass2": [
+    "no_risk",
+    "landlord"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "penalty",
+   "party": "landlord",
+   "pass1": [
+    "risk",
+    "landlord"
+   ],
+   "pass2": [
+    "risk",
+    "landlord"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "repairs",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "repairs",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "improvements",
+   "party": "tenant",
+   "pass1": [
+    "risk",
+    "tenant"
+   ],
+   "pass2": [
+    "risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "improvements",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "tenant"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "unilateral_refusal",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "landlord"
+   ],
+   "pass2": [
+    "no_risk",
+    "landlord"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "unilateral_refusal",
+   "party": "landlord",
+   "pass1": [
+    "risk",
+    "landlord"
+   ],
+   "pass2": [
+    "risk",
+    "landlord"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "jurisdiction",
+   "party": "tenant",
+   "pass1": [
+    "risk",
+    "tenant"
+   ],
+   "pass2": [
+    "risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_magazin",
+   "topic": "jurisdiction",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "tenant"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "rent_change",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "landlord"
+   ],
+   "pass2": [
+    "no_risk",
+    "landlord"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "rent_change",
+   "party": "landlord",
+   "pass1": [
+    "risk",
+    "landlord"
+   ],
+   "pass2": [
+    "risk",
+    "landlord"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "deposit",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "deposit",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "penalty",
+   "party": "tenant",
+   "pass1": [
+    "risk",
+    "tenant"
+   ],
+   "pass2": [
+    "risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "penalty",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "tenant"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "repairs",
+   "party": "tenant",
+   "pass1": [
+    "risk",
+    "tenant"
+   ],
+   "pass2": [
+    "risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "repairs",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "tenant"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "improvements",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    ""
+   ],
+   "pass2": [
+    "no_risk",
+    ""
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "improvements",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    ""
+   ],
+   "pass2": [
+    "no_risk",
+    ""
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "unilateral_refusal",
+   "party": "tenant",
+   "pass1": [
+    "risk",
+    "tenant"
+   ],
+   "pass2": [
+    "risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "unilateral_refusal",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "tenant"
+   ],
+   "pass2": [
+    "no_risk",
+    "tenant"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "jurisdiction",
+   "party": "tenant",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_kvartira",
+   "topic": "jurisdiction",
+   "party": "landlord",
+   "pass1": [
+    "no_risk",
+    "both"
+   ],
+   "pass2": [
+    "no_risk",
+    "both"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "probation",
+   "party": "employee",
+   "pass1": [
+    "risk",
+    "employee"
+   ],
+   "pass2": [
+    "risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "probation",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "vacation",
+   "party": "employee",
+   "pass1": [
+    "no_risk",
+    "employer"
+   ],
+   "pass2": [
+    "no_risk",
+    "employer"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "vacation",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employer"
+   ],
+   "pass2": [
+    "no_risk",
+    "employer"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "irregular_day",
+   "party": "employee",
+   "pass1": [
+    "risk",
+    "employee"
+   ],
+   "pass2": [
+    "risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "irregular_day",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "pay_schedule",
+   "party": "employee",
+   "pass1": [
+    "no_risk",
+    "employer"
+   ],
+   "pass2": [
+    "no_risk",
+    "employer"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "pay_schedule",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employer"
+   ],
+   "pass2": [
+    "no_risk",
+    "employer"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "bonus_discretion",
+   "party": "employee",
+   "pass1": [
+    "no_risk",
+    "employer"
+   ],
+   "pass2": [
+    "no_risk",
+    "employer"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "bonus_discretion",
+   "party": "employer",
+   "pass1": [
+    "risk",
+    "employer"
+   ],
+   "pass2": [
+    "risk",
+    "employer"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "deductions",
+   "party": "employee",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "deductions",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "fines",
+   "party": "employee",
+   "pass1": [
+    "risk",
+    "employee"
+   ],
+   "pass2": [
+    "risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "fines",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "training_costs",
+   "party": "employee",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "training_costs",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "full_liability",
+   "party": "employee",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "full_liability",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "non_compete",
+   "party": "employee",
+   "pass1": [
+    "risk",
+    "employee"
+   ],
+   "pass2": [
+    "risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "non_compete",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "unilateral_change",
+   "party": "employee",
+   "pass1": [
+    "risk",
+    "employee"
+   ],
+   "pass2": [
+    "risk",
+    "employee"
+   ]
+  },
+  {
+   "doc": "vyd_kladovshchik",
+   "topic": "unilateral_change",
+   "party": "employer",
+   "pass1": [
+    "no_risk",
+    "employee"
+   ],
+   "pass2": [
+    "no_risk",
+    "employee"
+   ]
+  }
+ ]
+}

@@ -174,3 +174,9 @@ def test_job_error_trace(server):
     rows = traces.read_spans(data_dir / "logs")
     root = next(r for r in rows if r["name"] == "jobs.run")
     assert root["status"] == "error" and root["error_code"]
+
+
+def test_rotated_logs_are_read_from_the_oldest(tmp_path):
+    for name in ("events.jsonl", "events.jsonl.1", "events.jsonl.2"):
+        (tmp_path / name).write_text(json.dumps({"event": "span", "trace_id": name}) + "\n", encoding="utf-8")
+    assert [r["trace_id"] for r in traces.read_spans(tmp_path)] == ["events.jsonl.2", "events.jsonl.1", "events.jsonl"]

@@ -55,7 +55,7 @@ def test_docx_content_controls_and_nested_tables_preserve_substantive_text(tmp_p
     assert next(f for f in analysis["fields"] if f["key"] == "price")["normalised"]["amount"] == 987654
 
 
-def test_docx_unresolved_changes_are_explicitly_incomplete(tmp_path):
+def test_docx_inserted_paragraph_is_read_as_accepted(tmp_path):
     path = tmp_path / "tracked.docx"
     doc = Document()
     doc.add_paragraph("1.1. Согласованный читаемый основной текст договора.")
@@ -65,8 +65,9 @@ def test_docx_unresolved_changes_are_explicitly_incomplete(tmp_path):
     inserted.append(paragraph._p)
     doc.save(path)
     result = parse_file(path, "f", "d", tmp_path / "pages")
-    assert "Непринятая" not in " ".join(s["text"] for s in result["spans"])
-    assert any("Анализ неполный" in warning for warning in result["warnings"])
+    assert "Непринятая новая обязанность." in [s["text"] for s in result["spans"]]
+    assert result["source_complete"] and result["source_notes"] == ["docx_changes_accepted"]
+    assert any("Разобран текст с принятыми правками" in warning for warning in result["warnings"])
 
 
 def _document():

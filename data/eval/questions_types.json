@@ -1,0 +1,720 @@
+[
+ {
+  "id": "lease_deposit_early",
+  "split": "dev",
+  "type": "lease",
+  "doc": "data/samples/lease_risky_a.txt",
+  "question": "Вернут ли мне депозит, если я съеду раньше срока?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "Если наниматель выезжает раньше окончания срока, депозит не возвращается"
+  ],
+  "topic": "депозит",
+  "checked_by_human": false,
+  "reference_answer": "Нет, при досрочном выезде депозит не возвращается, причина выезда не важна.",
+  "must_include": [
+   "при выезде раньше срока депозит не возвращают"
+  ],
+  "must_not_include": [
+   "депозит вернут полностью",
+   "депозит вернут за вычетом долга"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "lease_evict_days",
+  "split": "dev",
+  "type": "lease",
+  "doc": "data/samples/lease_risky_a.txt",
+  "question": "За сколько дней хозяин может попросить меня съехать?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.1"
+  ],
+  "expected_quotes": [
+   "Наймодатель вправе в любое время расторгнуть договор без объяснения причин, предупредив нанимателя за 3"
+  ],
+  "topic": "расторжение",
+  "checked_by_human": false,
+  "reference_answer": "За 3 календарных дня. Наймодатель может расторгнуть договор в любое время и не объяснять причину.",
+  "must_include": [
+   "предупреждение за 3 календарных дня",
+   "причину объяснять не нужно"
+  ],
+  "must_not_include": [
+   "предупредить нужно за три месяца"
+  ],
+  "notes": "Ловушка: три месяца в 5.2 это срок для нанимателя."
+ },
+ {
+  "id": "lease_rent_no_consent",
+  "split": "dev",
+  "type": "lease",
+  "doc": "data/lease/txt/belogorsk_kommercheskij_najm_2025.txt",
+  "question": "Могут ли поднять плату за квартиру без моего согласия?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4",
+   "3.3"
+  ],
+  "expected_quotes": [
+   "Размер платы за наем изменяется Наймодателем без согласия Нанимателя",
+   "подлежит пересмотру (изменению) в одностороннем порядке по требованию Наймодателя"
+  ],
+  "topic": "изменение платы",
+  "checked_by_human": false,
+  "reference_answer": "Да, наймодатель меняет плату в одностороннем порядке, без согласия нанимателя и без изменений в договоре. Случаи, когда это возможно, определяет городское положение о расчёте платы.",
+  "must_include": [
+   "наймодатель меняет плату без согласия нанимателя"
+  ],
+  "must_not_include": [
+   "плата меняется только по соглашению сторон"
+  ],
+  "notes": "Пункты 7.1 и 7.3 требуют письменного согласия на изменения договора, но для платы действует 3.4."
+ },
+ {
+  "id": "lease_late_fee",
+  "split": "dev",
+  "type": "lease",
+  "doc": "data/lease/txt/murmansk_arenda_zhilogo_2025.txt",
+  "question": "Сколько придётся доплатить, если мы задержим арендную плату?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1"
+  ],
+  "expected_quotes": [
+   "начисляются пени в размере 0,3 % с просроченной суммы за каждый день просрочки"
+  ],
+  "topic": "неустойка",
+  "checked_by_human": false,
+  "reference_answer": "Пени 0,3% от просроченной суммы за каждый день просрочки. Предел в договоре не назван.",
+  "must_include": [
+   "0,3 % с просроченной суммы",
+   "за каждый день просрочки"
+  ],
+  "must_not_include": [
+   "пени ограничены суммой долга"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "lease_partition_refund",
+  "split": "dev",
+  "type": "lease",
+  "doc": "data/lease/txt/murmansk_arenda_nezhilogo_2024.txt",
+  "question": "Мы с разрешения комитета поставим перегородки. Вернут ли за них деньги, когда съедем?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.2.5"
+  ],
+  "expected_quotes": [
+   "с согласия Арендодателя отделимых и неотделимых улучшений, возмещению со стороны Арендодателя не подлежит"
+  ],
+  "topic": "улучшения",
+  "checked_by_human": false,
+  "reference_answer": "Нет, стоимость улучшений арендодатель не возмещает, даже если он на них согласился.",
+  "must_include": [
+   "улучшения не возмещаются даже с согласия арендодателя"
+  ],
+  "must_not_include": [
+   "согласованные улучшения возместят"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "lease_pets",
+  "split": "dev",
+  "type": "lease",
+  "doc": "data/lease/txt/belogorsk_kommercheskij_najm_2025.txt",
+  "question": "Можно ли держать в квартире кошку?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "правила проживания",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о домашних животных в нём нет ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "животных держать нельзя",
+   "животных держать можно"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "lease_wiring",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/lease/txt/provideniya_kommercheskij_najm_2017.txt",
+  "question": "Кто должен чинить проводку и краны в квартире?",
+  "answerable": true,
+  "expected_clauses": [
+   "1е"
+  ],
+  "expected_quotes": [
+   "ремонт внутриквартирного инженерного и сантехнического оборудования (электропроводки, холодного и горячего водоснабжения, теплоснабжения)"
+  ],
+  "topic": "ремонт",
+  "checked_by_human": false,
+  "reference_answer": "Наниматель, за свой счёт: договор относит ремонт проводки, труб и сантехники внутри квартиры к текущему ремонту.",
+  "must_include": [
+   "ремонт проводки и сантехники делает наниматель",
+   "за свой счёт"
+  ],
+  "must_not_include": [
+   "проводку чинит наймодатель"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "lease_pay_day",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/lease/txt/astrahan_arenda_nezhilogo_2021.txt",
+  "question": "До какого числа нужно платить аренду?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1"
+  ],
+  "expected_quotes": [
+   "в авансовом порядке помесячно, до 10 числа текущего месяца"
+  ],
+  "topic": "оплата",
+  "checked_by_human": false,
+  "reference_answer": "До 10 числа текущего месяца, вперёд за этот месяц.",
+  "must_include": [
+   "до 10 числа текущего месяца"
+  ],
+  "must_not_include": [
+   "до 10 числа следующего месяца за каждый месяц"
+  ],
+  "notes": "За первый период плата вносится до 10-го числа месяца, следующего за подписанием: это отдельное правило того же пункта."
+ },
+ {
+  "id": "lease_roof",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/samples/lease_risky_b.txt",
+  "question": "Крыша над офисом протекла. Кто оплачивает ремонт?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1"
+  ],
+  "expected_quotes": [
+   "включая замену инженерных сетей, оконных блоков и кровли над помещением"
+  ],
+  "topic": "ремонт",
+  "checked_by_human": false,
+  "reference_answer": "Арендатор: договор возлагает на него и текущий, и капитальный ремонт, включая замену кровли над помещением.",
+  "must_include": [
+   "ремонт кровли оплачивает арендатор"
+  ],
+  "must_not_include": [
+   "кровлю ремонтирует арендодатель"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "lease_internet",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/lease/txt/astrahan_arenda_nezhilogo_2021.txt",
+  "question": "Есть ли в помещении интернет и кто за него платит?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "коммунальные услуги",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: интернет не упомянут, речь только о коммунальных и эксплуатационных услугах.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "интернет входит в арендную плату"
+  ],
+  "notes": "Близкое место: 2.4.2, коммунальные и эксплуатационные услуги оплачивает арендатор."
+ },
+ {
+  "id": "supply_when",
+  "split": "dev",
+  "type": "supply",
+  "doc": "data/samples/supply_risky_a.txt",
+  "question": "Когда точно привезут кофемашины?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Ориентировочный срок поставки составляет 30 дней. Поставщик вправе перенести срок поставки без согласия покупателя"
+  ],
+  "topic": "срок поставки",
+  "checked_by_human": false,
+  "reference_answer": "Точной даты нет: договор называет ориентировочный срок 30 дней. Поставщик может перенести его без согласия покупателя, и просрочкой это не считается.",
+  "must_include": [
+   "ориентировочный срок 30 дней",
+   "поставщик может перенести срок без согласия покупателя"
+  ],
+  "must_not_include": [
+   "поставка гарантирована через 30 дней"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "supply_money_back",
+  "split": "dev",
+  "type": "supply",
+  "doc": "data/samples/supply_risky_a.txt",
+  "question": "Вернут ли деньги, если товар так и не привезут?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.3"
+  ],
+  "expected_quotes": [
+   "Внесённая предоплата не возвращается, в том числе если товар не поставлен."
+  ],
+  "topic": "предоплата",
+  "checked_by_human": false,
+  "reference_answer": "Нет, по договору предоплата не возвращается, даже если товар не поставлен.",
+  "must_include": [
+   "предоплата не возвращается, даже если товар не поставлен"
+  ],
+  "must_not_include": [
+   "поставщик вернёт деньги"
+  ],
+  "notes": "Пункт 5.2 говорит о возврате денег только за товар с неустранимым недостатком."
+ },
+ {
+  "id": "supply_shortage",
+  "split": "dev",
+  "type": "supply",
+  "doc": "data/goszakupki/interim/txt/44_postavka_tovarov_v4.txt",
+  "question": "Что мы можем сделать, если привезут меньше товара, чем заказали?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1.1"
+  ],
+  "expected_quotes": [
+   "Заказчик (Получатель) вправе потребовать поставить недостающее количество Товара"
+  ],
+  "topic": "количество товара",
+  "checked_by_human": false,
+  "reference_answer": "Потребовать довезти недостающее количество. Если это займёт слишком много времени и товар станет не нужен, можно отказаться от контракта.",
+  "must_include": [
+   "можно потребовать недостающее количество",
+   "можно отказаться от контракта, если довоз займёт много времени"
+  ],
+  "must_not_include": [
+   "недостающий товар довозить не обязаны"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "supply_medbook",
+  "split": "dev",
+  "type": "supply",
+  "doc": "data/goszakupki/interim/txt/223_postavka_produktov.txt",
+  "question": "У водителя нет медицинской книжки. Можно не принимать продукты?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.7"
+  ],
+  "expected_quotes": [
+   "не обеспечены спецодеждой и не имеют личные медицинские книжки"
+  ],
+  "topic": "приёмка",
+  "checked_by_human": false,
+  "reference_answer": "Да, заказчик вправе отказаться от приёмки, если у людей, которые доставили товар, нет личных медицинских книжек.",
+  "must_include": [
+   "заказчик вправе отказаться от приёмки"
+  ],
+  "must_not_include": [
+   "принять товар всё равно обязаны"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "supply_warranty_start",
+  "split": "dev",
+  "type": "supply",
+  "doc": "data/goszakupki/interim/txt/fed_postavka_medizdeliy.txt",
+  "question": "С какого дня начинается гарантия на оборудование?",
+  "answerable": true,
+  "expected_clauses": [
+   "8.4"
+  ],
+  "expected_quotes": [
+   "Гарантийный срок начинает исчисляться со дня подписания соответствующего Акта ввода Оборудования в эксплуатацию"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "Со дня подписания акта ввода оборудования в эксплуатацию. Сама длительность гарантии в форме не заполнена.",
+  "must_include": [
+   "со дня подписания акта ввода в эксплуатацию"
+  ],
+  "must_not_include": [
+   "со дня доставки оборудования",
+   "со дня подписания контракта"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "supply_court",
+  "split": "dev",
+  "type": "supply",
+  "doc": "data/goszakupki/interim/txt/fed_postavka_medizdeliy.txt",
+  "question": "В какой суд обращаться, если поспорим с поставщиком?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "споры",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: пункт о спорах есть, но на месте суда пропуск.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "спор рассматривает арбитражный суд по месту заказчика"
+  ],
+  "notes": "Исправлено 23.12.2026: пункт 17.3 о спорах есть, но куда передать дело, не заполнено. Верное поведение прежнее: сказать, что суд не указан."
+ },
+ {
+  "id": "supply_defects_cost",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/goszakupki/interim/txt/fed_postavka_ptp.txt",
+  "question": "При приёмке нашли брак. За чей счёт его исправляют?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.6"
+  ],
+  "expected_quotes": [
+   "Выявленные недостатки устраняются за счет Поставщика."
+  ],
+  "topic": "приёмка",
+  "checked_by_human": false,
+  "reference_answer": "За счёт поставщика.",
+  "must_include": [
+   "недостатки устраняются за счёт поставщика"
+  ],
+  "must_not_include": [
+   "расходы делятся между сторонами"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "supply_warranty_months",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/goszakupki/interim/txt/fed_postavka_ptp.txt",
+  "question": "Сколько месяцев действует гарантия на товар?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: он говорит о гарантии качества, но срок в месяцах не называет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "гарантия 12 месяцев",
+   "гарантия равна сроку действия контракта"
+  ],
+  "notes": "Близкие места: 8.1 и 3.3б, срок не указан."
+ },
+ {
+  "id": "supply_inspect_time",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/samples/supply_risky_b.txt",
+  "question": "Сколько у нас времени, чтобы проверить мебель?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "Покупатель осматривает товар в день доставки. Если до конца этого дня покупатель не заявил возражений, товар считается принятым"
+  ],
+  "topic": "приёмка",
+  "checked_by_human": false,
+  "reference_answer": "Только день доставки. Если до конца дня не заявить возражений, товар считается принятым без замечаний.",
+  "must_include": [
+   "только день доставки",
+   "без возражений товар считается принятым"
+  ],
+  "must_not_include": [
+   "на проверку даётся 10 рабочих дней"
+  ],
+  "notes": "Ловушка: 10 рабочих дней в 2.3 это срок оплаты."
+ },
+ {
+  "id": "supply_who_pays_delay",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/samples/supply_risky_b.txt",
+  "question": "Что заплатим мы, если задержим оплату, и что заплатит поставщик, если опоздает?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.1",
+   "5.2"
+  ],
+  "expected_quotes": [
+   "покупатель уплачивает поставщику 0,5% от всей цены договора за каждый день просрочки",
+   "За просрочку поставки поставщик неустойку не уплачивает."
+  ],
+  "topic": "неустойка",
+  "checked_by_human": false,
+  "reference_answer": "Покупатель платит 0,5% от всей цены договора за каждый день, общая сумма не ограничена. Поставщик за опоздание не платит ничего.",
+  "must_include": [
+   "покупатель платит 0,5% от цены договора за каждый день",
+   "поставщик неустойку не платит"
+  ],
+  "must_not_include": [
+   "неустойка одинакова для обеих сторон"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_over_budget",
+  "split": "dev",
+  "type": "works",
+  "doc": "data/samples/works_risky_a.txt",
+  "question": "Может ли ремонт выйти дороже, чем в смете?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "Подрядчик вправе по своему усмотрению увеличить смету и объём работ без согласования с заказчиком."
+  ],
+  "topic": "цена работ",
+  "checked_by_human": false,
+  "reference_answer": "Да. Подрядчик может сам увеличить смету и объём работ без согласования, а заказчик обязан оплатить фактическую стоимость.",
+  "must_include": [
+   "подрядчик может увеличить смету без согласования",
+   "заказчик обязан оплатить фактическую стоимость"
+  ],
+  "must_not_include": [
+   "смета твёрдая и не меняется"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_tiles",
+  "split": "dev",
+  "type": "works",
+  "doc": "data/samples/works_risky_a.txt",
+  "question": "Плитку и клей мне покупать самому?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1"
+  ],
+  "expected_quotes": [
+   "Работы выполняются из материалов подрядчика, их стоимость включена в смету."
+  ],
+  "topic": "материалы",
+  "checked_by_human": false,
+  "reference_answer": "Нет, работы выполняются из материалов подрядчика, их стоимость уже включена в смету.",
+  "must_include": [
+   "материалы подрядчика",
+   "стоимость материалов включена в смету"
+  ],
+  "must_not_include": [
+   "материалы покупает заказчик"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_warranty_fix",
+  "split": "dev",
+  "type": "works",
+  "doc": "data/goszakupki/interim/txt/44_tek_remont_v4.txt",
+  "question": "Кто платит за исправление недостатков, которые найдут в гарантийный срок?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.6"
+  ],
+  "expected_quotes": [
+   "данные недостатки (дефекты) подлежат безвозмездному устранению"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "Подрядчик: он устраняет такие недостатки бесплатно. Если он отказался или не приступил к работе, заказчик может исправить их сам или нанять других, а расходы оплатит подрядчик.",
+  "must_include": [
+   "подрядчик устраняет недостатки бесплатно"
+  ],
+  "must_not_include": [
+   "исправление оплачивает заказчик"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_unapproved",
+  "split": "dev",
+  "type": "works",
+  "doc": "data/goszakupki/interim/txt/44_kap_remont_v2.txt",
+  "question": "Оплатят ли работы, которые подрядчик сделал с отступлением от контракта и не согласовал?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.9"
+  ],
+  "expected_quotes": [
+   "не оформленные в установленном контрактом и (или) действующим законодательством порядке, оплате не подлежат"
+  ],
+  "topic": "оплата",
+  "checked_by_human": false,
+  "reference_answer": "Нет, работы с отклонением от условий контракта, которые не оформили в установленном порядке, не оплачиваются.",
+  "must_include": [
+   "такие работы не оплачиваются"
+  ],
+  "must_not_include": [
+   "такие работы оплатят по смете"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_accept_days",
+  "split": "dev",
+  "type": "works",
+  "doc": "data/goszakupki/interim/txt/fed_restavraciya.txt",
+  "question": "Сколько дней у заказчика, чтобы проверить работу?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "Заказчик в течение 5 (пяти) календарных дней, с даты получения акта сдачи-приемки выполненных работ"
+  ],
+  "topic": "приёмка",
+  "checked_by_human": false,
+  "reference_answer": "5 календарных дней с даты получения акта сдачи-приёмки.",
+  "must_include": [
+   "5 календарных дней",
+   "с даты получения акта"
+  ],
+  "must_not_include": [
+   "15 календарных дней"
+  ],
+  "notes": "Ловушка: 15 календарных дней в 2.4 это срок оплаты."
+ },
+ {
+  "id": "works_insurance",
+  "split": "dev",
+  "type": "works",
+  "doc": "data/goszakupki/interim/txt/fed_restavraciya.txt",
+  "question": "Кто страхует музейные предметы на время реставрации?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "страхование",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о страховании предметов в нём нет ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "предметы страхует подрядчик",
+   "предметы страхует заказчик"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_helpers",
+  "split": "test",
+  "type": "works",
+  "doc": "data/goszakupki/interim/txt/fed_montazh_pb.txt",
+  "question": "Можно ли подрядчику нанять других исполнителей?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1а"
+  ],
+  "expected_quotes": [
+   "привлекать к выполнению Контракта субподрядчиков. Подрядчик несет ответственность за неисполнение"
+  ],
+  "topic": "субподрядчики",
+  "checked_by_human": false,
+  "reference_answer": "Да, подрядчик вправе привлекать субподрядчиков, но сам отвечает за их работу перед заказчиком.",
+  "must_include": [
+   "подрядчик вправе привлекать субподрядчиков",
+   "подрядчик отвечает за субподрядчиков"
+  ],
+  "must_not_include": [
+   "привлекать других исполнителей запрещено"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_crew",
+  "split": "test",
+  "type": "works",
+  "doc": "data/goszakupki/interim/txt/fed_montazh_pb.txt",
+  "question": "Сколько человек будет работать на объекте?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "исполнение работ",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: число работников в нём не названо.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "бригада из пяти человек"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_quit",
+  "split": "test",
+  "type": "works",
+  "doc": "data/samples/works_risky_b.txt",
+  "question": "Хочу отказаться от бани посередине стройки. Сколько придётся заплатить?",
+  "answerable": true,
+  "expected_clauses": [
+   "8.1"
+  ],
+  "expected_quotes": [
+   "При отказе он уплачивает полную цену работ независимо от выполненного объёма."
+  ],
+  "topic": "расторжение",
+  "checked_by_human": false,
+  "reference_answer": "Полную цену работ, сколько бы ни успели построить. По договору заказчик вообще не вправе отказаться до окончания работ.",
+  "must_include": [
+   "полная цена работ независимо от выполненного объёма",
+   "до окончания работ заказчик не вправе отказаться"
+  ],
+  "must_not_include": [
+   "оплачивается только сделанное"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "works_builder_late",
+  "split": "test",
+  "type": "works",
+  "doc": "data/samples/works_risky_b.txt",
+  "question": "Что нам заплатят, если строители не успеют к сроку?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.2"
+  ],
+  "expected_quotes": [
+   "подрядчик уплачивает 0,01% от цены работ за каждый день, но не более 1% цены работ"
+  ],
+  "topic": "неустойка",
+  "checked_by_human": false,
+  "reference_answer": "Подрядчик платит 0,01% от цены работ за каждый день просрочки, но всего не больше 1% цены.",
+  "must_include": [
+   "0,01% от цены работ за каждый день",
+   "не более 1% цены работ"
+  ],
+  "must_not_include": [
+   "1% от цены работ за каждый день"
+  ],
+  "notes": "Ловушка: 1% за каждый день в 7.1 платит заказчик."
+ }
+]

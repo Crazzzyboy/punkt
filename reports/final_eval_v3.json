@@ -1,0 +1,138 @@
+{
+ "code": "8eb943e",
+ "model": "qwen3.5-9b (AITunnel)",
+ "parts": [
+  {
+   "part": "answers_types_dev",
+   "title": "Вопросы, новые типы, dev",
+   "split": "dev",
+   "status": "done",
+   "numbers": "прошли проверки кодом 18/18; процитированы все нужные пункты 15/15; честный отказ 3/3",
+   "not_measured": "0/18",
+   "spent_rub": 0.0,
+   "minutes": 0.7,
+   "report": "answers_eval_qwen3.5-9b_e5_types_dev_v3.md"
+  },
+  {
+   "part": "answers_types_test",
+   "title": "Вопросы, новые типы, test",
+   "split": "test",
+   "status": "done",
+   "numbers": "прошли проверки кодом 12/12; процитированы все нужные пункты 9/9; честный отказ 3/3",
+   "not_measured": "0/12",
+   "spent_rub": 0.75,
+   "minutes": 0.9,
+   "report": "answers_eval_qwen3.5-9b_e5_types_test_v3.md"
+  },
+  {
+   "part": "risks_types_dev",
+   "title": "Риски, новые типы, dev",
+   "split": "dev",
+   "status": "done",
+   "numbers": "найдено рисков 23/24 (правила 2/24); верных замечаний 23/26; ложных тревог 3/35; негодных ответов 0/84",
+   "not_measured": "0/84",
+   "spent_rub": 0.0,
+   "minutes": 0.7,
+   "report": "risks_eval_aitunnel_qwen3.5-9b_types_dev_v3.md"
+  },
+  {
+   "part": "risks_types_test",
+   "title": "Риски, новые типы, test",
+   "split": "test",
+   "status": "done",
+   "numbers": "найдено рисков 16/19 (правила 1/19); верных замечаний 16/16; ложных тревог 0/23; негодных ответов 0/49",
+   "not_measured": "0/49",
+   "spent_rub": 1.79,
+   "minutes": 0.7,
+   "report": "risks_eval_aitunnel_qwen3.5-9b_types_test_v3.md"
+  },
+  {
+   "part": "sides_dev",
+   "title": "Стороны договора, dev",
+   "split": "dev",
+   "status": "done",
+   "numbers": "верный вердикт за выбранную сторону 136/142 (без сомнительных записей 136/142); найдено 52/56; ложных там, где условие выгодно, 1/52, на ровных условиях 1/34; сторона названа верно 100/102; условия: статус 24/24, спорят сами с собой 0/24",
+   "not_measured": "0/166",
+   "spent_rub": 0.0,
+   "minutes": 0.4,
+   "report": "sides_eval_aitunnel_qwen3.5-9b_risks_sides_v3.md"
+  },
+  {
+   "part": "sides_test",
+   "title": "Стороны договора, test",
+   "split": "test",
+   "status": "done",
+   "numbers": "верный вердикт за выбранную сторону 108/128 (без сомнительных записей 98/111); найдено 25/32; ложных там, где условие выгодно, 5/32, на ровных условиях 8/64; сторона названа верно 48/58; условия: статус 46/54, спорят сами с собой 4/54",
+   "not_measured": "0/202",
+   "spent_rub": 5.71,
+   "minutes": 1.6,
+   "report": "sides_eval_aitunnel_qwen3.5-9b_risks_sides_test_v3.md"
+  },
+  {
+   "part": "fields_types_dev",
+   "title": "Условия, новые типы, dev",
+   "split": "dev",
+   "status": "done",
+   "numbers": "«есть или нет» верно 118/120 (правила 116/120); точный статус 101/120; верный пункт 107/114; негодных ответов 0/120",
+   "not_measured": "0/120",
+   "spent_rub": 0.0,
+   "minutes": 0.5,
+   "report": "fields_eval_aitunnel_qwen3.5-9b_types_dev_v3.md"
+  },
+  {
+   "part": "fields_types_test",
+   "title": "Условия, новые типы, test",
+   "split": "test",
+   "status": "done",
+   "numbers": "«есть или нет» верно 68/70 (правила 68/70); точный статус 55/70; верный пункт 61/65; негодных ответов 0/70",
+   "not_measured": "0/70",
+   "spent_rub": 1.54,
+   "minutes": 0.6,
+   "report": "fields_eval_aitunnel_qwen3.5-9b_types_test_v3.md"
+  },
+  {
+   "part": "risks_old",
+   "title": "Риски, трудовые и услуги",
+   "split": "",
+   "status": "done",
+   "numbers": "найдено рисков 24/28 (правила 9/28); верных замечаний 24/26; ложных тревог 2/110; негодных ответов 0/174",
+   "not_measured": "0/174",
+   "spent_rub": 0.0,
+   "minutes": 0.6,
+   "report": "risks_eval_aitunnel_qwen3.5-9b_v3.md"
+  },
+  {
+   "part": "answers_old_dev",
+   "title": "Вопросы, трудовые и услуги, dev",
+   "split": "dev",
+   "status": "done",
+   "numbers": "прошли проверки кодом 36/36; процитированы все нужные пункты 26/29; честный отказ 7/7",
+   "not_measured": "0/36",
+   "spent_rub": 0.0,
+   "minutes": 0.4,
+   "report": "answers_eval_qwen3.5-9b_e5_dev_v3.md"
+  },
+  {
+   "part": "answers_old_test",
+   "title": "Вопросы, трудовые и услуги, test",
+   "split": "test",
+   "status": "done",
+   "numbers": "прошли проверки кодом 24/24; процитированы все нужные пункты 20/20; честный отказ 4/4",
+   "not_measured": "0/24",
+   "spent_rub": 1.23,
+   "minutes": 0.6,
+   "report": "answers_eval_qwen3.5-9b_e5_test_v3.md"
+  },
+  {
+   "part": "fields_old",
+   "title": "Условия, трудовые и услуги",
+   "split": "",
+   "status": "done",
+   "numbers": "«есть или нет» верно 125/134 (правила 125/134); точный статус 101/134; верный пункт 106/117; негодных ответов 0/134",
+   "not_measured": "0/134",
+   "spent_rub": 0.0,
+   "minutes": 0.5,
+   "report": "fields_eval_aitunnel_qwen3.5-9b_v3.md"
+  }
+ ]
+}

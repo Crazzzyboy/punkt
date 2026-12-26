@@ -1,12 +1,13 @@
 """Граница вызова модели: что можно отправить в модель и какой ответ принять.
 
-Здесь три защиты, через которые проходит любой вызов модели в v2:
+Здесь три защиты, через которые проходит любой вызов модели в v2 (четвёртая, для облака:
+cloud_guard.py, разрешение переключателя и потолок расходов):
 
 1. open_data_gate: что облачный провайдер dev_cloud может получить. С 14.12.2026 по
    умолчанию любой документ (облако заменяет локальную модель на время разработки,
    OpenDataRegistry.any_document). Строгий режим (PUNKT_V2_CLOUD_OPEN_DATA_ONLY=1):
    документ уходит, только если КАЖДЫЙ его файл побайтно совпадает с файлом из
-   открытых наборов репозитория (data/samples, data/goszakupki, data/labor, data/real) или из
+   открытых наборов репозитория (data: samples, goszakupki, labor, lease, real, sides, sides_test) или из
    локального списка разрешённых владельцем (cloud_allowlist.txt вне репозитория).
    Сверка по SHA-256 содержимого, а не по имени или пути: переименованный договор не пройдёт.
 2. accept_structured_reply: ответ модели принимается, только если он не обрезан,
@@ -26,12 +27,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, Protocol, get_args
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from .settings import Provider
 
 ROOT = Path(__file__).resolve().parents[1]
-OPEN_DATA_DIRS = (ROOT / "data" / "samples", ROOT / "data" / "goszakupki", ROOT / "data" / "labor", ROOT / "data" / "real")
+OPEN_DATA_DIRS = tuple(ROOT / "data" / name for name in ("samples", "goszakupki", "labor", "lease", "real", "sides", "sides_test", "second_side", "holdout_final"))
 
 
 class ModelBoundaryError(RuntimeError):
@@ -39,12 +40,39 @@ class ModelBoundaryError(RuntimeError):
 
     retryable=True: ошибка формы (схема, JSON), один повтор имеет смысл.
     retryable=False: обрезание, отказ, сеть; повтор не поможет, сразу извлечение.
+    hint: что именно не сошлось со схемой. Только для повторного запроса той же модели (retry_note), в журнал не писать.
     """
 
-    def __init__(self, code: str, *, retryable: bool = False):
+    def __init__(self, code: str, *, retryable: bool = False, hint: str = ""):
         super().__init__(code)
         self.code = code
         self.retryable = retryable
+        self.hint = hint
+
+
+def schema_hint(error: object) -> str:
+    """Ошибки формы словами Pydantic: поле и причина, без самого ответа модели."""
+    if error is not None and not isinstance(error, ValidationError):  # LangChain оборачивает ошибку схемы в свою
+        error = getattr(error, "__cause__", None) or getattr(error, "__context__", None)
+    if not isinstance(error, ValidationError):
+        return ""
+    found = error.errors(include_url=False, include_context=False, include_input=False)
+    return "; ".join(f"{'.'.join(map(str, e['loc'])) or 'ответ'}: {e['msg']}" for e in found[:5])[:600]
+
+
+def retry_note(hint: str = "") -> str:
+    """Приписка к запросу при повторе после ответа не по схеме."""
+    return ("\nПредыдущий ответ не прошёл проверку схемы" + (f" ({hint})" if hint else "")
+            + ". Верни ответ строго по схеме.")
+
+
+# Облако остановлено не сбоем, а решением: человек переключил модель или кончился потолок расходов
+# (cloud_guard.py). Повторять такой вызов нельзя, а человеку надо сказать, что произошло.
+MODE_CHANGED = "mode_changed"
+CLOUD_LIMIT = "cloud_limit"
+LEDGER_ERROR = "cloud_ledger_error"
+STOP_REASONS = {MODE_CHANGED: "Модель переключили", CLOUD_LIMIT: "Потолок расходов на облако достигнут",
+                LEDGER_ERROR: "Не удалось записать расход на облако"}
 
 
 class CloudNotAllowed(PermissionError):
@@ -166,8 +194,17 @@ def accept_structured_reply(result: dict[str, Any], *,
     if method == "function_calling" and len(tool_calls) != 1:
         raise ModelBoundaryError("model_unexpected_tool_call")
     if result.get("parsing_error") is not None or result.get("parsed") is None:
-        raise ModelBoundaryError("model_schema_invalid", retryable=True)
+        raise ModelBoundaryError("model_schema_invalid", retryable=True, hint=schema_hint(result.get("parsing_error")))
     return result["parsed"]
+
+
+def told_limit(**limit: int) -> dict[str, Any]:
+    """Предел поля (maxItems, maxLength), о котором модель знает из схемы, но за который ответ не бракуется.
+
+    Лишний фрагмент или длинное значение не ошибка: ID всё равно из Literal, текст сверяет код. А строгий
+    max_length отклонял весь ответ на группу условий, и повтор давал то же самое (замер 24.12.2026:
+    21 условие из 134 осталось без ответа модели). JSON-схема в запросе та же, что с max_length."""
+    return {"json_schema_extra": dict(limit)}
 
 
 # --- 3. Заглушка модели для тестов и каркаса (без сети) ------------------------

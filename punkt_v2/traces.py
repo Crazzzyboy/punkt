@@ -230,7 +230,9 @@ class Trace:
 def read_spans(log_dir: Path) -> list[dict]:
     """Все строки-спаны из events.jsonl и его ротаций (старые первыми)."""
     rows: list[dict] = []
-    for path in sorted(log_dir.glob("events.jsonl*"), key=lambda p: p.suffix != ".jsonl" and p.suffix, reverse=True):
+    # events.jsonl.3 старше events.jsonl.1, сам events.jsonl новее всех.
+    age = {path: int(path.suffix[1:]) if path.suffix[1:].isdigit() else 0 for path in log_dir.glob("events.jsonl*")}
+    for path in sorted(age, key=age.get, reverse=True):
         try:
             for line in path.read_text(encoding="utf-8").splitlines():
                 try:

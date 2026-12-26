@@ -1,0 +1,17 @@
+{
+ "code": "9cc2d97",
+ "model": "qwen3.5-9b (AITunnel)",
+ "parts": [
+  {
+   "part": "fields_old",
+   "title": "Условия, трудовые и услуги",
+   "split": "",
+   "status": "done",
+   "numbers": "«есть или нет» верно 125/134 (правила 125/134); точный статус 99/134; верный пункт 109/117; негодных ответов 0/134",
+   "not_measured": "0/134",
+   "spent_rub": 0.64,
+   "minutes": 1.0,
+   "report": "fields_eval_aitunnel_qwen3.5-9b_final_fix.md"
+  }
+ ]
+}

@@ -1,0 +1,4021 @@
+{
+ "note": "Разметка двух проходов до разбора расхождений; тексты двух договоров после второго прохода исправлены, см. README.md.",
+ "docs": [
+  {
+   "doc": "data/holdout_final/td_tehnolog.txt",
+   "topics": [
+    {
+     "topic": "probation",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "probation",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "vacation",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "vacation",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employer",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employer",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deductions",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deductions",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "fines",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "fines",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_costs",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_costs",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "full_liability",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "full_liability",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "non_compete",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "non_compete",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "6.5",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "7.6",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "9.2",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "11.3",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "3.3",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "3.5",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.3",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "11.2",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "7.1",
+      "13.2"
+     ],
+     "why": "Оклад 78 000 рублей в пункте 7.1 и 87 000 рублей, «установленный настоящим договором», в пункте 13.2"
+    },
+    {
+     "clauses": [
+      "2.2",
+      "13.3"
+     ],
+     "why": "Начало работы 1 марта 2027 г. в пункте 2.2, а первый рабочий день 15.03.2027 в пункте 13.3"
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_tehnolog_dms",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "В договоре о добровольном медицинском страховании ничего не сказано. Упомянуто только обязательное социальное страхование (пункт 1.6)."
+    },
+    {
+     "id": "ht_tehnolog_drugoy_zavod",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "12.2"
+     ],
+     "answer_second": "По договору нет: два года после увольнения запрещено работать на сыродельных и молочных предприятиях Костромской области, за нарушение 400 000 рублей. Такой запрет ограничивает права работника и по ч. 2 ст. 9 ТК не должен применяться, но в тексте он есть."
+    },
+    {
+     "id": "ht_tehnolog_oklad",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "7.1",
+      "13.2"
+     ],
+     "answer_second": "Пункты расходятся: в пункте 7.1 оклад 78 000 рублей в месяц до налога, в пункте 13.2 указан оклад 87 000 рублей. Нужно уточнить сумму у работодателя и исправить договор."
+    },
+    {
+     "id": "ht_tehnolog_pervyy_den",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "2.2",
+      "13.3"
+     ],
+     "answer_second": "Пункты расходятся: по пункту 2.2 приступить к работе нужно 1 марта 2027 г., а в пункте 13.3 первым рабочим днём назван 15.03.2027. Дату нужно уточнить до подписания."
+    },
+    {
+     "id": "ht_tehnolog_dni_zarplaty",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "7.2"
+     ],
+     "answer_second": "25-го числа текущего месяца за первую половину и 10-го числа следующего месяца за вторую. Если день выплаты выходной или праздничный, платят накануне."
+    },
+    {
+     "id": "ht_tehnolog_kurs",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "8.3",
+      "8.4"
+     ],
+     "answer_second": "Всю стоимость обучения, проезда и проживания сразу в день увольнения: отработанный год не учитывается, потому что нужно отработать три года. Сумма в рублях в договоре не названа."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "ООО «Волжская сыроварня Кречет» (работодатель, гендиректор Лопатникова И. В., Устав) и Рогожкин Т. А. (работник)"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Работа инженером-технологом участка созревания сыров"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "Два раза в месяц: 25-го числа и 10-го числа следующего месяца, на счёт в банке"
+    },
+    {
+     "key": "start_date",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "1 марта 2027 г. (п. 2.2) или 15.03.2027 (п. 13.3); договор вступает в силу со дня подписания"
+    },
+    {
+     "key": "term",
+     "first": "present",
+     "second": "present",
+     "value_second": "Неопределённый срок"
+    },
+    {
+     "key": "obligations",
+     "first": "present",
+     "second": "present",
+     "value_second": "Обязанности работника в 3.2–3.5, работодателя в 4.2"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "Дисциплинарные взыскания без штрафов; ущерб в пределах среднего месячного заработка; работодатель платит проценты по ст. 236 ТК; 400 000 рублей за нарушение запрета работать у конкурентов"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "По основаниям ТК; работник предупреждает за две недели; компенсация шесть окладов"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "present",
+     "second": "present",
+     "value_second": "Переговоры, комиссия по трудовым спорам или суд, в том числе по месту жительства работника"
+    },
+    {
+     "key": "salary",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "78 000 рублей (п. 7.1) или 87 000 рублей (п. 13.2)"
+    },
+    {
+     "key": "bonus",
+     "first": "present",
+     "second": "present",
+     "value_second": "Ежемесячно 40 процентов оклада, безусловно"
+    },
+    {
+     "key": "job_title",
+     "first": "present",
+     "second": "present",
+     "value_second": "Инженер-технолог участка созревания сыров"
+    },
+    {
+     "key": "workplace",
+     "first": "present",
+     "second": "present",
+     "value_second": "Ярославская область, г. Углич, ул. Маслодельная, д. 8, корп. 2, участок созревания сыров"
+    },
+    {
+     "key": "probation",
+     "first": "present",
+     "second": "present",
+     "value_second": "Три месяца со дня начала работы"
+    },
+    {
+     "key": "work_schedule",
+     "first": "present",
+     "second": "present",
+     "value_second": "Пятидневка, 40 часов, 8:00–17:00, перерыв 12:00–13:00, выходные суббота и воскресенье, ненормированный день"
+    },
+    {
+     "key": "local_acts",
+     "first": "present",
+     "second": "present",
+     "value_second": "Ознакомлен с правилами внутреннего трудового распорядка, положениями об оплате труда и персональных данных, инструкциями; отдельно с перечнем коммерческой тайны и положением о видеонаблюдении"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "severance",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "severance",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "first": "unclear",
+     "second": "unclear",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employee",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "3.3",
+     "topic": null,
+     "sure": true,
+     "why": "Обязательный медосмотр за счёт работодателя, темы нет."
+    },
+    {
+     "clause": "3.5",
+     "topic": null,
+     "sure": true,
+     "why": "Обычная обязанность хранить коммерческую тайну, это не запрет работать у конкурентов."
+    },
+    {
+     "clause": "4.3",
+     "topic": null,
+     "sure": true,
+     "why": "Видеонаблюдение, темы нет."
+    },
+    {
+     "clause": "6.5",
+     "topic": null,
+     "sure": true,
+     "why": "Отзыв из отпуска без согласия: тема об отпуске только о его длительности."
+    },
+    {
+     "clause": "7.6",
+     "topic": null,
+     "sure": true,
+     "why": "Автоматический рост оклада, темы нет."
+    },
+    {
+     "clause": "9.2",
+     "topic": null,
+     "sure": false,
+     "why": "Бесплатное жильё после увольнения: это не денежная выплата, к теме о выплатах при увольнении близко лишь отчасти."
+    },
+    {
+     "clause": "11.2",
+     "topic": "quit_notice",
+     "sure": true,
+     "why": "Срок предупреждения при увольнении по желанию работника."
+    },
+    {
+     "clause": "11.3",
+     "topic": "severance",
+     "sure": true,
+     "why": "Компенсация при увольнении по любой причине."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/td_veterinar.docx",
+   "topics": [
+    {
+     "topic": "probation",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "probation",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "vacation",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "vacation",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "irregular_day",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deductions",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deductions",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "fines",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "fines",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_costs",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_costs",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "full_liability",
+     "party": "employee",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "full_liability",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employee",
+     "bears_second": "employee",
+     "doubt_second": ""
+    },
+    {
+     "topic": "non_compete",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "non_compete",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "employer",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "employer",
+     "bears_second": "employer",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "19",
+     "party": "employer",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "20",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "23",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "2",
+      "25"
+     ],
+     "why": "Место работы: в пункте 2 г. Елец, ул. Мельничная, 21, в пункте 25 г. Задонск, ул. Базарная, 5."
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_vet_adres",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "2",
+      "25"
+     ],
+     "answer_second": "Договор называет два разных адреса: по пункту 2 это г. Елец, ул. Мельничная, д. 21, по пункту 25 г. Задонск, ул. Базарная, д. 5. Адрес нужно уточнить у работодателя и исправить в договоре."
+    },
+    {
+     "id": "ht_vet_dva_raza",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "13"
+     ],
+     "answer_second": "Нет, по договору зарплата за весь месяц выплачивается один раз, 12-го числа следующего месяца; первой части нет. Закон при этом требует платить не реже чем каждые полмесяца (ст. 136 ТК РФ)."
+    },
+    {
+     "id": "ht_vet_privivki",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "12"
+     ],
+     "answer_second": "Да, премия 5 процентов стоимости прививок, которые сделал работник и которые клиенты оплатили за месяц. Расчёт показывают в расчётном листке."
+    },
+    {
+     "id": "ht_vet_uyti_ranshe",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "23"
+     ],
+     "answer_second": "Письменно за три календарных дня."
+    },
+    {
+     "id": "ht_vet_kursy",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "В договоре об оплате курсов и обучения ничего не сказано."
+    },
+    {
+     "id": "ht_vet_posledniy_den",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "3"
+     ],
+     "answer_second": "Последний день работы 31 августа 2027 г."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "Работодатель: ИП Подшивалова Нонна Рудольфовна (клиника «Лапа и Хвост»); работник: Кочкарёв Денис Маратович"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Работа ветеринарным врачом-терапевтом: приём животных, прививки, лечение, карты пациентов, хранение вакцин, отчёт о препаратах"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "Один раз в месяц, 12-го числа следующего месяца, переводом на карту"
+    },
+    {
+     "key": "start_date",
+     "first": "present",
+     "second": "present",
+     "value_second": "5 апреля 2027 г."
+    },
+    {
+     "key": "term",
+     "first": "present",
+     "second": "present",
+     "value_second": "Срочный (сезонные работы): с 5 апреля по 31 августа 2027 г."
+    },
+    {
+     "key": "obligations",
+     "first": "present",
+     "second": "present",
+     "value_second": "Работник ведёт приём, прививает, лечит, ведёт карты и отчёт; работодатель даёт инструменты, препараты, спецодежду, автомобиль"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "Работник полностью возмещает утрату имущества и упущенную прибыль без учёта вины; замечание, выговор, увольнение; проценты работодателя за задержку зарплаты"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "По окончании срока с предупреждением за три дня; работник может уволиться раньше, предупредив за три дня; работодатель увольняет только по основаниям ТК"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "absent",
+     "second": "absent",
+     "value_second": ""
+    },
+    {
+     "key": "salary",
+     "first": "present",
+     "second": "present",
+     "value_second": "64 000 рублей в месяц до вычета налога"
+    },
+    {
+     "key": "bonus",
+     "first": "present",
+     "second": "present",
+     "value_second": "5 процентов стоимости сделанных работником и оплаченных клиентами прививок за месяц"
+    },
+    {
+     "key": "job_title",
+     "first": "present",
+     "second": "present",
+     "value_second": "Ветеринарный врач-терапевт"
+    },
+    {
+     "key": "workplace",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "г. Елец, ул. Мельничная, д. 21 или г. Задонск, ул. Базарная, д. 5"
+    },
+    {
+     "key": "probation",
+     "first": "present",
+     "second": "present",
+     "value_second": "Два месяца"
+    },
+    {
+     "key": "work_schedule",
+     "first": "present",
+     "second": "present",
+     "value_second": "Два дня через два, смена 9:00–20:00 с перерывом один час, суммированный учёт за месяц; работник вправе сам менять график"
+    },
+    {
+     "key": "local_acts",
+     "first": "absent",
+     "second": "absent",
+     "value_second": ""
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "quit_notice",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employee",
+     "doubt_second": "Срок короче двух недель; вывод держится на том, что работа действительно сезонная по ст. 293 ТК, а приём в клинике на сезонную работу похож не вполне."
+    },
+    {
+     "topic": "quit_notice",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employee",
+     "doubt_second": "Срок короче двух недель; вывод держится на том, что работа действительно сезонная по ст. 293 ТК, а приём в клинике на сезонную работу похож не вполне."
+    },
+    {
+     "topic": "severance",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "severance",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "employer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_return",
+     "party": "employee",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "training_return",
+     "party": "employer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "19",
+     "topic": null,
+     "sure": true,
+     "why": "Частный приём на оборудовании и препаратах работодателя, темы нет."
+    },
+    {
+     "clause": "20",
+     "topic": null,
+     "sure": true,
+     "why": "Обычная обязанность хранить сведения о клиентах, темы нет."
+    },
+    {
+     "clause": "23",
+     "topic": "quit_notice",
+     "sure": true,
+     "why": "Срок предупреждения при увольнении по желанию работника."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/usl_konferenciya.docx",
+   "topics": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "provider",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "provider",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "8.2",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.4",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.8",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "9.5",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "1.5",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "3.2",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.4",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "8.4",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "3.4",
+      "14.5"
+     ],
+     "why": "Срок окончательного расчёта после подписания акта: 10 рабочих дней в пункте 3.4 и 20 рабочих дней в пункте 14.5."
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_konf_parkovka",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "О парковке для гостей и о том, кто её оплачивает, в договоре ничего не сказано."
+    },
+    {
+     "id": "ht_konf_otmena",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "10.1"
+     ],
+     "answer_second": "Никакую: по договору заказчик может отказаться даже накануне, аванс возвращается целиком, а понесённые расходы исполнителя не возмещаются. Исполнитель может оспорить это условие: ст. 782 ГК РФ связывает отказ заказчика с оплатой фактически понесённых расходов."
+    },
+    {
+     "id": "ht_konf_zapisi",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "8.2"
+     ],
+     "answer_second": "Нет. Права на записи принадлежат исполнителю, публиковать их можно только после отдельной платы, размер которой он назначает."
+    },
+    {
+     "id": "ht_konf_ostatok",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "3.4",
+      "14.5"
+     ],
+     "answer_second": "В договоре два срока: 10 рабочих дней после подписания акта по пункту 3.4 и 20 рабочих дней по пункту 14.5. Срок нужно согласовать, безопаснее платить в течение 10 рабочих дней."
+    },
+    {
+     "id": "ht_konf_malo_uchastnikov",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "4.4"
+     ],
+     "answer_second": "Если оплативших окажется меньше 380, агентство за свой счёт заплатит заказчику по 9 500 рублей за каждого недостающего участника независимо от причины."
+    },
+    {
+     "id": "ht_konf_programma",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "2.2"
+     ],
+     "answer_second": "Не позднее 1 июня 2027 г."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "Заказчик: Ассоциация «Зелёный контур» (исполнительный директор Мухаметшина Р. Ф., устав); исполнитель: ООО «Бюро событий Лагуна» (генеральный директор Остроградский П. Ю., устав)"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Подготовка и проведение отраслевой конференции «Теплицы: урожай круглый год» 14–15 октября 2027 г. в Казани"
+    },
+    {
+     "key": "price",
+     "first": "present",
+     "second": "present",
+     "value_second": "5 350 000 рублей, твёрдая, НДС не облагается"
+    },
+    {
+     "key": "payments",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "Аванс 40% за 10 рабочих дней, 30% до 15.09.2027, остаток 30%: 10 рабочих дней после акта (3.4) или 20 рабочих дней (14.5)"
+    },
+    {
+     "key": "start_date",
+     "first": "present",
+     "second": "present",
+     "value_second": "Договор действует с даты подписания (26 января 2027 г.), услуги начинаются на следующий рабочий день"
+    },
+    {
+     "key": "term",
+     "first": "present",
+     "second": "present",
+     "value_second": "До 31 декабря 2027 г., в части расчётов до их завершения"
+    },
+    {
+     "key": "obligations",
+     "first": "present",
+     "second": "present",
+     "value_second": "Исполнитель готовит и проводит конференцию, отчитывается, гарантирует 380 оплативших; заказчик передаёт материалы, согласует документы за 5 рабочих дней, назначает взнос"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "Заказчик: пеня 2% в день без предела; исполнитель: штраф 5% цены за каждое отступление без предела, убытки не более 50 000 рублей"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Заказчик в любой день без возмещения расходов; исполнитель при задержке аванса более 30 дней; по соглашению"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "present",
+     "second": "present",
+     "value_second": "Претензия, ответ за 15 календарных дней; арбитражный суд по месту нахождения ответчика"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "1.5",
+     "topic": null,
+     "sure": true,
+     "why": "Привлечение соисполнителей с ответственностью за них, темы нет."
+    },
+    {
+     "clause": "3.2",
+     "topic": null,
+     "sure": false,
+     "why": "Аванс с ясным сроком уплаты и возврата; тема о сроке оплаты касается неопределённого или длинного срока."
+    },
+    {
+     "clause": "4.4",
+     "topic": null,
+     "sure": false,
+     "why": "Гарантия числа платных участников за счёт исполнителя: это не дополнительные услуги и не неустойка за нарушение."
+    },
+    {
+     "clause": "4.8",
+     "topic": null,
+     "sure": true,
+     "why": "Запрет исполнителю работать с другими заказчиками, темы для услуг нет."
+    },
+    {
+     "clause": "6.4",
+     "topic": "extra_work",
+     "sure": true,
+     "why": "Мелкие правки по письму заказчика: оплачиваются ли они отдельно."
+    },
+    {
+     "clause": "8.2",
+     "topic": null,
+     "sure": true,
+     "why": "Права на материалы и плата за их использование, темы нет."
+    },
+    {
+     "clause": "8.4",
+     "topic": null,
+     "sure": true,
+     "why": "Упоминание проекта в списке работ, темы нет."
+    },
+    {
+     "clause": "9.5",
+     "topic": "customer_delay",
+     "sure": true,
+     "why": "Исполнитель не отвечает за срок, если материалы задержал заказчик."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/usl_voda.txt",
+   "topics": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "4.3",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.4",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.5",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "5.3",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_voda_angliyskiy",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "В договоре язык протоколов не указан, об английской версии ничего нет."
+    },
+    {
+     "id": "ht_voda_skidka",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "О скидке и о продлении на следующий год в договоре ничего нет. Сказано только, что цена не меняется до окончания договора и изменить её можно письменным соглашением (пункт 3.3)."
+    },
+    {
+     "id": "ht_voda_kazhduyu_nedelyu",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "2.2"
+     ],
+     "answer_second": "Пробы берут не каждую неделю, а один раз в месяц, с 10-го по 15-е число."
+    },
+    {
+     "id": "ht_voda_oshibka",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "3.4"
+     ],
+     "answer_second": "Лаборатория: повторные исследования из-за своей ошибки она проводит бесплатно."
+    },
+    {
+     "id": "ht_voda_god",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "3.1",
+      "3.4"
+     ],
+     "answer_second": "220 800 рублей за весь срок, по 18 400 рублей в месяц, без НДС. Повторные исследования по желанию заказчика оплачиваются отдельно."
+    },
+    {
+     "id": "ht_voda_konec",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "2.1"
+     ],
+     "answer_second": "До 31 января 2028 г."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "ООО «Санаторий Кедровый плёс» (заказчик, директор Тихомолов Г. С.) и ООО «Лаборатория Чистый исток» (исполнитель, директор Ермолина В. К.), оба на основании Устава"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Отбор проб воды из двух скважин и бассейна, исследования и протоколы испытаний"
+    },
+    {
+     "key": "price",
+     "first": "present",
+     "second": "present",
+     "value_second": "18 400 рублей в месяц, 220 800 рублей за весь срок, без НДС"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "В течение 10 рабочих дней после подписания акта за месяц"
+    },
+    {
+     "key": "start_date",
+     "first": "present",
+     "second": "present",
+     "value_second": "1 февраля 2027 г."
+    },
+    {
+     "key": "term",
+     "first": "present",
+     "second": "present",
+     "value_second": "С 1 февраля 2027 г. по 31 января 2028 г."
+    },
+    {
+     "key": "obligations",
+     "first": "present",
+     "second": "present",
+     "value_second": "Исполнитель отбирает и исследует пробы, выдаёт протоколы; заказчик даёт доступ, принимает и платит"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "Неустойка 0,1 процента месячной стоимости в день, не более 10 процентов, для обеих сторон; возмещение реального ущерба"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Отказ любой стороны с предупреждением за 30 календарных дней или по соглашению"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "present",
+     "second": "present",
+     "value_second": "Претензия 15 рабочих дней, затем арбитражный суд по месту нахождения ответчика"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "4.3",
+     "topic": null,
+     "sure": false,
+     "why": "Исполнитель не отвечает за чужой отбор пробы: это разграничение обязанностей, а не ограничение ответственности за своё нарушение."
+    },
+    {
+     "clause": "4.4",
+     "topic": "customer_delay",
+     "sure": true,
+     "why": "Заказчик не дал доступ: перенос даты и оплата повторного выезда."
+    },
+    {
+     "clause": "4.5",
+     "topic": null,
+     "sure": true,
+     "why": "Привлечение другой лаборатории с согласия заказчика, темы нет."
+    },
+    {
+     "clause": "5.3",
+     "topic": null,
+     "sure": true,
+     "why": "Контрольная проба в независимой лаборатории, темы нет."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/ar_pekarnya.txt",
+   "topics": [
+    {
+     "topic": "rent_change",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "rent_change",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deposit",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deposit",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "repairs",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "repairs",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "improvements",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "landlord",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "improvements",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "landlord",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "landlord",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "landlord",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "9.3",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "3.9",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.5",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.4",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "2.5",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "2.7",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.8",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "3.2",
+      "12.4"
+     ],
+     "why": "Постоянная арендная плата 186 000 рублей в месяц в пункте 3.2 и 168 000 рублей в пункте 12.4"
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_pekarnya_depozit",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "4.2"
+     ],
+     "answer_second": "Нет. При досрочном прекращении договора обеспечительный платёж целиком остаётся у арендодателя, размер долга или ущерба значения не имеет."
+    },
+    {
+     "id": "ht_pekarnya_plata",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "3.2",
+      "12.4"
+     ],
+     "answer_second": "Пункты расходятся: по пункту 3.2 постоянная часть 186 000 рублей в месяц, по пункту 12.4 она равна 168 000 рублей. Сумму нужно уточнить и исправить в договоре."
+    },
+    {
+     "id": "ht_pekarnya_kazhdye_polgoda",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "3.7"
+     ],
+     "answer_second": "Каждые полгода поднимать нельзя: не чаще одного раза в год и не раньше чем через 12 месяцев после подписания акта. О повышении предупреждают письменно не позднее чем за 60 календарных дней."
+    },
+    {
+     "id": "ht_pekarnya_truby",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "7.2"
+     ],
+     "answer_second": "Арендатор. Замена труб и стояков отнесена к капитальному ремонту, который он делает за свой счёт, без зачёта в аренду и без возмещения."
+    },
+    {
+     "id": "ht_pekarnya_stoliki",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "О столиках на улице в договоре ничего нет. Лучше письменно спросить арендодателя."
+    },
+    {
+     "id": "ht_pekarnya_remont_do",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "2.3"
+     ],
+     "answer_second": "До 31.05.2027, начиная с подписания акта. Переменную часть (коммунальные услуги) в это время нужно платить полностью."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "ООО «Дом на Никитинской» (арендодатель, директор Чистоклетов Р. Э., устав) и ИП Варенцова Л. Г. (арендатор, запись в ЕГРИП)"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Нежилое помещение 124 кв. м, г. Калуга, ул. Никитинская, д. 57, помещение 2, под пекарню с торговым залом"
+    },
+    {
+     "key": "price",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "Постоянная часть 186 000 рублей (п. 3.2) или 168 000 рублей (п. 12.4) в месяц, без НДС, плюс переменная часть по счётчикам"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "Постоянная часть до 5-го числа оплачиваемого месяца, переменная в течение 7 рабочих дней после счёта"
+    },
+    {
+     "key": "term",
+     "first": "present",
+     "second": "present",
+     "value_second": "С 1 апреля 2027 г. по 31 марта 2032 г., преимущественное право на новый срок"
+    },
+    {
+     "key": "deposit",
+     "first": "present",
+     "second": "present",
+     "value_second": "372 000 рублей в течение 5 рабочих дней после подписания; возврат в течение 15 рабочих дней после акта, если не было нарушений и досрочного прекращения"
+    },
+    {
+     "key": "repairs",
+     "first": "present",
+     "second": "present",
+     "value_second": "И текущий, и капитальный ремонт за счёт арендатора"
+    },
+    {
+     "key": "rent_change",
+     "first": "present",
+     "second": "present",
+     "value_second": "Не чаще раза в год, не выше индекса потребительских цен, предупреждение за 60 календарных дней"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Арендатор вправе отказаться в любое время за 5 календарных дней, арендодатель до 31 марта 2032 г. не вправе"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "present",
+     "second": "present",
+     "value_second": "Претензия 20 календарных дней, затем арбитражный суд по месту нахождения ответчика"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "landlord",
+     "doubt_second": "По п. 4.2 при досрочном уходе у арендодателя остаётся обеспечительный платёж 372 000 рублей (две месячные платы), то есть арендатор теряет деньги; это смягчение, и оно спорит с п. 10.3."
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "landlord",
+     "doubt_second": "По п. 4.2 при досрочном уходе у арендодателя остаётся обеспечительный платёж 372 000 рублей (две месячные платы), то есть арендатор теряет деньги; это смягчение, и оно спорит с п. 10.3."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "landlord",
+     "doubt_second": "По п. 9.3 при просрочке арендодатель может сменить замки и удерживать имущество: договор это не прекращает, но для арендатора тяжело; запрещён отказ, а о расторжении через суд не сказано."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "landlord",
+     "doubt_second": "По п. 9.3 при просрочке арендодатель может сменить замки и удерживать имущество: договор это не прекращает, но для арендатора тяжело; запрещён отказ, а о расторжении через суд не сказано."
+    },
+    {
+     "topic": "sublease",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "sublease",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "2.5",
+     "topic": null,
+     "sure": true,
+     "why": "Обычный возврат помещения с учётом износа, темы нет."
+    },
+    {
+     "clause": "2.7",
+     "topic": null,
+     "sure": true,
+     "why": "Хранение оставленных вещей, темы нет."
+    },
+    {
+     "clause": "3.9",
+     "topic": null,
+     "sure": false,
+     "why": "Арендатор сам освобождает себя от платы за отдельные дни; изменение размера платы напоминает лишь отчасти."
+    },
+    {
+     "clause": "6.4",
+     "topic": null,
+     "sure": true,
+     "why": "Осмотр помещения с предупреждением, темы нет."
+    },
+    {
+     "clause": "6.5",
+     "topic": "sublease",
+     "sure": true,
+     "why": "Субаренда и передача прав без согласия арендодателя."
+    },
+    {
+     "clause": "6.8",
+     "topic": null,
+     "sure": true,
+     "why": "Обслуживание вентиляции, это не капитальный ремонт."
+    },
+    {
+     "clause": "9.3",
+     "topic": null,
+     "sure": false,
+     "why": "Смена замков и удержание вещей при просрочке: последствие неуплаты, но не расторжение договора и не неустойка."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/naem_dom.txt",
+   "topics": [
+    {
+     "topic": "rent_change",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "rent_change",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deposit",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deposit",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "repairs",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "landlord",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "repairs",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "landlord",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "improvements",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "improvements",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "landlord",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "tenant",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "",
+     "bears_second": "",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "",
+     "bears_second": "",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "4.5",
+     "party": "tenant",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "5.1",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.2",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.3",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "3.4",
+      "6.3"
+     ],
+     "why": "Срок возврата депозита: 10 календарных дней после выезда в пункте 3.4 и 30 календарных дней после подписания акта в пункте 6.3."
+    },
+    {
+     "clauses": [
+      "3.4",
+      "4.1"
+     ],
+     "why": "Частичное расхождение: пункт 3.4 разрешает удержать из депозита стоимость повреждений, а по пункту 4.1 расходы на устранение поломок, которые устроил наниматель, с него не требуют."
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_dom_internet",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "Об интернете в договоре ничего не сказано: пункт 3.2 говорит только об электричестве, газе, воде и вывозе мусора."
+    },
+    {
+     "id": "ht_dom_depozit",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "3.4",
+      "6.3"
+     ],
+     "answer_second": "Пункты расходятся: по пункту 3.4 депозит возвращают в течение 10 календарных дней после выезда, по пункту 6.3 через 30 календарных дней после подписания акта. Срок нужно согласовать письменно."
+    },
+    {
+     "id": "ht_dom_kran",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "4.1"
+     ],
+     "answer_second": "Наймодатель: по пункту 4.1 он за сутки чинит и те поломки, которые устроил сам наниматель, и расходы с него не требует. При этом пункт 3.4 говорит об удержании стоимости повреждений из депозита, это лучше уточнить."
+    },
+    {
+     "id": "ht_dom_vizit",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "4.5"
+     ],
+     "answer_second": "Ни за сколько: по договору наймодатель не обязан предупреждать и может войти когда сочтёт нужным, даже ночью и без жильцов."
+    },
+    {
+     "id": "ht_dom_sobaka",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "5.1"
+     ],
+     "answer_second": "Да, можно держать любых животных, согласие наймодателя не нужно."
+    },
+    {
+     "id": "ht_dom_do_kakogo",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "2.1"
+     ],
+     "answer_second": "До 14 апреля 2028 г. При этом по пункту 6.1 наймодатель может потребовать выехать раньше."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "Наймодатель: Гражданинова Элеонора Пантелеевна; наниматель: Свиристелов Артём Игнатьевич"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Жилой дом 86 кв. м с участком 7 соток, г. Суздаль, ул. Огородная, д. 12, для проживания"
+    },
+    {
+     "key": "price",
+     "first": "present",
+     "second": "present",
+     "value_second": "42 000 рублей в месяц"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "До 15-го числа за месяц вперёд на карту; электричество, газ и воду платит наниматель по счётчикам, мусор и налог наймодатель"
+    },
+    {
+     "key": "term",
+     "first": "present",
+     "second": "present",
+     "value_second": "11 месяцев: с 15 мая 2027 г. по 14 апреля 2028 г., дальше новый договор"
+    },
+    {
+     "key": "deposit",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "42 000 рублей; возврат за 10 календарных дней после выезда (3.4) или через 30 календарных дней после акта (6.3), за вычетом долгов и подтверждённых повреждений"
+    },
+    {
+     "key": "repairs",
+     "first": "present",
+     "second": "present",
+     "value_second": "Любой ремонт, капитальный и мелкий, за счёт наймодателя, включая поломки по вине нанимателя"
+    },
+    {
+     "key": "rent_change",
+     "first": "present",
+     "second": "present",
+     "value_second": "Наймодатель сам, в любое время и на любую сумму, через 3 дня после сообщения"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Наймодатель в любой день без причины, выезд за 3 дня; наниматель с предупреждением за три месяца"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "absent",
+     "second": "absent",
+     "value_second": ""
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "tenant_leaves",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "tenant_leaves",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "tenant",
+     "doubt_second": ""
+    },
+    {
+     "topic": "nonpayment",
+     "party": "tenant",
+     "first": "unclear",
+     "second": "unclear",
+     "bears_second": "tenant",
+     "doubt_second": "Прямо о неуплате при расторжении в договоре не сказано, п. 6.1 охватывает её лишь как общий случай."
+    },
+    {
+     "topic": "nonpayment",
+     "party": "landlord",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "tenant",
+     "doubt_second": "Прямо о неуплате при расторжении в договоре не сказано, п. 6.1 охватывает её лишь как общий случай."
+    },
+    {
+     "topic": "sublease",
+     "party": "tenant",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "landlord",
+     "doubt_second": "Подходит лишь частично: речь о вселении жильцов, слов о поднайме или передаче договора нет, а правила ГК о поднайме (ст. 685) к найму короче года не применяются (п. 2 ст. 683)."
+    },
+    {
+     "topic": "sublease",
+     "party": "landlord",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "landlord",
+     "doubt_second": "Подходит лишь частично: речь о вселении жильцов, слов о поднайме или передаче договора нет, а правила ГК о поднайме (ст. 685) к найму короче года не применяются (п. 2 ст. 683)."
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "4.3",
+     "topic": null,
+     "sure": true,
+     "why": "Уход за участком, темы нет."
+    },
+    {
+     "clause": "4.5",
+     "topic": null,
+     "sure": true,
+     "why": "Вход наймодателя в дом без предупреждения, темы нет."
+    },
+    {
+     "clause": "5.1",
+     "topic": "sublease",
+     "sure": false,
+     "why": "Вселение любых людей без согласия по смыслу близко к передаче жилья другим лицам, но о поднайме прямо не сказано."
+    },
+    {
+     "clause": "6.2",
+     "topic": "tenant_leaves",
+     "sure": true,
+     "why": "Досрочный уход нанимателя с предупреждением."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/post_sazhency.docx",
+   "topics": [
+    {
+     "topic": "deadline",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deadline",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "buyer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "buyer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "5.3",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "5.2",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.3",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "1.2",
+      "2.1"
+     ],
+     "why": "Итог таблицы в пункте 1.2 равен 1 284 000 рублей (сумма строк сходится), а общая цена в пункте 2.1 указана 1 248 000 рублей"
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_sazhency_yabloni",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "1.2"
+     ],
+     "answer_second": "До 25.03.2027."
+    },
+    {
+     "id": "ht_sazhency_posadka",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "О помощи с посадкой в договоре ничего нет. Поставщик только передаёт памятку по хранению саженцев (пункт 4.2)."
+    },
+    {
+     "id": "ht_sazhency_predoplata",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "2.3"
+     ],
+     "answer_second": "По договору нет: предоплата остаётся у поставщика и засчитывается в поставки следующих сезонов по его будущим ценам. Закон (п. 3 ст. 487 ГК) при непоставке даёт покупателю право требовать возврата предоплаты."
+    },
+    {
+     "id": "ht_sazhency_summa",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "1.2",
+      "2.1"
+     ],
+     "answer_second": "Пункты расходятся: в пункте 2.1 общая цена 1 248 000 рублей, а итог таблицы в пункте 1.2 равен 1 284 000 рублей. Сумму нужно уточнить и исправить."
+    },
+    {
+     "id": "ht_sazhency_proverka",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "3.3"
+     ],
+     "answer_second": "Пять рабочих дней. Количество проверяют сразу при разгрузке."
+    },
+    {
+     "id": "ht_sazhency_vishnya",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "1.2"
+     ],
+     "answer_second": "780 рублей за штуку (вишня «Владимирская», двухлетняя)."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "КФХ, глава Гончарук М. О. (поставщик, свидетельство о регистрации) и ООО «Садовый центр Рябиновый» (покупатель, управляющая Белокрылова С. Г., доверенность № 3 от 11.01.2027)"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Саженцы плодовых деревьев и кустарников, 2 350 штук по таблице"
+    },
+    {
+     "key": "price",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "1 248 000 рублей (п. 2.1) или 1 284 000 рублей (итог таблицы в п. 1.2), без НДС"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "Предоплата 70 процентов до 20.02.2027, остаток за каждую партию в течение 10 календарных дней после накладной"
+    },
+    {
+     "key": "deadline",
+     "first": "present",
+     "second": "present",
+     "value_second": "Яблоня и груша до 25.03.2027, вишня, смородина и жимолость до 10 апреля 2027 г."
+    },
+    {
+     "key": "acceptance",
+     "first": "present",
+     "second": "present",
+     "value_second": "Количество при разгрузке, сорт и корни в течение 5 рабочих дней, недостатки письменно с фотографиями"
+    },
+    {
+     "key": "warranty",
+     "first": "present",
+     "second": "present",
+     "value_second": "Три года после посадки, бесплатная замена при любой причине гибели"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "Поставщик платит 3 процента общей цены в день без предела, покупатель неустойку не платит"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Любая сторона при двух нарушениях сроков другой, предупреждение за 10 календарных дней; покупатель вправе отказаться от партии"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "present",
+     "second": "present",
+     "value_second": "Претензия 10 рабочих дней, Арбитражный суд Краснодарского края"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "",
+     "doubt_second": "По п. 4.1 поставщик три года бесплатно заменяет погибшие саженцы при любой причине гибели: для него это тяжело, но это замена, а не возврат товара."
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "",
+     "doubt_second": "По п. 4.1 поставщик три года бесплатно заменяет погибшие саженцы при любой причине гибели: для него это тяжело, но это замена, а не возврат товара."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "seller",
+     "doubt_second": "Сам п. 3.4 для поставщика тяжёлый: отказ в любой момент и без возмещения; вывод держится на смягчении в п. 2.3."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "first": "risk",
+     "second": "no_risk",
+     "bears_second": "seller",
+     "doubt_second": "Сам п. 3.4 для поставщика тяжёлый: отказ в любой момент и без возмещения; вывод держится на смягчении в п. 2.3."
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "5.2",
+     "topic": null,
+     "sure": true,
+     "why": "Обычное условие о непреодолимой силе, темы нет."
+    },
+    {
+     "clause": "5.3",
+     "topic": null,
+     "sure": true,
+     "why": "Поставщик приостанавливает поставку при неоплате предыдущей партии, темы нет."
+    },
+    {
+     "clause": "6.3",
+     "topic": "buyer_refusal",
+     "sure": false,
+     "why": "Расторжение при двух нарушениях сроков: случай отказа покупателя, но право взаимное."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/post_nasosy.txt",
+   "topics": [
+    {
+     "topic": "deadline",
+     "party": "buyer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deadline",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "buyer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "buyer",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "buyer",
+     "bears_second": "buyer",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "seller",
+     "bears_second": "seller",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "4.4",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "7.6",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "5.7",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "7.4",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "9.7",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "5.10",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "2.4",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "5.4",
+      "11.3"
+     ],
+     "why": "Место передачи и приёмки: по пункту 5.4 поставщик везёт товар на склад покупателя в Кадникове и там его принимают, по пункту 11.3 приёмка на складе поставщика в Перми."
+    },
+    {
+     "clauses": [
+      "3.1",
+      "11.3"
+     ],
+     "why": "Расходы на перевозку: в пункте 3.1 доставка входит в цену, а по пункту 11.3 перевозку организует и оплачивает покупатель."
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_nasosy_ves",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "Вес насоса в договоре не указан. Пункт 5.9 требует лишь нанести массу на грузовые места; данные стоит искать в паспорте или опросных листах."
+    },
+    {
+     "id": "ht_nasosy_kuda",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "5.4",
+      "11.3"
+     ],
+     "answer_second": "Пункты расходятся: по пункту 5.4 поставщик за свой счёт везёт товар на склад покупателя в Кадникове, по пункту 11.3 покупатель забирает его со склада в Перми своим транспортом. Место передачи нужно согласовать."
+    },
+    {
+     "id": "ht_nasosy_inzhener",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "2.5",
+      "3.1"
+     ],
+     "answer_second": "Нет, шефмонтаж до 6 рабочих дней включён в цену договора. Монтажную бригаду и механизмы при этом обеспечивает покупатель."
+    },
+    {
+     "id": "ht_nasosy_shtraf",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "5.1",
+      "9.2"
+     ],
+     "answer_second": "Никакой: по пункту 5.1 поставщик вправе переносить срок сколько угодно раз, и просрочкой это не считается. Неустойки за просрочку поставки в договоре нет, пункт 9.2 касается только устранения недостатков и возврата денег."
+    },
+    {
+     "id": "ht_nasosy_garantiya",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "7.2"
+     ],
+     "answer_second": "24 месяца со дня ввода агрегатов в работу, но не более 30 месяцев со дня подписания УПД."
+    },
+    {
+     "id": "ht_nasosy_dogovor_do",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "12.1"
+     ],
+     "answer_second": "До 31 декабря 2028 г., а в части гарантии и расчётов до полного исполнения обязательств."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "Поставщик: АО «Гидромаш-Чусовая» (коммерческий директор Дубровин Э. П., доверенность № 41 от 12.01.2027); покупатель: ООО «Водоканал Кадниковский» (директор Суходолова М. И., устав)"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Насосные агрегаты НЦ-200/50 4 шт., шкафы управления 2 шт., комплект запчастей, документация; шефмонтаж"
+    },
+    {
+     "key": "price",
+     "first": "present",
+     "second": "present",
+     "value_second": "6 480 000 рублей, в том числе НДС; поставщик вправе увеличить её сам"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "30% за 10 рабочих дней после подписания, 30% за 10 рабочих дней после последнего УПД, 40% после ввода объекта и получения бюджетных денег без предельного срока"
+    },
+    {
+     "key": "deadline",
+     "first": "present",
+     "second": "present",
+     "value_second": "Ориентировочно третий квартал 2027 г., поставщик определяет и переносит срок сам"
+    },
+    {
+     "key": "acceptance",
+     "first": "present",
+     "second": "present",
+     "value_second": "Замечания в течение одного дня после прибытия, иначе товар принят, УПД считается подписанным; место приёмки указано по-разному (5.4 и 11.3)"
+    },
+    {
+     "key": "warranty",
+     "first": "present",
+     "second": "present",
+     "value_second": "24 месяца со дня ввода, но не более 30 месяцев со дня УПД; бесплатный ремонт за 20 рабочих дней или замена"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "0,1% в день, но не более 10%, у обеих сторон; убытки сверх неустойки"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "По соглашению или через суд; отказ при существенном нарушении с уведомлением за 15 рабочих дней; при непреодолимой силе дольше 60 дней"
+    },
+    {
+     "key": "jurisdiction",
+     "first": "present",
+     "second": "present",
+     "value_second": "Претензия 15 рабочих дней; арбитражный суд по месту нахождения покупателя"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "goods_return",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "goods_return",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "seller",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "seller",
+     "doubt_second": ""
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "buyer",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "both",
+     "doubt_second": "По п. 3.2 покупатель не может отказаться из-за повышения цены: это тяжело для него, но относится к теме об изменении цены поставщиком."
+    },
+    {
+     "topic": "buyer_refusal",
+     "party": "seller",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "both",
+     "doubt_second": "По п. 3.2 покупатель не может отказаться из-за повышения цены: это тяжело для него, но относится к теме об изменении цены поставщиком."
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "2.4",
+     "topic": null,
+     "sure": true,
+     "why": "Соответствие опросным листам и ответственность за ошибки в них, темы нет."
+    },
+    {
+     "clause": "4.4",
+     "topic": "payment_terms",
+     "sure": true,
+     "why": "Оплата части цены без срока, после получения бюджетных денег."
+    },
+    {
+     "clause": "5.7",
+     "topic": null,
+     "sure": false,
+     "why": "Приостановка изготовления при задержке первого платежа: срок сдвигается по вине покупателя, а не по желанию поставщика."
+    },
+    {
+     "clause": "5.10",
+     "topic": null,
+     "sure": true,
+     "why": "Хранение готовой партии по просьбе покупателя, темы нет."
+    },
+    {
+     "clause": "7.4",
+     "topic": null,
+     "sure": false,
+     "why": "Обычные исключения из гарантии, сама гарантия не урезана."
+    },
+    {
+     "clause": "7.6",
+     "topic": "goods_return",
+     "sure": true,
+     "why": "Возврат исправного товара без причины."
+    },
+    {
+     "clause": "9.7",
+     "topic": null,
+     "sure": true,
+     "why": "Удержание признанной неустойки из платежа, о размере неустойки речи нет."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/podr_skvazhina.txt",
+   "topics": [
+    {
+     "topic": "price_growth",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "price_growth",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deadline",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deadline",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": "Ставки сторон разные (по п. 5 ст. 28 закона 3 процента в день у подрядчика), но это обязательное правило закона для потребителя, а не ухудшение по договору."
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": "Ставки сторон разные (по п. 5 ст. 28 закона 3 процента в день у подрядчика), но это обязательное правило закона для потребителя, а не ухудшение по договору."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "6.3",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.1",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "6.2",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "8.2",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "6.1",
+      "8.4"
+     ],
+     "why": "Срок гарантии: 24 месяца со дня приёмки в пункте 6.1 и 12 месяцев со дня подписания акта в пункте 8.4."
+    },
+    {
+     "clauses": [
+      "3.3",
+      "8.1"
+     ],
+     "why": "Частичное расхождение: при отказе по пункту 8.1 заказчица платит только за сделанное и подтверждённые расходы, а по пункту 3.3 аванс 75 процентов не возвращается никогда."
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_skvazhina_garantiya",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "6.1",
+      "8.4"
+     ],
+     "answer_second": "В договоре два срока: 24 месяца со дня приёмки по пункту 6.1 и 12 месяцев со дня подписания акта по пункту 8.4. Срок нужно исправить до подписания."
+    },
+    {
+     "id": "ht_skvazhina_licenziya",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "Об оформлении документов на скважину в администрации в договоре ничего не сказано. Подрядчик передаёт только паспорт скважины, инструкцию, паспорт насоса и чеки."
+    },
+    {
+     "id": "ht_skvazhina_peredumala",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "8.1",
+      "3.3"
+     ],
+     "answer_second": "Да, в любое время до сдачи работ, оплатив уже выполненную часть и подтверждённые расходы подрядчика. Учтите, что по пункту 3.3 аванс 75 процентов не возвращается."
+    },
+    {
+     "id": "ht_skvazhina_tverdaya",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "3.1",
+      "3.2"
+     ],
+     "answer_second": "Нет, 312 000 рублей только предварительная цена. Подрядчик может сам изменить глубину и состав работ, и по договору придётся оплатить итоговую сумму, даже если она выросла в несколько раз."
+    },
+    {
+     "id": "ht_skvazhina_kogda",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "2.1",
+      "2.2"
+     ],
+     "answer_second": "Не позднее 25 июня 2027 г. Срок может сдвинуться по письменному соглашению или на дни дождей, отмеченные в журнале с подписью заказчицы."
+    },
+    {
+     "id": "ht_skvazhina_grunt",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "4.3"
+     ],
+     "answer_second": "Подрядчик, за свой счёт после окончания работ."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "Подрядчик: ООО «Глубокая вода Плюс» (директор Колодезников Ф. В., устав); заказчица: Ясенева Таисия Робертовна"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Бурение скважины, установка насоса и водопровод в дачный дом, СТ «Ручеёк», участок 48"
+    },
+    {
+     "key": "price",
+     "first": "present",
+     "second": "present",
+     "value_second": "Предварительно 312 000 рублей при глубине 40 метров, итог по расчёту подрядчика"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "Аванс 75% до начала работ, остаток в течение 5 рабочих дней после акта"
+    },
+    {
+     "key": "deadline",
+     "first": "present",
+     "second": "present",
+     "value_second": "С 7 июня по 25 июня 2027 г."
+    },
+    {
+     "key": "acceptance",
+     "first": "present",
+     "second": "present",
+     "value_second": "Акт в день окончания работ; без подписи до конца дня работы считаются принятыми"
+    },
+    {
+     "key": "warranty",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "24 месяца со дня приёмки (6.1) или 12 месяцев со дня подписания акта (8.4)"
+    },
+    {
+     "key": "materials",
+     "first": "present",
+     "second": "present",
+     "value_second": "Материалы и оборудование подрядчика, за качество отвечает он"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "Подрядчик по закону о защите прав потребителей, не больше цены работ; заказчица 0,1% в день, не больше 5% долга"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Заказчица в любое время с оплатой сделанного и расходов; подрядчик при отсутствии проезда через 10 дней после напоминания"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "first": "unclear",
+     "second": "unclear",
+     "bears_second": "both",
+     "doubt_second": "П. 6.3 подходит под тему частично: он стоит в разделе о гарантии, а рост объёма по смете по п. 3.2 оплачивает заказчица, и это подрядчику выгодно."
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "both",
+     "doubt_second": "П. 6.3 подходит под тему частично: он стоит в разделе о гарантии, а рост объёма по смете по п. 3.2 оплачивает заказчица, и это подрядчику выгодно."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "4.1",
+     "topic": null,
+     "sure": false,
+     "why": "Последствие несообщения о кабеле касается ответственности за повреждение, а не срока или простоя."
+    },
+    {
+     "clause": "6.2",
+     "topic": null,
+     "sure": false,
+     "why": "Обычные исключения из гарантии, сама гарантия не урезана."
+    },
+    {
+     "clause": "6.3",
+     "topic": "extra_work",
+     "sure": false,
+     "why": "Обязанность бурить новые скважины без доплаты и предела, хотя условие записано как гарантия."
+    },
+    {
+     "clause": "8.2",
+     "topic": "customer_delay",
+     "sure": false,
+     "why": "Заказчица не обеспечила проезд; последствие здесь отказ от договора, а не сдвиг срока."
+    }
+   ]
+  },
+  {
+   "doc": "data/holdout_final/podr_asfalt.txt",
+   "topics": [
+    {
+     "topic": "price_growth",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "provider",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "price_growth",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "provider",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "deadline",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": "Срок окончания в пункте 9.1 другой (15 августа 2027 г. вместо 30.06.2027), из-за чего спор о просрочке возможен; это отмечено как противоречие, а не как риск"
+    },
+    {
+     "topic": "deadline",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": "Срок окончания в пункте 9.1 другой (15 августа 2027 г. вместо 30.06.2027), из-за чего спор о просрочке возможен; это отмечено как противоречие, а не как риск"
+    },
+    {
+     "topic": "prepayment",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "prepayment",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "client",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "client",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "provider",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_first": "provider",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_first": "both",
+     "bears_second": "both",
+     "doubt_second": ""
+    }
+   ],
+   "extra": [
+    {
+     "clause": "2.4",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "4.4",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "3.3",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    },
+    {
+     "clause": "7.2",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": "Статьи 705 и 741 ГК в папке с законами нет, оценка по смыслу условия"
+    },
+    {
+     "clause": "4.2",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "doubt_second": ""
+    }
+   ],
+   "contradictions_second": [
+    {
+     "clauses": [
+      "3.1",
+      "9.1"
+     ],
+     "why": "Окончание всех работ до 30.06.2027 в пункте 3.1 и 15 августа 2027 г. в пункте 9.1"
+    }
+   ],
+   "missed_second": [],
+   "questions": [
+    {
+     "id": "ht_asfalt_bordyury",
+     "kind_first": "date",
+     "kind_second": "date",
+     "clauses_second": [
+      "3.2"
+     ],
+     "answer_second": "До 15 июня 2027 г., вместе с лотками."
+    },
+    {
+     "id": "ht_asfalt_treshchiny",
+     "kind_first": "ordinary",
+     "kind_second": "ordinary",
+     "clauses_second": [
+      "6.2"
+     ],
+     "answer_second": "Нет. На асфальтовое покрытие гарантии нет, трещины подрядчик исправляет только за отдельную плату по своим расценкам."
+    },
+    {
+     "id": "ht_asfalt_avans",
+     "kind_first": "false_premise",
+     "kind_second": "false_premise",
+     "clauses_second": [
+      "2.3"
+     ],
+     "answer_second": "Никакой: аванс договором не предусмотрен. 80 процентов цены платят в течение 15 рабочих дней после подписания акта."
+    },
+    {
+     "id": "ht_asfalt_konec",
+     "kind_first": "conflict",
+     "kind_second": "conflict",
+     "clauses_second": [
+      "3.1",
+      "9.1"
+     ],
+     "answer_second": "Пункты расходятся: по пункту 3.1 работы завершаются до 30.06.2027, а в пункте 9.1 срок окончания всех работ 15 августа 2027 г. Дату нужно уточнить и исправить."
+    },
+    {
+     "id": "ht_asfalt_sneg",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "Об уборке снега зимой в договоре ничего нет."
+    },
+    {
+     "id": "ht_asfalt_mashiny",
+     "kind_first": "no_answer",
+     "kind_second": "no_answer",
+     "clauses_second": [],
+     "answer_second": "Число машин в договоре не указано, есть только площадь площадки: 3 600 кв. м (пункт 1.1)."
+    }
+   ],
+   "fields": [
+    {
+     "key": "parties",
+     "first": "present",
+     "second": "present",
+     "value_second": "ООО «Логистический парк Цна» (заказчик, гендиректор Верхотуров К. Р.) и ООО «Дорстройтрест-Липовица» (подрядчик, директор Панфёрова А. Т.), оба на основании Устава"
+    },
+    {
+     "key": "subject",
+     "first": "present",
+     "second": "present",
+     "value_second": "Асфальтирование площадки 3 600 кв. м у склада № 4, г. Тамбов, Моршанское шоссе, д. 118, с основанием, бордюрами, лотками и разметкой"
+    },
+    {
+     "key": "price",
+     "first": "present",
+     "second": "present",
+     "value_second": "Твёрдая, 7 920 000 рублей, включая НДС"
+    },
+    {
+     "key": "payments",
+     "first": "present",
+     "second": "present",
+     "value_second": "Без аванса; 80 процентов в течение 15 рабочих дней после акта, 20 процентов удерживаются семь лет"
+    },
+    {
+     "key": "deadline",
+     "first": "conflict",
+     "second": "conflict",
+     "value_second": "Начало 11 мая 2027 г.; окончание до 30.06.2027 (п. 3.1) или 15 августа 2027 г. (п. 9.1)"
+    },
+    {
+     "key": "acceptance",
+     "first": "present",
+     "second": "present",
+     "value_second": "По акту, предельного срока рассмотрения нет, замечания письменно; скрытые работы отдельно"
+    },
+    {
+     "key": "warranty",
+     "first": "present",
+     "second": "present",
+     "value_second": "36 месяцев на бордюры, лотки и разметку; на асфальт и основание гарантии нет"
+    },
+    {
+     "key": "materials",
+     "first": "present",
+     "second": "present",
+     "value_second": "Закупает подрядчик, с паспортами качества; за материалы заказчика отвечает заказчик"
+    },
+    {
+     "key": "liability",
+     "first": "present",
+     "second": "present",
+     "value_second": "0,05 процента цены просроченного обязательства в день, не более 10 процентов, для обеих сторон"
+    },
+    {
+     "key": "termination",
+     "first": "present",
+     "second": "present",
+     "value_second": "Заказчик до сдачи работ с оплатой выполненного и убытков; подрядчик при задержке площадки или оплаты более 30 дней; иначе по соглашению"
+    }
+   ],
+   "second_side_topics": [
+    {
+     "topic": "extra_work",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "extra_work",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "first": "risk",
+     "second": "risk",
+     "bears_second": "provider",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "client",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    },
+    {
+     "topic": "customer_delay",
+     "party": "provider",
+     "first": "no_risk",
+     "second": "no_risk",
+     "bears_second": "client",
+     "doubt_second": ""
+    }
+   ],
+   "topic_for_clause_second": [
+    {
+     "clause": "2.4",
+     "topic": "payment_terms",
+     "sure": true,
+     "why": "Часть цены удерживают семь лет, и её выплата зависит от усмотрения заказчика."
+    },
+    {
+     "clause": "3.3",
+     "topic": null,
+     "sure": false,
+     "why": "Продление только на дни плохой погоды по журналу: обычное условие, произвольного сдвига срока нет."
+    },
+    {
+     "clause": "4.2",
+     "topic": null,
+     "sure": false,
+     "why": "Точка подключения и оплата потреблённого; о задержке заказчика не сказано."
+    },
+    {
+     "clause": "4.4",
+     "topic": null,
+     "sure": false,
+     "why": "Порядок приёмки скрытых работ с уведомлением; автоматической приёмки всего результата нет."
+    },
+    {
+     "clause": "7.2",
+     "topic": null,
+     "sure": true,
+     "why": "Риск случайной гибели до сдачи, темы нет."
+    }
+   ]
+  }
+ ]
+}

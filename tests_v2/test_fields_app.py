@@ -71,7 +71,8 @@ def make_server(tmp_path, stub, **settings):
     app = create_app(Settings(data_dir=tmp_path, retriever="legacy", **settings), model=stub)
     client = TestClient(app, base_url="http://127.0.0.1")
     client.__enter__()
-    client.headers["X-CSRF-Token"] = client.get("/api/health").json()["csrf_token"]
+    health = client.get("/api/health").json()
+    client.headers.update({"X-CSRF-Token": health["csrf_token"], "X-Punkt-Place": health["place"]})
     return client
 
 

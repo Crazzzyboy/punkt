@@ -1,4 +1,5 @@
 .venv*/
+requirements-nohash.txt
 .release-venv/
 .preview-venv/
 .runtime/

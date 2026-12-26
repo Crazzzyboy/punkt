@@ -27,7 +27,7 @@ punkt = "punkt_v2.__main__:main"
 include = ["app*", "punkt_v2*"]
 
 [tool.setuptools.package-data]
-app = ["static/*", "resources/samples/*"]
+app = ["resources/samples/*"]
 punkt_v2 = ["static/*"]
 
 [tool.pytest.ini_options]

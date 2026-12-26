@@ -10,7 +10,7 @@ import pytest
 
 from app.analysis import analyse_document
 from app.brief import build_brief
-from app.exporting import export_brief, export_report
+from app.exporting import export_brief, export_report, local_time
 
 
 def source(text, identifier="s1", quality="normal", clause="3.1"):
@@ -355,6 +355,15 @@ def test_business_summary_prioritises_price_and_preserves_vat_status():
     assert brief["highlights"][0]["detail"] == "Без НДС"
 
 
+def test_personal_summary_counts_add_up():
+    """Числа в начале «Моего итога» названы как кнопки и в сумме дают все замечания."""
+    doc = document()
+    doc["findings"] = [{"id": f"f{i}", "title": f"Замечание {i}", "status": status, "source_ids": ["s1"]}
+                       for i, status in enumerate(("open", "open", "discuss", "accepted", "resolved"))]
+    text = export_brief(doc, "txt")[0].decode("utf-8")
+    assert "Замечаний: 5. Спрошу контрагента: 1. Меня устраивает: 2. Ещё не решил: 2." in text
+
+
 def test_personal_review_counts_decisions_and_excludes_unrelated_history():
     doc = document()
     doc["notes"] = "Личная заметка"
@@ -369,7 +378,7 @@ def test_personal_review_counts_decisions_and_excludes_unrelated_history():
     brief = build_brief(doc)
     assert brief["counts"] == {"open": 1, "discuss": 1, "accepted": 1, "resolved": 1,
                                 "total": 4, "reviewed": 3, "outstanding": 2}
-    assert [f["status_label"] for f in brief["decisions"]] == ["Спрошу контрагента", "Согласен", "Не важно"]
+    assert [f["status_label"] for f in brief["decisions"]] == ["Спрошу контрагента", "Меня устраивает", "Меня устраивает"]
     assert brief["notes"] == "Личная заметка"
     assert "Мой выбор" in json.dumps(brief, ensure_ascii=False)
     encoded = json.dumps(brief, ensure_ascii=False)
@@ -386,7 +395,7 @@ def test_personal_exports_are_escaped_cited_and_labelled_and_full_report_still_w
     assert "Для себя. Включает личные заметки" in text
     assert "Моё решение: Спрошу контрагента" in text
     assert "Договор.docx, п. 3.1, стр. 1" in text
-    assert "Семантическая проверка полного комплекта: не завершена." in text
+    assert "Семантическая проверка" not in text
     data, mime = export_brief(doc, "html")
     assert mime.startswith("text/html")
     assert doc["notes"] not in data.decode()
@@ -399,7 +408,7 @@ def test_personal_exports_are_escaped_cited_and_labelled_and_full_report_still_w
         xml = archive.read("word/document.xml").decode()
     assert "личная сводка" in xml and "120 000" in xml and "Спрошу контрагента" in xml
     full, mime = export_report(doc, "html")
-    assert "Word Track Changes" in full.decode()
+    assert "режиме исправлений Word" in full.decode()
 
 
 def test_unknown_brief_format_is_rejected():
@@ -434,22 +443,23 @@ def test_personal_scope_keeps_basic_decisions_separate_from_sol_and_tk(basic_sta
         assert excluded not in text
     assert "PERSONAL_NOTE_MARKER" in text and "PERSONAL_QUESTION_MARKER" in text
     if fmt != "json":
-        assert "Базовых замечаний:" in text
-        assert "Sol — доступен" in text and "ТК РФ — доступен" in text
-        assert "Их выводы и решения не входят в личный итог" in text
+        assert "Замечаний:" in text
+        assert "Сохранён отдельный отчёт по ТК РФ" in text and "Sol" not in text
+        assert "Его выводы и решения не входят в личный итог" in text
         assert "Для себя. Включает личные заметки" in text
-        assert "Чаты и история не входят" in text
-        assert "2026-10-22T12:00:00Z" in text
+        assert "история изменений сюда не входят" in text
+        assert local_time("2026-10-22T12:00:00Z") in text and "2026-10-22T12" not in text
         if basic_status is None:
-            assert "Выполненные базовые проверки не выявили замечаний" in text
+            assert "Для выбранной стороны замечаний нет" in text
         else:
-            assert "Решения отмечены по всем базовым замечаниям" in text
+            assert "Решения отмечены по всем замечаниям" in text
     assert doc == original
 
 
 def test_brief_report_availability_does_not_invent_reports_or_expose_content():
     doc = document()
     assert build_brief(doc)["scope"]["available_reports"] == {"sol": False, "tk": False}
+    assert "Отдельные отчёты" not in export_brief(doc, "txt")[0].decode("utf-8")
     doc.update(sol_report={"executive_summary": "PUBLIC_SOL_SECRET"}, clause_audit={"items": []})
     brief = build_brief(doc)
     assert brief["scope"]["available_reports"] == {"sol": True, "tk": True}

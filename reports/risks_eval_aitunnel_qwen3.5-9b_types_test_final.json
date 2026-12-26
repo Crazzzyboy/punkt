@@ -1,0 +1,2259 @@
+{
+ "model": "aitunnel:qwen3.5-9b",
+ "retriever": "e5",
+ "not_measured": 0,
+ "summary": {
+  "items": 49,
+  "decided": 42,
+  "recall": [
+   17,
+   19
+  ],
+  "precision": [
+   17,
+   18
+  ],
+  "false_alarms": [
+   1,
+   23
+  ],
+  "false_alarms_official": [
+   0,
+   11
+  ],
+  "clause": [
+   17,
+   17
+  ],
+  "unclear_shown": [
+   0,
+   7
+  ],
+  "verdict_raw": [
+   40,
+   49
+  ],
+  "rejected": [
+   0,
+   18
+  ],
+  "repaired": [
+   0,
+   18
+  ],
+  "no_answer": [
+   0,
+   49
+  ],
+  "no_answer_risk": [
+   0,
+   19
+  ],
+  "no_doubt_recall": [
+   12,
+   12
+  ]
+ },
+ "by_type": {
+  "lease": {
+   "items": 21,
+   "decided": 20,
+   "recall": [
+    11,
+    11
+   ],
+   "precision": [
+    11,
+    12
+   ],
+   "false_alarms": [
+    1,
+    9
+   ],
+   "false_alarms_official": [
+    0,
+    5
+   ],
+   "clause": [
+    11,
+    11
+   ],
+   "unclear_shown": [
+    0,
+    1
+   ],
+   "verdict_raw": [
+    19,
+    21
+   ],
+   "rejected": [
+    0,
+    12
+   ],
+   "repaired": [
+    0,
+    12
+   ],
+   "no_answer": [
+    0,
+    21
+   ],
+   "no_answer_risk": [
+    0,
+    11
+   ],
+   "no_doubt_recall": [
+    6,
+    6
+   ]
+  },
+  "supply": {
+   "items": 14,
+   "decided": 11,
+   "recall": [
+    3,
+    4
+   ],
+   "precision": [
+    3,
+    3
+   ],
+   "false_alarms": [
+    0,
+    7
+   ],
+   "false_alarms_official": [
+    0,
+    3
+   ],
+   "clause": [
+    3,
+    3
+   ],
+   "unclear_shown": [
+    0,
+    3
+   ],
+   "verdict_raw": [
+    11,
+    14
+   ],
+   "rejected": [
+    0,
+    3
+   ],
+   "repaired": [
+    0,
+    3
+   ],
+   "no_answer": [
+    0,
+    14
+   ],
+   "no_answer_risk": [
+    0,
+    4
+   ],
+   "no_doubt_recall": [
+    3,
+    3
+   ]
+  },
+  "works": {
+   "items": 14,
+   "decided": 11,
+   "recall": [
+    3,
+    4
+   ],
+   "precision": [
+    3,
+    3
+   ],
+   "false_alarms": [
+    0,
+    7
+   ],
+   "false_alarms_official": [
+    0,
+    3
+   ],
+   "clause": [
+    3,
+    3
+   ],
+   "unclear_shown": [
+    0,
+    3
+   ],
+   "verdict_raw": [
+    10,
+    14
+   ],
+   "rejected": [
+    0,
+    3
+   ],
+   "repaired": [
+    0,
+    3
+   ],
+   "no_answer": [
+    0,
+    14
+   ],
+   "no_answer_risk": [
+    0,
+    4
+   ],
+   "no_doubt_recall": [
+    3,
+    3
+   ]
+  }
+ },
+ "rules": {
+  "overall": {
+   "items": 49,
+   "decided": 42,
+   "recall": [
+    1,
+    19
+   ],
+   "precision": [
+    1,
+    1
+   ],
+   "false_alarms": [
+    0,
+    23
+   ],
+   "false_alarms_official": [
+    0,
+    11
+   ],
+   "clause": [
+    1,
+    1
+   ],
+   "unclear_shown": [
+    0,
+    7
+   ],
+   "verdict_raw": [
+    0,
+    0
+   ],
+   "rejected": [
+    0,
+    0
+   ],
+   "repaired": [
+    0,
+    1
+   ],
+   "no_answer": [
+    0,
+    49
+   ],
+   "no_answer_risk": [
+    0,
+    19
+   ],
+   "no_doubt_recall": [
+    0,
+    12
+   ]
+  },
+  "by_type": {
+   "lease": {
+    "items": 21,
+    "decided": 20,
+    "recall": [
+     1,
+     11
+    ],
+    "precision": [
+     1,
+     1
+    ],
+    "false_alarms": [
+     0,
+     9
+    ],
+    "false_alarms_official": [
+     0,
+     5
+    ],
+    "clause": [
+     1,
+     1
+    ],
+    "unclear_shown": [
+     0,
+     1
+    ],
+    "verdict_raw": [
+     0,
+     0
+    ],
+    "rejected": [
+     0,
+     0
+    ],
+    "repaired": [
+     0,
+     1
+    ],
+    "no_answer": [
+     0,
+     21
+    ],
+    "no_answer_risk": [
+     0,
+     11
+    ],
+    "no_doubt_recall": [
+     0,
+     6
+    ]
+   },
+   "supply": {
+    "items": 14,
+    "decided": 11,
+    "recall": [
+     0,
+     4
+    ],
+    "precision": [
+     0,
+     0
+    ],
+    "false_alarms": [
+     0,
+     7
+    ],
+    "false_alarms_official": [
+     0,
+     3
+    ],
+    "clause": [
+     0,
+     0
+    ],
+    "unclear_shown": [
+     0,
+     3
+    ],
+    "verdict_raw": [
+     0,
+     0
+    ],
+    "rejected": [
+     0,
+     0
+    ],
+    "repaired": [
+     0,
+     0
+    ],
+    "no_answer": [
+     0,
+     14
+    ],
+    "no_answer_risk": [
+     0,
+     4
+    ],
+    "no_doubt_recall": [
+     0,
+     3
+    ]
+   },
+   "works": {
+    "items": 14,
+    "decided": 11,
+    "recall": [
+     0,
+     4
+    ],
+    "precision": [
+     0,
+     0
+    ],
+    "false_alarms": [
+     0,
+     7
+    ],
+    "false_alarms_official": [
+     0,
+     3
+    ],
+    "clause": [
+     0,
+     0
+    ],
+    "unclear_shown": [
+     0,
+     3
+    ],
+    "verdict_raw": [
+     0,
+     0
+    ],
+    "rejected": [
+     0,
+     0
+    ],
+    "repaired": [
+     0,
+     0
+    ],
+    "no_answer": [
+     0,
+     14
+    ],
+    "no_answer_risk": [
+     0,
+     4
+    ],
+    "no_doubt_recall": [
+     0,
+     3
+    ]
+   }
+  }
+ },
+ "usage": {
+  "calls": 14,
+  "input_tokens": 56123,
+  "output_tokens": 3674,
+  "seconds": 10.0,
+  "errors": [],
+  "prompt_version": "risks-v1.1",
+  "price_rub_per_mtok": [
+   17,
+   25
+  ],
+  "cost_rub": 1.05
+ },
+ "k": null,
+ "rows": [
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "rent_change",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "deposit",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "repairs",
+   "gold": "unclear",
+   "doubt": true,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "improvements",
+   "gold": "risk",
+   "doubt": true,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "1"
+   ],
+   "clause_ok": true,
+   "why": "Наниматель не получит возмещения стоимости неотделимых улучшений, даже если они сделаны с согласия наймодателя. Это прямая потеря денег.",
+   "question": "Готовы ли вы возместить стоимость неотделимых улучшений, произведенных нанимателем с вашего согласия?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "unilateral_refusal",
+   "gold": "risk",
+   "doubt": true,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "1",
+    "1",
+    "2"
+   ],
+   "clause_ok": true,
+   "why": "Наймодатель может расторгнуть договор в одностороннем порядке без суда и без нарушения нанимателя, что лишает нанимателя стабильности проживания.",
+   "question": "Готовы ли вы расторгать договор только по соглашению сторон или только в судебном порядке при наличии нарушений?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "jurisdiction",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "rent_change",
+   "gold": "risk",
+   "doubt": true,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "2.3.4",
+    "3.4"
+   ],
+   "clause_ok": true,
+   "why": "Арендодатель вправе в одностороннем порядке повышать арендную плату раз в год без согласия арендатора, что создает финансовую неопределенность и риск роста расходов.",
+   "question": "Готовы ли вы зафиксировать арендную плату на весь срок договора или согласны на повышение только по соглашению сторон?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "deposit",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "repairs",
+   "gold": "risk",
+   "doubt": true,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "2.4.8",
+    "3.2"
+   ],
+   "clause_ok": true,
+   "why": "Арендатор обязан производить за свой счет ремонт фасадов и внутридомовых инженерных коммуникаций, что может быть расценено как капитальный ремонт, а также вправе вносить арендную плату в виде затрат на капитальный ремонт, что создает финансовую нагрузку.",
+   "question": "Уточните, какие именно работы считаются капитальным ремонтом и кто их оплачивает?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "improvements",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "2.4.10",
+    "5.4"
+   ],
+   "clause_ok": true,
+   "why": "Арендатор обязан передать Арендодателю все улучшения без возмещения стоимости, включая те, что были сделаны с согласия Арендодателя, что противоречит обычному правилу возмещения стоимости неотделимых улучшений.",
+   "question": "Уточните, будут ли возмещены стоимость неотделимых улучшений, сделанных с вашего согласия?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "unilateral_refusal",
+   "gold": "risk",
+   "doubt": true,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "5.3"
+   ],
+   "clause_ok": true,
+   "why": "Арендодатель вправе в одностороннем порядке отказаться от исполнения договора без указания конкретных оснований, что создает риск внезапного прекращения договора.",
+   "question": "Уточните, какие именно основания дают Арендодателю право на односторонний отказ от договора?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "penalty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "2.4.18",
+    "4.1",
+    "4.3"
+   ],
+   "clause_ok": true,
+   "why": "Неустойки для арендатора не ограничены суммой и могут быть соразмерны всему договору, а также применяются за различные нарушения, что создает риск чрезмерных финансовых потерь.",
+   "question": "Готовы ли вы пересмотреть размеры неустоек и установить разумный предел их общей суммы?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "jurisdiction",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "6.7"
+   ],
+   "clause_ok": true,
+   "why": "Споры рассматриваются в суде по месту нахождения Арендодателя, что может создать неудобства для Арендатора при необходимости судебного разбирательства.",
+   "question": "Уточните, можно ли изменить место рассмотрения споров на суд по месту нахождения Арендатора?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "rent_change",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "deposit",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "repairs",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "3.1",
+    "3.2"
+   ],
+   "clause_ok": true,
+   "why": "Арендатор обязан выполнять капитальный ремонт за свой счёт, что противоречит обычной практике, когда капитальный ремонт делает арендодатель. Также арендатор несёт расходы на ремонт после аварий в сетях здания.",
+   "question": "Готовы ли вы перенести обязанность по капитальному ремонту и ремонту после аварий на арендодателя?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "improvements",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "3.3"
+   ],
+   "clause_ok": true,
+   "why": "Арендатор не получает возмещения стоимости неотделимых улучшений, даже если они сделаны с согласия арендодателя, что может привести к финансовым потерям.",
+   "question": "Готовы ли вы возместить стоимость неотделимых улучшений, сделанных с вашего согласия?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "unilateral_refusal",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "4.1"
+   ],
+   "clause_ok": null,
+   "why": "Арендодатель имеет право отказаться от договора в любое время с предупреждением за 60 дней, что создаёт неопределённость для арендатора.",
+   "question": "Готовы ли вы ограничить право арендодателя на односторонний отказ от договора?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "jurisdiction",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "6.1"
+   ],
+   "clause_ok": true,
+   "why": "Споры рассматриваются в суде по месту нахождения арендодателя, что может создать неудобства для арендатора при необходимости судебного разбирательства.",
+   "question": "Готовы ли вы изменить подсудность споров на арбитражный суд по месту нахождения арендатора?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "deadline",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "prepayment",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "quality_warranty",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "acceptance",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": "unclear",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "unilateral_change_services",
+   "gold": "no_risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "jurisdiction",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "deadline",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "prepayment",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "quality_warranty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "4.1",
+    "4.2"
+   ],
+   "clause_ok": true,
+   "why": "Гарантийный срок не установлен, а претензии по качеству после приёмки не принимаются, что лишает покупателя права на бесплатное устранение недостатков или возврат товара.",
+   "question": "Установите гарантийный срок и дайте право на бесплатное устранение недостатков или возврат товара при их обнаружении.",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "acceptance",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "3.2"
+   ],
+   "clause_ok": true,
+   "why": "Товар считается принятым без замечаний, если покупатель не заявил возражений в день доставки, что не оставляет достаточного времени на проверку качества.",
+   "question": "Увеличьте срок на проверку товара до нескольких дней и дайте право на мотивированный отказ от приёмки.",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "unilateral_change_services",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "penalty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "clause_ok": true,
+   "why": "Покупатель платит неустойку за просрочку оплаты без ограничения суммы, а поставщик освобождён от неустойки за просрочку поставки. Это создаёт неравные условия и риск для покупателя.",
+   "question": "Почему поставщик освобождён от неустойки за просрочку поставки, а покупатель платит неустойку за просрочку оплаты?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "jurisdiction",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "price_growth",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "deadline",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "prepayment",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "quality_warranty",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "acceptance",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "unilateral_refusal",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "price_growth",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "deadline",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "prepayment",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "quality_warranty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": "no_risk",
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "acceptance",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "5.1",
+    "5.2"
+   ],
+   "clause_ok": true,
+   "why": "Акт считается подписанным, если заказчик молчит всего один день, а возражения после этого не рассматриваются. Это лишает заказчика времени на проверку и возможность оспорить недостатки.",
+   "question": "Пожалуйста, укажите разумный срок для подписания акта и рассмотрите все возражения заказчика, даже если они поступят позже.",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "penalty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "7.2",
+    "7.1"
+   ],
+   "clause_ok": true,
+   "why": "Неустойки разные для сторон: подрядчик платит 0,01% с пределом 1%, а заказчик — 1% без предела. Это создает неравенство в ответственности.",
+   "question": "Можно ли ограничить общий размер неустойки и сделать ставки одинаковыми для обеих сторон?",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "unilateral_refusal",
+   "gold": "risk",
+   "doubt": false,
+   "shown": true,
+   "verdict": "risk",
+   "reason": null,
+   "clauses": [
+    "8.1"
+   ],
+   "clause_ok": true,
+   "why": "Заказчик не может отказаться от договора до конца работ и обязан заплатить полную цену, даже если работы не выполнены. Это нарушает баланс прав сторон.",
+   "question": "Пожалуйста, разрешите заказчику отказаться от договора до окончания работ, оплатив только фактически выполненный объём.",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  }
+ ],
+ "rules_rows": [
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "rent_change",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "deposit",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "repairs",
+   "gold": "unclear",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "improvements",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "unilateral_refusal",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "provideniya_kommercheskij_najm_2017",
+   "type": "lease",
+   "official": true,
+   "topic": "jurisdiction",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "rent_change",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "deposit",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "repairs",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "improvements",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "unilateral_refusal",
+   "gold": "risk",
+   "doubt": true,
+   "shown": true,
+   "verdict": null,
+   "reason": null,
+   "clauses": [
+    "5.3"
+   ],
+   "clause_ok": true,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "penalty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "astrahan_arenda_nezhilogo_2021",
+   "type": "lease",
+   "official": true,
+   "topic": "jurisdiction",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "rent_change",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "deposit",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "repairs",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "improvements",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "unilateral_refusal",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "lease_risky_b",
+   "type": "lease",
+   "official": false,
+   "topic": "jurisdiction",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "deadline",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "prepayment",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "quality_warranty",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "acceptance",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "unilateral_change_services",
+   "gold": "no_risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_postavka_ptp",
+   "type": "supply",
+   "official": true,
+   "topic": "jurisdiction",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "deadline",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "prepayment",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "quality_warranty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "acceptance",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "unilateral_change_services",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "penalty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "supply_risky_b",
+   "type": "supply",
+   "official": false,
+   "topic": "jurisdiction",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "price_growth",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "deadline",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "prepayment",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "quality_warranty",
+   "gold": "risk",
+   "doubt": true,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "acceptance",
+   "gold": "unclear",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "penalty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "fed_montazh_pb",
+   "type": "works",
+   "official": true,
+   "topic": "unilateral_refusal",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "price_growth",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "deadline",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "prepayment",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "quality_warranty",
+   "gold": "no_risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "acceptance",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "penalty",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  },
+  {
+   "doc": "works_risky_b",
+   "type": "works",
+   "official": false,
+   "topic": "unilateral_refusal",
+   "gold": "risk",
+   "doubt": false,
+   "shown": false,
+   "verdict": null,
+   "reason": null,
+   "clauses": [],
+   "clause_ok": null,
+   "why": "",
+   "question": "",
+   "repaired": false,
+   "rejected_why": "",
+   "fault": null
+  }
+ ]
+}

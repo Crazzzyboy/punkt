@@ -5,20 +5,44 @@
 """
 from __future__ import annotations
 
+import sqlite3
 import threading
 from pathlib import Path
 
 from app.observability import make_logger
-from app.storage import Store
+from app.storage import DATABASE_NAME, Store
 
-from .jobs import Jobs, ModelStep
+from .jobs import Jobs
 from .locking import DataDirectoryLock
 from .retrieval import E5Search
 
 
+def damaged_database(data_dir: Path) -> str | None:
+    """Что сказать человеку, если файл базы повреждён; None: базы ещё нет или она читается.
+
+    Файл открывается только на чтение и остаётся как есть: в нём договоры и заметки."""
+    path = data_dir / DATABASE_NAME
+    if not path.is_file():
+        return None
+    try:
+        db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=10)
+        try:
+            sound = db.execute("PRAGMA quick_check(1)").fetchone()[0] == "ok"
+        finally:
+            db.close()
+    except sqlite3.OperationalError:  # занята или не открылась на чтение: это не повреждение
+        return None
+    except sqlite3.DatabaseError:
+        sound = False
+    return None if sound else (
+        f"База договоров повреждена, Пункт не запущен: {path}\n"
+        "Пункт этот файл не менял. Если есть резервная копия, верните её на это место. Чтобы начать с пустого списка, "
+        "переименуйте файл и запустите Пункт снова: загруженные договоры останутся в папке documents рядом.")
+
+
 class Runtime:
     def __init__(self, data_dir: Path, *, queue_size: int = 24, semantic: E5Search | None = None,
-                 model_step: ModelStep | None = None, has_model: bool = False):
+                 has_model: bool = False):
         self.data_dir = data_dir
         # Замок первым: второй сервер на тот же каталог не должен тронуть базу.
         self.directory_lock = DataDirectoryLock(data_dir)
@@ -33,9 +57,9 @@ class Runtime:
             # Разборы, прерванные прошлой остановкой, получают статус «прервано».
             self.store.recover()
             # semantic: поиск e5, если включён; разбор тогда считает векторы фрагментов.
-            # model_step: условия и риски моделью после разбора (jobs.ModelStep), None: только правила.
+            # Шаг модели приходит с каждым документом (Jobs.submit): модель можно переключить (modes.py).
             self.jobs = Jobs(self.store, self.logger, queue_size=queue_size, semantic=semantic,
-                             model_step=model_step, has_model=has_model)
+                             has_model=has_model)
             # Замок изменений документа из API (загрузка, правка, вопрос).
             self.mutations = threading.RLock()
             # Идущие загрузки и вопросы по их идентификаторам: повтор того же

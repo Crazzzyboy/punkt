@@ -1,0 +1,8 @@
+# На сервере уже есть свой прокси с HTTPS или туннель: демо слушает только http://127.0.0.1:8080, HTTPS даёт он.
+# Пароль по-прежнему спрашивает Caddy этого демо. Включается строкой COMPOSE_FILE в .env.
+services:
+  proxy:
+    environment:
+      PUNKT_DEMO_LISTEN: "http://:8080"
+    ports: !override
+      - "127.0.0.1:${PUNKT_DEMO_PORT:-8080}:8080"

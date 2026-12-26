@@ -14,6 +14,9 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+DATABASE_NAME = "punkt.sqlite3"
+
+
 class RunConflict(ValueError):
     pass
 
@@ -32,7 +35,7 @@ class Store:
     """Short atomic SQLite transactions. Document payloads have schema_version=1."""
 
     def __init__(self, root: Path):
-        self.path = root / "punkt.sqlite3"
+        self.path = root / DATABASE_NAME
         self.lock = threading.RLock()
         with self.connect() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
@@ -50,6 +53,8 @@ class Store:
     def connect(self) -> Iterator[sqlite3.Connection]:
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
+        # Иначе текст удалённого договора остаётся в свободных страницах файла. Действует на одно соединение.
+        db.execute("PRAGMA secure_delete=ON")
         try:
             with db:
                 yield db

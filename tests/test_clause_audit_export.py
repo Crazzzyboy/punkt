@@ -1,9 +1,10 @@
 """Every report format carries the same complete clause assessment evidence."""
 import io
 import json
+from datetime import datetime, timezone
 from docx import Document
 import pytest
-from app.exporting import export_report
+from app.exporting import export_brief, export_report, local_time
 
 
 def fixture():
@@ -97,7 +98,7 @@ def test_legacy_assessment_without_candidate_metadata_still_has_qualified_notice
 @pytest.mark.parametrize("fmt", ["html", "docx", "json"])
 @pytest.mark.parametrize("primary_model,primary_provider,primary_marker", [
     ("PRIMARY_MODEL", "PRIMARY_PROVIDER", "PRIMARY_LOCAL_AUDIT_MARKER"),
-    ("gpt-6.1-sol", "codex-independent", "PRIMARY_SOL_AUDIT_MARKER"),
+    ("SECOND_MODEL", "SECOND_PROVIDER", "PRIMARY_SECOND_AUDIT_MARKER"),
 ])
 def test_export_scope_matches_primary_human_report_and_public_technical_fields(fmt, primary_model, primary_provider, primary_marker):
     doc = fixture()
@@ -126,8 +127,108 @@ def test_export_scope_matches_primary_human_report_and_public_technical_fields(f
     else:
         assert "PUBLIC_VARIANT_MARKER" not in text
         assert "Основной сохранённый отчёт ТК РФ" in text
-        assert "Другие варианты ТК РФ, отдельный отчёт Sol и его чат не входят" in text
-        assert "ответы локального сервиса" in text
+        assert "отчёт Sol" not in text and "локального сервиса" not in text
+        assert "ответы на вопросы по договору" in text
         assert "Включает личные заметки" in text
         assert "Редакция исходного текста: 4" in text
-        assert "2026-10-27T10:00:00Z" in text
+        assert "2026-10-27T10:00:00Z" not in text
+        assert local_time("2026-10-27T10:00:00Z") in text
+
+
+def test_local_time_prints_computer_time_and_keeps_what_is_not_a_date():
+    moment = datetime(2026, 12, 24, 1, 41, 46, tzinfo=timezone.utc)
+    assert local_time("2026-12-24T01:41:46+00:00") == moment.astimezone().strftime("%d.%m.%Y, %H:%M")
+    for value in ("2026-10-26", "", None, "—", "не дата"):
+        assert local_time(value) == value
+
+
+@pytest.mark.parametrize("fmt", ["html", "docx"])
+def test_full_report_says_nothing_about_functions_the_program_does_not_have(fmt):
+    doc = {"id": "d", "title": "Договор", "version": 1, "updated_at": "2026-12-24T01:41:46+00:00"}
+    data, _ = export_report(doc, fmt)
+    text = "\n".join(p.text for p in Document(io.BytesIO(data)).paragraphs) if fmt == "docx" else data.decode()
+    for absent in ("Sol", "ТК РФ", "Предложения изменений", "Правовые источники", "локальн", "2026-12-24T"):
+        assert absent not in text
+    assert local_time(doc["updated_at"]) in text
+    assert json.loads(export_report(doc, "json")[0])["updated_at"] == doc["updated_at"]
+
+
+def checked_by_model(risks="done", fields="done"):
+    """Документ, где условия и риски проверила модель (как его пишет punkt_v2/jobs.py)."""
+    rules_only = ("Выполнены детерминированные извлечение и правила. Локальная LLM не использовалась; "
+                  "семантическая проверка не завершена.")
+    basis = "Срок испытания не может превышать трёх месяцев (ч. 5 ст. 70 ТК РФ)."
+    model = {"id": "model:probation", "title": "Испытание длиннее", "severity": "high", "status": "open", "found_by": "model",
+             "explanation": "Дольше ждать защиты.", "action": "Можно ли сократить?", "legal_refs": ["ч. 5 ст. 70 ТК РФ"],
+             "legal_basis": basis}
+    rules = {"id": "r1", "title": "Замечание правил", "severity": "high", "status": "open", "found_by": "rules",
+             "superseded_by": "model:probation"}
+    limits = ["Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора."]
+    return {"id": "d", "title": "Договор", "version": 1, "files": [], "spans": [], "profile": "employment",
+            "analysis": {"mode": "rules", "warnings": [rules_only, "Риски по списку тем проверила модель."],
+                         "fields_model": {"state": fields}, "risks_model": {"state": risks}},
+            "findings": [model, rules],
+            "messages": [{"question": "Что с премией?", "answer": "Премия возможна.", "mode": "llm", "citations": [],
+                          "limitations": [*limits, "Модель отметила недостаточность данных для полного ответа."]}]}
+
+
+def docx_of(doc, export=export_report):
+    return "\n".join(p.text for p in Document(io.BytesIO(export(doc, "docx")[0])).paragraphs)
+
+
+def test_reports_agree_that_the_model_checked_the_contract():
+    doc = checked_by_model()
+    full, brief = docx_of(doc), docx_of(doc, export_brief)
+    for text in (full, brief):
+        assert "правила и модель (условия и риски)" in text and "Риски по списку тем проверила модель." in text
+        assert "без модели" not in text and "LLM" not in text and "Замечание правил" not in text
+    assert "Что говорит закон: Срок испытания не может превышать трёх месяцев (ч. 5 ст. 70 ТК РФ)." in full
+    assert "Правовая ссылка" not in full
+    assert "Ответ неполный: проверьте цитаты ниже." in full and "Актуальная применимая редакция" not in full
+    # Решение человека по замечанию правил не теряется, даже если модель нашла то же самое.
+    doc["findings"][1]["note"] = "моя заметка"
+    assert "Заметка пользователя: моя заметка" in docx_of(doc)
+
+
+@pytest.mark.parametrize("risks, fields, words", [
+    ("done", "failed", "правила и модель (риски)"), ("pending", "pending", "правила, модель ещё проверяет договор"),
+    ("failed", "interrupted", "правила, без модели")])
+def test_report_mode_follows_model_steps(risks, fields, words):
+    text = docx_of(checked_by_model(risks, fields))
+    assert f"Режим: {words}." in text
+    assert ("Условия и замечания найдены правилами, без модели." in text) == (words == "правила, без модели")
+
+
+@pytest.mark.parametrize("fmt", ["html", "docx"])
+def test_full_report_prints_words_not_codes_and_each_edit_once(fmt):
+    edit = {"status": "proposed", "original": "3.3. Премия.", "proposed": "3.3. Премия.\n\nПриложение прилагается.",
+            "rationale": "Шаблон. Локальная модель не использовалась для этого варианта."}
+    finding = {"title": "Испытание", "severity": "high", "status": "open", "legal_refs": ["ч. 5 ст. 70 ТК РФ"]}
+    doc = {"id": "d", "title": "Договор", "version": 1,
+           "fields": [{"label": "Оклад", "value": "1", "status": "found"},
+                      {"label": "Цена", "value": "", "status": "not_applicable"},
+                      {"label": "Срок", "value": "?", "status": "unclear", "fill": "blank"},
+                      {"label": "Иное", "value": "x", "status": "new_code"}],
+           "findings": [finding, {**finding, "severity": "odd", "status": "odd"}],
+           "suggestions": [edit, {**edit, "id": "second"}]}
+    data, _ = export_report(doc, fmt)
+    text = "\n".join(p.text for p in Document(io.BytesIO(data)).paragraphs) if fmt == "docx" else data.decode()
+    for word in ("Оклад: 1 — Найдено", "Не применимо", "В шаблоне не заполнено", "Иное: x — не указано",
+                 "Важно · решение: Ещё не решил", "Статус: предложено, ещё не принято", "Это шаблон, а не ответ модели."):
+        assert word in text
+    for code in ("high", "[found]", "not_applicable", "new_code", "odd", "proposed", "Локальная модель",
+                 "Правовые источники"):
+        assert code not in text.split("</style>")[-1]
+    assert text.count("Добавлено: Приложение прилагается.") == 1
+
+
+def test_stored_service_phrases_are_reworded_only_in_readable_reports():
+    warning = "Выполнены детерминированные извлечение и правила. Локальная LLM не использовалась; семантическая проверка не завершена."
+    no_model = "Модель в v2 пока не подключена: условия и замечания найдены правилами, ответы строятся извлечением."
+    doc = {"id": "d", "title": "Договор", "version": 1,
+           "analysis": {"warnings": [warning, no_model]},
+           "fields": [{"label": "Предмет", "value": "Не найдено в распознанном тексте", "status": "missing"}]}
+    text = export_report(doc, "html")[0].decode()
+    assert "LLM" not in text and "v2" not in text and text.count("найдены правилами, без модели") == 1
+    assert "Предмет: не найдено в тексте<" in text
+    assert warning in json.loads(export_report(doc, "json")[0])["analysis"]["warnings"]

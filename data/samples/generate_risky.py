@@ -78,7 +78,7 @@ def main():
     manifest["files"] = sorted(entries, key=lambda e: e["path"])
     manifest["risky_note"] = ("employment_risky_a.txt и employment_risky_b.txt (13.12.2026, generate_risky.py): "
                               "синтетические трудовые договоры с заложенными нарушениями и условиями-ловушками для "
-                              "оценки рисков (data/eval/risks_v2.json); написаны ИИ-исполнителем, юристом не проверены.")
+                              "оценки рисков (data/eval/risks_v2.json); написаны ИИ, юристом не проверены.")
     manifest_path.write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 

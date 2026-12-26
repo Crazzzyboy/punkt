@@ -1,0 +1,1862 @@
+{
+ "version": "1.0",
+ "created_at": "2026-12-24",
+ "checked_by_human": false,
+ "description": "Набор «стороны»: одно и то же условие оценено за каждую сторону договора. verdict: невыгодно ли условие стороне party (risk, no_risk, unclear: не оцениваем); bears: кого условие обременяет (код стороны или both). Риск: условие хуже именно для этой стороны; одинаковое для обеих сторон риском само по себе не считается; условие против закона, но выгодное стороне, для неё не риск. Договоры выдуманы, разметку сделал ИИ до правки запросов, юрист не проверял.",
+ "docs": [
+  {
+   "doc": "data/sides/uslugi_buhgalteriya.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Заказчик отказаться от договора до окончания срока не может",
+     "note": "Уйти в любой день может только исполнитель, заказчик связан до конца срока."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Заказчик отказаться от договора до окончания срока не может",
+     "note": "Уйти в любой день может только исполнитель, заказчик связан до конца срока."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Исполнитель вправе без согласования с заказчиком повысить стоимость услуг",
+     "note": "Цену поднимает исполнитель, платит заказчик."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Исполнитель вправе без согласования с заказчиком повысить стоимость услуг",
+     "note": "Цену поднимает исполнитель, платит заказчик."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения исполнителя",
+     "note": "Судиться у себя удобно исполнителю, ехать придётся заказчику."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения исполнителя",
+     "note": "Судиться у себя удобно исполнителю, ехать придётся заказчику."
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "заказчик уплачивает исполнителю пеню 3% от суммы долга за каждый день просрочки",
+     "note": "Пеню без предела платит заказчик, исполнитель её получает."
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "заказчик уплачивает исполнителю пеню 3% от суммы долга за каждый день просрочки",
+     "note": "Пеню без предела платит заказчик, исполнитель её получает."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик оплачивает услуги в течение 5 рабочих дней после подписания акта",
+     "note": "Обычный короткий срок после акта."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик оплачивает услуги в течение 5 рабочих дней после подписания акта",
+     "note": "Обычный короткий срок после акта."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Исполнитель не несёт ответственности за убытки заказчика",
+     "note": "За ошибки исполнителя платит заказчик."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Исполнитель не несёт ответственности за убытки заказчика",
+     "note": "За ошибки исполнителя платит заказчик."
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Если заказчик не подписал акт в день получения, услуги считаются принятыми без замечаний",
+     "note": "Заказчик теряет право на возражения через день."
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Если заказчик не подписал акт в день получения, услуги считаются принятыми без замечаний",
+     "note": "Заказчик теряет право на возражения через день."
+    }
+   ],
+   "fields": [
+    {
+     "key": "start_date",
+     "status": "found",
+     "value": "01.03.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "term",
+     "status": "found",
+     "value": "до 29.02.2028",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "35 000 рублей в месяц",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/uslugi_perevod.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Уже сделанный перевод в этом случае не оплачивается",
+     "note": "Заказчик уходит без оплаты, исполнитель уйти не может."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Уже сделанный перевод в этом случае не оплачивается",
+     "note": "Заказчик уходит без оплаты, исполнитель уйти не может."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Заказчик вправе в одностороннем порядке снизить цену страницы и сократить объём заказа",
+     "note": "Цену и объём снижает заказчик, теряет исполнитель."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Заказчик вправе в одностороннем порядке снизить цену страницы и сократить объём заказа",
+     "note": "Цену и объём снижает заказчик, теряет исполнитель."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения заказчика",
+     "note": "Суд рядом с заказчиком, ехать исполнителю."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения заказчика",
+     "note": "Суд рядом с заказчиком, ехать исполнителю."
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "4.1",
+      "4.2"
+     ],
+     "quote": "исполнитель уплачивает заказчику штраф 5% от цены заказа за каждый час просрочки",
+     "note": "Штраф без предела платит только исполнитель, заказчик не платит ничего."
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "4.1",
+      "4.2"
+     ],
+     "quote": "исполнитель уплачивает заказчику штраф 5% от цены заказа за каждый час просрочки",
+     "note": "Штраф без предела платит только исполнитель, заказчик не платит ничего."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик оплачивает перевод в течение 120 дней после подписания акта",
+     "note": "Деньги приходят через 120 дней и зависят от чужого платежа."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик оплачивает перевод в течение 120 дней после подписания акта",
+     "note": "Деньги приходят через 120 дней и зависят от чужого платежа."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "Ответственность заказчика перед исполнителем ограничена суммой 1 000 рублей",
+     "note": "Исполнитель отвечает за всё, заказчик почти ни за что."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "Ответственность заказчика перед исполнителем ограничена суммой 1 000 рублей",
+     "note": "Исполнитель отвечает за всё, заказчик почти ни за что."
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Заказчик вправе не подписывать акт, не объясняя причин",
+     "note": "Без акта исполнитель не получит денег."
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Заказчик вправе не подписывать акт, не объясняя причин",
+     "note": "Без акта исполнитель не получит денег."
+    }
+   ],
+   "fields": [
+    {
+     "key": "start_date",
+     "status": "found",
+     "value": "15.01.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "term",
+     "status": "found",
+     "value": "до 15.07.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "1 200 рублей за страницу",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/uslugi_reklama.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Каждая сторона вправе отказаться от договора, предупредив другую за 30 календарных дней",
+     "note": "Право одинаковое, срок нормальный, сделанное оплачивается."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Каждая сторона вправе отказаться от договора, предупредив другую за 30 календарных дней",
+     "note": "Право одинаковое, срок нормальный, сделанное оплачивается."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "стороны меняют только письменным соглашением",
+     "note": "Менять условия можно только вместе."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "стороны меняют только письменным соглашением",
+     "note": "Менять условия можно только вместе."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Иск подаётся в арбитражный суд по месту нахождения ответчика",
+     "note": "Общее правило, никому не отдано преимущество."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Иск подаётся в арбитражный суд по месту нахождения ответчика",
+     "note": "Общее правило, никому не отдано преимущество."
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "каждая сторона уплачивает другой неустойку 0,1% от просроченной суммы за каждый день",
+     "note": "Ставка одинаковая и низкая, есть предел."
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "каждая сторона уплачивает другой неустойку 0,1% от просроченной суммы за каждый день",
+     "note": "Ставка одинаковая и низкая, есть предел."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик оплачивает услуги в течение 10 рабочих дней после подписания акта",
+     "note": "Срок назван и короткий."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заказчик оплачивает услуги в течение 10 рабочих дней после подписания акта",
+     "note": "Срок назван и короткий."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Предел одинаковый для обеих сторон",
+     "note": "Предел одинаковый, убытки возмещаются."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Предел одинаковый для обеих сторон",
+     "note": "Предел одинаковый, убытки возмещаются."
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Заказчик в течение 5 рабочих дней подписывает акт или направляет мотивированный отказ",
+     "note": "Есть срок и мотивированный отказ."
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Заказчик в течение 5 рабочих дней подписывает акт или направляет мотивированный отказ",
+     "note": "Есть срок и мотивированный отказ."
+    }
+   ],
+   "fields": [
+    {
+     "key": "start_date",
+     "status": "found",
+     "value": "10.02.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "term",
+     "status": "found",
+     "value": "до 31.12.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "60 000 рублей в месяц",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/uslugi_podderzhka.txt",
+   "type": "services",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Любая сторона вправе отказаться от договора, предупредив другую за один день",
+     "note": "Право у обеих сторон, но предупреждают за день и ничего не возмещают: плохо каждой."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Любая сторона вправе отказаться от договора, предупредив другую за один день",
+     "note": "Право у обеих сторон, но предупреждают за день и ничего не возмещают: плохо каждой."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "можно только по письменному соглашению обеих сторон",
+     "note": "Менять условия можно только вместе."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "можно только по письменному соглашению обеих сторон",
+     "note": "Менять условия можно только вместе."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматриваются в судебном порядке по правилам подсудности, установленным законом",
+     "note": "Суд определяет закон."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматриваются в судебном порядке по правилам подсудности, установленным законом",
+     "note": "Суд определяет закон."
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "4.1",
+      "4.2"
+     ],
+     "quote": "заказчик уплачивает неустойку 1% от месячной стоимости услуг за каждый день",
+     "note": "Платят обе стороны, но ставка заказчика в сто раз выше."
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.1",
+      "4.2"
+     ],
+     "quote": "заказчик уплачивает неустойку 1% от месячной стоимости услуг за каждый день",
+     "note": "Платят обе стороны, но ставка заказчика в сто раз выше."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "заказчик перечисляет деньги, когда сочтёт это возможным",
+     "note": "Срока оплаты нет, ждать денег придётся исполнителю."
+    },
+    {
+     "topic": "payment_terms",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "заказчик перечисляет деньги, когда сочтёт это возможным",
+     "note": "Срока оплаты нет, ждать денег придётся исполнителю."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "Ответственность исполнителя ограничена стоимостью услуг за один месяц",
+     "note": "Предел есть только у исполнителя."
+    },
+    {
+     "topic": "liability_cap",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.3"
+     ],
+     "quote": "Ответственность исполнителя ограничена стоимостью услуг за один месяц",
+     "note": "Предел есть только у исполнителя."
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Заказчик в течение 10 рабочих дней подписывает акт об оказанных услугах",
+     "note": "Есть срок и мотивированный отказ."
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Заказчик в течение 10 рабочих дней подписывает акт об оказанных услугах",
+     "note": "Есть срок и мотивированный отказ."
+    }
+   ],
+   "fields": [
+    {
+     "key": "start_date",
+     "status": "found",
+     "value": "20.01.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "term",
+     "status": "found",
+     "value": "двенадцать месяцев",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "48 000 рублей в месяц",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/arenda_ofisa.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "rent_change",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Арендодатель вправе каждый месяц повышать арендную плату по своему усмотрению",
+     "note": "Плату поднимает арендодатель, платит арендатор."
+    },
+    {
+     "topic": "rent_change",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Арендодатель вправе каждый месяц повышать арендную плату по своему усмотрению",
+     "note": "Плату поднимает арендодатель, платит арендатор."
+    },
+    {
+     "topic": "deposit",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "При прекращении договора по любой причине обеспечительный платёж остаётся у арендодателя",
+     "note": "Деньги арендатора достаются арендодателю."
+    },
+    {
+     "topic": "deposit",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "При прекращении договора по любой причине обеспечительный платёж остаётся у арендодателя",
+     "note": "Деньги арендатора достаются арендодателю."
+    },
+    {
+     "topic": "repairs",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Арендатор за свой счёт выполняет текущий и капитальный ремонт помещения",
+     "note": "Крыша и сети за счёт арендатора."
+    },
+    {
+     "topic": "repairs",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Арендатор за свой счёт выполняет текущий и капитальный ремонт помещения",
+     "note": "Крыша и сети за счёт арендатора."
+    },
+    {
+     "topic": "improvements",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "после окончания аренды переходят арендодателю без оплаты",
+     "note": "Вложения арендатора достаются арендодателю."
+    },
+    {
+     "topic": "improvements",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "после окончания аренды переходят арендодателю без оплаты",
+     "note": "Вложения арендатора достаются арендодателю."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендатор досрочно отказаться от договора не может",
+     "note": "Прекратить договор может только арендодатель, за 5 дней."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендатор досрочно отказаться от договора не может",
+     "note": "Прекратить договор может только арендодатель, за 5 дней."
+    },
+    {
+     "topic": "penalty",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "арендатор уплачивает пеню 2% от суммы долга за каждый день",
+     "note": "Пеню без предела платит только арендатор."
+    },
+    {
+     "topic": "penalty",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "арендатор уплачивает пеню 2% от суммы долга за каждый день",
+     "note": "Пеню без предела платит только арендатор."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "tenant",
+     "verdict": "risk",
+     "bears": "tenant",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения арендодателя",
+     "note": "Суд рядом с арендодателем."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "tenant",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения арендодателя",
+     "note": "Суд рядом с арендодателем."
+    }
+   ],
+   "fields": [
+    {
+     "key": "term",
+     "status": "found",
+     "value": "с 01.04.2027 по 28.02.2028",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "95 000 рублей в месяц",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/arenda_sklada.txt",
+   "type": "lease",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "rent_change",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Арендатор вправе сам снизить размер арендной платы, если посчитает его завышенным",
+     "note": "Плату снижает арендатор, теряет арендодатель."
+    },
+    {
+     "topic": "rent_change",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Арендатор вправе сам снизить размер арендной платы, если посчитает его завышенным",
+     "note": "Плату снижает арендатор, теряет арендодатель."
+    },
+    {
+     "topic": "deposit",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "даже если склад повреждён или есть долг по арендной плате",
+     "note": "Арендодателю нечем покрыть ущерб и долг."
+    },
+    {
+     "topic": "deposit",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "даже если склад повреждён или есть долг по арендной плате",
+     "note": "Арендодателю нечем покрыть ущерб и долг."
+    },
+    {
+     "topic": "repairs",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Капитальный ремонт склада выполняет арендодатель за свой счёт, текущий ремонт выполняет арендатор",
+     "note": "Ремонт поделён как обычно."
+    },
+    {
+     "topic": "repairs",
+     "party": "landlord",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Капитальный ремонт склада выполняет арендодатель за свой счёт, текущий ремонт выполняет арендатор",
+     "note": "Ремонт поделён как обычно."
+    },
+    {
+     "topic": "improvements",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Арендодатель обязан оплатить эти улучшения по цене, которую назовёт арендатор",
+     "note": "Арендодатель платит за то, чего не заказывал."
+    },
+    {
+     "topic": "improvements",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Арендодатель обязан оплатить эти улучшения по цене, которую назовёт арендатор",
+     "note": "Арендодатель платит за то, чего не заказывал."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендодатель отказаться от договора не вправе",
+     "note": "Арендатор уходит в любой день, арендодатель уйти не может."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Арендодатель отказаться от договора не вправе",
+     "note": "Арендатор уходит в любой день, арендодатель уйти не может."
+    },
+    {
+     "topic": "penalty",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "4.1",
+      "4.2"
+     ],
+     "quote": "арендодатель уплачивает неустойку 5% от годовой арендной платы за каждый день",
+     "note": "Неустойку без предела платит только арендодатель."
+    },
+    {
+     "topic": "penalty",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "4.1",
+      "4.2"
+     ],
+     "quote": "арендодатель уплачивает неустойку 5% от годовой арендной платы за каждый день",
+     "note": "Неустойку без предела платит только арендодатель."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "tenant",
+     "verdict": "no_risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения арендатора",
+     "note": "Суд рядом с арендатором."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "landlord",
+     "verdict": "risk",
+     "bears": "landlord",
+     "clauses": [
+      "5.2"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения арендатора",
+     "note": "Суд рядом с арендатором."
+    }
+   ],
+   "fields": [
+    {
+     "key": "term",
+     "status": "found",
+     "value": "10 месяцев с 15.02.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "210 000 рублей в месяц",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/postavka_mebeli.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "deadline",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "Поставщик вправе сам сдвинуть срок поставки, и такая задержка просрочкой не считается",
+     "note": "Твёрдого срока у покупателя нет."
+    },
+    {
+     "topic": "deadline",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "Поставщик вправе сам сдвинуть срок поставки, и такая задержка просрочкой не считается",
+     "note": "Твёрдого срока у покупателя нет."
+    },
+    {
+     "topic": "prepayment",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "поставщик возвращает предоплату только при наличии причины, которую сам признает уважительной",
+     "note": "Вернёт ли он деньги, решает поставщик."
+    },
+    {
+     "topic": "prepayment",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "поставщик возвращает предоплату только при наличии причины, которую сам признает уважительной",
+     "note": "Вернёт ли он деньги, решает поставщик."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Поставщик вправе в одностороннем порядке заменить модели мебели другими",
+     "note": "Покупатель может получить не то, что заказал."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "Поставщик вправе в одностороннем порядке заменить модели мебели другими",
+     "note": "Покупатель может получить не то, что заказал."
+    },
+    {
+     "topic": "penalty",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.1",
+      "5.2"
+     ],
+     "quote": "покупатель уплачивает неустойку 2% от цены товара за каждый день",
+     "note": "Платят обе стороны, но у покупателя ставка в двести раз выше и без предела."
+    },
+    {
+     "topic": "penalty",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "5.1",
+      "5.2"
+     ],
+     "quote": "покупатель уплачивает неустойку 2% от цены товара за каждый день",
+     "note": "Платят обе стороны, но у покупателя ставка в двести раз выше и без предела."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Товар с недостатками не заменяется, и деньги за него не возвращаются",
+     "note": "Брак остаётся у покупателя."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Товар с недостатками не заменяется, и деньги за него не возвращаются",
+     "note": "Брак остаётся у покупателя."
+    },
+    {
+     "topic": "acceptance",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Покупатель осматривает товар в течение одного часа после разгрузки",
+     "note": "За час 80 предметов не проверить."
+    },
+    {
+     "topic": "acceptance",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Покупатель осматривает товар в течение одного часа после разгрузки",
+     "note": "За час 80 предметов не проверить."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "buyer",
+     "verdict": "risk",
+     "bears": "buyer",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения поставщика",
+     "note": "Суд рядом с поставщиком."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "buyer",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения поставщика",
+     "note": "Суд рядом с поставщиком."
+    }
+   ],
+   "fields": [
+    {
+     "key": "price",
+     "status": "found",
+     "value": "2 400 000 рублей",
+     "clauses": [
+      "3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/postavka_ovoshchey.txt",
+   "type": "supply",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "deadline",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "Покупатель вправе в любой день перенести срок поставки без согласия поставщика",
+     "note": "Срок двигает покупатель, хранит и рискует поставщик."
+    },
+    {
+     "topic": "deadline",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "Покупатель вправе в любой день перенести срок поставки без согласия поставщика",
+     "note": "Срок двигает покупатель, хранит и рискует поставщик."
+    },
+    {
+     "topic": "prepayment",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель оплачивает товар в течение 10 дней после приёмки",
+     "note": "Обычная оплата после приёмки, срок короткий."
+    },
+    {
+     "topic": "prepayment",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Покупатель оплачивает товар в течение 10 дней после приёмки",
+     "note": "Обычная оплата после приёмки, срок короткий."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "в одностороннем порядке уменьшить количество товара и снизить его цену",
+     "note": "Цену и количество снижает покупатель."
+    },
+    {
+     "topic": "unilateral_change_services",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "3.3"
+     ],
+     "quote": "в одностороннем порядке уменьшить количество товара и снизить его цену",
+     "note": "Цену и количество снижает покупатель."
+    },
+    {
+     "topic": "penalty",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "5.1",
+      "5.2"
+     ],
+     "quote": "поставщик уплачивает штраф 3% от цены всего договора за каждый день",
+     "note": "Штраф без предела платит только поставщик."
+    },
+    {
+     "topic": "penalty",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "5.1",
+      "5.2"
+     ],
+     "quote": "поставщик уплачивает штраф 3% от цены всего договора за каждый день",
+     "note": "Штраф без предела платит только поставщик."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Испорченный товар поставщик бесплатно заменяет в течение 3 дней",
+     "note": "Обычное условие для продуктов."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "seller",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Испорченный товар поставщик бесплатно заменяет в течение 3 дней",
+     "note": "Обычное условие для продуктов."
+    },
+    {
+     "topic": "acceptance",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "вправе вернуть любую партию, не объясняя причин",
+     "note": "Овощи могут вернуть через три месяца без причины."
+    },
+    {
+     "topic": "acceptance",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "вправе вернуть любую партию, не объясняя причин",
+     "note": "Овощи могут вернуть через три месяца без причины."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "buyer",
+     "verdict": "no_risk",
+     "bears": "seller",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения покупателя",
+     "note": "Суд рядом с покупателем."
+    },
+    {
+     "topic": "jurisdiction",
+     "party": "seller",
+     "verdict": "risk",
+     "bears": "seller",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "Споры рассматривает арбитражный суд по месту нахождения покупателя",
+     "note": "Суд рядом с покупателем."
+    }
+   ],
+   "fields": [
+    {
+     "key": "deadline",
+     "status": "found",
+     "value": "до 10.05.2027",
+     "clauses": [
+      "2.1"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "780 000 рублей",
+     "clauses": [
+      "3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/podryad_besedka.txt",
+   "type": "works",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "price_growth",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Подрядчик без доплаты выполняет любые дополнительные работы, которые назовёт заказчик",
+     "note": "Цена твёрдая для заказчика, лишнюю работу подрядчик делает бесплатно."
+    },
+    {
+     "topic": "price_growth",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "Подрядчик без доплаты выполняет любые дополнительные работы, которые назовёт заказчик",
+     "note": "Цена твёрдая для заказчика, лишнюю работу подрядчик делает бесплатно."
+    },
+    {
+     "topic": "deadline",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "Подрядчик вправе сам продлить срок работ, если занят на других объектах",
+     "note": "Срок двигает подрядчик, ждёт заказчик."
+    },
+    {
+     "topic": "deadline",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "2.1"
+     ],
+     "quote": "Подрядчик вправе сам продлить срок работ, если занят на других объектах",
+     "note": "Срок двигает подрядчик, ждёт заказчик."
+    },
+    {
+     "topic": "prepayment",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Если подрядчик работы не выполнит, аванс не возвращается",
+     "note": "Заказчик теряет всю сумму."
+    },
+    {
+     "topic": "prepayment",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "3.2"
+     ],
+     "quote": "Если подрядчик работы не выполнит, аванс не возвращается",
+     "note": "Заказчик теряет всю сумму."
+    },
+    {
+     "topic": "penalty",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "каждая сторона уплачивает другой неустойку 5% от цены работ за каждый день",
+     "note": "Ставка одинаковая, но очень высокая и без предела: опасно для каждой."
+    },
+    {
+     "topic": "penalty",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "both",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "каждая сторона уплачивает другой неустойку 5% от цены работ за каждый день",
+     "note": "Ставка одинаковая, но очень высокая и без предела: опасно для каждой."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Подрядчик бесплатно устраняет любые дефекты, даже если беседку повредил сам заказчик",
+     "note": "Чужие повреждения чинит подрядчик."
+    },
+    {
+     "topic": "quality_warranty",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "Подрядчик бесплатно устраняет любые дефекты, даже если беседку повредил сам заказчик",
+     "note": "Чужие повреждения чинит подрядчик."
+    },
+    {
+     "topic": "acceptance",
+     "party": "client",
+     "verdict": "risk",
+     "bears": "client",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Работы считаются принятыми, если заказчик не заявил возражений в течение одного дня",
+     "note": "Заказчик теряет право на возражения через день."
+    },
+    {
+     "topic": "acceptance",
+     "party": "provider",
+     "verdict": "no_risk",
+     "bears": "client",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Работы считаются принятыми, если заказчик не заявил возражений в течение одного дня",
+     "note": "Заказчик теряет право на возражения через день."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "client",
+     "verdict": "no_risk",
+     "bears": "provider",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "отказаться от договора и не оплачивать уже выполненную часть работ",
+     "note": "Сделанное подрядчику не оплатят, уйти он не может."
+    },
+    {
+     "topic": "unilateral_refusal",
+     "party": "provider",
+     "verdict": "risk",
+     "bears": "provider",
+     "clauses": [
+      "6.1"
+     ],
+     "quote": "отказаться от договора и не оплачивать уже выполненную часть работ",
+     "note": "Сделанное подрядчику не оплатят, уйти он не может."
+    }
+   ],
+   "fields": [
+    {
+     "key": "deadline",
+     "status": "found",
+     "value": "с 01.05.2027 по 31.05.2027",
+     "clauses": [
+      "2.1"
+     ]
+    },
+    {
+     "key": "price",
+     "status": "found",
+     "value": "540 000 рублей",
+     "clauses": [
+      "3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "data/sides/trudovoy_sklad.txt",
+   "type": "employment",
+   "split": "dev",
+   "items": [
+    {
+     "topic": "probation",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "1.4"
+     ],
+     "quote": "Работнику устанавливается испытательный срок 2 месяца",
+     "note": "Не дольше трёх месяцев."
+    },
+    {
+     "topic": "probation",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "1.4"
+     ],
+     "quote": "Работнику устанавливается испытательный срок 2 месяца",
+     "note": "Не дольше трёх месяцев."
+    },
+    {
+     "topic": "vacation",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "основной оплачиваемый отпуск работника составляет 28 календарных дней",
+     "note": "Обычный отпуск."
+    },
+    {
+     "topic": "vacation",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "3.1"
+     ],
+     "quote": "основной оплачиваемый отпуск работника составляет 28 календарных дней",
+     "note": "Обычный отпуск."
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заработная плата выплачивается два раза в месяц: 5-го и 20-го числа",
+     "note": "Дважды в месяц."
+    },
+    {
+     "topic": "pay_schedule",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "both",
+     "clauses": [
+      "2.2"
+     ],
+     "quote": "Заработная плата выплачивается два раза в месяц: 5-го и 20-го числа",
+     "note": "Дважды в месяц."
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Премия выплачивается, если так решит работодатель",
+     "note": "Премию решает работодатель, рассчитывать на неё работник не может."
+    },
+    {
+     "topic": "bonus_discretion",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "2.3"
+     ],
+     "quote": "Премия выплачивается, если так решит работодатель",
+     "note": "Премию решает работодатель, рассчитывать на неё работник не может."
+    },
+    {
+     "topic": "deductions",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "2.4"
+     ],
+     "quote": "Работодатель удерживает из заработной платы полную стоимость любой недостачи без согласия работника",
+     "note": "Платит работник. Работодателю условие выгодно: спор с законом риском для него здесь не считается."
+    },
+    {
+     "topic": "deductions",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "2.4"
+     ],
+     "quote": "Работодатель удерживает из заработной платы полную стоимость любой недостачи без согласия работника",
+     "note": "Платит работник. Работодателю условие выгодно: спор с законом риском для него здесь не считается."
+    },
+    {
+     "topic": "training_costs",
+     "party": "employee",
+     "verdict": "no_risk",
+     "bears": "employer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "При увольнении в любой срок работник стоимость обучения не возвращает",
+     "note": "Работодатель теряет деньги на обучение."
+    },
+    {
+     "topic": "training_costs",
+     "party": "employer",
+     "verdict": "risk",
+     "bears": "employer",
+     "clauses": [
+      "4.2"
+     ],
+     "quote": "При увольнении в любой срок работник стоимость обучения не возвращает",
+     "note": "Работодатель теряет деньги на обучение."
+    },
+    {
+     "topic": "full_liability",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Работник несёт полную материальную ответственность за любой ущерб на складе",
+     "note": "Платит работник. Работодателю условие выгодно: спор с законом риском для него здесь не считается."
+    },
+    {
+     "topic": "full_liability",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "4.1"
+     ],
+     "quote": "Работник несёт полную материальную ответственность за любой ущерб на складе",
+     "note": "Платит работник. Работодателю условие выгодно: спор с законом риском для него здесь не считается."
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employee",
+     "verdict": "risk",
+     "bears": "employee",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Работодатель вправе в одностороннем порядке изменить оклад",
+     "note": "Оклад и место меняет работодатель. Ему условие выгодно: спор с законом риском для него здесь не считается."
+    },
+    {
+     "topic": "unilateral_change",
+     "party": "employer",
+     "verdict": "no_risk",
+     "bears": "employee",
+     "clauses": [
+      "5.1"
+     ],
+     "quote": "Работодатель вправе в одностороннем порядке изменить оклад",
+     "note": "Оклад и место меняет работодатель. Ему условие выгодно: спор с законом риском для него здесь не считается."
+    }
+   ],
+   "fields": [
+    {
+     "key": "start_date",
+     "status": "found",
+     "value": "01.02.2027",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "term",
+     "status": "found",
+     "value": "неопределённый срок",
+     "clauses": [
+      "1.3"
+     ]
+    },
+    {
+     "key": "salary",
+     "status": "found",
+     "value": "70 000 рублей в месяц",
+     "clauses": [
+      "2.1"
+     ]
+    }
+   ]
+  }
+ ]
+}

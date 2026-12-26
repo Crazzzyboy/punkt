@@ -91,7 +91,8 @@ def test_roles_and_new_obligations_are_explicit_diff_not_semantically_verified(r
     ("Работник не обязан\nплатить.", "Работник обязан\nплатить.", "detailed"),
     ("Одинаково.", "Одинаково.", "detailed"),
     ("Начало " + "повтор " * 10000 + " конец", "Начало " + "другое " * 10000 + " конец", "coarse"),
-])
+# Без ids pytest кладёт весь текст в имя теста и в переменную окружения, а на Windows её предел 32 767 знаков.
+], ids=["added", "removed", "modal", "same", "long"])
 def test_diff_is_lossless_for_unicode_whitespace_empty_and_bounded_long_input(original, proposed, granularity):
     review = describe_edit_changes(original, proposed)
     assert review["granularity"] == granularity

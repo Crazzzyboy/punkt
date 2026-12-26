@@ -1,9 +1,9 @@
 """Помощник для кнопок из папки «запуск» (.cmd на Windows, .command на macOS).
 Запускается окружением проекта (.venv), а install — системным Python 3.12 или 3.13, пока .venv нет.
 
-    helper.py install       установка: окружение .venv, пакеты, по желанию поиск по смыслу e5
-    helper.py serve local   Пункт без модели
-    helper.py serve cloud   Пункт с облачной моделью qwen (договор уходит в облако AITunnel)
+    helper.py install       установка: окружение .venv, пакеты, по желанию поиск по смыслу e5 и локальная модель
+    helper.py serve local   Пункт на этом компьютере: с локальной моделью, если она установлена, или без неё
+    helper.py serve cloud   Пункт с облачной моделью qwen (текст договора уходит в облако AITunnel)
     helper.py tests         тесты Пункта и интерфейса, итог одной строкой
 
 Ключ облака сюда не пишется и на экран не выводится: сервер сам берёт его из .env проекта.
@@ -33,6 +33,9 @@ LOCAL_ENV = {"PUNKT_V2_PROVIDER": "ollama", "PUNKT_V2_MODEL": "qwen3.5:9b"}
 NOT_INSTALLED = ("Не найдено окружение .venv в папке punkt. Пункт не установлен на этом компьютере.\n"
                  "Сначала нажмите кнопку «0 Установить Пункт (один раз)».")
 E5_MODEL = "intfloat/multilingual-e5-small"  # тот же, что в README, шаг «Поиск по смыслу (e5)»
+E5_SKIP = ["onnx/*", "openvino/*", "pytorch_model.bin"]  # как в punkt_v2/retrieval.py
+# Проверки интерфейса, тот же набор, что в package.json (test:ux).
+UI_TESTS = ("test-simple-ui.cjs",)
 
 
 def health(timeout: float = 15.0) -> dict | None:
@@ -88,6 +91,11 @@ def allowlist_path() -> str:
 
 
 def describe_model(info: dict, cloud: bool) -> None:
+    if info.get("model_available") and not cloud:
+        print(f"Локальная модель {info.get('model')} найдена. Она загрузится при первом разборе или вопросе "
+              "и займёт около 8 ГБ памяти.")
+        print("Не хватает памяти или слишком медленно: выберите «Без модели» вверху страницы.")
+        return
     if info.get("model_available"):
         print("Модель отвечает: ответы на вопросы пишет она, а цитаты и номера пунктов проверяет программа.")
         return
@@ -96,20 +104,22 @@ def describe_model(info: dict, cloud: bool) -> None:
         print("Пункт всё равно работает, но как без модели: на вопросы он покажет найденные куски договора.")
         print(f"Техническая причина для разработчика: {info.get('model_error') or 'не указана'}.")
     else:
-        print("Модели нет, и так задумано: Пункт отвечает на вопросы, показывая найденные куски договора.")
+        print("Локальной модели нет: на вопросы Пункт показывает найденные места договора.")
+        print("Поставить модель можно кнопкой «0 Установить Пункт».")
 
 
 def serve(mode: str) -> None:
     cloud = mode == "cloud"
     if cloud and not cloud_key_present():
         stop_with_pause("Не найден ключ облака. Он должен лежать в файле .env в папке punkt, строка AITUNNEL_KEY=...\n"
-                        "Без него модель работать не будет. Кнопка «1 Открыть Пункт (без модели)» работает и без ключа.")
+                        "Без него модель работать не будет. Кнопка «1 Открыть Пункт (на этом компьютере)» работает и без ключа.")
     if port_busy():
         info = health(5)
         if info and info.get("engine") == "v2":
-            now = "с облачной моделью" if info.get("provider") == "dev_cloud" else "без модели"
+            now = "модель в облаке, текст договоров уходит с компьютера" if info.get("provider") == "dev_cloud" \
+                else "на этом компьютере"
             print(f"Пункт уже запущен ({now}). Открываю его в браузере.")
-            print("Если нужен другой режим, закройте окно, в котором Пункт запущен, и нажмите нужную кнопку снова.")
+            print("Сменить режим можно вверху страницы: «Без модели», «На этом компьютере» или «В облаке».")
             webbrowser.open(URL)
             time.sleep(4)
             return
@@ -123,9 +133,9 @@ def serve(mode: str) -> None:
             print("В облако уходят только открытые договоры и разрешённые вами "
                   f"(список в {allowlist_path()}).")
         else:
-            print("Любой загруженный договор целиком уходит в облачную модель (AITunnel).")
+            print("В облако (AITunnel) уходят вопросы и фрагменты любого загруженного договора, у короткого почти весь текст.")
     else:
-        print("Режим: без модели. Всё считается на этом компьютере, ничего никуда не отправляется.")
+        print("Режим: на этом компьютере. Договор никуда не отправляется, пока вы сами не включите облако на странице.")
     print("Запускаю Пункт, подождите несколько секунд...\n")
     server = subprocess.Popen([str(PYTHON), "-m", "punkt_v2"], cwd=ROOT, env=env)
 
@@ -156,13 +166,19 @@ def serve(mode: str) -> None:
 
 
 def tests() -> None:
+    """То же, что README, «Тесты»: tests_v2 и tests, затем проверки интерфейса (package.json, test:ux)."""
     if not PYTHON.is_file():
         stop_with_pause(NOT_INSTALLED)
     problems: list[str] = []
     passed = 0
-    print("1/2. Проверяю Пункт (около двух минут)...")
-    run = subprocess.run([str(PYTHON), "-m", "pytest", "tests_v2", "-q"], cwd=ROOT, capture_output=True,
-                         text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    note = ""
+    print("1/2. Проверяю Пункт, это несколько минут...")
+    sys.path.insert(0, str(ROOT))
+    from punkt_v2.settings import ensure_reading_font
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    ensure_reading_font(env)  # тестам чтения из tests нужен шрифт с кириллицей (README, «Тесты»)
+    run = subprocess.run([str(PYTHON), "-m", "pytest", "tests_v2", "tests", "-q"], cwd=ROOT, capture_output=True,
+                         text=True, encoding="utf-8", errors="replace", env=env)
     tail = run.stdout.strip().splitlines()[-1] if run.stdout.strip() else ""
     match = re.search(r"(\d+) passed", tail)
     if run.returncode == 0 and match:
@@ -174,23 +190,29 @@ def tests() -> None:
     print("2/2. Проверяю интерфейс...")
     node = shutil.which("node")
     if not node:
-        problems.append("интерфейс: не установлен Node.js")
+        note = " Интерфейс не проверен: нет Node.js (нужен только для этой проверки, версия 22 или новее)."
+        print("   пропущено: не установлен Node.js")
     else:
-        run = subprocess.run([node, "scripts/test-frontend.cjs"], cwd=ROOT, capture_output=True,
-                             text=True, encoding="utf-8", errors="replace")
-        ok = re.search(r"ℹ pass (\d+)", run.stdout)
-        fail = re.search(r"ℹ fail (\d+)", run.stdout)
-        if run.returncode == 0 and ok:
-            passed += int(ok.group(1))
-            print(f"   интерфейс: {ok.group(1)} проверок прошли")
+        checked, failed = 0, []
+        for script in UI_TESTS:
+            run = subprocess.run([node, f"scripts/{script}"], cwd=ROOT, capture_output=True,
+                                 text=True, encoding="utf-8", errors="replace")
+            ok = re.search(r"ℹ pass (\d+)", run.stdout)
+            if run.returncode == 0 and ok:
+                checked += int(ok.group(1))
+            else:
+                failed.append(script)
+                print((run.stdout or run.stderr)[-3000:])
+        passed += checked
+        if failed:
+            problems.append("интерфейс: не прошли " + ", ".join(failed))
         else:
-            problems.append(f"интерфейс: упало {fail.group(1) if fail else 'что-то'}")
-            print(run.stdout[-3000:])
+            print(f"   интерфейс: {checked} проверок прошли")
     print("\n" + "=" * 60)
     if problems:
         print("Есть ошибки: " + "; ".join(problems))
     else:
-        print(f"Всё в порядке: {passed} тестов прошли")
+        print(f"Всё в порядке: {passed} тестов прошли.{note}")
     print("=" * 60)
     pause()
 
@@ -216,12 +238,12 @@ def install() -> None:
         stop_with_pause(f"Нужен Python 3.12 или 3.13, а запущен {sys.version.split()[0]}.")
     print(f"Устанавливаю Пункт в папку {ROOT}\n")
     if PYTHON.is_file():
-        print("1/3. Окружение .venv уже есть.")
+        print("1/4. Окружение .venv уже есть.")
     else:
-        print("1/3. Создаю окружение .venv...")
+        print("1/4. Создаю окружение .venv...")
         if subprocess.run([sys.executable, "-m", "venv", str(ROOT / ".venv")], cwd=ROOT).returncode:
             stop_with_pause("Окружение .venv не создалось (причина написана выше).")
-    print("2/3. Ставлю пакеты, это несколько минут...")
+    print("2/4. Ставлю пакеты, это несколько минут...")
     # requirements.lock рассчитан на установку с хэшами, но pytest на Windows нужен colorama, которого в нём нет,
     # поэтому версии берутся из lock без хэшей (как в README).
     lock = (ROOT / "requirements.lock").read_text(encoding="utf-8").splitlines()
@@ -230,16 +252,27 @@ def install() -> None:
         pins.append("colorama==0.4.6")
     pip_install(*pins)
     pip_install("-r", "requirements-v2.txt")
-    print("\n3/3. Поиск по смыслу (e5) находит нужный пункт, даже если в вопросе другие слова.")
+    print("\n3/4. Поиск по смыслу (e5) находит нужный пункт, даже если в вопросе другие слова.")
     if ask("Поставить его? Это около 1,5 ГБ; без него работает поиск по словам"):
         pip_install("-r", "requirements-v2-e5.txt")
         print(f"Скачиваю веса {E5_MODEL} (около 470 МБ)...")
+        # Без этих двух переменных Windows-пользователь видит английские предупреждения про токен и симлинки.
+        quiet = {**os.environ, "HF_HUB_VERBOSITY": "error", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1"}
         code = subprocess.run([str(PYTHON), "-c", f"from huggingface_hub import snapshot_download; "
-                               f"snapshot_download({E5_MODEL!r})"], cwd=ROOT).returncode
+                               f"snapshot_download({E5_MODEL!r}, ignore_patterns={E5_SKIP!r})"],
+                              cwd=ROOT, env=quiet).returncode
         if code:
             stop_with_pause("Веса e5 не скачались (причина написана выше). Нажмите кнопку 0 снова.")
+    print("\n4/4. Локальная модель. Пункт уже установлен, этот шаг можно пропустить.")
+    import local_model
+    try:
+        ready = local_model.offer()
+    except (Exception, KeyboardInterrupt) as exc:  # noqa: BLE001. Пункт уже стоит: сбой здесь его не отменяет
+        ready = False
+        print(f"\nУстановка модели прервана ({type(exc).__name__}). Нажмите кнопку 0 снова, чтобы продолжить.")
     print("\n" + "=" * 60)
-    print("Пункт установлен. Теперь нажмите кнопку «1 Открыть Пункт (без модели)».")
+    print("Пункт установлен. Теперь нажмите кнопку «1 Открыть Пункт (на этом компьютере)»"
+          + (": локальная модель подключится сама." if ready else "."))
     if not shutil.which("tesseract"):
         print("Сканы и фото без Tesseract не прочитаются, остальное работает. Как поставить: README, шаг про Tesseract.")
     if not (ROOT / ".env").is_file():

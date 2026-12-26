@@ -4,9 +4,10 @@ import html
 import io
 import json
 import re
+from datetime import datetime
 from urllib.parse import urlsplit
 
-from .brief import FIELD_STATUS, build_brief
+from .brief import FIELD_STATUS, FINDING_STATUS, PARTIES, build_brief, other_sums_note
 from .analysis import describe_edit_changes
 from .text_safety import export_sections
 from .source_coverage import review_warnings, present_source_coverage
@@ -44,6 +45,110 @@ AUDIT_MESSAGES = {
     "required_article_unavailable": "Дополнительно необходимая статья отсутствует либо непригодна для цитирования в этом снимке.",
     "scope_expansion_limit": "Достигнут предел расширения набора статей. Оценка остаётся неполной.",
 }
+
+
+# Как назвать в отчёте режим разбора (document["analysis"]["mode"]).
+MODE_LABELS = {"rules": "правила, без модели", "hybrid": "правила и локальная модель",
+               "llm": "локальная модель"}
+
+
+# Коды из хранилища печатаются словами страницы (punkt_v2/static/simple.js: SEVERITY_LABELS, FILL_LABELS;
+# решения по замечанию берутся из app/brief.py). Незнакомый код даёт UNKNOWN, а не падение.
+UNKNOWN = "не указано"
+SEVERITY_LABELS = {"high": "Важно", "medium": "Стоит уточнить", "low": "Мелочь"}
+FILL_LABELS = {"present": "Найдено", "blank": "В шаблоне не заполнено", "absent": "В договоре нет",
+               "conflict": "Есть противоречие", "unclear": "Нужно уточнить"}
+EDIT_STATUS = {"proposed": "предложено, ещё не принято", "accepted": "принято", "rejected": "отклонено",
+               "custom": "свой вариант текста"}
+SOURCE_STATUS = {"verified": "проверено", "current_verified": "проверено", "verified_snapshot": "проверено",
+                 "reference_only": "только для справки", "unavailable": "недоступно"}
+RULES_ONLY = "Условия и замечания найдены правилами, без модели."
+# Служебные фразы, уже записанные в сохранённых документах: в отчёте печатаются понятной заменой.
+_PLAIN_PHRASES = {
+    "Выполнены детерминированные извлечение и правила. Локальная LLM не использовалась; семантическая проверка не завершена.":
+        RULES_ONLY,
+    "Нет проверенного применимого снимка правовых норм. Вывод о соответствии актуальному законодательству не выполнялся.":
+        "Тексты законов программа не сверяла: соответствие договора действующим нормам не проверялось.",
+    "Локальная модель не использовалась для этого варианта.": "Это шаблон, а не ответ модели.",
+    "Модель в v2 пока не подключена: условия и замечания найдены правилами, ответы строятся извлечением.":
+        RULES_ONLY,
+    "В полном распознанном комплекте не найдены поля:": "В распознанном тексте не найдены условия:",
+    "Модель отметила недостаточность данных для полного ответа.": "Ответ неполный: проверьте цитаты ниже.",
+}
+# Оговорки, одинаковые у всех ответов: под каждым вопросом отчёта их не повторяем.
+_COMMON_LIMITS = {
+    "Актуальная применимая редакция правовых норм не подтверждена; ответ ограничен текстом договора.",
+    "Показаны найденные фрагменты; это извлечение текста, без семантического вывода модели.",
+    "Ответ построен правилами по тексту; локальная LLM не формировала объяснение.",
+}
+
+
+def label(labels, code):
+    return labels.get(str(code), UNKNOWN)
+
+
+def plain(text):
+    text = str(text)
+    for old, new in _PLAIN_PHRASES.items():
+        text = text.replace(old, new)
+    return text
+
+
+def _model_steps(analysis, *states):
+    """Что в разборе делала модель: шаги punkt_v2/jobs.py (условия, риски) в одном из состояний states."""
+    return [name for key, name in (("fields_model", "условия"), ("risks_model", "риски"))
+            if ((analysis or {}).get(key) or {}).get("state") in states]
+
+
+def mode_label(analysis):
+    """Чем разобран договор. analysis.mode пишут правила и о шагах модели не знает."""
+    if done := _model_steps(analysis, "done"):
+        return "правила и модель (" + " и ".join(done) + ")"
+    if _model_steps(analysis, "pending"):
+        return "правила, модель ещё проверяет договор"
+    return MODE_LABELS.get(str((analysis or {}).get("mode")), "не выполнен")
+
+
+def _warnings(analysis, warnings):
+    """Ограничения словами для человека. «Без модели» не пишем, если модель договор проверяла."""
+    texts = dict.fromkeys(map(plain, warnings))
+    if _model_steps(analysis, "done", "pending"):
+        texts.pop(RULES_ONLY, None)
+    return list(texts)
+
+
+def _report_findings(findings):
+    """Без замечаний правил, которые повторила модель (как на странице и в «Моём итоге», app/brief.py).
+    Если человек успел решить или написать заметку по такому замечанию, оно остаётся."""
+    shown = {f["id"] for f in findings if f.get("id")}
+    return [f for f in findings if f.get("superseded_by") not in shown
+            or f.get("note") or f.get("status", "open") != "open"]
+
+
+def _field_status(field):
+    if field.get("fill"):
+        return label(FILL_LABELS, field["fill"])
+    return label(FIELD_STATUS, field.get("status"))
+
+
+def _unique_edits(edits):
+    """Одинаковую правку одного пункта (два замечания об одном и том же) печатаем один раз."""
+    unique = {(e.get("original"), e.get("proposed"), e.get("custom_text"), e.get("status")): e for e in edits}
+    return list(unique.values())
+
+
+def local_time(value):
+    """Сохранённый момент времени для человека: «24.12.2026, 04:41» по времени компьютера.
+
+    Дата без времени (даты редакций норм) и всё, что не разобралось, остаются как есть.
+    Только для читаемых отчётов: JSON и хранилище держат ISO.
+    """
+    try:
+        if "T" not in value:
+            return value
+        return datetime.fromisoformat(value).astimezone().strftime("%d.%m.%Y, %H:%M")
+    except (TypeError, ValueError, OverflowError, OSError):
+        return value
 
 
 def audit_message(code):
@@ -84,14 +189,14 @@ def _used_norms(items):
 
 def _legal_sections(pack, used):
     pack = pack or {}
-    sections = [("text", f'{pack.get("title", "Пакет не сохранён")}. Версия: {pack.get("version", "—")}. Статус: {pack.get("review_status", "unavailable")}. Получено: {pack.get("retrieved_at", "—")}.')]
+    sections = [("text", f'{pack.get("title", "Пакет не сохранён")}. Версия: {pack.get("version", "—")}. Статус: {label(SOURCE_STATUS, pack.get("review_status", "unavailable"))}. Получено: {local_time(pack.get("retrieved_at", "—"))}.')]
     if pack.get("review_notes"):
         sections.append(("text", pack["review_notes"]))
     for norm in pack.get("norms", []):
         if norm.get("id") not in used:
             continue
         sections.append(("subheading", str(norm.get("article", norm.get("id", "Норма")))))
-        sections.append(("text", f'Идентификатор: {norm.get("id", "—")}. Статус: {norm.get("status", "unavailable")}; действует с: {norm.get("valid_from") or "не подтверждено"}; проверено: {norm.get("verified_at") or "не подтверждено"}.'))
+        sections.append(("text", f'Идентификатор: {norm.get("id", "—")}. Статус: {label(SOURCE_STATUS, norm.get("status", "unavailable"))}; действует с: {norm.get("valid_from") or "не подтверждено"}; проверено: {local_time(norm.get("verified_at")) or "не подтверждено"}.'))
         if norm.get("text"):
             sections.append(("quote", norm["text"]))
         sections.append(("text", str(norm.get("source_url", ""))))
@@ -107,6 +212,7 @@ def _message_sections(messages):
     sections = []
     for message in messages:
         sections.extend([("subheading", message.get("question", "")), ("text", message.get("answer", ""))])
+        sections.extend(("text", plain(limit)) for limit in message.get("limitations", []) if limit not in _COMMON_LIMITS)
         for citation in message.get("citations", []):
             sections.append(("quote", f'{citation.get("file_name", "Документ")}, стр. {citation.get("page", "?")}, п. {citation.get("clause") or "без номера"}: {citation.get("text", "")}'))
         for identifier in sorted(_used_norms([message])):
@@ -118,16 +224,16 @@ def _edit_sections(edit):
     proposed = edit.get("custom_text") if edit.get("status") == "custom" else edit.get("proposed")
     proposed = proposed or ""
     original = edit.get("original") or ""
-    sections = [("text", "Статус: " + edit.get("status", "proposed")), ("quote", "Было: " + original),
-                ("text", "Предлагается: " + proposed), ("text", edit.get("rationale") or "")]
+    sections = [("text", "Статус: " + label(EDIT_STATUS, edit.get("status", "proposed"))), ("quote", "Было: " + original),
+                ("text", "Предлагается: " + proposed), ("text", plain(edit.get("rationale") or ""))]
     if proposed:
         # Recompute for custom and legacy edits, never trust stale diff metadata.
         changes = describe_edit_changes(original, proposed)
         sections.append(("text", changes["notice"]))
         for segment in changes["segments"]:
-            if segment["kind"] != "equal":
-                label = "Добавлено: " if segment["kind"] == "added" else "Удалено: "
-                sections.append(("quote", label + segment["text"]))
+            if segment["kind"] != "equal" and segment["text"].strip():
+                title = "Добавлено: " if segment["kind"] == "added" else "Удалено: "
+                sections.append(("quote", title + segment["text"].strip()))
     return sections
 
 
@@ -154,7 +260,7 @@ def _clause_audit_sections(audit):
     sections = [("heading", "Каждый пункт · ТК РФ"),
                 ("text", f'Модель: {context.get("model") or "не указана"}. Провайдер: {context.get("provider") or "не указан"}. Редакция исходного текста: {context.get("source_revision") or audit.get("source_revision") or "не указана"}.'),
                 ("text", f'Всего фрагментов: {c.get("total", 0)}. Проверено пунктов: {c.get("processed", 0)} из {c.get("substantive", 0)}. Не проверено: {c.get("unreviewed", 0)}. Возможных противоречий: {c.get("conflicts", 0)}. Нужны документы: {c.get("needs_documents", 0)}.'),
-                ("text", f'Источник сообщает редакцию {s.get("edition_date") or "не установлена"}; оценка на {s.get("assessment_date") or "не указана"}. Актуальность официально не удостоверена. Редакция действует с {s.get("effective_from")}; следующая известная редакция — с {s.get("effective_until_exclusive")}. Новые изменения могли появиться раньше; свежесть источника проверяется отдельно. Источник получен: {s.get("source_checked_at") or s.get("fetched_at") or "не указано"}; возраст {s.get("source_age_days", "не установлен")} дн., обновление не реже {s.get("freshness_max_age_days") or 7} дней. SHA256 снимка: {s.get("content_hash", "—")}.'),
+                ("text", f'Источник сообщает редакцию {s.get("edition_date") or "не установлена"}; оценка на {s.get("assessment_date") or "не указана"}. Актуальность официально не удостоверена. Редакция действует с {s.get("effective_from")}; следующая известная редакция — с {s.get("effective_until_exclusive")}. Новые изменения могли появиться раньше; свежесть источника проверяется отдельно. Источник получен: {local_time(s.get("source_checked_at") or s.get("fetched_at")) or "не указано"}; возраст {s.get("source_age_days", "не установлен")} дн., обновление не реже {s.get("freshness_max_age_days") or 7} дней. SHA256 снимка: {s.get("content_hash", "—")}.'),
                 ("text", "Это оценка модели в пределах найденных норм, не подтверждение соответствия всему ТК РФ. Цитаты подтверждают источник, а не юридический вывод.")]
     if audit.get("stale"):
         sections.append(("text", "Предыдущая проверка устарела: нужен повторный анализ текущего текста и контекста."))
@@ -191,6 +297,35 @@ def _clause_audit_sections(audit):
     return sections
 
 
+def _word_edit_sections(document):
+    """Правки из режима исправлений Word (word_edits.py): что было и что стало, без оценки."""
+    spans = {s["id"]: s for s in document.get("spans", [])}
+    sections = []
+    for file in document.get("files", []):
+        edits = file.get("edits") or {"items": []}
+        if not edits["items"]:
+            continue
+        sections.append(("heading", f'Правки в файле «{file.get("name") or "Документ"}»: {edits["total"]}'))
+        for edit in edits["items"]:
+            source = spans.get(edit["source_id"])
+            place = "сноска" if edit.get("note") else ""
+            if source:
+                place = source.get("note") or (f'п. {source["clause"]}' if source.get("clause")
+                                               else f'«{" ".join(source["text"].split()[:3])}…»')
+            if edit.get("after"):  # удалённого пункта в договоре нет: его номер, а без номера место рядом
+                place = f'п. {edit["number"]}' if edit["number"] else f"после {place}" if source else place
+            if edit["was"] and edit["now"]:
+                change = f'было «{edit["was"]}», стало «{edit["now"]}»'
+            elif edit["was"]:
+                change = f'удалено «{edit["was"]}»'
+            else:
+                change = f'{"перемещено сюда" if edit.get("moved") else "добавлено"} «{edit["now"]}»'
+            sections.append(("text", (f"{place}: " if place else "") + change + (f' ({edit["author"]})' if edit.get("author") else "")))
+        if edits["total"] > len(edits["items"]):
+            sections.append(("text", f'Показаны первые {len(edits["items"])}. Остальные посмотрите в Word.'))
+    return sections
+
+
 def export_report(document: dict, fmt: str) -> tuple[bytes, str]:
     d = public(present_source_coverage(document))
     if fmt == "json":
@@ -198,65 +333,83 @@ def export_report(document: dict, fmt: str) -> tuple[bytes, str]:
         # invalid UTF-8 export. Human-readable formats visibly replace it below.
         return json.dumps(d, ensure_ascii=True, indent=2).encode("utf-8"), "application/json"
     sections: list[tuple[str, str]] = [("title", "Пункт · отчёт по договору"), ("text", d["title"]),
-                                     ("text", f'Версия {d["version"]}. Документ обновлён: {d.get("updated_at") or "дата не указана"}. Режим: {d.get("analysis", {}).get("mode", "не выполнен")}.'),
+                                     ("text", f'Версия {d["version"]}. Документ обновлён: {local_time(d.get("updated_at")) or "дата не указана"}. Режим: {mode_label(d.get("analysis"))}.'),
                                      ("heading", "Состав отчёта"),
-                                     ("text", "Условия, базовые замечания и решения, предложения правок, вопросы, ответы локального сервиса и сохранённая история. Включает личные заметки; проверьте их перед передачей файла."),
-                                     ("text", "Основной сохранённый отчёт ТК РФ: " + ("включён." if d.get("clause_audit") else "не сохранён.")),
-                                     ("text", "Другие варианты ТК РФ, отдельный отчёт Sol и его чат не входят. Выбор отчёта на экране не меняет состав этого файла.")]
+                                     ("text", "Условия, замечания и решения по ним, вопросы контрагенту и ответы на вопросы по договору. Включает личные заметки; проверьте их перед передачей файла.")]
+    # Проверки по ТК РФ в нынешней программе нет: о ней говорим, только если она сохранена в старом документе.
+    if d.get("clause_audit"):
+        sections.append(("text", "Основной сохранённый отчёт ТК РФ: включён."))
     if d.get("synthetic"):
         sections.append(("text", "Синтетический учебный пример."))
     sections.append(("heading", "Ограничения проверки"))
     warnings = review_warnings(d)
     if not warnings:
         warnings = ["Автоматические замечания требуют проверки с учётом обстоятельств и применимой редакции норм."]
-    sections.extend(("text", str(x)) for x in warnings)
-    sections.extend(_clause_audit_sections(d.get("clause_audit")))
+    sections.extend(("text", x) for x in _warnings(d.get("analysis"), warnings))
+    sections.extend(_word_edit_sections(d))
+    if d.get("clause_audit"):
+        sections.extend(_clause_audit_sections(d["clause_audit"]))
     sections.append(("heading", "Условия"))
+    sources = {s["id"]: s for s in d.get("spans", [])}
     for field in d.get("fields", []):
         value = field.get("value")
         if isinstance(value, (dict, list)):
             value = json.dumps(value, ensure_ascii=False)
-        sections.append(("text", f'{field.get("label", field.get("key"))}: {value or "не найдено"} [{field.get("status", "")}]'))
-        sections.extend(("quote", c) for c in citation_text(d, field.get("source_ids", [])))
-    sections.append(("heading", "Базовые замечания и решения"))
-    for f in d.get("findings", []):
-        sections.append(("subheading", f'{f["title"]} · {f.get("severity", "")} · {f.get("status", "open")}'))
-        sections.extend(("text", str(f.get(key, ""))) for key in ("explanation", "action") if f.get(key))
+        name = field.get("label", field.get("key"))
+        if field.get("status") == "missing" and not field.get("fill"):  # значение повторило бы статус
+            sections.append(("text", f"{name}: не найдено в тексте"))
+        else:
+            another = other_sums_note(field, sources)
+            status = f'{FIELD_STATUS["unclear"]}. {another}' if another else _field_status(field)
+            sections.append(("text", f'{name}: {value or "не найдено"} — {status}'))
+        sections.extend(("quote", c) for c in citation_text(d, [*field.get("source_ids", []), *field.get("other_sums", [])]))
+    sections.append(("heading", "Замечания и решения"))
+    for f in _report_findings(d.get("findings", [])):
+        sections.append(("subheading", f'{f["title"]} · {label(SEVERITY_LABELS, f.get("severity"))} · '
+                                       f'решение: {label(FINDING_STATUS, f.get("status", "open"))}'))
+        sections.extend(("text", plain(f.get(key, ""))) for key in ("explanation", "action") if f.get(key))
         sections.extend(("quote", c) for c in citation_text(d, f.get("source_ids", [])))
         if f.get("note"):
             sections.append(("text", "Заметка пользователя: " + f["note"]))
-        for norm in f.get("legal_refs", []):
-            sections.append(("text", "Правовая ссылка: " + str(norm)))
-    sections.append(("heading", "Предложения изменений"))
-    sections.append(("text", "Это отчёт с предложениями. Исходный документ не изменён; файл не является Word Track Changes."))
-    for edit in d.get("suggestions", []):
+        if f.get("legal_basis"):  # у замечания модели: текст нормы из кода, ссылка на статью уже в нём
+            sections.append(("text", "Что говорит закон: " + f["legal_basis"]))
+        else:
+            sections.extend(("text", "Правовая ссылка: " + str(norm)) for norm in f.get("legal_refs", []))
+    if d.get("suggestions"):
+        sections.append(("heading", "Предложения изменений"))
+        sections.append(("text", "Это отчёт с предложениями. Исходный документ не изменён: это не правки в режиме исправлений Word."))
+    for edit in _unique_edits(d.get("suggestions", [])):
         sections.extend(_edit_sections(edit))
-    sections.append(("heading", "Вопросы контрагенту"))
+    if d.get("questions"):
+        sections.append(("heading", "Вопросы контрагенту"))
     sections.extend(("text", str(q)) for q in d.get("questions", []))
     if d.get("notes"):
         sections.extend([("heading", "Ожидания и заметки пользователя"), ("text", d["notes"])])
-    sections.append(("heading", "Вопросы по документу · ответы локального сервиса"))
+    sections.append(("heading", "Вопросы по документу и ответы"))
     sections.extend(_message_sections(d.get("messages", [])))
-    pack = d.get("legal_snapshot", {})
-    sections.append(("heading", "Правовые источники и редакция"))
+    pack = d.get("legal_snapshot") or {}
     used = _used_norms([*d.get("findings", []), *d.get("messages", []), *d.get("suggestions", [])])
-    sections.extend(_legal_sections(pack, used))
+    # Нынешняя программа пакет норм не сохраняет: ссылки на статьи уже стоят у самих замечаний.
+    if pack:
+        sections.append(("heading", "Правовые источники и редакция"))
+        sections.extend(_legal_sections(pack, used))
     if d.get("review_history"):
         sections.append(("heading", "История решений до изменения контекста"))
         for review in d["review_history"]:
-            sections.append(("subheading", f'{review["at"]}: {review["reason"]}; сторона {review["party"]}; редакция текста {review["source_revision"]}.'))
+            sections.append(("subheading", f'{local_time(review["at"])}: {review["reason"]}; сторона: {label(PARTIES, review.get("party"))}; редакция текста {review["source_revision"]}.'))
             if review.get("clause_audit"):
                 sections.extend(_clause_audit_sections(review["clause_audit"]))
             for f in review.get("findings", []):
-                sections.append(("text", f'{f.get("title", "Замечание")}: {f.get("status", "open")}. {f.get("note") or ""}'))
-            for s in review.get("suggestions", []):
+                sections.append(("text", f'{f.get("title", "Замечание")}: {label(FINDING_STATUS, f.get("status", "open"))}. {f.get("note") or ""}'))
+            for s in _unique_edits(review.get("suggestions", [])):
                 sections.extend(_edit_sections(s))
             if review.get("messages"):
                 sections.append(("subheading", "Ответы до изменения контекста"))
                 sections.extend(_message_sections(review["messages"]))
-            sections.append(("subheading", "Правовые источники этой записи истории"))
             history_used = _used_norms([*review.get("findings", []), *review.get("messages", []), *review.get("suggestions", [])])
-            sections.extend(_legal_sections(review.get("legal_snapshot"), history_used))
+            if review.get("legal_snapshot"):
+                sections.append(("subheading", "Правовые источники этой записи истории"))
+                sections.extend(_legal_sections(review.get("legal_snapshot"), history_used))
     sections = export_sections(sections)
     if fmt == "html":
         tags = {"title": "h1", "heading": "h2", "subheading": "h3", "text": "p", "quote": "blockquote"}
@@ -310,39 +463,41 @@ def export_brief(document: dict, fmt: str = "txt") -> tuple[bytes, str]:
         return json.dumps(brief, ensure_ascii=True, indent=2).encode("utf-8"), "application/json"
     counts = brief["counts"]
     sections = [("title", "Пункт · личная сводка"), ("text", brief["title"]),
-                ("text", "Личный итог: ваши записи и решения по базовым замечаниям."),
+                ("text", "Личный итог: ваши записи и решения по замечаниям."),
                 ("text", f'{brief["profile_label"]} · версия {brief["version"]} · сторона: {brief["party_label"]}'),
-                ("text", f'Документ обновлён: {brief["updated_at"] or "дата не указана"}.'),
+                ("text", f'Документ обновлён: {local_time(brief["updated_at"]) or "дата не указана"}.'),
                 ("text", "Для себя. Включает личные заметки и решения пользователя."),
-                ("text", "Чаты и история не входят в личный итог. Проверьте личные записи перед передачей файла."),
-                ("text", f'Базовых замечаний: {counts["total"]}. Решение отмечено по базовым замечаниям: {counts["reviewed"]}. Открыто или требует обсуждения: {counts["outstanding"]}.')]
+                ("text", "Вопросы к договору с ответами и история изменений сюда не входят. Проверьте личные записи перед передачей файла."),
+                ("text", f'Замечаний: {counts["total"]}. Спрошу контрагента: {counts["discuss"]}. Меня устраивает: {counts["accepted"] + counts["resolved"]}. Ещё не решил: {counts["open"]}.')]
     reports = brief["scope"]["available_reports"]
-    sections.append(("text", "Отдельные отчёты: Sol — " + ("доступен" if reports["sol"] else "не сохранён")
-                     + "; ТК РФ — " + ("доступен" if reports["tk"] else "не сохранён")
-                     + ". Их выводы и решения не входят в личный итог. Наличие отчёта не подтверждает его свежесть или полноту проверки."))
+    if reports["tk"]:  # только старые документы: v2 таких отчётов не создаёт
+        sections.append(("text", "Сохранён отдельный отчёт по ТК РФ. Его выводы и решения не входят в личный итог. Наличие отчёта не подтверждает его свежесть или полноту проверки."))
     if counts["total"] and counts["reviewed"] == counts["total"]:
-        sections.append(("text", "Решения отмечены по всем базовым замечаниям. Это не означает завершение других проверок или обсуждений."))
+        sections.append(("text", "Решения отмечены по всем замечаниям. Это не означает завершение других проверок или обсуждений."))
     if brief["synthetic"]:
         sections.append(("text", "Синтетический учебный пример."))
     sections.append(("heading", "Главные условия"))
     if not brief["highlights"]:
         sections.append(("text", "Условия ещё не извлечены."))
     for field in brief["highlights"]:
-        status = "" if field["status"] == "found" else " — " + FIELD_STATUS.get(field["status"], field["status"])
+        status = "" if field["status"] == "found" else " — " + label(FIELD_STATUS, field["status"])
         sections.append(("text", f'{field["label"]}: {field["value"]}{status}'))
-        if field["detail"]:
+        if field["detail"] and field["detail"] != FIELD_STATUS.get(field["status"]):  # статус уже в строке выше
             sections.append(("detail", field["detail"]))
         reference = _brief_references(document, field["source_ids"])
         if reference:
             sections.append(("reference", reference))
-    sections.append(("heading", "Базовые замечания и мои решения"))
+    sections.append(("heading", "Замечания и мои решения"))
     if not brief["findings"]:
-        sections.append(("text", "Выполненные базовые проверки не выявили замечаний. Это не подтверждает безопасность договора."))
+        other = ((document.get("analysis") or {}).get("risks_model") or {}).get("other_side")
+        sections.append(("text", ("Проверки не нашли замечаний." if brief["party"] == "neutral" else "Для выбранной стороны замечаний нет.")
+                         + (f" Условий, невыгодных только другой стороне: {other}." if other else "")
+                         + " Это не подтверждает безопасность договора."))
     for finding in brief["findings"]:
         sections.append(("subheading", finding["title"]))
         sections.append(("text", "Моё решение: " + finding["status_label"]))
         if finding["explanation"]:
-            sections.append(("text", finding["explanation"]))
+            sections.append(("text", plain(finding["explanation"])))
         if finding["status"] == "discuss" and finding["action"]:
             sections.append(("text", "Вопрос контрагенту: " + finding["action"]))
         if finding["note"]:
@@ -356,12 +511,11 @@ def export_brief(document: dict, fmt: str = "txt") -> tuple[bytes, str]:
     if brief["notes"]:
         sections.extend((("heading", "Мои заметки"), ("text", brief["notes"])))
     sections.append(("heading", "Что учесть при чтении"))
-    mode = {"rules": "извлечение и заданные правила", "hybrid": "правила и локальная модель",
-            "llm": "локальная модель"}.get(brief["mode"], brief["mode"])
-    sections.append(("text", "Режим анализа: " + str(mode) + "."))
-    sections.append(("text", "Семантическая проверка полного комплекта: " + ("выполнена." if brief["semantic_complete"] else "не завершена.")))
-    sections.extend(("text", limit) for limit in brief["limits"])
-    sections.append(("text", "Адреса относятся к сохранённой копии для чтения. Для DOCX нумерация страниц может отличаться от Word. Решения и заметки отражают выбор пользователя, а не юридическое заключение."))
+    sections.append(("text", "Режим анализа: " + mode_label(document.get("analysis")) + "."))
+    if brief["semantic_complete"]:  # нынешняя программа этой проверки не делает: «не завершена» сбивало бы с толку
+        sections.append(("text", "Семантическая проверка полного комплекта: выполнена."))
+    sections.extend(("text", limit) for limit in _warnings(document.get("analysis"), brief["limits"]))
+    sections.append(("text", "Пункты и страницы указаны по копии договора, сохранённой в программе. Для DOCX нумерация страниц может отличаться от Word. Решения и заметки отражают выбор пользователя, а не юридическое заключение."))
     sections = export_sections(sections)
     if fmt == "txt":
         text = "\n\n".join(value if kind not in {"reference", "detail"} else "  " + value for kind, value in sections)

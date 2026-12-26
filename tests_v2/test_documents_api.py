@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import ast
 import io
 import subprocess
 import sys
@@ -15,6 +16,8 @@ from pathlib import Path
 import pytest
 from docx import Document
 from fastapi.testclient import TestClient
+from reportlab.lib.pdfencrypt import StandardEncryption
+from reportlab.pdfgen import canvas
 
 import punkt_v2.jobs as jobs_module
 from app.parsing import ParseCancelled
@@ -62,7 +65,7 @@ def docx_text(content: bytes) -> str:
 
 
 def test_simple_ui_is_home_and_classic_is_off(server):
-    """Главная: простой интерфейс punkt_v2/static. Расширенный режим отключён: ссылки нет, /classic ведёт на главную."""
+    """Главная: простой интерфейс punkt_v2/static. Расширенный режим удалён: ссылки нет, /classic ведёт на главную."""
     home = server.get("/")
     assert home.status_code == 200 and "text/html" in home.headers["content-type"]
     assert "/ui/simple.js" in home.text and "Расширенный режим" not in home.text and "/classic" not in home.text
@@ -76,12 +79,11 @@ def test_simple_ui_is_home_and_classic_is_off(server):
 def test_ui_start_does_not_break(server):
     """То, что интерфейс зовёт при запуске: всё отвечает, недоступные экраны дают 501 с текстом."""
     assert "text/html" in server.get("/").headers["content-type"]
-    assert server.get("/static/app.js").status_code == 200
     assert server.get("/api/documents").json() == {"documents": []}
     assert server.get("/api/legal").json()["review_status"] == "unavailable"
     assert server.get("/api/settings").json()["mode"] == "rules"
     for method, path in (("GET", "/api/documents/" + "a" * 32 + "/clause-audit/resume-eligibility"),
-                         ("PATCH", "/api/settings"), ("POST", "/api/documents/" + "a" * 32 + "/sol-ask")):
+                         ("GET", "/api/legal/norms"), ("POST", "/api/documents/" + "a" * 32 + "/sol-ask")):
         response = server.request(method, path, json={})
         assert response.status_code == 501 and response.json()["detail"]["code"] == "not_in_v2"
 
@@ -202,6 +204,29 @@ def test_edit_token_and_source_revision(server):
     assert ask(server, doc["id"], "Сколько дней отпуска?", source_revision=7).status_code == 409
 
 
+def test_rename_keeps_file_name(server):
+    doc = wait(server, upload(server)["id"])
+    path = f"/api/documents/{doc['id']}"
+    token = doc["edit_tokens"]["title"]
+    title = '  Договор <b>с Петровым</b>\n "2026"  '
+    saved = server.patch(path, json={"title": title, "expected": {"title": token}})
+    assert saved.status_code == 200, saved.text
+    body = server.get(path).json()
+    assert body["title"] == 'Договор <b>с Петровым</b> "2026"'  # одна строка, разметка остаётся простым текстом
+    assert body["files"][0]["name"] == SAMPLE.name
+    assert body["spans"] == doc["spans"] and body["status"] == doc["status"]  # разбор заново не запускался
+    assert server.get("/api/documents").json()["documents"][0]["title"] == body["title"]
+    assert server.get(f"{path}/files/{body['files'][0]['id']}/original").headers["content-disposition"].endswith(f'"{SAMPLE.name}"')
+    # Пустое, невидимое, слишком длинное имя и старый токен: название остаётся прежним.
+    for bad in ("", "   ", "\u200b", "x" * 181):
+        assert server.patch(path, json={"title": bad}).status_code == 422
+    assert server.patch(path, json={"title": "Другое", "expected": {"title": token}}).status_code == 409
+    assert server.get(path).json()["title"] == body["title"]
+    # Новый разбор название не сбрасывает.
+    assert server.post(f"{path}/analyse").status_code == 202
+    assert wait(server, doc["id"])["title"] == body["title"]
+
+
 def test_protections_on_new_endpoints(server, tmp_path):
     no_csrf = server.post("/api/documents", headers={"X-CSRF-Token": ""},
                           files=[("files", ("a.txt", b"x", "text/plain"))])
@@ -263,6 +288,54 @@ def test_cancel_stops_parsing_and_server_stays_responsive(server, monkeypatch):
     assert ask(server, doc["id"], "Какой срок?").status_code == 409
     assert server.post(f"/api/documents/{doc['id']}/cancel").json()["status"] == "cancelling"
     assert wait(server, doc["id"])["status"] == "cancelled"
+
+
+def test_delete_removes_files_of_this_contract_only(server, tmp_path):
+    gone, kept = (wait(server, upload(server)["id"])["id"] for _ in range(2))
+    assert server.delete(f"/api/documents/{gone}").status_code == 200
+    assert [folder.name for folder in (tmp_path / "documents").iterdir()] == [kept]
+    assert list((tmp_path / "documents" / kept).rglob("original.txt"))
+
+
+def test_deleted_text_is_nowhere_in_data(server, tmp_path):
+    """Метка из договора, вопроса и заметки: ни в базе и её журнале, ни в журнале событий, ни в файлах."""
+    mark = "ZHURAVL-7316"
+
+    def holders():
+        return [path.name for path in tmp_path.rglob("*")
+                if path.is_file() and path.name != ".runtime.lock" and mark.encode() in path.read_bytes()]
+    text = SAMPLE.read_text(encoding="utf-8") + f"\n9.9. Паспорт работника {mark}.\n"
+    identifier = wait(server, upload(server, data=text.encode())["id"])["id"]
+    assert ask(server, identifier, f"Чей паспорт {mark}?").status_code == 200
+    assert server.patch(f"/api/documents/{identifier}", json={"notes": mark, "party": "employer"}).status_code == 200
+    wait(server, identifier)
+    assert {"punkt.sqlite3", "original.txt"} <= set(holders())
+    assert server.delete(f"/api/documents/{identifier}").status_code == 200
+    assert holders() == []
+
+
+# --- Файл не читается: человеку сказано, что случилось и что сделать --------------------
+
+def test_every_reading_error_has_a_phrase():
+    tree = ast.parse((ROOT / "app" / "parsing.py").read_text(encoding="utf-8"))
+    codes = {"parse_error"}  # код ParseError по умолчанию
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "ParseError" and len(node.args) > 1:
+            codes |= {node.args[1].value} if isinstance(node.args[1], ast.Constant) else set()
+        elif isinstance(node, ast.Dict):  # {"kind": "error", "code": …} от процесса чтения
+            codes |= {value.value for key, value in zip(node.keys, node.values)
+                      if getattr(key, "value", None) == "code" and isinstance(value, ast.Constant)}
+    assert len(codes) > 15 and codes - set(jobs_module.ERROR_MESSAGES) == set()
+
+
+def test_pdf_with_password_says_so(server):
+    content = io.BytesIO()
+    page = canvas.Canvas(content, encrypt=StandardEncryption("secret"))
+    page.drawString(72, 700, "1. Predmet dogovora.")
+    page.save()
+    doc = wait(server, upload(server, path=Path("договор.pdf"), data=content.getvalue())["id"])
+    assert (doc["status"], doc["error_code"]) == ("error", "invalid_or_encrypted_pdf")
+    assert "паролем" in doc["stage"] and "без пароля" in doc["stage"]
 
 
 def test_data_directory_lock(tmp_path):

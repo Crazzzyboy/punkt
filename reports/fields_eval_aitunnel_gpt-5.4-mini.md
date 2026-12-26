@@ -1,6 +1,6 @@
 # Условия моделью: `aitunnel:gpt-5.4-mini`, поиск `e5`
 
-Создано `scripts/eval_fields.py --model`. Модуль `punkt_v2/fields.py` (structured output + SGR, проверка кодом). Эталон `data/eval/fields_v2.json` (134 записи, 11 документов) написал ИИ-исполнитель, человек его не проверял. Версия промпта и схемы `fields-v2.1`. Время прогона 263.7 с, из них модель 93.9 с.
+Создано `scripts/eval_fields.py --model`. Модуль `punkt_v2/fields.py` (structured output + SGR, проверка кодом). Эталон `data/eval/fields_v2.json` (134 записи, 11 документов) написал ИИ, человек его не проверял. Версия промпта и схемы `fields-v2.1`. Время прогона 263.7 с, из них модель 93.9 с.
 
 ## Итог
 
