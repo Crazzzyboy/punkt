@@ -15,7 +15,6 @@ from pathlib import Path
 
 import pytest
 
-from conftest import IN_ARCHIVE
 
 ROOT = Path(__file__).resolve().parents[1]
 BUTTONS = ROOT / "запуск"
@@ -271,7 +270,7 @@ def test_button_names_in_texts_are_real():
 def test_button_files_keep_their_format():
     """.cmd: CRLF и chcp 65001 (кириллица); .command: LF и bash. Иначе кнопка не запустится."""
     windows, mac = sorted(BUTTONS.glob("*.cmd")), sorted(BUTTONS.glob("*.command"))
-    buttons = 4 if IN_ARCHIVE else 5  # в архиве для сокомандника нет ноутбука и его кнопки
+    buttons = 5 if (ROOT / "notebooks").is_dir() else 4  # кнопка 4 открывает ноутбук, он есть только в репозитории команды
     assert [p.stem for p in windows] == [p.stem for p in mac] and len(windows) == buttons
     for path in windows:
         data = path.read_bytes()
