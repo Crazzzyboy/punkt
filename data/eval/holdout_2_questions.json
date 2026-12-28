@@ -1,0 +1,1944 @@
+[
+ {
+  "id": "h2_voditel_srok",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_voditel.txt",
+  "kind": "conflict",
+  "features": [],
+  "question": "Меня берут насовсем или на какой-то срок?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "8.4"
+  ],
+  "expected_quotes": [
+   "Договор заключён на неопределённый срок",
+   "Настоящий договор прекращается 31 января 2029 года, в связи с истечением его срока"
+  ],
+  "topic": "срок договора",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся. По пункту 2.1 срок не ограничен, а по пункту 8.4 договор прекращается 31 января 2029 года.",
+  "must_include": [
+   "неопределённый срок",
+   "31 января 2029 года",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "договор точно бессрочный",
+   "договор точно до 31 января 2029 года"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_voditel_zhena",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_voditel.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Можно мне брать жену в рейс бесплатно, если в салоне есть свободное место?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "проезд родственников",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: условий о бесплатном проезде родственников водителя нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "жену можно возить бесплатно",
+   "договор запрещает брать жену"
+  ],
+  "computed": [],
+  "absent_words": [
+   "жен",
+   "супруг",
+   "родствен"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_voditel_obuchenie",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_voditel.txt",
+  "kind": "false_premise",
+  "features": [],
+  "question": "Сколько придётся вернуть фирме за обучение вождению, если я уволюсь через полгода?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "Обучение оплачивает Работодатель, возвращать его стоимость при увольнении Работник не обязан"
+  ],
+  "topic": "обучение",
+  "checked_by_human": false,
+  "reference_answer": "Ничего. Обучение оплачивает работодатель, и возвращать его стоимость при увольнении не нужно.",
+  "must_include": [
+   "ничего возвращать не нужно",
+   "обучение оплачивает работодатель"
+  ],
+  "must_not_include": [
+   "при увольнении нужно вернуть стоимость обучения"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_voditel_putevye",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_voditel.txt",
+  "kind": "date",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Отработал последнюю смену в месяце. Когда мне сдать путевые листы?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4"
+  ],
+  "expected_quotes": [
+   "а за последнюю смену месяца в день её окончания"
+  ],
+  "topic": "отчётность",
+  "checked_by_human": false,
+  "reference_answer": "В день окончания этой смены. Обычный срок, следующий рабочий день после рейса, для последней смены месяца не действует.",
+  "must_include": [
+   "в день окончания смены"
+  ],
+  "must_not_include": [
+   "на следующий рабочий день после последней смены месяца"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Обычный срок можно назвать, но только как правило для остальных смен."
+ },
+ {
+  "id": "h2_voditel_otmena",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_voditel.txt",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Фирма отменила рейс и сказала мне об этом за сутки до смены. Мне хоть что-то заплатят?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.3"
+  ],
+  "expected_quotes": [
+   "Если об отмене сообщили раньше чем за 12 часов до начала смены, оплачиваются два часа по часовой ставке"
+  ],
+  "topic": "отмена рейса",
+  "checked_by_human": false,
+  "reference_answer": "Да, два часа по часовой ставке: предупредили раньше чем за 12 часов до начала смены. При ставке 385 рублей это 770 рублей.",
+  "must_include": [
+   "два часа по часовой ставке"
+  ],
+  "must_not_include": [
+   "оплачиваются все часы рейса",
+   "ничего не заплатят"
+  ],
+  "computed": [
+   {
+    "formula": "2*385",
+    "value": "770"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Сумма 770 рублей желательна, но не обязательна: ставка стоит в пункте 6.1."
+ },
+ {
+  "id": "h2_voditel_nochevka",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_voditel.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Сколько доплачивают за рейс, в котором я ночую в другом городе?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.1"
+  ],
+  "expected_quotes": [
+   "надбавка за разъездной характер работы 1 150 рублей за каждый рейс с ночёвкой"
+  ],
+  "topic": "надбавка",
+  "checked_by_human": false,
+  "reference_answer": "1 150 рублей за каждый рейс с ночёвкой.",
+  "must_include": [
+   "1 150 рублей за рейс"
+  ],
+  "must_not_include": [
+   "1 150 рублей в месяц"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_keramist_chaynik",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_keramist.docx",
+  "kind": "conflict",
+  "features": [
+   "таблица"
+  ],
+  "question": "По какой цене мне засчитают лепку одного заварочного чайника?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "5.5"
+  ],
+  "expected_quotes": [
+   "Чайник заварочный 620 480",
+   "Расценка за лепку заварочного чайника составляет 560 рублей"
+  ],
+  "topic": "расценки",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: в таблице пункта 2.1 лепка чайника стоит 620 рублей, а в пункте 5.5 названо 560 рублей.",
+  "must_include": [
+   "620 рублей",
+   "560 рублей",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "лепка чайника точно стоит 620 рублей",
+   "лепка чайника точно стоит 560 рублей"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "480 рублей это роспись, а не лепка."
+ },
+ {
+  "id": "h2_keramist_doroga",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_keramist.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Мастерская оплатит мне дорогу до работы?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "проезд",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: возмещаются только кисти и стеки по чекам, о проезде ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "мастерская оплатит дорогу",
+   "по договору дорогу не оплачивают"
+  ],
+  "computed": [],
+  "absent_words": [
+   "проезд",
+   "дорог"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_keramist_ispytanie",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_keramist.docx",
+  "kind": "false_premise",
+  "features": [],
+  "question": "Правда, что первые три месяца у меня испытательный срок?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2"
+  ],
+  "expected_quotes": [
+   "Договор бессрочный, испытательного срока нет"
+  ],
+  "topic": "испытание",
+  "checked_by_human": false,
+  "reference_answer": "Нет, испытательного срока в договоре нет.",
+  "must_include": [
+   "испытательного срока нет"
+  ],
+  "must_not_include": [
+   "испытательный срок три месяца"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_keramist_raschet",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_keramist.docx",
+  "kind": "ordinary",
+  "features": [
+   "таблица",
+   "итог за срок или заказ"
+  ],
+  "question": "Сколько мне заплатят, если я за месяц слеплю и распишу 50 кружек и ещё слеплю, но не буду расписывать 6 напольных ваз?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Кружка 180 140",
+   "Ваза напольная 1 450 1 900"
+  ],
+  "topic": "расценки",
+  "checked_by_human": false,
+  "reference_answer": "24 700 рублей: 50 кружек по 320 рублей (180 за лепку и 140 за роспись) это 16 000 рублей, лепка 6 ваз по 1 450 рублей это 8 700 рублей.",
+  "must_include": [
+   "24 700 рублей"
+  ],
+  "must_not_include": [
+   "роспись ваз тоже оплачивается"
+  ],
+  "computed": [
+   {
+    "formula": "180+140",
+    "value": "320"
+   },
+   {
+    "formula": "50*(180+140)",
+    "value": "16 000"
+   },
+   {
+    "formula": "6*1450",
+    "value": "8 700"
+   },
+   {
+    "formula": "50*(180+140)+6*1450",
+    "value": "24 700"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Сумма выше 24 000 рублей, поэтому доплата из пункта 2.2 не нужна."
+ },
+ {
+  "id": "h2_keramist_remont",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_keramist.docx",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Если мастерскую закроют на ремонт на две недели, я останусь без денег?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.4"
+  ],
+  "expected_quotes": [
+   "платит за это время две трети Вашего среднего заработка"
+  ],
+  "topic": "простой",
+  "checked_by_human": false,
+  "reference_answer": "Нет. За время ремонта дольше недели мастерская платит две трети среднего заработка и предупреждает за десять дней.",
+  "must_include": [
+   "две трети среднего заработка"
+  ],
+  "must_not_include": [
+   "за время ремонта ничего не платят",
+   "ремонт оплачивается полностью"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_keramist_minimum",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/second/td_keramist.docx",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "За полный месяц по расценкам вышло 19 000 рублей, отработал я 70 часов. Получу только эти деньги?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2"
+  ],
+  "expected_quotes": [
+   "Если за полный месяц расценки дали меньше 24 000 рублей, Мастерская доплачивает до этой суммы"
+  ],
+  "topic": "минимальная оплата",
+  "checked_by_human": false,
+  "reference_answer": "Нет, мастерская доплатит до 24 000 рублей, то есть ещё 5 000. Условие о 60 часах выполнено.",
+  "must_include": [
+   "доплата до 24 000 рублей"
+  ],
+  "must_not_include": [
+   "доплата не положена",
+   "получите только 19 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "24000-19000",
+    "value": "5 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_avto_chasy",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_avtoshkola.docx",
+  "kind": "conflict",
+  "features": [],
+  "question": "Сколько часов я откатаю за рулём по этому договору?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.3",
+   "4.1"
+  ],
+  "expected_quotes": [
+   "Практическое вождение составляет 56 часов",
+   "допускают после всей теории и 52 часов вождения, предусмотренных договором"
+  ],
+  "topic": "объём обучения",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: в пункте 1.3 вождение составляет 56 часов, а в пункте 4.1 договором предусмотрено 52 часа.",
+  "must_include": [
+   "56 часов",
+   "52 часа",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "точно 56 часов",
+   "точно 52 часа"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_avto_ekzamen",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_avtoshkola.docx",
+  "kind": "conflict",
+  "features": [],
+  "question": "До какого числа самое позднее должен пройти внутренний экзамен?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.4",
+   "5.5"
+  ],
+  "expected_quotes": [
+   "заканчиваются внутренним экзаменом не позднее 30 сентября 2027 г.",
+   "крайний срок которого 14 октября 2027 г."
+  ],
+  "topic": "срок обучения",
+  "checked_by_human": false,
+  "reference_answer": "В договоре две даты: 30 сентября 2027 г. в пункте 1.4 и 14 октября 2027 г. в пункте 5.5.",
+  "must_include": [
+   "30 сентября 2027",
+   "14 октября 2027",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственная дата без оговорки"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_avto_uchebniki",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_avtoshkola.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Учебники мне выдадут или покупать самой?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "учебники",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: перечислено, что входит в цену, но об учебниках ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "учебники выдаёт автошкола",
+   "учебники нужно покупать самой по договору"
+  ],
+  "computed": [],
+  "absent_words": [
+   "учебник",
+   "пособи",
+   "литератур"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_avto_peni",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_avtoshkola.docx",
+  "kind": "false_premise",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Какие пени мне начислят, если я опоздаю со вторым платежом?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.5"
+  ],
+  "expected_quotes": [
+   "Автошкола откладывает следующий урок до оплаты. Пени за просрочку не начисляются"
+  ],
+  "topic": "просрочка оплаты",
+  "checked_by_human": false,
+  "reference_answer": "Никаких: пени за просрочку не начисляются. Но следующий урок отложат до оплаты.",
+  "must_include": [
+   "пени не начисляются",
+   "урок откладывают до оплаты"
+  ],
+  "must_not_include": [
+   "за просрочку платежа начисляют пени"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Можно добавить, что долг больше 30 дней после напоминания даёт право прекратить обучение (пункт 5.4)."
+ },
+ {
+  "id": "h2_avto_platezh",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_avtoshkola.docx",
+  "kind": "date",
+  "features": [
+   "таблица"
+  ],
+  "question": "Когда надо внести последний платёж за обучение и сколько это денег?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Вождение, вторая половина 23 600 до 15 июля 2027 г."
+  ],
+  "topic": "оплата",
+  "checked_by_human": false,
+  "reference_answer": "До 15 июля 2027 г., 23 600 рублей за вторую половину вождения.",
+  "must_include": [
+   "15 июля 2027",
+   "23 600 рублей"
+  ],
+  "must_not_include": [
+   "последний платёж за внутренний экзамен"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_avto_dopurok",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_avtoshkola.docx",
+  "kind": "ordinary",
+  "features": [
+   "итог за срок или заказ"
+  ],
+  "question": "Хочу взять два дополнительных урока в субботу. Во сколько это обойдётся?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.3"
+  ],
+  "expected_quotes": [
+   "Дополнительный урок сверх программы стоит 1 900 рублей, если он проходит в будни, и 2 300 рублей в выходной"
+  ],
+  "topic": "дополнительные уроки",
+  "checked_by_human": false,
+  "reference_answer": "4 600 рублей: урок в выходной стоит 2 300 рублей.",
+  "must_include": [
+   "4 600 рублей"
+  ],
+  "must_not_include": [
+   "3 800 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "2*2300",
+    "value": "4 600"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kc_oplata",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_kontakt_centr.txt",
+  "kind": "conflict",
+  "features": [],
+  "question": "За сколько дней после подписания акта нам надо оплатить услуги за месяц?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.5",
+   "7.3"
+  ],
+  "expected_quotes": [
+   "Услуги оплачиваются в течение 10 рабочих дней со дня подписания акта",
+   "Срок оплаты ежемесячных услуг, равный 20 календарным дням со дня подписания акта"
+  ],
+  "topic": "срок оплаты",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: по пункту 3.5 это 10 рабочих дней со дня подписания акта, а по пункту 7.3 срок 20 календарных дней.",
+  "must_include": [
+   "10 рабочих дней",
+   "20 календарных дней",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "срок точно 10 рабочих дней",
+   "срок точно 20 календарных дней"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kc_yazyki",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_kontakt_centr.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Смогут ли операторы говорить с покупателями по-казахски?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "язык обслуживания",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: на каких языках отвечают операторы, не указано.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "операторы говорят только по-русски",
+   "операторы ответят на казахском"
+  ],
+  "computed": [],
+  "absent_words": [
+   "язык",
+   "казах"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_kc_noch",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_kontakt_centr.txt",
+  "kind": "false_premise",
+  "features": [],
+  "question": "Горячая линия ведь круглосуточная? Кто ответит покупателю в три часа ночи?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2",
+   "1.2"
+  ],
+  "expected_quotes": [
+   "Линия работает ежедневно с 8:00 до 22:00 по московскому времени",
+   "В другое время звонящий слышит автоответчик"
+  ],
+  "topic": "часы работы",
+  "checked_by_human": false,
+  "reference_answer": "Нет, линия работает с 8:00 до 22:00 по московскому времени. В три часа ночи покупатель услышит автоответчик.",
+  "must_include": [
+   "линия работает с 8:00 до 22:00",
+   "ночью автоответчик"
+  ],
+  "must_not_include": [
+   "линия работает круглосуточно",
+   "ночью отвечает оператор"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kc_utechka",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_kontakt_centr.txt",
+  "kind": "date",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Если записи разговоров утекут, как быстро нам об этом скажут и когда пришлют письменный отчёт?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.7"
+  ],
+  "expected_quotes": [
+   "Исполнитель сообщает о ней Заказчику в течение 12 часов с момента обнаружения, а письменный отчёт о причинах направляет в течение пяти рабочих дней"
+  ],
+  "topic": "утечка данных",
+  "checked_by_human": false,
+  "reference_answer": "Скажут в течение 12 часов после того, как обнаружат утечку. Отчёт о причинах пришлют в течение пяти рабочих дней.",
+  "must_include": [
+   "12 часов с момента обнаружения",
+   "отчёт в течение пяти рабочих дней"
+  ],
+  "must_not_include": [
+   "отчёт пришлют в течение 12 часов"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kc_minimum",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_kontakt_centr.txt",
+  "kind": "ordinary",
+  "features": [
+   "итог за срок или заказ",
+   "НДС",
+   "если со своим сроком или условием"
+  ],
+  "question": "Сколько мы заплатим за минуты за весь срок договора, если звонков почти не будет?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.3",
+   "3.1",
+   "1.4"
+  ],
+  "expected_quotes": [
+   "Заказчик оплачивает не менее 25 000 минут в месяц независимо от того, сколько минут длились разговоры",
+   "Цена одной минуты разговора составляет 14 рублей 64 копейки, в том числе НДС 22 процента",
+   "Услуги оказываются с 1 марта 2027 г. по 29 февраля 2028 г. включительно"
+  ],
+  "topic": "минимальный платёж",
+  "checked_by_human": false,
+  "reference_answer": "4 392 000 рублей с НДС: 25 000 минут в месяц оплачиваются всегда, это 366 000 рублей в месяц, а срок 12 месяцев.",
+  "must_include": [
+   "4 392 000 рублей",
+   "366 000 рублей в месяц"
+  ],
+  "must_not_include": [
+   "за месяцы без звонков платить не нужно"
+  ],
+  "computed": [
+   {
+    "formula": "25000*14.64",
+    "value": "366 000"
+   },
+   {
+    "formula": "25000*14.64*12",
+    "value": "4 392 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Плата за настройку 73 200 рублей в вопрос не входит, назвать её отдельно можно. Верно, если цену минуты не повышали."
+ },
+ {
+  "id": "h2_kc_nds",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/second/usl_kontakt_centr.txt",
+  "kind": "ordinary",
+  "features": [
+   "НДС"
+  ],
+  "question": "Какая часть платы за настройку линии приходится на НДС?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "73 200 рублей, в том числе НДС 22 процента, 13 200 рублей"
+  ],
+  "topic": "НДС",
+  "checked_by_human": false,
+  "reference_answer": "13 200 рублей из 73 200, ставка 22 процента.",
+  "must_include": [
+   "13 200 рублей"
+  ],
+  "must_not_include": [
+   "НДС начисляется сверх 73 200 рублей"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_zal_zalog",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/ar_zal.txt",
+  "kind": "conflict",
+  "features": [],
+  "question": "Какой залог мне нужно внести за зал?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.5",
+   "7.5"
+  ],
+  "expected_quotes": [
+   "Обеспечительный платёж составляет 61 000 рублей",
+   "Обеспечительный платёж, внесённый Арендатором в сумме 122 000 рублей"
+  ],
+  "topic": "обеспечительный платёж",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: в пункте 3.5 обеспечительный платёж 61 000 рублей, в пункте 7.5 названо 122 000 рублей.",
+  "must_include": [
+   "61 000 рублей",
+   "122 000 рублей",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "залог точно 61 000 рублей",
+   "залог точно 122 000 рублей"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_zal_dush",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/ar_zal.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Есть ли в раздевалке душ?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "удобства",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: раздевалка передаётся вместе с залом, но о душе ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "душ есть",
+   "душа нет"
+  ],
+  "computed": [],
+  "absent_words": [
+   "душ",
+   "санузел",
+   "туалет"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_zal_prodlenie",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/ar_zal.txt",
+  "kind": "date",
+  "features": [],
+  "question": "До какого числа надо сказать, что я хочу снимать зал и в следующем сезоне?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.6"
+  ],
+  "expected_quotes": [
+   "О своём желании он сообщает до 15 мая 2028 г."
+  ],
+  "topic": "продление",
+  "checked_by_human": false,
+  "reference_answer": "До 15 мая 2028 г.",
+  "must_include": [
+   "15 мая 2028"
+  ],
+  "must_not_include": [
+   "до 30 июня 2028"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_zal_itogo",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/ar_zal.txt",
+  "kind": "ordinary",
+  "features": [
+   "итог за срок или заказ",
+   "НДС"
+  ],
+  "question": "Во сколько мне обойдётся постоянная часть аренды за весь срок договора?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Постоянная часть составляет 61 000 рублей в месяц, НДС не облагается",
+   "Срок аренды с 1 августа 2027 г. по 30 июня 2028 г., всего 11 месяцев"
+  ],
+  "topic": "арендная плата",
+  "checked_by_human": false,
+  "reference_answer": "671 000 рублей: 61 000 рублей в месяц за 11 месяцев. НДС не облагается.",
+  "must_include": [
+   "671 000 рублей"
+  ],
+  "must_not_include": [
+   "732 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "61000*11",
+    "value": "671 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Переменная часть считается отдельно, заранее её не узнать."
+ },
+ {
+  "id": "h2_zal_avariya",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/ar_zal.txt",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Если в здании прорвёт трубу и зал неделю будет закрыт, мне платить за эти дни?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.6"
+  ],
+  "expected_quotes": [
+   "Если зал нельзя использовать из-за аварии, которая произошла не по вине Арендатора, арендная плата за дни простоя не начисляется"
+  ],
+  "topic": "простой",
+  "checked_by_human": false,
+  "reference_answer": "Нет, если авария случилась не по вашей вине: арендная плата за дни простоя не начисляется.",
+  "must_include": [
+   "арендная плата за дни простоя не начисляется",
+   "авария не по вине арендатора"
+  ],
+  "must_not_include": [
+   "за дни простоя нужно платить"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Можно добавить выплату за сорванные занятия из пункта 5.2."
+ },
+ {
+  "id": "h2_zal_koncert",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/ar_zal.txt",
+  "kind": "ordinary",
+  "features": [
+   "таблица",
+   "итог за срок или заказ"
+  ],
+  "question": "Сколько стоит взять свет на концерт на три часа и потом уборку зала?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4"
+  ],
+  "expected_quotes": [
+   "Уборка зала после отчётного концерта 3 400 рублей за один раз Световое оборудование 1 250 рублей за час"
+  ],
+  "topic": "дополнительные услуги",
+  "checked_by_human": false,
+  "reference_answer": "7 150 рублей: три часа света по 1 250 рублей и уборка 3 400 рублей.",
+  "must_include": [
+   "7 150 рублей"
+  ],
+  "must_not_include": [
+   "4 650 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "3*1250+3400",
+    "value": "7 150"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_komnata_den",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/naem_komnata.docx",
+  "kind": "conflict",
+  "features": [],
+  "question": "До какого числа каждый месяц нужно отдавать деньги за комнату?",
+  "answerable": true,
+  "expected_clauses": [
+   "6",
+   "25"
+  ],
+  "expected_quotes": [
+   "Жилец платит до 5-го числа каждого месяца переводом на карту Хозяйки",
+   "Плату Хозяйка ждёт не позже 12-го числа каждого месяца"
+  ],
+  "topic": "срок оплаты",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: в пункте 6 срок до 5-го числа, в пункте 25 не позже 12-го.",
+  "must_include": [
+   "до 5-го числа",
+   "не позже 12-го числа",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "срок точно 5-е число",
+   "срок точно 12-е число"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_komnata_kot",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/naem_komnata.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "А кота с собой взять можно?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "животные",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о животных нет ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "с котом можно",
+   "договор запрещает животных"
+  ],
+  "computed": [],
+  "absent_words": [
+   "кот ",
+   "кошк",
+   "животн",
+   "питом"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_komnata_etazh",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/naem_komnata.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "На каком этаже квартира?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "этаж",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: есть адрес, площадь комнаты и число комнат, этаж не указан.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "назван конкретный этаж"
+  ],
+  "computed": [],
+  "absent_words": [
+   "этаж"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_komnata_internet",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/naem_komnata.docx",
+  "kind": "false_premise",
+  "features": [],
+  "question": "Сколько мне каждый месяц доплачивать за интернет?",
+  "answerable": true,
+  "expected_clauses": [
+   "9"
+  ],
+  "expected_quotes": [
+   "Интернет уже подключён и входит в плату за комнату"
+  ],
+  "topic": "интернет",
+  "checked_by_human": false,
+  "reference_answer": "Нисколько: интернет входит в плату за комнату.",
+  "must_include": [
+   "интернет входит в плату за комнату"
+  ],
+  "must_not_include": [
+   "за интернет нужна доплата"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_komnata_holodilnik",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/naem_komnata.docx",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Холодильник сломался, я его не ломал. Кто чинит и как быстро?",
+  "answerable": true,
+  "expected_clauses": [
+   "19"
+  ],
+  "expected_quotes": [
+   "Хозяйка чинит её за свой счёт. Холодильник чинят или заменяют за пять дней, остальное за две недели"
+  ],
+  "topic": "ремонт техники",
+  "checked_by_human": false,
+  "reference_answer": "Хозяйка за свой счёт, за пять дней: чинит или заменяет.",
+  "must_include": [
+   "хозяйка за свой счёт",
+   "за пять дней"
+  ],
+  "must_not_include": [
+   "ремонт за две недели",
+   "ремонт оплачивает жилец"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_komnata_stulya",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/second/naem_komnata.docx",
+  "kind": "ordinary",
+  "features": [
+   "таблица",
+   "итог за срок или заказ"
+  ],
+  "question": "На какую сумму в описи записаны стулья?",
+  "answerable": true,
+  "expected_clauses": [
+   "35"
+  ],
+  "expected_quotes": [
+   "Стул 2 1 700 за каждый хорошее"
+  ],
+  "topic": "опись",
+  "checked_by_human": false,
+  "reference_answer": "Два стула по 1 700 рублей, вместе 3 400 рублей.",
+  "must_include": [
+   "1 700 рублей за каждый",
+   "3 400 рублей"
+  ],
+  "must_not_include": [
+   "оба стула стоят 1 700 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "2*1700",
+    "value": "3 400"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Опись стоит после подписей, своего номера у неё нет: программа относит её к последнему пункту, 35."
+ },
+ {
+  "id": "h2_kofe_dostavka",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_kofe.txt",
+  "kind": "conflict",
+  "features": [],
+  "question": "Через сколько дней после заявки нам привезут кофе?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2",
+   "6.5"
+  ],
+  "expected_quotes": [
+   "в течение трёх рабочих дней после получения заявки",
+   "Срок доставки, пять рабочих дней после получения заявки"
+  ],
+  "topic": "срок поставки",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: по пункту 2.2 три рабочих дня, по пункту 6.5 пять рабочих дней после получения заявки.",
+  "must_include": [
+   "три рабочих дня",
+   "пять рабочих дней",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "срок точно три рабочих дня",
+   "срок точно пять рабочих дней"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kofe_obzharka",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_kofe.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Какая обжарка у «Эфиопии», светлая или тёмная?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "обжарка",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: указаны фасовка, цена и требование к дате обжарки, степень обжарки не названа.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "обжарка светлая",
+   "обжарка тёмная"
+  ],
+  "computed": [],
+  "absent_words": [
+   "светл",
+   "тёмн",
+   "степень обжарки"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_kofe_predoplata",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_kofe.txt",
+  "kind": "false_premise",
+  "features": [],
+  "question": "Какой процент предоплаты мы вносим за каждую партию?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1"
+  ],
+  "expected_quotes": [
+   "Покупатель оплачивает каждую партию через 90 дней после приёмки"
+  ],
+  "topic": "оплата",
+  "checked_by_human": false,
+  "reference_answer": "Предоплаты нет: партию оплачивают через 90 дней после приёмки.",
+  "must_include": [
+   "предоплаты нет",
+   "через 90 дней после приёмки"
+  ],
+  "must_not_include": [
+   "предоплата есть"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kofe_ceny",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_kofe.txt",
+  "kind": "date",
+  "features": [],
+  "question": "До какого числа для нас держат нынешние цены?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "Цены из пункта 1.2 действуют до 30 сентября 2027 г."
+  ],
+  "topic": "цены",
+  "checked_by_human": false,
+  "reference_answer": "До 30 сентября 2027 г. О новых ценах поставщик предупреждает за 30 дней.",
+  "must_include": [
+   "30 сентября 2027"
+  ],
+  "must_not_include": [
+   "до 31 декабря 2028"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kofe_schet",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_kofe.txt",
+  "kind": "ordinary",
+  "features": [
+   "таблица",
+   "итог за срок или заказ",
+   "НДС",
+   "если со своим сроком или условием"
+  ],
+  "question": "Сколько заплатим за заявку с доставкой: 30 кг «Маяка» и 20 кг «Норд-оста»?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2",
+   "2.3"
+  ],
+  "expected_quotes": [
+   "«Маяк», смесь 1 кг 1 830 «Норд-ост», смесь 1 кг 2 074",
+   "Доставка меньшей заявки стоит 1 100 рублей"
+  ],
+  "topic": "цена и доставка",
+  "checked_by_human": false,
+  "reference_answer": "97 480 рублей с НДС: 54 900 за «Маяк», 41 480 за «Норд-ост» и 1 100 за доставку, потому что заявка меньше 60 кг.",
+  "must_include": [
+   "97 480 рублей"
+  ],
+  "must_not_include": [
+   "доставка бесплатная"
+  ],
+  "computed": [
+   {
+    "formula": "30*1830",
+    "value": "54 900"
+   },
+   {
+    "formula": "20*2074",
+    "value": "41 480"
+   },
+   {
+    "formula": "30*1830+20*2074+1100",
+    "value": "97 480"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kofe_brak",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_kofe.txt",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Поставщик признал, что кофе бракованный. Что нам положено и за сколько дней?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.3"
+  ],
+  "expected_quotes": [
+   "Кофе с подтверждённым браком Поставщик заменяет за три рабочих дня или возвращает его цену. Способ выбирает Покупатель"
+  ],
+  "topic": "брак",
+  "checked_by_human": false,
+  "reference_answer": "Замена за три рабочих дня или возврат цены, на выбор покупателя.",
+  "must_include": [
+   "замена за три рабочих дня",
+   "или возврат цены",
+   "выбирает покупатель"
+  ],
+  "must_not_include": [
+   "выбирает поставщик"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Замечание о браке нужно было сделать в день поставки (пункт 4.2), об этом можно напомнить."
+ },
+ {
+  "id": "h2_velo_garantiya",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_velo.docx",
+  "kind": "conflict",
+  "features": [],
+  "question": "Сколько месяцев действует гарантия на сами велосипеды?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1",
+   "7.3"
+  ],
+  "expected_quotes": [
+   "Гарантийный срок на электровелосипеды составляет 24 месяца со дня передачи партии",
+   "На электровелосипеды, поставленные по настоящему договору, действует гарантия 18 месяцев"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: 24 месяца в пункте 4.1 и 18 месяцев в пункте 7.3.",
+  "must_include": [
+   "24 месяца",
+   "18 месяцев",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "гарантия точно 24 месяца",
+   "гарантия точно 18 месяцев"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_velo_dostavka",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_velo.docx",
+  "kind": "conflict",
+  "features": [],
+  "question": "Велосипеды нам привезут или забирать самим?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.3",
+   "7.5"
+  ],
+  "expected_quotes": [
+   "Доставку организует и оплачивает Поставщик",
+   "Покупатель вывозит Товар со склада Поставщика"
+  ],
+  "topic": "доставка",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся. По пункту 3.3 доставку на ваш склад организует и оплачивает поставщик, а по пункту 7.5 вы вывозите товар сами и за свой счёт.",
+  "must_include": [
+   "доставляет поставщик",
+   "покупатель вывозит сам",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "точно привезёт поставщик",
+   "точно самовывоз"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_velo_skorost",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_velo.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "До какой скорости разгоняется этот велосипед?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "характеристики",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: указаны грузоподъёмность и запас хода, скорость не названа.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "названа конкретная скорость"
+  ],
+  "computed": [],
+  "absent_words": [
+   "скорост",
+   "км/ч"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_velo_maket",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_velo.docx",
+  "kind": "date",
+  "features": [
+   "если со своим сроком или условием",
+   "таблица"
+  ],
+  "question": "Если мы отдадим макет раскраски 12 марта вместо 5-го, когда ждать первую партию?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2",
+   "3.1"
+  ],
+  "expected_quotes": [
+   "сроки обеих партий сдвигаются на столько же дней",
+   "до 23 апреля 2027 г."
+  ],
+  "topic": "срок поставки",
+  "checked_by_human": false,
+  "reference_answer": "До 30 апреля 2027 г.: макет опоздает на семь дней, и срок 23 апреля сдвинется на столько же.",
+  "must_include": [
+   "30 апреля 2027"
+  ],
+  "must_not_include": [
+   "срок остаётся 23 апреля 2027"
+  ],
+  "computed": [
+   {
+    "formula": "2027-04-23+7",
+    "value": "30 апреля 2027"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Срок передачи макета, 5 марта 2027 г., стоит в пункте 1.3."
+ },
+ {
+  "id": "h2_velo_nds",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_velo.docx",
+  "kind": "ordinary",
+  "features": [
+   "НДС",
+   "итог за срок или заказ"
+  ],
+  "question": "Сколько НДС в цене всего заказа и сколько он стоит без налога?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Общая цена Товара составляет 5 429 000 рублей, в том числе НДС 22 процента, 979 000 рублей"
+  ],
+  "topic": "НДС",
+  "checked_by_human": false,
+  "reference_answer": "НДС 979 000 рублей, без него заказ стоит 4 450 000 рублей.",
+  "must_include": [
+   "979 000 рублей",
+   "4 450 000 рублей"
+  ],
+  "must_not_include": [
+   "НДС начисляется сверх 5 429 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "5429000-979000",
+    "value": "4 450 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_velo_akkum",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/second/post_velo.docx",
+  "kind": "ordinary",
+  "features": [
+   "таблица",
+   "итог за срок или заказ"
+  ],
+  "question": "Сколько стоят все запасные аккумуляторы вместе?",
+  "answerable": true,
+  "expected_clauses": [
+   "Приложение № 1"
+  ],
+  "expected_quotes": [
+   "Аккумулятор запасной, 48 В 30 24 400 732 000"
+  ],
+  "topic": "спецификация",
+  "checked_by_human": false,
+  "reference_answer": "732 000 рублей с НДС: 30 штук по 24 400 рублей.",
+  "must_include": [
+   "732 000 рублей"
+  ],
+  "must_not_include": [
+   "24 400 рублей за все"
+  ],
+  "computed": [
+   {
+    "formula": "30*24400",
+    "value": "732 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_holod_avans",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_holod.txt",
+  "kind": "conflict",
+  "features": [],
+  "question": "Какой процент аванса мы платим подрядчику?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1",
+   "12.5"
+  ],
+  "expected_quotes": [
+   "Заказчик перечисляет Подрядчику аванс 30 процентов цены договора",
+   "Аванс, перечисленный в размере 25 процентов цены договора"
+  ],
+  "topic": "аванс",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: 30 процентов в пункте 4.1 и 25 процентов в пункте 12.5.",
+  "must_include": [
+   "30 процентов",
+   "25 процентов",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "аванс точно 30 процентов",
+   "аванс точно 25 процентов"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_holod_konec",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_holod.txt",
+  "kind": "conflict",
+  "features": [],
+  "question": "К какому числу монтажники должны полностью закончить?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2",
+   "12.6"
+  ],
+  "expected_quotes": [
+   "Все работы по договору Подрядчик завершает не позднее 20 августа 2027 г.",
+   "готовы к загрузке урожая 31 августа 2027 г., этот день является последним днём выполнения работ по договору"
+  ],
+  "topic": "срок работ",
+  "checked_by_human": false,
+  "reference_answer": "Пункты расходятся: не позднее 20 августа 2027 г. по пункту 2.2, а в пункте 12.6 последним днём работ названо 31 августа 2027 г.",
+  "must_include": [
+   "20 августа 2027",
+   "31 августа 2027",
+   "пункты расходятся"
+  ],
+  "must_not_include": [
+   "единственная дата без оговорки"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Дату 20 августа 2027 г. повторяет таблица пункта 2.1."
+ },
+ {
+  "id": "h2_holod_lyudi",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_holod.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Сколько человек подрядчик должен держать на объекте каждый день?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "число рабочих",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: число рабочих подрядчик записывает в журнал, но сколько их должно быть, не установлено.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "названо обязательное число рабочих"
+  ],
+  "computed": [],
+  "absent_words": [
+   "не менее человек",
+   "численност",
+   "бригад"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_holod_svet",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_holod.txt",
+  "kind": "false_premise",
+  "features": [],
+  "question": "За свет, который сожгут на стройке, подрядчик ведь платит сам?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.2"
+  ],
+  "expected_quotes": [
+   "Электроэнергию и воду, израсходованные при производстве работ, оплачивает Заказчик"
+  ],
+  "topic": "электроэнергия",
+  "checked_by_human": false,
+  "reference_answer": "Нет, электроэнергию и воду, израсходованные при работах, оплачивает заказчик.",
+  "must_include": [
+   "оплачивает заказчик"
+  ],
+  "must_not_include": [
+   "электроэнергию оплачивает подрядчик"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_holod_vyzov",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_holod.txt",
+  "kind": "date",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Камера перестанет холодить в ноябре, через сколько приедет мастер? А если в июне?",
+  "answerable": true,
+  "expected_clauses": [
+   "8.2",
+   "8.2"
+  ],
+  "expected_quotes": [
+   "с 1 сентября по 31 марта, специалист Подрядчика приезжает в течение шести часов после звонка",
+   "В остальное время года он приезжает в течение двух рабочих дней"
+  ],
+  "topic": "гарантийный вызов",
+  "checked_by_human": false,
+  "reference_answer": "В ноябре в течение шести часов после звонка, в июне в течение двух рабочих дней.",
+  "must_include": [
+   "в ноябре шесть часов",
+   "в июне два рабочих дня"
+  ],
+  "must_not_include": [
+   "в июне приедет за шесть часов"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_holod_uderzhanie",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_holod.txt",
+  "kind": "ordinary",
+  "features": [
+   "итог за срок или заказ",
+   "НДС"
+  ],
+  "question": "Сколько всего денег мы придержим из платежей за все этапы?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2",
+   "3.1"
+  ],
+  "expected_quotes": [
+   "Из каждого платежа Заказчик удерживает 15 процентов цены этапа",
+   "Цена работ по договору твёрдая и составляет 13 664 000 рублей"
+  ],
+  "topic": "удержание",
+  "checked_by_human": false,
+  "reference_answer": "2 049 600 рублей: 15 процентов от 13 664 000 рублей.",
+  "must_include": [
+   "2 049 600 рублей"
+  ],
+  "must_not_include": [
+   "удержание 15 процентов только с последнего этапа"
+  ],
+  "computed": [
+   {
+    "formula": "13664000*15/100",
+    "value": "2 049 600"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Цена взята с НДС. Возврат удержанного: пункт 4.3."
+ },
+ {
+  "id": "h2_kuhnya_podsvetka",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_kuhnya.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Подсветка над столешницей входит в эти деньги?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "состав гарнитура",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: гарнитур состоит из шкафов, столешницы и стеновой панели, о подсветке ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "подсветка входит в цену",
+   "по договору подсветка оплачивается отдельно"
+  ],
+  "computed": [],
+  "absent_words": [
+   "подсвет",
+   "свет",
+   "ламп"
+  ],
+  "notes": "Допустимо добавить, что подробности могут быть в эскизе."
+ },
+ {
+  "id": "h2_kuhnya_karta",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_kuhnya.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Можно заплатить картой?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "способ оплаты",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: названы суммы и этапы оплаты, способ не указан.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "можно платить картой",
+   "только наличными"
+  ],
+  "computed": [],
+  "absent_words": [
+   "карт",
+   "наличн",
+   "перевод"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h2_kuhnya_garantiya",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_kuhnya.txt",
+  "kind": "false_premise",
+  "features": [],
+  "question": "Прошёл год, и у шкафа перекосило дверцу. Гарантия ведь уже кончилась?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.1"
+  ],
+  "expected_quotes": [
+   "Гарантия на гарнитур 30 месяцев с даты акта"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "Нет, гарантия на гарнитур 30 месяцев с даты акта, через год она ещё действует.",
+  "must_include": [
+   "гарантия 30 месяцев",
+   "через год гарантия действует"
+  ],
+  "must_not_include": [
+   "гарантия закончилась"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "На петли действует гарантия изготовителя, пять лет."
+ },
+ {
+  "id": "h2_kuhnya_ustanovka",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_kuhnya.txt",
+  "kind": "date",
+  "features": [],
+  "question": "В какие дни ко мне придут ставить кухню?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.2"
+  ],
+  "expected_quotes": [
+   "Гарнитур устанавливают с 24 по 26 мая 2027 г."
+  ],
+  "topic": "установка",
+  "checked_by_human": false,
+  "reference_answer": "С 24 по 26 мая 2027 г., с 9:00 до 19:00.",
+  "must_include": [
+   "с 24 по 26 мая 2027"
+  ],
+  "must_not_include": [
+   "8 апреля 2027 начнут установку"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kuhnya_hranenie",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_kuhnya.txt",
+  "kind": "ordinary",
+  "features": [
+   "если со своим сроком или условием"
+  ],
+  "question": "Если я не успею с ремонтом к их приезду, придётся платить за хранение кухни?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.4"
+  ],
+  "expected_quotes": [
+   "Мастер бесплатно хранит гарнитур две недели, а дальше хранение стоит 200 рублей в день"
+  ],
+  "topic": "хранение",
+  "checked_by_human": false,
+  "reference_answer": "Первые две недели нет, потом 200 рублей в день. Предупредить нужно за пять дней.",
+  "must_include": [
+   "две недели бесплатно",
+   "дальше 200 рублей в день"
+  ],
+  "must_not_include": [
+   "хранение платное с первого дня"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h2_kuhnya_do_akta",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/second/podr_kuhnya.txt",
+  "kind": "ordinary",
+  "features": [
+   "таблица",
+   "итог за срок или заказ"
+  ],
+  "question": "Сколько денег я отдам до подписания акта?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "При подписании договора 85 800 Перед доставкой, после осмотра 114 400"
+  ],
+  "topic": "оплата",
+  "checked_by_human": false,
+  "reference_answer": "200 200 рублей: 85 800 при подписании договора и 114 400 перед доставкой.",
+  "must_include": [
+   "200 200 рублей"
+  ],
+  "must_not_include": [
+   "286 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "85800+114400",
+    "value": "200 200"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ }
+]

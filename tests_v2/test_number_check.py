@@ -6,7 +6,7 @@ import pytest
 
 from punkt_v2.fields import check_condition
 from punkt_v2.number_check import norm_facts, numbers_supported
-from punkt_v2.qa_graph import model_text_supported
+from condition_text import condition_text_supported
 from punkt_v2.risks import TOPIC, TOPIC_BY_ID, TOPICS, check_risk, topics_for
 
 PROBATION = "2.2. Работнику устанавливается испытательный срок продолжительностью 6 месяцев."
@@ -153,7 +153,7 @@ def test_other_unit_or_value_fails(text, contract):
                                   "Испытание длится полгода и ещё 3 месяца."])
 def test_answers_and_conditions_check_spelled_terms(text):
     contract = "2.2. Испытательный срок 2 месяца."
-    assert not model_text_supported(text, contract)
+    assert not condition_text_supported(text, contract)
     draft = {"status": "present", "value": text, "note": ""}
     assert check_condition(draft, cite(contract), None).reason == "value_unsupported"
     note = check_condition({"status": "present", "value": "2 месяца", "note": text}, cite(contract), None)
@@ -184,7 +184,7 @@ TWO_TERMS = "5.1. Гарантийный срок на товар составл
     ("Начало 1 марта, окончание 30 июня.", "с 01.03.2027 по 30.06.2027"),
 ])
 def test_same_date_in_other_writing(text, contract):
-    assert numbers_supported(text, contract) and model_text_supported(text, contract)
+    assert numbers_supported(text, contract) and condition_text_supported(text, contract)
 
 
 @pytest.mark.parametrize("text, contract", [
@@ -199,7 +199,7 @@ def test_same_date_in_other_writing(text, contract):
     ("Составлено в 30 экземплярах.", UNTIL), ("Срок 30 месяцев.", UNTIL),    # число даты не срок и не количество
 ])
 def test_other_date_fails(text, contract):
-    assert not numbers_supported(text, contract) and not model_text_supported(text, contract)
+    assert not numbers_supported(text, contract) and not condition_text_supported(text, contract)
 
 
 @pytest.mark.parametrize("text, contract", [
@@ -215,7 +215,7 @@ def test_other_date_fails(text, contract):
     ("Дни выплаты: «____ и ____ числа каждого месяца», они не заполнены.", "выплачивается ____ и ____ числа каждого месяца путём перечисления"),
 ])
 def test_count_words_and_calendar_days_in_answers(text, contract):
-    assert model_text_supported(text, contract)
+    assert condition_text_supported(text, contract)
 
 
 @pytest.mark.parametrize("text, contract", [
@@ -230,4 +230,4 @@ def test_count_words_and_calendar_days_in_answers(text, contract):
     ("Оплата за 3 — 45 дней.", "3. Оплата за 45 дней."),
 ])
 def test_wrong_count_is_still_rejected(text, contract):
-    assert not model_text_supported(text, contract)
+    assert not condition_text_supported(text, contract)

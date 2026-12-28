@@ -337,7 +337,7 @@ class FakeServer:
         time.sleep(0.05)
         with self.lock:
             self.now -= 1
-        reply = {"source_ids": ["s1"], "status": "answered", "answer": "Ответ."}
+        reply = {"source_ids": ["s1"], "status": "answered", "needs_calculation": False, "answer": "Ответ."}
         body = json.loads(request.content)
         message = {"tool_calls": [tool_call(reply)]} if body.get("tools") else {"content": json.dumps(reply)}
         return httpx.Response(200, json=completion(message, "tool_calls" if body.get("tools") else "stop"))
@@ -367,7 +367,7 @@ def test_model_server(method, thinking, sent):
 
 def test_model_server_bad_json_is_asked_again(document):
     """Негодный JSON своего сервера: ошибка схемы и один повтор, а не отказ от модели."""
-    good = {"source_ids": ["s1"], "status": "answered", "answer": "Предупредить нужно за две недели."}
+    good = {"source_ids": ["s1"], "status": "answered", "needs_calculation": False, "answer": "Предупредить нужно за две недели."}
     fake = Server(completion({"content": json.dumps({**good, "status": "yes"})}), completion({"content": json.dumps(good)}))
     model = make_server_model(ModelServer("http://10.0.0.5:8000/v1"), "m", transport=httpx.MockTransport(fake))
     state = build_qa_graph(model).invoke({"question": "За сколько предупредить о расторжении?", "document": document})

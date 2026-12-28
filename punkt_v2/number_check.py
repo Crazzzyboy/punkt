@@ -6,6 +6,7 @@
   «500 000 руб.», «3-месячный» и «3 месяца»; вид дней («рабочих») можно опустить, но не подменить;
 - дата сравнивается целиком: «30 июня 2027 года», «30.06.2027» и «30 июня 2027 г.» одно и то же, другой день, месяц
   или год нет. Дату можно назвать короче, чем в договоре («30 июня», «июнь 2027», «в 2027 году»), но не полнее;
+- период ставки не подменяется: «0,1% в день» при «0,1% в месяц» не проходит;
 - число без известной единицы («5 экземпляров») должно быть в договоре таким же числом без единицы;
   единицу договора можно только опустить («штраф 500 000 за случай»);
 - число из правовой нормы темы разрешено только с единицей из нормы и только там, где его не принять
@@ -16,9 +17,9 @@
 Чего проверка не видит: числа словами без единицы («двух раз»), «за месяц» без слов об уведомлении,
 к чему в договоре относится верное число.
 
-Ответы на вопросы и условия проверяет answer_text_safe: те же правила и ещё строгое сравнение из app/analysis.py
-(_safe_model_text), где числа словами считаются, а «14 дней» при «14 рабочих днях» не проходит. Запись чисел у обеих
-проверок одна (_written, one_writing).
+Ответы на вопросы сверяет answer_check.py теми же числами этого модуля. Условия проверяет answer_text_safe: те же правила
+и ещё строгое сравнение из app/analysis.py (_safe_model_text), где числа словами считаются, а «14 дней» при «14 рабочих
+днях» не проходит. Запись чисел у обеих проверок одна (_written, one_writing).
 """
 from __future__ import annotations
 
@@ -27,8 +28,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from itertools import combinations
 
-from app.analysis import (_DURATION, _NUMBER_WORDS, _PARAMETER_MONEY, _PERCENT, _numeric_fact_matches,
-                          _quote_claims_supported, _safe_model_text)
+from app.analysis import _GROUPED_AMOUNT, _NUMBER_WORDS, _numeric_fact_matches, _quote_claims_supported, _safe_model_text
 
 _WORDS = {**_NUMBER_WORDS, "одну": 1, "одним": 1, "одному": 1, "двум": 2, "двумя": 2, "трем": 3, "тремя": 3,
           "четырем": 4, "четырьмя": 4, "пятью": 5, "шестью": 6, "семью": 7, "восемью": 8, "девятью": 9, "десятью": 10,
@@ -60,7 +60,21 @@ def _date_token(match: re.Match) -> str:
     return f"{part['year'] or '????'}-{month.zfill(2)}-{(part['day'] or '??').zfill(2)}"
 
 
+# «До десятого числа», «на первом этаже»: порядковое слово цифрой, только у числа месяца и этажа.
+_ORDINALS = {word: n for n, word in enumerate((
+    "перв", "втор", "трет", "четверт", "пят", "шест", "седьм", "восьм", "девят", "десят", "одиннадцат", "двенадцат", "тринадцат",
+    "четырнадцат", "пятнадцат", "шестнадцат", "семнадцат", "восемнадцат", "девятнадцат", "двадцат"), 1)} | {"тридцат": 30}
+_ORDINAL = r"(?:(?:двадцать|тридцать)\s+)?(?:" + "|".join(sorted(_ORDINALS, key=len, reverse=True)) + r")(?:ь?(?:его|ему|ем|е|им|и)|ого|ому|ом|ое|ый|ой|ым|ые|ых)"
+
+
+def _ordinal(match: re.Match) -> str:
+    *tens, word = match[0].split()
+    stem = max((o for o in _ORDINALS if word.startswith(o)), key=len)
+    return str(({"двадцать": 20, "тридцать": 30}[tens[0]] if tens else 0) + _ORDINALS[stem])
+
+
 _WRITING = (
+    (re.compile(rf"(?<!\w){_ORDINAL}(?=\s+(?:(?:и|или|до|по)\s+{_ORDINAL}\s+)?(?:числ|этаж))"), _ordinal),
     (re.compile(r"(?<=\d)\s*\((?:[а-я]+\s*){1,4}\)"), ""),                                   # «28 (двадцать восемь)»
     (re.compile(r"(?<![\d./-])(?P<day>0?[1-9]|[12]\d|3[01])(?P<dot>[./])(?P<month>0?[1-9]|1[0-2])(?P=dot)" + _YEAR), _date_token),
     (re.compile(r"(?<![\w-])(?P<year>(?:19|20)\d\d)-(?P<month>0[1-9]|1[0-2])-(?P<day>0[1-9]|[12]\d|3[01])(?!\d)"), _date_token),
@@ -151,7 +165,7 @@ _AFTER_UNIT = re.compile(r"\s*,?\s*(?:вместо|против|чем|а\s+не
 _BEFORE_UNIT = re.compile(r"\s*(?:до\s+|[-–—]\s*)")
 
 
-_CLAUSE_BEFORE = re.compile(r"(?:пункт[а-я]*|\bпп?\.)\s*(?:[\d.]+(?:\s*,|\s+и)\s*)*$")  # «в пункте 7.4 — 45 дней»: не диапазон
+_CLAUSE_BEFORE = re.compile(r"(?:пункт[а-я]*|\bпп?\.)\s*(?:[\d.]+(?:\s*,|\s+и)\s*)*$")  # тире после номера пункта это не диапазон
 
 
 def _with_shared_units(facts: list[Fact], text: str) -> list[Fact]:
@@ -186,6 +200,41 @@ def _same_date(mine: str, other: str) -> bool:
     return all(a in ("?", b) for a, b in zip(mine, other))
 
 
+_LONG = ("month", "year")  # их длина в днях разная
+_MONEY_HEADER = re.compile(r"[а-я]\s*[,(]\s*(?:в\s+)?(?:руб|₽)")  # графа «Цена, руб.»
+
+
+_CELL = re.compile(r"\s*\d[\d ]*(?:[.,]\d+)?\s*;?\s*")  # в строке одно число: ячейка таблицы
+
+
+def _ruble_cell(text: str, at: int, *, bare: bool) -> bool:
+    """В таблице сверяем графу. Вне таблицы bare разрешает число без единицы."""
+    has_header = _MONEY_HEADER.search(text)
+    if bare and not has_header:
+        return True
+    lines, i = text.split("\n"), text.count("\n", 0, at)
+    kinds = "".join("n" if _CELL.fullmatch(line) else "t" for line in lines)
+    end = kinds.find("t", i)
+    if end < 0:
+        end = len(kinds)
+    row = re.search(r"tn{2,}$", kinds[:end])
+    if i == end or not row:
+        return bare
+    rows = re.search(f"(?:{row[0]})+$", kinds[:end])
+    if rows[0] == row[0] and not re.match(f"{row[0]}(?!n)", kinds[end:]):
+        return bare
+    width = len(row[0]) - 1
+    headers = lines[max(0, rows.start() - width):rows.start()]
+    if len(headers) == width and any(_MONEY_HEADER.search(h) for h in headers):
+        return bool(_MONEY_HEADER.search(headers[i - end]))
+    return bare or (i == end - 1 and not has_header)
+
+
+def months_named(text: str) -> set[str]:
+    """Месяцы, названные без числа: «за сентябрь». «5 сентября» и «5-го сентября» это день."""
+    return {m["month"] for m in re.finditer(rf"(?<![а-я])(?<!\d )(?<!го ){_MONTH}", text.lower())}
+
+
 def _in_contract(fact: Fact, text: str, contract: list[Fact], contract_text: str) -> bool:
     if fact.unit == "date":
         return any(_same_date(fact.value, c.value if c.unit == "date" else f"{c.value:g}-??-??")
@@ -193,13 +242,14 @@ def _in_contract(fact: Fact, text: str, contract: list[Fact], contract_text: str
     same = [c for c in contract if c.value == fact.value]
     if any(c.unit == fact.unit and _same_basis(fact.basis, c.basis) for c in same):
         return True
-    if fact.days and any(c.days == fact.days for c in contract):  # «две недели» и «14 дней», «год» и «12 месяцев»
+    # «две недели» и «14 дней», «год» и «12 месяцев»; но не «61 день» и «2 месяца»: в месяце не ровно 30,5 дня.
+    if fact.days and any(c.days == fact.days and (c.unit in _LONG) == (fact.unit in _LONG) for c in contract):
         return True
     if not fact.unit:
         return bool(same) and bool(_NO_UNIT_AFTER.match(text, fact.end) or _CLAUSE_BEFORE.search(text[:fact.start]))
     # Сумма из таблицы или графы, где валюта стоит в заголовке.
-    return (fact.unit == "RUB" and fact.value >= 100
-            and any(not c.unit and _NO_UNIT_AFTER.match(contract_text, c.end) for c in same))
+    return (fact.unit == "RUB" and (fact.value >= 100 or bool(_MONEY_HEADER.search(contract_text)))
+            and any(not c.unit and _ruble_cell(contract_text, c.start, bare=bool(_NO_UNIT_AFTER.match(contract_text, c.end))) for c in same))
 
 
 def norm_facts(basis: str) -> list[Fact]:
@@ -254,6 +304,39 @@ def _norm_allowed(fact: Fact, text: str, stated: list[Fact], contract: list[Fact
     return not _CONTRACT_WORD.search(before[previous:])
 
 
+# Период ставки или платы: «0,1% за каждый день», «500 рублей в месяц», «10% годовых»; «30% в день подписания» это срок.
+_PERIOD = re.compile(r"\b(?:(?:за|в)\s+(?:1\s+)?(?P<kind>(?:[а-я]+(?:ый|ий|ой|ую|юю|ое|ее)\s+){0,3})(?P<unit>день|сутки|неделю|месяц|квартал|год)\b"
+                     r"(?!,?\s+(?:указанн|установленн|определенн|следующ|когда|подпис|заключ|оплат|выплат|поступл|получ|сдач|передач|приемк|поставк|отгруз|начал|оконч|увольн|прекращ|расторж))"
+                     r"|(?P<adverb>ежедневн|еженедельн|ежемесячн|ежеквартальн|ежегодн|годовых))")
+_PERIOD_UNIT = {"сутки": "день", "ежедневн": "день", "еженедельн": "неделю", "ежемесячн": "месяц", "ежеквартальн": "квартал",
+                "ежегодн": "год", "годовых": "год"}
+_RATE_START = re.compile(r"(?P<size>" + _GROUPED_AMOUNT + r"|\d+(?:[.,]\d+)?)\s*(?P<of>%|руб)")
+_RATE_TAIL = re.compile(r"[а-я]*\.?[^.;%\n]{0,160}")
+
+
+def _rate_periods(text: str) -> dict[tuple[float, str], set[tuple[str, str]]]:
+    """Процент или сумма → периоды, названные после них в той же фразе: (0.1, "%") → {("день", "рабоч")}."""
+    found: dict[tuple[float, str], set[tuple[str, str]]] = {}
+    text = _written(text)
+    rates = list(_RATE_START.finditer(text))
+    for i, rate in enumerate(rates):
+        end = rates[i + 1].start() if i + 1 < len(rates) else len(text)
+        tail = _RATE_TAIL.match(text, rate.end(), end)[0]
+        for m in _PERIOD.finditer(tail.split(", а ", 1)[0]):
+            unit = m["unit"] or m["adverb"]
+            basis = re.search("рабоч|банковск", m["kind"] or "")
+            size = float("".join(rate["size"].split()).replace(",", "."))
+            found.setdefault((size, rate["of"]), set()).add((_PERIOD_UNIT.get(unit, unit), basis[0] if basis else ""))
+    return found
+
+
+def rate_periods_supported(text: str, contract: str) -> bool:
+    """«0,1% в день» не подтверждается пунктом «0,1% в месяц» или «за каждый рабочий день». Период, которого
+    у этой величины в договоре нет вовсе, здесь не судим."""
+    known = _rate_periods(contract)
+    return all(rate not in known or periods <= known[rate] for rate, periods in _rate_periods(text).items())
+
+
 def numbers_supported(text: str, contract: str, norm: str = "", about: re.Pattern | None = None,
                       request: bool = False) -> bool:
     """Каждое число фразы есть в договоре с той же единицей или это число нормы, названное нормой.
@@ -263,6 +346,8 @@ def numbers_supported(text: str, contract: str, norm: str = "", about: re.Patter
     written, facts = _read(text)
     if not facts:
         return True
+    if not request and not rate_periods_supported(text, contract):  # в вопросе контрагенту можно просить другой период
+        return False
     contract_text, known = _read(contract, contract=True)
     stated, other = [], []
     for fact in facts:
@@ -276,7 +361,7 @@ def numbers_supported(text: str, contract: str, norm: str = "", about: re.Patter
     return all(_norm_allowed(f, written, stated, _read("\n".join(on_topic), contract=True)[1] or known, request) for f in other)
 
 
-# --- Ответ на вопрос и условие: строгая проверка (qa_graph.model_text_supported, fields.check_condition) ---
+# --- Условие: строгая проверка (fields.check_condition) ---
 
 _CLOCK = re.compile(r"(?<![\d.:,])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])")
 _TIME_UNIT = r"(?=(?:дн|день|недел|месяц|год|лет|час(?!т)|минут))"
@@ -329,23 +414,6 @@ def without_rate_unit(text: str, support: str) -> str:
         return float(match["rate"].replace(",", ".")), match["unit"].lower()
     known = {rate(m) for m in _RATE.finditer(_written(support))}
     return _RATE.sub(lambda m: m[0][:-len(m["per"])] if rate(m) in known else m[0], text)
-
-
-def without_denied(text: str, question: str, contract: str) -> str:
-    """Убрать «, а не 10 000 рублей» из «штраф 5 000 рублей, а не 10 000 рублей»: число из вопроса ответ отрицает.
-
-    Только если оно есть в вопросе, стоит сразу после числа того же вида и его нет нигде в договоре (contract весь,
-    не одни процитированные пункты: иначе ответ отрицал бы то, что сказано в другом пункте). Само число ответа
-    сверяется как обычно, поэтому «да, 10 000 рублей» и «10 000 рублей, а не 5 000» не пройдут."""
-    for match in reversed(list(re.finditer(r",?\s+а\s+не\s+(?:(?:в|на|за|до|через)\s+)?", text, re.I))):
-        value = next((m for pattern in (_PARAMETER_MONEY, _PERCENT, _DURATION) if (m := pattern.match(text, match.end()))), None)
-        if not value:
-            continue
-        before, denied = _read(text[:match.start()]), _read(value[0])[1]
-        if (len(denied) == 1 and before[1] and not before[0][before[1][-1].end:].strip(" .") and before[1][-1].unit == denied[0].unit
-                and numbers_supported(value[0], question) and not numbers_supported(value[0], contract)):
-            text = text[:match.start()] + text[value.end():]
-    return text
 
 
 def answer_text_safe(text: str, support: str) -> bool:

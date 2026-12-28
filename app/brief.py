@@ -11,7 +11,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from .analysis import is_hire
+from .analysis import _AMOUNT, _MONEY, _money_amount as _amount, is_hire
 from .source_coverage import source_reading_state, review_warnings, ocr_text_reviewed
 
 
@@ -58,7 +58,6 @@ _ORDER = {
 }
 _LABELS = {"bonus": "Премия", "start_date": "Начало", "work_schedule": "Рабочее время",
            "probation": "Испытательный срок", "payments": "Оплата", "term": "Срок"}
-_MONEY = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.](\d{1,2}))?\s*(?:\([^)]{1,180}\)\s*)?(?:руб[а-я.]*|₽)", re.I)
 _DATE = re.compile(r"\b(0?[1-9]|[12]\d|3[01])[./](0?[1-9]|1[0-2])[./](20\d{2})\b")
 _COMPONENTS = re.compile(r"\b(?:преми\w*|бонус\w*|оклад\w*|неустойк\w*|штраф\w*|депозит\w*|залог\w*|аванс\w*)\b", re.I)
 _KEY_COMPONENT = {"salary": re.compile(r"оклад\w*|тарифн\w*\s+ставк\w*|фиксированн\w*\s+.*?(?:оплат\w*|вознагражден\w*)", re.I),
@@ -79,18 +78,17 @@ def _text(value: Any) -> str:
     return str(value)
 
 
+# Номер пункта: «3.1 Срок», «3.1. », «3. », «3) ». Само условие, а не номер: «30 дней», «1.5 года», «31.12.2027 включительно».
+_CLAUSE_NUMBER = re.compile(r"(?m)^\s*(?!\d{1,2}\.\d{1,2}\.(?:\d{4}\b|\d{2}\s*г))\d+(?:(?:\.\d+)*[.)]\s+|(?:\.\d+)+\s+(?=[^\W\d_a-zа-яё]|[«\"(_]))")
+
+
 def _clean(text: str) -> str:
-    # Номер пункта: «3.1 », «3. », «3) ». Число без точки это само условие: «30 дней», «12 месяцев».
-    return " ".join(re.sub(r"(?m)^\s*\d+(?:(?:\.\d+)+[.)]?|[.)])\s+", "", text).split())
+    return " ".join(_CLAUSE_NUMBER.sub("", text).split())
 
 
 def _clip(text: str, limit: int = 160) -> str:
     text = _clean(text)
     return text if len(text) <= limit else text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
-
-
-def _amount(match: re.Match) -> Decimal:
-    return Decimal(re.sub(r"\s", "", match[1]) + ("." + match[2] if match[2] else ""))
 
 
 def _format_money(amount: Decimal) -> str:
@@ -127,8 +125,7 @@ def _known_money_text(text: str) -> bool:
     """Recognise complete monetary clauses, never just a numeric substring."""
     # The general amount parser also accepts parenthetical annotations. They
     # may contain conditions, so only plain numeric tokens may be replaced.
-    plain_amount = (r"(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?\s*"
-                    r"(?:рублей|рубля|рубль|руб\.?|₽)\.?")
+    plain_amount = _AMOUNT + r"\s*(?:рублей|рубля|рубль|руб\.?|₽)\.?"
     if any(not re.fullmatch(plain_amount, match[0], re.I) for match in _MONEY.finditer(text)):
         return False
     text = _MONEY.sub("AMOUNT", " ".join(text.split()))
@@ -319,6 +316,14 @@ def _compact_field(field: dict, sources: dict[str, dict]) -> dict:
     return result
 
 
+def visible_findings(findings: list[dict]) -> list[dict]:
+    """Без замечаний правил, которые повторила модель (superseded_by, punkt_v2/risks.py). Если человек успел решить
+    или написать заметку по такому замечанию, оно остаётся: на странице (simple.js), в «Моём итоге» и в отчёте."""
+    shown = {f.get("id") for f in findings if f.get("id")}
+    return [f for f in findings if f.get("superseded_by") not in shown
+            or f.get("note") or f.get("status", "open") != "open"]
+
+
 def build_brief(document: dict) -> dict:
     """Return an explicit public projection; exclude chats, history and file paths."""
     sources = {s["id"]: s for s in document.get("spans", []) if isinstance(s, dict) and isinstance(s.get("id"), str)}
@@ -328,10 +333,7 @@ def build_brief(document: dict) -> dict:
     fields = [_compact_field(f, sources) for f in document.get("fields", []) if f.get("status") != "not_applicable"]
     fields.sort(key=lambda f: order.index(f["key"]) if f["key"] in order else len(order))
     findings = []
-    shown = {f.get("id") for f in document.get("findings", [])}
-    for finding in document.get("findings", []):
-        if finding.get("superseded_by") in shown:
-            continue  # то же замечание уже есть от модели (punkt_v2/risks.py), решение ставят по нему
+    for finding in visible_findings(document.get("findings", [])):
         status = finding.get("status", "open")
         if status not in FINDING_STATUS:
             status = "open"

@@ -193,6 +193,16 @@ main:has(#doc:not([hidden])) { padding-top: 2rem; }
 .terms:has(+ .more-terms) { margin-bottom: .25rem; }
 .more-terms > .more { padding-inline: 0; }
 
+/* Ещё стоит прочитать: строка с кнопкой, ход поиска, затем список как у замечаний */
+.more-now { padding: .9rem 0; }
+.more-now + details { border-top: 1px solid var(--rule); }
+.more-offer { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.more-offer p { font-size: .9375rem; }
+.more-risks details[open] summary { border-bottom: 1px solid var(--rule); }
+.more-risks summary + .term-note { margin-top: .75rem; }
+.more-risks .finding .term-text { margin-top: .4rem; padding-left: .9rem; border-left: 2px solid var(--rule); font-size: .9375rem; }
+.more-again { margin-bottom: 1rem; }
+
 /* Вопрос */
 .ask { margin-top: 2.5rem; }
 .ask label { display: block; font-weight: 600; }
@@ -439,6 +449,7 @@ main:has(#doc:not([hidden])) { padding-top: 2rem; }
   #home h1 { font-size: 1.6rem; }
   .drop { padding: 2rem 1.1rem; }
   .ask-row { flex-direction: column; }
+  .more-offer { flex-direction: column; align-items: stretch; }
   .recent-list li { grid-template-columns: 1fr auto; }
   .recent-date { grid-column: 1; grid-row: 2; }
   .quote { grid-template-columns: 1fr; }

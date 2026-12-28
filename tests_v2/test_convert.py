@@ -162,7 +162,7 @@ def test_convert_does_not_leave_temp_dirs(tmp_path, monkeypatch):
         assert list(Path(short).iterdir()) == []
 
 
-# --- Pages (задача 1.10) ------------------------------------------------------------------
+# --- Pages ------------------------------------------------------------------
 
 def fake_pages(path: Path) -> Path:
     """ZIP с маркером Pages 2013+; настоящего документа Pages в открытых данных нет."""

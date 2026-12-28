@@ -51,7 +51,7 @@ test('termView labels only unusual terms and keeps the clause with a gap', () =>
   assert.deepEqual([missing.status, missing.text], ['Не найдено', '']);
   const unclear = view({ ...brief, excerpt: '5.1 ответственность', status: 'found' }, { fill: 'unclear', found_by: 'rules' }, spans);
   assert.deepEqual([unclear.status, unclear.text], ['Нужно уточнить', '5.1 ответственность']);
-  assert.match(unclear.note, /Модель не подтвердила/);
+  assert.match(unclear.note, /Проверка не подтвердила ответ модели/);
   assert.equal(view(brief, { fill: 'conflict', found_by: 'model' }, spans).status, 'Есть противоречие');
   const rules = view(brief, { key: 'salary', status: 'unclear' }, spans);
   assert.equal(rules.status, 'Нужно уточнить');
@@ -307,6 +307,12 @@ test('a page that knew nothing about the server does not repeat a request into t
       await assert.rejects(context.api('/api/documents/d/analyse', { method: 'POST' }), /облак/);
       assert.equal(calls.length, 1);
     }
+    Object.assign(state, { health: { place: 'local' }, csrf: 'old' });
+    calls.length = 0;
+    const pending = context.api('/api/documents/d/analyse', { method: 'POST' });
+    state.health = { place: 'cloud' };  // другой запрос обновил режим до прихода 403
+    await assert.rejects(pending, { code: 'mode_changed' });
+    assert.equal(calls.length, 1);
     Object.assign(state, { health: { place: 'cloud' }, csrf: 'old' });  // облако человек уже видел: повтор можно
     await context.api('/api/documents/d/analyse', { method: 'POST' });
   } finally {
@@ -394,6 +400,16 @@ const letterDoc = () => ({
   ],
 });
 
+test('a rules finding repeated by the model stays when the person decided on it or left a note', () => {
+  const doc = letterDoc(), rule = doc.findings[5], shown = () => context.visibleFindings(doc).some(f => f.id === '6');
+  assert.equal(shown(), false);
+  rule.note = 'Мой вопрос';
+  assert.equal(shown(), true);
+  Object.assign(rule, { note: '', status: 'discuss' });
+  assert.equal(shown(), true);
+  assert.match(context.questionsText(doc), /: x$|\. x$/m);
+});
+
 test('questionsText makes a numbered letter from questions still open', () => {
   const doc = letterDoc();
   // Есть отметка: в письмо идёт только отмеченное.
@@ -475,6 +491,8 @@ test('aboutRows keeps what left the page: file, pages, who checked, chosen place
   assert.equal(rows({ files: [], analysis: {} }, null)['Выбрано сейчас'], undefined);  // сервер не отвечает
   assert.equal(rows(doc, local, true)['Сторона'], 'Сторону выбрал Пункт по типу договора');
   assert.ok(!('Сторона' in now));  // человек её подтвердил или сменил
+  assert.ok(!('Тип договора' in now));
+  assert.match(rows({ files: [], analysis: { profile_by: 'model' } }, local)['Тип договора'], /^Определила модель/);
 });
 
 test('the side list reads as a sentence for every contract type', () => {
@@ -683,6 +701,14 @@ test('the page has no service texts that were moved or removed', () => {
   for (const [, id] of source.matchAll(/\$\('([a-z-]+)'\)/g)) assert.ok(page.includes(`id="${id}"`), id);
 });
 
+test('Linux instructions distinguish word search from switching the model off', () => {
+  const setup = fs.readFileSync(path.join(__dirname, '..', 'docs', 'SETUP.md'), 'utf8');
+  const step = setup.split('\n').find(line => line.includes('PUNKT_V2_RETRIEVER=legacy .venv/bin/python -m punkt_v2'));
+  assert.match(step, /поиск по словам/i);
+  assert.match(step, /127\.0\.0\.1:8790\/.*«Без модели»/);
+  assert.doesNotMatch(step, /запуск без модели|PUNKT_V2_PROVIDER=none/i);
+});
+
 test('a long question is counted and refused with words, never cut silently', () => {
   assert.equal(context.questionCount(100).text, '');
   assert.deepEqual({ ...context.questionCount(2400) }, { text: '2400 из 2400 знаков', over: false });
@@ -710,6 +736,31 @@ const withDom = async run => {
   try { return await run(dom); } finally { context.document.createElement = saved; }
 };
 
+test('an unsure answer shows the words of the model, says it is unsure and keeps the clauses; a refusal stays a refusal', () => withDom(({ text }) => {
+  const state = vm.runInContext('state', context);
+  state.health = local;
+  state.doc = { files: [], spans: [] };
+  const show = message => text(context.answerItem({ id: 'a', question: 'q', mode: 'extractive', citations: [{ clause: '4.5', text: 'Входит без звонка.' }], ...message }));
+  try {
+    const unsure = show({ doubt: 'Наймодатель входит без предупреждения.', limitations: ['Модель не нашла ответа и сомневается: проверьте её слова по пунктам ниже.'] });
+    assert.match(unsure, /модель не нашла и сомневается.*Наймодатель входит без предупреждения\..*Проверьте.*п\. 4\.5/);
+    assert.doesNotMatch(unsure, /Модель не нашла этого в договоре/);
+    const refusal = show({ limitations: ['Модель не нашла ответа в найденных фрагментах; показаны сами фрагменты.'] });
+    assert.match(refusal, /Модель не нашла этого в договоре.*п\. 4\.5/);
+    assert.doesNotMatch(refusal, /сомневается/);
+  } finally { state.health = null; state.doc = null; }
+}));
+
+test('only a flagged answer shows the second review warning before its citations', () => withDom(({ text }) => {
+  const warning = 'Вторая проверка модели сомневается в этом ответе: сравните его с пунктами ниже.';
+  const show = limitations => text(context.answerItem({ mode: 'llm', answer: 'Работа начинается 01.02.2027.',
+    citations: [{ clause: '2.2', text: 'Начало работы 01.02.2027.' }], limitations }));
+  assert.match(show([]), /Работа начинается 01\.02\.2027\. п\. 2\.2/);
+  assert.ok(show([warning]).includes(`Работа начинается 01.02.2027. ${warning} п. 2.2`));
+  assert.match(show(['Модель отметила недостаточность данных для полного ответа.', warning]),
+    /Ответ неполный.*Вторая проверка модели сомневается.*п\. 2\.2/);
+}));
+
 test('an answer says why the model did not choose, before the places it shows', () => withDom(({ text }) => {
   const state = vm.runInContext('state', context), places = [{ clause: '3.1', text: '80 000' }, { clause: '9.2', text: '60 000' }];
   state.health = local;
@@ -730,11 +781,11 @@ test('an answer says why the model did not choose, before the places it shows', 
     assert.match(show([], { mode: 'unavailable', answer: 'Точную цену нельзя уверенно определить по распознанному комплекту: …' }), /Точную сумму .* не удалось/);
     // Модель не ответила: сказать и тогда, когда она уже не на связи.
     state.health = { ...local, model_available: false };
-    assert.match(show(['Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.']), /Модель не дала проверенного ответа/);
+    assert.match(show(['Ответ модели не получен или не прошёл проверку источников; показано извлечение из договора.']), /Ответ модели не получен или не прошёл проверку/);
     // До модели не достучались: отвечать было некому, а не «ответ не прошёл проверку».
     const down = show(['Модель не отвечает; показано извлечение из договора.']);
     assert.match(down, /Модель сейчас не работает/);
-    assert.doesNotMatch(down, /не дала проверенного/);
+    assert.doesNotMatch(down, /не прошёл проверку/);
     // Служебные оговорки на экран не идут, и заголовка «места» нет, если мест нет.
     assert.doesNotMatch(show(['Ответ построен правилами по тексту; локальная LLM не формировала объяснение.']), /правов|LLM|правилами/);
     assert.doesNotMatch(show([], { citations: [] }), /Подходящие места/);
@@ -948,6 +999,18 @@ test('a note edited while it is being sent is sent again, and is not called save
   assert.equal(page.state.doc.notes, 'раз, два, три');
 }));
 
+test('saving document notes advances only their token before a change of side', () => withPage(async page => {
+  const doc = page.state.doc;
+  doc.party = 'tenant';
+  doc.edit_tokens.party = 'p1';
+  page.server = (method, url, { notes }) => ({ notes, party: 'landlord', edit_tokens: { notes: 'a2', party: 'p2' } });
+  context.editDraft('a|notes', 'проверить срок', notesOf());
+  await context.saveDraft('a|notes');
+  assert.deepEqual([doc.notes, doc.edit_tokens.notes], ['проверить срок', 'a2']);
+  assert.equal(doc.party, 'tenant');
+  assert.equal(context.contextBody(doc, { party: 'neutral' }).expected.party, 'p1');
+}));
+
 test('a note survives a failed save, says so and goes with the next try', () => withPage(async page => {
   const label = page.label('a|notes');
   page.server = () => { throw failure('Сервер Пункта не ответил.', 0, 'network'); };
@@ -1017,6 +1080,21 @@ test('download waits for the notes and refuses while one is not saved', () => wi
   } finally { Object.assign(context.document, { body, createElement: make }); context.closeDownloads = closeDownloads; }
 }));
 
+test('saving a finding note cannot acknowledge an unseen decision', () => withPage(async page => {
+  const key = 'a|finding|f', label = page.label(key), finding = page.state.doc.findings[0];
+  page.server = (method, url, { note, status, expected }) => {
+    if (status && expected.status !== 's2') throw conflict();
+    return { id: 'f', status: status || 'accepted', note, edit_tokens: { status: 's2', note: 'n2' } };
+  };
+  context.editDraft(key, 'уточнить', () => ({ path: '/api/documents/a/findings/f', field: 'note', token: 'n1' }));
+  await context.saveDraft(key);
+  assert.deepEqual([finding.note, finding.edit_tokens.note, finding.status], ['уточнить', 'n2', 'open']);
+  await context.decide('a', 'f', 'discuss');
+  assert.equal(page.sent[1][2].expected.status, 's1');
+  assert.equal(finding.status, 'open');
+  assert.match(label.textContent, /в другом окне/);
+}));
+
 test('a decision goes with its edit token, and a newer decision from another window is not overwritten', () => withPage(async page => {
   const label = page.label('a|finding|f'), finding = () => page.state.doc.findings[0];
   page.server = (method, url, { status }) => ({ id: 'f', status, note: '', edit_tokens: { status: 's2', note: 'n1' } });
@@ -1033,6 +1111,43 @@ test('a decision goes with its edit token, and a newer decision from another win
   assert.doesNotMatch(label.textContent, /текст/);
   assert.equal(label.classList.error, true);
 }));
+
+for (const [name, run, error] of [
+  ['reanalysis', () => context.analyseAgain('a'), 'downloads-error'],
+  ['changing context', () => context.changeContext({ party: 'landlord' }), 'context-error'],
+]) {
+  test(`${name} checks the place shown before saving drafts`, async () => {
+    const api = context.api;
+    await withPage(async ({ state, doc, el }) => {
+      const saved = { fetch: context.fetch, renderMode: context.renderMode, setTimeout: context.setTimeout };
+      const reply = (status, body) => ({ ok: status === 200, status, json: async () => body });
+      Object.assign(context, { api, renderMode() {}, setTimeout() {} });
+      try {
+        for (const [before, after] of [['local', 'local'], ['cloud', 'cloud'], ['none', 'local'], ['local', 'cloud'], ['none', 'cloud']]) {
+          const sent = [], blocked = after === 'cloud' && before !== 'cloud';
+          el(error).textContent = '';
+          Object.assign(state, { doc: { ...doc('a'), profile: 'lease', party: 'tenant' }, health: { place: before }, csrf: 'old' });
+          context.fetch = async (url, { headers, body }) => {
+            if (url === '/api/health') return reply(200, { place: after, csrf_token: 'new' });
+            if (headers['x-csrf-token'] === 'old') return reply(403, { code: 'csrf' });
+            if (body && JSON.parse(body).notes) return reply(200, { notes: 'срок', edit_tokens: { notes: 'a2' } });
+            sent.push(headers['x-punkt-place']);
+            return reply(200, doc('a'));
+          };
+          context.editDraft('a|notes', 'срок', notesOf());
+          await run();
+          assert.equal(state.health.place, after);
+          assert.deepEqual(sent, blocked ? [] : [after], `${before} → ${after}`);
+          assert.equal(state.switching, false);
+          if (blocked) assert.match(el(error).textContent, /облак/);
+        }
+      } finally {
+        Object.assign(context, saved);
+        Object.assign(state, { health: null, csrf: '' });
+      }
+    });
+  });
+}
 
 test('a second CSRF refusal is an error, not a loop', async () => {
   const state = vm.runInContext('state', context), saved = { fetch: context.fetch, renderMode: context.renderMode }, calls = [];
@@ -1243,3 +1358,128 @@ test('a refusal is not final when the contract was not read in full', () => with
       for (const more of [refused, { mode: 'extractive' }]) assert.doesNotMatch(show(doc, more), /не вошла в разбор/);
   } finally { state.doc = null; }
 }));
+
+// --- Ещё стоит прочитать (punkt_v2/more_risks.py) ---------------------------------------------------
+
+const checked = { ...local, risks_model: true };
+const CAPTION = 'Эти места модель нашла сама и сама перепроверила. Код проверил только цитату и номер пункта, поэтому здесь возможны ошибки.';
+const foundPlaces = (more = {}) => ({ state: 'done', stage: 'check', done: 1, total: 2, message: '', model: 'qwen3.5:9b', provider: 'ollama', caption: CAPTION, notes: [], nothing: '',
+  items: [{ clause: '6.5', source_ids: ['s1'], quote: 'Работодатель вправе отозвать Работника из отпуска', why: 'Отпуск могут прервать.', side: '' }], ...more });
+const moreDoc = (more, extra = {}) => ({ id: 'd', status: 'partial', profile: 'employment', party: 'employee', analysis: {}, files: [], findings: [],
+  spans: [{ id: 's1', file_id: 'f', clause: '6.5', page: 2, text: 'Работодатель вправе отозвать Работника из отпуска.' }], more_risks: more, ...extra });
+
+// show(договор, health): что видно в блоке. box: сам блок.
+const withMore = run => withDom(({ make, text, find }) => {
+  const state = vm.runInContext('state', context), box = make('section'), { getElementById } = context.document;
+  Object.assign(box, { contains: () => false });
+  context.document.getElementById = () => box;
+  const show = (doc, health = checked) => { state.health = health; context.renderMore(doc); return box.hidden ? null : text(box); };
+  try { return run({ show, state, buttons: () => find(box, node => node.tag === 'button').map(node => text(node)), find: test => find(box, test) }); } finally {
+    context.document.getElementById = getElementById;
+    Object.assign(state, { health: null, moreOpen: false, moreError: '' });
+  }
+});
+
+test('«Поискать ещё» is offered only when the model can search, with one line about it', () => withMore(({ show, buttons }) => {
+  assert.match(show(moreDoc()), /^Модель прочитает текст договора и поищет невыгодное, чего нет в замечаниях\. На этом компьютере это займёт минуты, без видеокарты ещё дольше\. Поискать ещё$/);
+  assert.match(show(moreDoc(), { ...inCloud, risks_model: true }), /около минуты\. Поискать ещё$/);
+  assert.match(show(moreDoc(), { ...checked, demo: {} }), /около минуты/);
+  assert.equal(show(moreDoc(), { ...checked, mode: 'rules', place: 'none' }), null);                                   // без модели
+  assert.equal(show(moreDoc(), { ...checked, risks_model: false }), null);
+  assert.equal(show(moreDoc(undefined, { profile: 'other' })), null);                                                  // стороны не названы
+  assert.equal(show(moreDoc(undefined, { status: 'analyzing' })), null);
+  assert.equal(show(moreDoc(undefined, { analysis: { risks_model: { state: 'pending' } } })), null);                   // сначала обычная проверка
+  const refused = moreDoc(undefined, { analysis: { risks_model: { state: 'skipped', reason: 'cloud_not_allowed' } } });
+  assert.equal(show(refused, { ...inCloud, risks_model: true }), null);
+  assert.ok(show(refused));  // тот же договор на компьютере
+  assert.deepEqual(buttons(), ['Поискать ещё']);
+}));
+
+test('a running search shows what it does and can be stopped', () => withMore(({ show, buttons, find }) => {
+  const now = (more, health) => show(moreDoc({ state: 'pending', done: 0, total: 1, ...more }), health);
+  assert.match(now({ stage: 'queued' }), /^Поиск ждёт очереди/);
+  assert.match(now({ stage: 'find' }), /^Модель читает договор Вопросы задавать можно, ответ придёт позже обычного\. *Остановить поиск$/);
+  assert.match(now({ stage: 'find', done: 1, total: 3 }), /^Модель читает договор: часть 2 из 3/);
+  assert.match(now({ stage: 'check', done: 3, total: 12 }, { ...inCloud, risks_model: true }), /^Модель перепроверяет места: 4 из 12 *Остановить поиск$/);
+  assert.deepEqual(buttons(), ['Остановить поиск']);
+  assert.equal(find(node => node.attrs?.['aria-hidden'] === 'true').length, 1);  // полоса только для глаз, текст рядом
+  // Прежний список виден и во время нового поиска, но запустить второй нельзя.
+  assert.match(show(moreDoc(foundPlaces({ state: 'pending', stage: 'find' }))), /Модель читает договор.*Ещё стоит прочитать: 1 место/);
+  assert.ok(!buttons().includes('Поискать заново'));
+}));
+
+test('the list says who found the places, shows the clause, the meaning and the quote, and no importance', () => withMore(({ show, buttons, find }) => {
+  const seen = show(moreDoc(foundPlaces()));
+  assert.match(seen, /^Ещё стоит прочитать: 1 место Эти места модель нашла сама и сама перепроверила\./);
+  assert.match(seen, /п\. 6\.5 Отпуск могут прервать\. Работодатель вправе отозвать Работника из отпуска Поискать заново$/);
+  assert.doesNotMatch(seen, /Важно|Стоит уточнить|Мелочь|Что говорит закон|Невыгодно/);
+  assert.equal(find(node => node.title === 'Показать в договоре' || node.attrs?.title === 'Показать в договоре').length, 1);
+  assert.match(show(moreDoc(foundPlaces({ items: [{ ...foundPlaces().items[0], side: 'Невыгодно работнику' }] }))), /Невыгодно работнику/);
+  assert.match(show(moreDoc(foundPlaces({ notes: ['Прочитан не весь договор, пропущены пункты 5–7.'], message: 'Потолок расходов на облако достигнут, поиск остановлен.' }))),
+    /^Остатка на облако не хватило, поиск остановлен\. Ещё стоит прочитать: 1 место .*Прочитан не весь договор, пропущены пункты 5–7\./);
+  // Модель выключили: найденное остаётся, искать нечем.
+  assert.match(show(moreDoc(foundPlaces()), { ...checked, mode: 'rules', place: 'none' }), /1 место/);
+  assert.deepEqual(buttons().filter(name => /Поискать/.test(name)), []);
+}));
+
+test('a search that found nothing, failed or was stopped says so and can be repeated', () => withMore(({ show, buttons }) => {
+  const nothing = 'Больше ничего не нашлось. Это не значит, что рисков нет.';
+  assert.match(show(moreDoc(foundPlaces({ items: [], nothing }))), /^Больше ничего не нашлось\. Это не значит, что рисков нет\. Поискать заново$/);
+  assert.match(show(moreDoc({ state: 'failed', message: 'Модель не ответила. Попробуйте ещё раз.' })), /^Модель не ответила\. Попробуйте ещё раз\. Поискать заново$/);
+  assert.match(show(moreDoc({ state: 'cancelled' })), /^Поиск остановлен\. Поискать заново$/);
+  assert.match(show(moreDoc({ ...foundPlaces(), state: 'cancelled' })), /^Поиск остановлен\. Ещё стоит прочитать: 1 место/);
+  assert.deepEqual(buttons().filter(name => /Поискать/.test(name)), ['Поискать заново']);
+}));
+
+test('the search starts once, opens its list and never writes into another contract', () => withPage(async page => {
+  const saved = Object.fromEntries(['renderMore', 'watchSteps'].map(name => [name, context[name]])), watched = [];
+  Object.assign(context, { renderMore() {}, watchSteps: view => watched.push(view) });
+  page.el('more-risks').querySelector = () => null;
+  try {
+    page.server = () => ({ id: 'a', more_risks: { state: 'pending' } });
+    await context.searchMore('a');
+    assert.deepEqual(page.sent.map(([method, url]) => [method, url]), [['POST', '/api/documents/a/more-risks']]);
+    assert.ok(page.state.moreOpen && page.state.doc.more_risks.state === 'pending' && watched.length === 1);
+    page.server = () => ({ id: 'a', more_risks: { state: 'cancelled' } });
+    await context.stopMore('a');
+    assert.equal(page.sent[1][1], '/api/documents/a/more-risks/cancel');
+    assert.equal(page.state.doc.more_risks.state, 'cancelled');
+    page.server = () => { throw failure('Дождитесь окончания разбора.', 409); };
+    await context.searchMore('a');
+    assert.equal(page.state.moreError, 'Дождитесь окончания разбора.');
+    // Ответ пришёл, когда открыт уже другой договор.
+    const { wait, open } = gate();
+    page.server = async () => { await wait; return { id: 'a', more_risks: { state: 'pending' } }; };
+    const late = context.searchMore('a');
+    page.state.doc = page.doc('b');
+    open();
+    await late;
+    assert.equal(page.state.doc.more_risks, undefined);
+  } finally { Object.assign(context, saved); Object.assign(page.state, { moreOpen: false, moreError: '' }); }
+}));
+
+test('one poll per contract, and it goes on while either the steps or the search are running', async () => {
+  const state = vm.runInContext('state', context), timers = [], saved = { setTimeout: context.setTimeout };
+  context.setTimeout = run => { timers.push(run); };
+  try {
+    state.watching = null;
+    context.watchSteps(7);
+    context.watchSteps(7);
+    assert.equal(timers.length, 1);
+    context.watchSteps(8);  // открыли договор заново
+    assert.equal(timers.length, 2);
+    const running = vm.runInContext('stepsRunning', context);
+    assert.ok(running({ analysis: { risks_model: { state: 'pending' } } }) && running({ more_risks: { state: 'pending' } }));
+    assert.ok(!running({ analysis: { risks_model: { state: 'done' } }, more_risks: { state: 'done' } }) && !running(null));
+  } finally { Object.assign(context, saved); state.watching = null; }
+});
+
+test('consent and «О разборе» know about the search', () => {
+  assert.match(context.consentLines(local).join(' '), /по кнопке «Поискать ещё» весь договор.*нажмёте «Поискать ещё»/);
+  const rows = Object.fromEntries(context.aboutRows(moreDoc(foundPlaces()), checked));
+  assert.equal(rows['Ещё стоит прочитать'], 'модель на этом компьютере (qwen3.5:9b)');
+  assert.ok(!('Ещё стоит прочитать' in Object.fromEntries(context.aboutRows(moreDoc(), checked))));
+  // Подпись одна и та же на странице, в выгрузках и здесь: слова хранит сервер.
+  const server = fs.readFileSync(path.join(__dirname, '..', 'punkt_v2', 'more_risks.py'), 'utf8').replace(/"\s*\n\s*"/g, '');
+  assert.ok(server.includes(CAPTION));
+});

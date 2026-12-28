@@ -1,0 +1,1518 @@
+{
+ "note": "Первый проход: разметка до второго чтения договоров. Второй проход: что нашли и исправили.",
+ "first": {
+  "questions": [
+   {
+    "id": "h2_voditel_srok",
+    "kind": "conflict",
+    "expected_clauses": [
+     "2.1",
+     "8.4"
+    ],
+    "must_include": [
+     "неопределённый срок",
+     "31 января 2029 года",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_voditel_zhena",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_voditel_obuchenie",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "4.2"
+    ],
+    "must_include": [
+     "ничего возвращать не нужно",
+     "обучение оплачивает работодатель"
+    ]
+   },
+   {
+    "id": "h2_voditel_putevye",
+    "kind": "date",
+    "expected_clauses": [
+     "3.4"
+    ],
+    "must_include": [
+     "в день окончания смены"
+    ]
+   },
+   {
+    "id": "h2_voditel_otmena",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "6.3"
+    ],
+    "must_include": [
+     "два часа по часовой ставке"
+    ]
+   },
+   {
+    "id": "h2_voditel_nochevka",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "6.1"
+    ],
+    "must_include": [
+     "1 150 рублей за рейс"
+    ]
+   },
+   {
+    "id": "h2_keramist_chaynik",
+    "kind": "conflict",
+    "expected_clauses": [
+     "2.1",
+     "5.5"
+    ],
+    "must_include": [
+     "620 рублей",
+     "560 рублей",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_keramist_doroga",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_keramist_ispytanie",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "1.2"
+    ],
+    "must_include": [
+     "испытательного срока нет"
+    ]
+   },
+   {
+    "id": "h2_keramist_raschet",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "2.1",
+     "2.1"
+    ],
+    "must_include": [
+     "24 700 рублей"
+    ]
+   },
+   {
+    "id": "h2_keramist_remont",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "5.4"
+    ],
+    "must_include": [
+     "две трети среднего заработка"
+    ]
+   },
+   {
+    "id": "h2_keramist_minimum",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "2.2"
+    ],
+    "must_include": [
+     "доплата до 24 000 рублей"
+    ]
+   },
+   {
+    "id": "h2_avto_chasy",
+    "kind": "conflict",
+    "expected_clauses": [
+     "1.3",
+     "4.1"
+    ],
+    "must_include": [
+     "56 часов",
+     "52 часа",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_avto_ekzamen",
+    "kind": "conflict",
+    "expected_clauses": [
+     "1.4",
+     "5.5"
+    ],
+    "must_include": [
+     "30 сентября 2027",
+     "14 октября 2027",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_avto_uchebniki",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_avto_peni",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "2.5"
+    ],
+    "must_include": [
+     "пени не начисляются",
+     "урок откладывают до оплаты"
+    ]
+   },
+   {
+    "id": "h2_avto_platezh",
+    "kind": "date",
+    "expected_clauses": [
+     "2.1"
+    ],
+    "must_include": [
+     "15 июля 2027",
+     "23 600 рублей"
+    ]
+   },
+   {
+    "id": "h2_avto_dopurok",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "2.3"
+    ],
+    "must_include": [
+     "4 600 рублей"
+    ]
+   },
+   {
+    "id": "h2_kc_oplata",
+    "kind": "conflict",
+    "expected_clauses": [
+     "3.5",
+     "7.3"
+    ],
+    "must_include": [
+     "10 рабочих дней",
+     "20 календарных дней",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_kc_yazyki",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_kc_noch",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "1.2",
+     "1.2"
+    ],
+    "must_include": [
+     "линия работает с 8:00 до 22:00",
+     "ночью автоответчик"
+    ]
+   },
+   {
+    "id": "h2_kc_utechka",
+    "kind": "date",
+    "expected_clauses": [
+     "2.7"
+    ],
+    "must_include": [
+     "12 часов с момента обнаружения",
+     "отчёт в течение пяти рабочих дней"
+    ]
+   },
+   {
+    "id": "h2_kc_minimum",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "3.3",
+     "3.1",
+     "1.4"
+    ],
+    "must_include": [
+     "4 392 000 рублей",
+     "366 000 рублей в месяц"
+    ]
+   },
+   {
+    "id": "h2_kc_nds",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "3.2"
+    ],
+    "must_include": [
+     "13 200 рублей"
+    ]
+   },
+   {
+    "id": "h2_zal_zalog",
+    "kind": "conflict",
+    "expected_clauses": [
+     "3.5",
+     "7.5"
+    ],
+    "must_include": [
+     "61 000 рублей",
+     "122 000 рублей",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_zal_dush",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_zal_prodlenie",
+    "kind": "date",
+    "expected_clauses": [
+     "2.6"
+    ],
+    "must_include": [
+     "15 мая 2028"
+    ]
+   },
+   {
+    "id": "h2_zal_itogo",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "3.1",
+     "2.1"
+    ],
+    "must_include": [
+     "671 000 рублей"
+    ]
+   },
+   {
+    "id": "h2_zal_avariya",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "4.6"
+    ],
+    "must_include": [
+     "арендная плата за дни простоя не начисляется",
+     "авария не по вине арендатора"
+    ]
+   },
+   {
+    "id": "h2_zal_koncert",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "3.4"
+    ],
+    "must_include": [
+     "7 150 рублей"
+    ]
+   },
+   {
+    "id": "h2_komnata_den",
+    "kind": "conflict",
+    "expected_clauses": [
+     "6",
+     "25"
+    ],
+    "must_include": [
+     "до 5-го числа",
+     "не позже 12-го числа",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_komnata_kot",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_komnata_etazh",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_komnata_internet",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "9"
+    ],
+    "must_include": [
+     "интернет входит в плату за комнату"
+    ]
+   },
+   {
+    "id": "h2_komnata_holodilnik",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "19"
+    ],
+    "must_include": [
+     "хозяйка за свой счёт",
+     "за пять дней"
+    ]
+   },
+   {
+    "id": "h2_komnata_stulya",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "35"
+    ],
+    "must_include": [
+     "1 700 рублей за каждый",
+     "3 400 рублей"
+    ]
+   },
+   {
+    "id": "h2_kofe_dostavka",
+    "kind": "conflict",
+    "expected_clauses": [
+     "2.2",
+     "6.5"
+    ],
+    "must_include": [
+     "три рабочих дня",
+     "пять рабочих дней",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_kofe_obzharka",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_kofe_predoplata",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "3.1"
+    ],
+    "must_include": [
+     "предоплаты нет",
+     "через 90 дней после приёмки"
+    ]
+   },
+   {
+    "id": "h2_kofe_ceny",
+    "kind": "date",
+    "expected_clauses": [
+     "3.2"
+    ],
+    "must_include": [
+     "30 сентября 2027"
+    ]
+   },
+   {
+    "id": "h2_kofe_schet",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "1.2",
+     "2.3"
+    ],
+    "must_include": [
+     "87 110 рублей"
+    ]
+   },
+   {
+    "id": "h2_kofe_brak",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "4.3"
+    ],
+    "must_include": [
+     "замена за три рабочих дня",
+     "или возврат цены",
+     "выбирает покупатель"
+    ]
+   },
+   {
+    "id": "h2_velo_garantiya",
+    "kind": "conflict",
+    "expected_clauses": [
+     "4.1",
+     "7.3"
+    ],
+    "must_include": [
+     "24 месяца",
+     "18 месяцев",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_velo_dostavka",
+    "kind": "conflict",
+    "expected_clauses": [
+     "3.3",
+     "7.5"
+    ],
+    "must_include": [
+     "доставляет поставщик",
+     "покупатель вывозит сам",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_velo_skorost",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_velo_maket",
+    "kind": "date",
+    "expected_clauses": [
+     "3.2",
+     "3.1"
+    ],
+    "must_include": [
+     "30 апреля 2027"
+    ]
+   },
+   {
+    "id": "h2_velo_nds",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "2.1"
+    ],
+    "must_include": [
+     "979 000 рублей",
+     "4 450 000 рублей"
+    ]
+   },
+   {
+    "id": "h2_velo_akkum",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "Приложение № 1"
+    ],
+    "must_include": [
+     "732 000 рублей"
+    ]
+   },
+   {
+    "id": "h2_holod_avans",
+    "kind": "conflict",
+    "expected_clauses": [
+     "4.1",
+     "12.5"
+    ],
+    "must_include": [
+     "30 процентов",
+     "25 процентов",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_holod_konec",
+    "kind": "conflict",
+    "expected_clauses": [
+     "2.2",
+     "12.6"
+    ],
+    "must_include": [
+     "20 августа 2027",
+     "31 августа 2027",
+     "пункты расходятся"
+    ]
+   },
+   {
+    "id": "h2_holod_lyudi",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_holod_svet",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "6.2"
+    ],
+    "must_include": [
+     "оплачивает заказчик"
+    ]
+   },
+   {
+    "id": "h2_holod_vyzov",
+    "kind": "date",
+    "expected_clauses": [
+     "8.2",
+     "8.2"
+    ],
+    "must_include": [
+     "в ноябре шесть часов",
+     "в июне два рабочих дня"
+    ]
+   },
+   {
+    "id": "h2_holod_uderzhanie",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "4.2",
+     "3.1"
+    ],
+    "must_include": [
+     "2 049 600 рублей"
+    ]
+   },
+   {
+    "id": "h2_kuhnya_podsvetka",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_kuhnya_karta",
+    "kind": "no_answer",
+    "expected_clauses": [],
+    "must_include": [
+     "нет в договоре"
+    ]
+   },
+   {
+    "id": "h2_kuhnya_garantiya",
+    "kind": "false_premise",
+    "expected_clauses": [
+     "6.1"
+    ],
+    "must_include": [
+     "гарантия 30 месяцев",
+     "через год гарантия действует"
+    ]
+   },
+   {
+    "id": "h2_kuhnya_ustanovka",
+    "kind": "date",
+    "expected_clauses": [
+     "2.2"
+    ],
+    "must_include": [
+     "с 24 по 26 мая 2027"
+    ]
+   },
+   {
+    "id": "h2_kuhnya_hranenie",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "2.4"
+    ],
+    "must_include": [
+     "две недели бесплатно",
+     "дальше 200 рублей в день"
+    ]
+   },
+   {
+    "id": "h2_kuhnya_do_akta",
+    "kind": "ordinary",
+    "expected_clauses": [
+     "3.2"
+    ],
+    "must_include": [
+     "200 200 рублей"
+    ]
+   }
+  ],
+  "conditions": [
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "3.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "3.6",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "6.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "7.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employer",
+    "clause": "5.6",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employer",
+    "clause": "7.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "3.2",
+    "sort": "even"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "4.4",
+    "sort": "even"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "7.1",
+    "sort": "even"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "7.5",
+    "sort": "even"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "5.1",
+    "sort": "even"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employee",
+    "clause": "4.2",
+    "sort": "favourable"
+   },
+   {
+    "doc": "td_voditel.txt",
+    "party": "employer",
+    "clause": "4.3",
+    "sort": "even"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "2.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "3.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "3.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employer",
+    "clause": "2.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employer",
+    "clause": "3.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employer",
+    "clause": "4.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "2.2",
+    "sort": "even"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "6.2",
+    "sort": "even"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "6.1",
+    "sort": "even"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "3.1",
+    "sort": "even"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "1.3",
+    "sort": "even"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "5.4",
+    "sort": "favourable"
+   },
+   {
+    "doc": "td_keramist.docx",
+    "party": "employee",
+    "clause": "5.5",
+    "sort": "disputed"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "3.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "3.6",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "3.7",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "5.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "provider",
+    "clause": "4.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "provider",
+    "clause": "5.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "3.2",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "3.4",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "1.6",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "2.4",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "5.4",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "client",
+    "clause": "2.5",
+    "sort": "favourable"
+   },
+   {
+    "doc": "usl_avtoshkola.docx",
+    "party": "provider",
+    "clause": "4.4",
+    "sort": "disputed"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "2.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "3.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "4.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "6.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "provider",
+    "clause": "2.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "provider",
+    "clause": "3.7",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "provider",
+    "clause": "4.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "3.6",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "5.1",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "provider",
+    "clause": "4.3",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "2.3",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "provider",
+    "clause": "2.6",
+    "sort": "even"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "client",
+    "clause": "4.5",
+    "sort": "favourable"
+   },
+   {
+    "doc": "usl_kontakt_centr.txt",
+    "party": "provider",
+    "clause": "5.5",
+    "sort": "disputed"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "2.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "3.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "4.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "6.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "landlord",
+    "clause": "5.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "landlord",
+    "clause": "5.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "landlord",
+    "clause": "7.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "2.5",
+    "sort": "even"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "3.6",
+    "sort": "even"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "6.1",
+    "sort": "even"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "5.4",
+    "sort": "even"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "4.5",
+    "sort": "even"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "3.7",
+    "sort": "favourable"
+   },
+   {
+    "doc": "ar_zal.txt",
+    "party": "tenant",
+    "clause": "4.6",
+    "sort": "favourable"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "7",
+    "sort": "harmful"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "14",
+    "sort": "harmful"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "21",
+    "sort": "harmful"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "landlord",
+    "clause": "12",
+    "sort": "harmful"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "landlord",
+    "clause": "15",
+    "sort": "harmful"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "landlord",
+    "clause": "18",
+    "sort": "harmful"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "8",
+    "sort": "even"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "11",
+    "sort": "even"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "13",
+    "sort": "even"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "22",
+    "sort": "even"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "25",
+    "sort": "even"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "19",
+    "sort": "favourable"
+   },
+   {
+    "doc": "naem_komnata.docx",
+    "party": "tenant",
+    "clause": "20",
+    "sort": "favourable"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "1.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "4.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "5.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "seller",
+    "clause": "3.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "seller",
+    "clause": "4.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "seller",
+    "clause": "5.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "2.1",
+    "sort": "even"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "2.3",
+    "sort": "even"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "2.4",
+    "sort": "even"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "2.5",
+    "sort": "even"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "3.2",
+    "sort": "even"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "seller",
+    "clause": "6.1",
+    "sort": "even"
+   },
+   {
+    "doc": "post_kofe.txt",
+    "party": "buyer",
+    "clause": "4.3",
+    "sort": "favourable"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "2.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "3.6",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "4.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "5.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "seller",
+    "clause": "3.7",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "seller",
+    "clause": "6.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "seller",
+    "clause": "7.1",
+    "sort": "harmful"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "4.4",
+    "sort": "even"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "2.5",
+    "sort": "even"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "3.2",
+    "sort": "even"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "4.5",
+    "sort": "even"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "seller",
+    "clause": "8.2",
+    "sort": "even"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "4.2",
+    "sort": "favourable"
+   },
+   {
+    "doc": "post_velo.docx",
+    "party": "buyer",
+    "clause": "2.3",
+    "sort": "disputed"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "3.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "6.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "7.2",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "9.3",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "3.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "4.4",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "5.5",
+    "sort": "harmful"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "6.2",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "8.4",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "11.2",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "3.6",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "8.6",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "4.2",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "9.1",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "7.7",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "12.3",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "client",
+    "clause": "11.3",
+    "sort": "favourable"
+   },
+   {
+    "doc": "podr_holod.txt",
+    "party": "provider",
+    "clause": "8.1",
+    "sort": "disputed"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "2.3",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "2.4",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "3.2",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "1.5",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "6.3",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "7.2",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "7.3",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "4.5",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "provider",
+    "clause": "7.1",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "provider",
+    "clause": "4.4",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "provider",
+    "clause": "5.3",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "provider",
+    "clause": "3.4",
+    "sort": "even"
+   },
+   {
+    "doc": "podr_kuhnya.txt",
+    "party": "client",
+    "clause": "6.4",
+    "sort": "favourable"
+   }
+  ]
+ },
+ "second": [
+  {
+   "doc": "usl_kontakt_centr.txt",
+   "where": "6.3",
+   "found": "Свободный отказ за 45 дней снимал вред автоматического продления из пункта 6.2.",
+   "fixed": "Пункт 6.3 переписан: раньше срока только по соглашению или через суд. В 7.2 поправлено слово об отказе."
+  },
+  {
+   "doc": "ar_zal.txt",
+   "where": "5.1 и 1.2",
+   "found": "«Для любых целей» спорило с пунктом 1.2, где другое назначение требует согласия: лишнее противоречие, вопроса о нём нет.",
+   "fixed": "Слова о целях убраны, цитата и пояснение поправлены."
+  },
+  {
+   "doc": "post_kofe.txt",
+   "where": "4.4 и 2.4",
+   "found": "Запас на складе покупателя спорил с переходом собственности по накладной.",
+   "fixed": "Добавлено, что запас остаётся собственностью поставщика."
+  },
+  {
+   "doc": "post_kofe.txt",
+   "where": "вопрос h2_kofe_schet",
+   "found": "В вопросе было 15 кг, а кофе уложен в коробки по 10 кг: такая заявка невозможна.",
+   "fixed": "В вопросе 20 кг, расчёт и ответ пересчитаны."
+  },
+  {
+   "doc": "td_keramist.docx",
+   "where": "5.5 и 5.6",
+   "found": "Пункты стояли не по порядку, в 1.6 ошибка согласования.",
+   "fixed": "Порядок и слово исправлены."
+  },
+  {
+   "doc": "post_kofe.txt",
+   "where": "условие 3.1 у поставщика",
+   "found": "Пояснение говорило «без последствий», но пункт 2.5 разрешает не везти новые заявки.",
+   "fixed": "Пояснение уточнено, вердикт прежний."
+  },
+  {
+   "doc": "td_voditel.txt, td_keramist.docx, podr_holod.txt, podr_kuhnya.txt",
+   "where": "8.4; 2.2; 13.2; 3.6",
+   "found": "Условия, которые можно принять за вредные, не были отмечены.",
+   "fixed": "Первые три записаны как спорные, последнее как ровное."
+  }
+ ]
+}

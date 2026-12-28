@@ -7,7 +7,7 @@ import re
 from datetime import datetime
 from urllib.parse import urlsplit
 
-from .brief import FIELD_STATUS, FINDING_STATUS, PARTIES, build_brief, other_sums_note
+from .brief import FIELD_STATUS, FINDING_STATUS, PARTIES, build_brief, other_sums_note, visible_findings
 from .analysis import describe_edit_changes
 from .text_safety import export_sections
 from .source_coverage import review_warnings, present_source_coverage
@@ -73,6 +73,7 @@ _PLAIN_PHRASES = {
     "Модель в v2 пока не подключена: условия и замечания найдены правилами, ответы строятся извлечением.":
         RULES_ONLY,
     "В полном распознанном комплекте не найдены поля:": "В распознанном тексте не найдены условия:",
+    "то, что она не подтвердила, показано по правилам.": "то, что не прошло проверку, показано по правилам.",
     "Модель отметила недостаточность данных для полного ответа.": "Ответ неполный: проверьте цитаты ниже.",
 }
 # Оговорки, одинаковые у всех ответов: под каждым вопросом отчёта их не повторяем.
@@ -115,14 +116,6 @@ def _warnings(analysis, warnings):
     if _model_steps(analysis, "done", "pending"):
         texts.pop(RULES_ONLY, None)
     return list(texts)
-
-
-def _report_findings(findings):
-    """Без замечаний правил, которые повторила модель (как на странице и в «Моём итоге», app/brief.py).
-    Если человек успел решить или написать заметку по такому замечанию, оно остаётся."""
-    shown = {f["id"] for f in findings if f.get("id")}
-    return [f for f in findings if f.get("superseded_by") not in shown
-            or f.get("note") or f.get("status", "open") != "open"]
 
 
 def _field_status(field):
@@ -326,6 +319,26 @@ def _word_edit_sections(document):
     return sections
 
 
+def _more_sections(document, *, quotes):
+    """«Ещё стоит прочитать»: что модель нашла сама вне списка тем (punkt_v2/more_risks.py), с той же подписью, что на странице.
+    Поиск не запускали или он не закончился: раздела нет. quotes: печатать цитату, иначе только место."""
+    more = document.get("more_risks") or {}
+    if not more.get("caption"):
+        return []
+    sources = {s["id"]: s for s in document.get("spans", [])}
+    sections = [("heading", "Ещё стоит прочитать"), ("text", more["caption"])]
+    sections.extend(("text", line) for line in (*more.get("notes", []), more.get("nothing")) if line)
+    for item in more.get("items", []):
+        clause = f'п. {item["clause"]}' if item.get("clause") else "без номера пункта"
+        sections.append(("text", ". ".join(part for part in (clause, item.get("side"), item["why"]) if part)))
+        if quotes:
+            first = sources.get(item["source_ids"][0], {})
+            sections.append(("quote", f'{first.get("file_name", "Документ")}, стр. {first.get("page", "?")}, {clause}: «{item["quote"]}»'))
+        else:
+            sections.append(("reference", _brief_references(document, item["source_ids"])))
+    return sections
+
+
 def export_report(document: dict, fmt: str) -> tuple[bytes, str]:
     d = public(present_source_coverage(document))
     if fmt == "json":
@@ -364,7 +377,7 @@ def export_report(document: dict, fmt: str) -> tuple[bytes, str]:
             sections.append(("text", f'{name}: {value or "не найдено"} — {status}'))
         sections.extend(("quote", c) for c in citation_text(d, [*field.get("source_ids", []), *field.get("other_sums", [])]))
     sections.append(("heading", "Замечания и решения"))
-    for f in _report_findings(d.get("findings", [])):
+    for f in visible_findings(d.get("findings", [])):
         sections.append(("subheading", f'{f["title"]} · {label(SEVERITY_LABELS, f.get("severity"))} · '
                                        f'решение: {label(FINDING_STATUS, f.get("status", "open"))}'))
         sections.extend(("text", plain(f.get(key, ""))) for key in ("explanation", "action") if f.get(key))
@@ -375,6 +388,7 @@ def export_report(document: dict, fmt: str) -> tuple[bytes, str]:
             sections.append(("text", "Что говорит закон: " + f["legal_basis"]))
         else:
             sections.extend(("text", "Правовая ссылка: " + str(norm)) for norm in f.get("legal_refs", []))
+    sections.extend(_more_sections(d, quotes=True))
     if d.get("suggestions"):
         sections.append(("heading", "Предложения изменений"))
         sections.append(("text", "Это отчёт с предложениями. Исходный документ не изменён: это не правки в режиме исправлений Word."))
@@ -460,7 +474,8 @@ def export_brief(document: dict, fmt: str = "txt") -> tuple[bytes, str]:
         raise ValueError("Неизвестный формат личной сводки.")
     brief = build_brief(document)
     if fmt == "json":
-        return json.dumps(brief, ensure_ascii=True, indent=2).encode("utf-8"), "application/json"
+        more = {"more_risks": document["more_risks"]} if document.get("more_risks") else {}
+        return json.dumps({**brief, **more}, ensure_ascii=True, indent=2).encode("utf-8"), "application/json"
     counts = brief["counts"]
     sections = [("title", "Пункт · личная сводка"), ("text", brief["title"]),
                 ("text", "Личный итог: ваши записи и решения по замечаниям."),
@@ -505,6 +520,7 @@ def export_brief(document: dict, fmt: str = "txt") -> tuple[bytes, str]:
         reference = _brief_references(document, finding["source_ids"])
         if reference:
             sections.append(("reference", reference))
+    sections.extend(_more_sections(document, quotes=False))
     if brief["questions"]:
         sections.append(("heading", "Что уточнить"))
         sections.extend(("text", f"{index}. {question}") for index, question in enumerate(brief["questions"], 1))

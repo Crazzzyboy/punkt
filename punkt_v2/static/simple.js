@@ -2,7 +2,8 @@
 // Интерфейс Пункта: один экран, данные берёт у сервера punkt_v2/api.py.
 // Адреса: /api/health (режим и CSRF-токен), /api/documents (список, загрузка, удаление),
 // /api/documents/{id} (разбор и история вопросов; PATCH: сторона, тип, заметки), /ask, /analyse, /cancel,
-// /export (view=brief: «Мой итог»), /findings/{id} (решение и заметка по замечанию), /files/{id}/pages/{n}.png.
+// /export (view=brief: «Мой итог»), /findings/{id} (решение и заметка по замечанию), /files/{id}/pages/{n}.png,
+// /more-risks («Поискать ещё») и /more-risks/cancel.
 
 const ACTIVE = new Set(['queued', 'parsing', 'analyzing', 'cancelling']);
 const READY = new Set(['ready', 'partial']);
@@ -36,6 +37,8 @@ const state = { health: null, csrf: '', doc: null, view: 0, asking: null, showAl
                 pendingPatch: null, stepping: '',
                 // Что человек раскрыл: замечания («Подробнее») и длинные тексты. Переживает перерисовку страницы.
                 openFindings: new Set(), openNotes: new Set(), expanded: new Set(), moreTerms: false, copied: 0,
+                // «Ещё стоит прочитать»: раскрыт ли список, ошибка запуска, какой опрос уже идёт.
+                moreOpen: false, moreError: '', watching: null,
                 // Отбор замечаний и карточки, которые он оставил на экране.
                 findingFilter: 'all', findingKept: new Set() };
 
@@ -98,11 +101,18 @@ async function loadHealth() {
   renderMode();
 }
 
+// Пока ждали сервер, могло включиться облако. Тогда нужен новый выбор человека.
+function checkCloudChange(seen) {
+  if (seen !== 'cloud' && state.health?.place === 'cloud')
+    throw new ApiError('Сейчас включена модель в облаке. Проверьте переключатель вверху и повторите.', 409, 'mode_changed');
+}
+
 async function api(path, { method = 'GET', json, form } = {}, retried = false) {
   const headers = {};
+  const seen = state.health?.place;
   let body;
   if (method !== 'GET') headers['x-csrf-token'] = state.csrf;
-  if (method !== 'GET' && state.health?.place) headers['x-punkt-place'] = state.health.place;
+  if (method !== 'GET' && seen) headers['x-punkt-place'] = seen;
   if (json !== undefined) { headers['content-type'] = 'application/json'; body = JSON.stringify(json); }
   if (form) body = form;
   let response;
@@ -116,11 +126,8 @@ async function api(path, { method = 'GET', json, form } = {}, retried = false) {
   const code = data && data.detail && data.detail.code || data && data.code;
   if (response.status === 403 && code === 'csrf' && !retried) {
     // Сервер перезапускали: берём новый токен и повторяем один раз.
-    const seen = state.health?.place;
     await loadHealth();
-    // Страница показывала, что договор не уходит, а запустили уже с облаком: сам договор туда не уходит.
-    if (seen !== 'cloud' && state.health.place === 'cloud')
-      throw new ApiError('Пункт перезапустили с моделью в облаке. Проверьте переключатель вверху и повторите.', 409, 'mode_changed');
+    checkCloudChange(seen);
     return api(path, { method, json, form }, true);
   }
   if (code === 'mode_changed') await refreshMode();  // переключили в другом окне: показать, что сейчас
@@ -215,6 +222,7 @@ function renderModelMarks() {
   if (!state.doc) return;
   renderOrigin(state.doc);
   renderAbout(state.doc);
+  renderMore(state.doc);
   renderAnswers(state.doc, state.asking === state.doc.id ? $('question').value.trim() : undefined);
 }
 
@@ -240,10 +248,10 @@ async function setPlace(place, consent = false) {
 function consentLines(health) {
   const cloud = health.cloud, service = CLOUD_NAMES[cloud.service];
   return [
-    `В сервис ${service} уйдут ваши вопросы и фрагменты договора, у короткого договора почти весь текст. `
+    `В сервис ${service} уйдут ваши вопросы и фрагменты договора, у короткого договора почти весь текст, а по кнопке «Поискать ещё» весь договор. `
       + 'В них могут быть имена, адреса и другие личные данные. Вернуть отправленное нельзя.',
     cloud.any_document ? '' : 'Уйдут только открытые договоры и те, что вы разрешили списком.',
-    'Уже открытый договор уйдёт, только когда вы зададите вопрос, смените сторону или тип или разберёте его заново.',
+    'Уже открытый договор уйдёт, только когда вы зададите вопрос, нажмёте «Поискать ещё», смените сторону или тип или разберёте его заново.',
     `${spentText(cloud)} На этой сумме облако остановится само.`,
   ].filter(Boolean);
 }
@@ -326,9 +334,11 @@ function aboutRows(doc, health, guessed = false) {
   return [
     [doc.files.length > 1 ? `Файлы (${doc.files.length})` : 'Файл', doc.files.map(f => f.name).join(', ')],
     ['Страниц', pages ? String(pages) : ''],
+    ['Тип договора', steps.profile_by === 'model' ? 'Определила модель, в названии его нет' : ''],
     ['Сторона', guessed ? 'Сторону выбрал Пункт по типу договора' : ''],
     ['Условия', whoChecked(steps.fields_model, byRules(doc.fields))],
     ['Замечания', whoChecked(steps.risks_model, byRules(visibleFindings(doc)))],
+    ['Ещё стоит прочитать', doc.more_risks?.model ? `${placeName(doc.more_risks.provider)} (${doc.more_risks.model})` : ''],
     ['Выбрано сейчас', places[health?.place] || ''],
     ['Память', health?.demo ? '' : 'локальной модели нужно около 8 ГБ'],
     ['Расход на облако', !cloud ? '' : cloud.spent_rub == null ? 'учёт не читается'
@@ -401,7 +411,9 @@ function setupContextAndAbout() {
 
 async function analyseAgain(id) {
   try {
+    const seen = state.health?.place;
     await flushDrafts();
+    checkCloudChange(seen);
     const doc = await api(`/api/documents/${id}/analyse`, { method: 'POST' });
     if (state.doc?.id !== id) return;
     state.doc = doc;
@@ -609,6 +621,8 @@ async function openDocument(id, initial) {
     state.openNotes.clear();
     state.expanded.clear();
     state.moreTerms = false;
+    state.moreOpen = false;
+    state.moreError = '';
     resetFindingTools();
   }
   closeRename(false);
@@ -621,7 +635,7 @@ async function openDocument(id, initial) {
     if (view !== state.view) return;
     $('doc-title').textContent = error.status === 404 ? 'Договор не найден' : 'Договор не открылся';
     $('progress').replaceChildren(h('p', {}, error.status === 404 ? 'Возможно, его удалили. Вернитесь к списку и выберите другой.' : error.message));
-    for (const name of ['downloads', 'context', 'origin', 'ocr', 'summary', 'attention', 'notes-box', 'ask']) $(name).hidden = true;
+    for (const name of ['downloads', 'context', 'origin', 'ocr', 'summary', 'attention', 'more-risks', 'notes-box', 'ask']) $(name).hidden = true;
     return;
   }
   if (view !== state.view) return;
@@ -633,7 +647,7 @@ async function openDocument(id, initial) {
   if (doc.notes) $('notes-box').open = true;
   renderDocument();
   if (ACTIVE.has(doc.status)) setTimeout(() => poll(view), 900);
-  else if (fieldsPending(doc)) setTimeout(() => pollFields(view), FIELDS_POLL_MS);
+  else if (stepsRunning(doc)) watchSteps(view);
 }
 
 async function poll(view) {
@@ -648,8 +662,8 @@ async function poll(view) {
     if (switched) $('answer-live').textContent = 'Тип договора определён, выбрана сторона. Разбираем для неё.';
     if (!ACTIVE.has(doc.status)) {
       $('answer-live').textContent = READY.has(doc.status) ? 'Договор разобран. Можно задавать вопросы.' : 'Разбор не удался.';
-      if (fieldsPending(doc)) setTimeout(() => pollFields(view), FIELDS_POLL_MS);
-      else rescueDrafts(doc.id);
+      if (stepsRunning(doc)) watchSteps(view);
+      if (!fieldsPending(doc)) rescueDrafts(doc.id);
       return;
     }
   } catch { /* сеть моргнула: попробуем ещё раз */ }
@@ -661,16 +675,29 @@ async function poll(view) {
 // Другая вкладка сменила сторону или тип, запустила разбор заново: это уже другой договор на экране, берём его целиком.
 const FIELDS_POLL_MS = 3000;
 
+// Идёт ли в фоне работа модели: шаги после разбора или «Поискать ещё».
+const moreRunning = doc => doc?.more_risks?.state === 'pending';
+const stepsRunning = doc => fieldsPending(doc) || moreRunning(doc);
+
+// Один опрос на открытый договор, сколько бы раз поиск ни запускали и ни останавливали.
+function watchSteps(view) {
+  if (state.watching === view) return;
+  state.watching = view;
+  setTimeout(() => pollFields(view), FIELDS_POLL_MS);
+}
+
 async function pollFields(view) {
   if (view !== state.view || !state.doc) return;
   try {
     const doc = await api(`/api/documents/${state.doc.id}`);
     if (view !== state.view || doc.id !== state.doc.id) return;
+    const steps = fieldsPending(state.doc), more = moreRunning(state.doc);
     if (ACTIVE.has(doc.status) || anotherRun(state.doc, doc)) {
       replaceDocument(doc);
+      state.watching = null;
       if (ACTIVE.has(doc.status)) setTimeout(() => poll(view), 900);
-      else if (fieldsPending(doc)) setTimeout(() => pollFields(view), FIELDS_POLL_MS);
-      else rescueDrafts(doc.id);
+      else if (stepsRunning(doc)) watchSteps(view);
+      if (!ACTIVE.has(doc.status) && !fieldsPending(doc)) rescueDrafts(doc.id);
       return;
     }
     // Вопрос задали в другой вкладке. Токены названия и заметок не берём: они от текста, который здесь не показан.
@@ -679,13 +706,18 @@ async function pollFields(view) {
       renderAnswers(state.doc);
     }
     Object.assign(state.doc, { fields: doc.fields, brief: doc.brief, analysis: doc.analysis, findings: doc.findings,
-                               spans: doc.spans, status: doc.status });
+                               spans: doc.spans, status: doc.status, more_risks: doc.more_risks });
     const ready = READY.has(doc.status) && doc.spans.length > 0;
     renderSummary(state.doc, ready);
     renderAttention(state.doc, ready);
-    if (!fieldsPending(doc)) {
+    renderMore(state.doc);
+    if (steps && !fieldsPending(doc)) {
       $('answer-live').textContent = 'Условия и замечания обновлены.';
       rescueDrafts(doc.id);
+    }
+    if (more && !moreRunning(doc)) $('answer-live').textContent = 'Поиск закончен.';
+    if (!stepsRunning(doc)) {
+      state.watching = null;
       renderOrigin(state.doc);
       renderAbout(state.doc);
       refreshMode();  // расход на облако
@@ -745,6 +777,7 @@ function renderDocument() {
   renderOcr(doc);
   renderSummary(doc, ready);
   renderAttention(doc, ready);
+  renderMore(doc);
   renderNotes(doc, ready);
   renderAsk(doc, ready);
   renderAnswers(doc);
@@ -906,15 +939,16 @@ function gapNote(doc) {
 // фрагменты с неуверенным распознаванием (quality=needs_review) и человек их ещё не подтвердил.
 // Подтверждение идёт в POST /api/documents/{id}/ocr-review.
 function renderOcr(doc) {
-  const scanned = doc.files.some(f => (f.ocr_pages || []).some(p => p.status !== 'unresolved'));
+  const doubtful = doc.spans.filter(s => s.quality === 'needs_review' && !s.text_reviewed);
+  const scanned = doc.spans.some(s => s.quality === 'needs_review') || doc.files.some(f => (f.ocr_pages || []).some(p => p.status !== 'unresolved'));
   const reading = READY.has(doc.status) ? readingLines(doc) : [];
   $('ocr').hidden = !READY.has(doc.status) || !(scanned || reading.length);
   if ($('ocr').hidden) return;
   keepFocus($('reading'), () => fill($('reading'), ...reading));
   $('ocr-text').hidden = !scanned;
-  const doubtful = doc.spans.filter(s => s.quality === 'needs_review' && !s.text_reviewed);
   $('ocr-text').textContent = doubtful.length
-    ? `Текст распознан со скана. Неуверенно распознано фрагментов: ${doubtful.length}. Сверьте цифры, даты и суммы с оригиналом.`
+    ? (doubtful.length === doc.spans.length ? 'Модель не проверила договор. ' : `Модель пропустила фрагменты скана (${doubtful.length}). `)
+      + 'Сверьте текст с оригиналом, подтвердите его и запустите разбор заново.'
     : 'Текст распознан со скана. Сверьте цифры, даты и суммы в цитатах с оригиналом.';
   const slot = $('ocr-review-slot');
   if (!doubtful.length) {
@@ -965,7 +999,7 @@ function termView(brief, source, spans) {
     if (['unreadable', 'unsupported', 'not_applicable'].includes(brief.status)) return view(brief.value);
     return view(brief.status === 'found' ? '' : brief.detail || '');
   }
-  if (fill === 'unclear') return view(FILL_LABELS.unclear, text, 'Модель не подтвердила это условие, проверьте по договору.');
+  if (fill === 'unclear') return view(FILL_LABELS.unclear, text, 'Проверка не подтвердила ответ модели, посмотрите сам пункт.');
   if (fill === 'blank') {
     // Сам пункт с пропуском показывает, что именно не заполнено.
     const gap = (brief.source_ids || []).map(id => spans.get(id)).find(Boolean);
@@ -983,6 +1017,7 @@ function fieldsNote(analysis) {
   if (!step) return '';
   if (stopNote(step)) return stopNote(step);
   if (step.state === 'pending') return 'Модель уточняет условия. Пока показано то, что нашли правила.';
+  if (step.reason === 'ocr_needs_review') return 'Модель не проверила условия. После подтверждения текста повторите разбор.';
   if (step.state === 'skipped') return 'Этот договор не отправляется в облачную модель: условия нашли правила.';
   if (step.state === 'failed' || step.state === 'interrupted') return 'Модель не смогла уточнить условия: показано то, что нашли правила.';
   if (step.reason === 'timeout') return 'Модель не успела проверить все условия: часть показана по правилам.';
@@ -1017,6 +1052,7 @@ function risksNote(analysis) {
   if (stopNote(step)) return stopNote(step);
   if (step.state === 'pending') return 'Модель проверяет риски по списку тем. Пока показаны замечания правил.';
   if (step.state === 'skipped' && step.reason === 'cloud_not_allowed') return 'Этот договор не отправляется в облачную модель: замечания нашли правила.';
+  if (step.reason === 'ocr_needs_review') return 'Модель не проверила риски. После подтверждения текста повторите разбор.';
   if (step.state === 'skipped' && step.reason === 'profile_not_supported') return 'Для такого типа договора у Пункта нет списка рисков, поэтому модель их не проверяла. Если замечания ниже есть, их нашли правила.';
   if (step.state === 'skipped') return '';
   if (step.state === 'failed' || step.state === 'interrupted') return 'Модель не смогла проверить риски: показаны замечания правил.';
@@ -1115,10 +1151,10 @@ function showButton(ids, key) {
                        onclick: () => showSource(ids) }, 'Показать в договоре');
 }
 
-// Замечание правил, которое модель подтвердила своим (superseded_by), второй раз не показываем
-// (и в «Моём итоге» его нет, app/brief.py).
+// Замечание правил, которое модель подтвердила своим (superseded_by), второй раз не показываем, если по нему
+// нет решения или заметки. Так же в «Моём итоге» и отчёте (visible_findings, app/brief.py).
 function visibleFindings(doc) {
-  return (doc.findings || []).filter(f => !f.superseded_by);
+  return (doc.findings || []).filter(f => !f.superseded_by || f.note || decision(f) !== 'open');
 }
 
 // На что обратить внимание: замечания с вопросом контрагенту и вашим решением.
@@ -1210,6 +1246,105 @@ function findingCard(doc, finding, spans) {
       toggle, mark),
     h('p', { class: 'save-state', 'data-save-state': key, role: 'status' }),
     more);
+}
+
+// --- Ещё стоит прочитать -------------------------------------------------------
+// Невыгодное вне списка тем: модель ищет сама и сама перепроверяет, только по кнопке (punkt_v2/more_risks.py).
+// Подпись, пробелы проверки и «ничего не нашлось» присылает сервер: в выгрузках те же слова.
+
+// Искать можно, когда модель включена, обычная проверка закончена, а у типа договора есть две стороны.
+function canSearchMore(doc, health) {
+  const refused = health?.place === 'cloud' && doc.analysis?.risks_model?.reason === 'cloud_not_allowed';
+  return Boolean(health?.mode === 'llm' && health.risks_model && SIDES[doc.profile] && !fieldsPending(doc) && !refused);
+}
+
+function moreOffer(health) {
+  return `Модель прочитает текст договора и поищет невыгодное, чего нет в замечаниях. ${health?.place === 'local' && !health.demo
+    ? 'На этом компьютере это займёт минуты, без видеокарты ещё дольше.' : 'Обычно это около минуты.'}`;
+}
+
+function moreStage(more) {
+  if (more.stage === 'queued') return 'Поиск ждёт очереди';
+  if (more.stage === 'check') return `Модель перепроверяет места: ${more.done + 1} из ${more.total}`;
+  return `Модель читает договор${more.total > 1 ? `: часть ${Math.min(more.done + 1, more.total)} из ${more.total}` : ''}`;
+}
+
+function renderMore(doc) {
+  const box = $('more-risks'), more = doc.more_risks, can = canSearchMore(doc, state.health);
+  box.hidden = !READY.has(doc.status) || !doc.spans.length || !(more || can);
+  if (box.hidden) return;
+  const found = more?.caption ? foundMore(doc, more, can) : null;
+  keepFocus(box, () => fill(box, moreRunning(doc) ? moreProgress(doc, more) : moreStart(doc, more, can, Boolean(found)), found));
+}
+
+function moreProgress(doc, more) {
+  const known = more.stage === 'check';
+  return h('div', { class: 'more-now', role: 'status' },
+    h('p', { class: 'progress-label' }, moreStage(more)),
+    h('div', { class: `bar${known ? '' : ' indeterminate'}`, 'aria-hidden': 'true' },
+      h('span', { style: `width:${known ? Math.round(more.done / Math.max(1, more.total) * 100) : 0}%` })),
+    h('p', { class: 'progress-note' }, state.health?.place === 'local' ? 'Вопросы задавать можно, ответ придёт позже обычного. ' : '',
+      h('button', { type: 'button', class: 'link', 'data-key': 'more-stop', onclick: () => stopMore(doc.id) }, 'Остановить поиск')));
+}
+
+// Над списком: предложение поискать или чем кончился последний поиск. Всё прошло и список есть: говорить нечего.
+function moreStart(doc, more, can, listed) {
+  const ended = more?.state === 'cancelled' ? 'Поиск остановлен.' : limitText(more?.message || '');
+  const text = [ended, listed ? '' : more?.nothing].filter(Boolean).join(' ') || (listed ? '' : moreOffer(state.health));
+  const search = can && !listed ? h('button', { type: 'button', class: 'button', 'data-key': 'more-search', onclick: () => searchMore(doc.id) },
+    more ? 'Поискать заново' : 'Поискать ещё') : null;
+  if (!text && !state.moreError) return null;
+  return h('div', { class: 'more-now' },
+    h('div', { class: 'more-offer' }, h('div', {}, text ? h('p', {}, text) : null,
+      listed ? null : (more?.notes || []).map(note => h('p', { class: 'term-note' }, note))), search),
+    state.moreError ? h('p', { class: 'context-error', role: 'alert' }, state.moreError) : null);
+}
+
+// Места выбранной стороны. null: показывать нечего, об этом скажет moreStart.
+function foundMore(doc, more, can) {
+  if (!more.items.length) return null;
+  const spans = new Map(doc.spans.map(s => [s.id, s]));
+  return h('details', { open: state.moreOpen, ontoggle: event => { state.moreOpen = event.target.open; } },
+    h('summary', { 'data-key': 'more-title' }, `Ещё стоит прочитать: ${plural(more.items.length, 'место', 'места', 'мест')}`),
+    h('p', { class: 'term-note' }, more.caption),
+    more.notes.map(note => h('p', { class: 'term-note' }, note)),
+    h('div', { class: 'terms' }, more.items.map((item, index) => h('article', { class: 'finding' },
+      h('div', { class: 'finding-head' }, placeLinks(item.source_ids, spans, `more:${index}`),
+        item.side ? h('span', { class: 'term-status' }, item.side) : null),
+      h('p', {}, item.why),
+      clampable(item.quote, 'term-text', `more:${item.source_ids.join()}`)))),
+    can && !moreRunning(doc) ? h('p', { class: 'more-again' }, h('button', { type: 'button', class: 'link quiet', 'data-key': 'more-search',
+      onclick: () => searchMore(doc.id) }, 'Поискать заново')) : null);
+}
+
+async function searchMore(id) {
+  state.moreError = '';
+  try {
+    const doc = await api(`/api/documents/${id}/more-risks`, { method: 'POST' });
+    if (state.doc?.id !== id) return;
+    state.doc.more_risks = doc.more_risks;
+    state.moreOpen = true;  // человек ждёт итог: список откроется сам
+    $('answer-live').textContent = 'Модель ищет, что ещё стоит прочитать.';
+    watchSteps(state.view);
+  } catch (error) {
+    if (state.doc?.id !== id) return;
+    state.moreError = error.message;
+  }
+  renderMore(state.doc);
+}
+
+async function stopMore(id) {
+  try {
+    const doc = await api(`/api/documents/${id}/more-risks/cancel`, { method: 'POST' });
+    if (state.doc?.id !== id) return;
+    state.doc.more_risks = doc.more_risks;
+    $('answer-live').textContent = 'Поиск остановлен.';
+  } catch (error) {
+    if (state.doc?.id !== id) return;
+    state.moreError = error.message;
+  }
+  renderMore(state.doc);
+  $('more-risks').querySelector('[data-key="more-search"]')?.focus();  // кнопка «Остановить» исчезла
 }
 
 // Переносы строк из PDF и DOCX внутри предложения убираем; новая строка остаётся перед номером пункта и пунктом списка.
@@ -1314,8 +1449,10 @@ function refusalNote(places) {
   return places ? 'Ниже ближайшие места, проверьте их сами.' : 'Похожих мест тоже не нашлось.';
 }
 
+const LIMIT_DOUBT = 'Вторая проверка модели сомневается в этом ответе: сравните его с пунктами ниже.';
 // Оговорки сервера, которые меняют доверие к ответу: начало фразы → что сказать человеку. Остальные служебные.
 const TRUST_NOTES = [
+  [LIMIT_DOUBT, LIMIT_DOUBT],
   ['Денежное условие неоднозначно', 'Сумма в договоре неоднозначна: возможно, в разных пунктах указано разное. Сверьте все места.'],
   ['В релевантных источниках есть неуверенное распознавание',
    'Текст распознан неуверенно, цифрам пока верить нельзя. Сверьте его со сканом и подтвердите, тогда сможет ответить и модель.'],
@@ -1341,7 +1478,12 @@ function answerItem(message) {
   const notFound = has(NOT_FOUND_MARK);
   const multiFile = (state.doc?.files || []).length > 1;
   const article = h('article', { class: 'answer' }, h('h3', {}, message.question || 'Вопрос'));
-  if (notFound) {
+  if (notFound && message.doubt) {
+    // Модель поставила «не нашла», но по пунктам всё же ответила: её слова видны, и видно, что она сомневается.
+    article.append(h('p', { class: 'verdict' }, 'Прямого ответа модель не нашла и сомневается. Она пишет:'),
+      h('p', { class: 'answer-text' }, message.doubt),
+      h('p', { class: 'answer-note' }, 'Проверьте её слова по пунктам ниже: первыми стоят те, на которые она ссылается.'));
+  } else if (notFound) {
     article.append(h('p', { class: 'verdict none' }, 'Модель не нашла этого в договоре.'),
       h('p', { class: 'verdict-note' }, refusalNote((message.citations || []).length) + gapNote(state.doc)));
   } else if (message.mode === 'llm') {
@@ -1352,7 +1494,7 @@ function answerItem(message) {
     if (has(MODEL_DOWN_MARK))
       article.append(h('p', { class: 'answer-note' }, 'Модель сейчас не работает, поэтому показаны сами места из договора.'));
     if (has(MODEL_FAILED_MARK))
-      article.append(h('p', { class: 'answer-note' }, 'Модель не дала проверенного ответа, поэтому показаны сами места из договора.'));
+      article.append(h('p', { class: 'answer-note' }, 'Ответ модели не получен или не прошёл проверку, поэтому показаны сами места из договора.'));
   }
   const trust = trustNote(message);
   if (trust) article.append(h('p', { class: 'answer-note trust' }, trust));
@@ -1586,8 +1728,10 @@ async function changeContext(patch, confirmed = false) {
   state.switching = true;
   $('context-error').textContent = '';
   renderContext(doc);
-  await flushDrafts();  // заметки сначала: после разбора старые токены замечаний не подойдут
   try {
+    const seen = state.health?.place;
+    await flushDrafts();  // заметки сначала: после разбора старые токены замечаний не подойдут
+    checkCloudChange(seen);
     const updated = await api(`/api/documents/${doc.id}`, { method: 'PATCH', json: body });
     if (patch.party || body.party) sideChosen(doc.id);
     if (!patch.party && body.party && body.party !== 'neutral') setAutoSide(doc.id, true, GUESSED_KEY);  // сменили тип, сторону к нему подобрал Пункт
@@ -1666,10 +1810,11 @@ function saveDraft(key) {
       if (now && now.text === sent) state.drafts.delete(key);
       else if (now) now.target = { ...now.target, token: result.edit_tokens?.[field] };
       if (state.doc?.id === draft.docId) {
-        if (field === 'notes') Object.assign(state.doc, { notes: result.notes, edit_tokens: result.edit_tokens });
-        else {
-          const finding = state.doc.findings.find(f => f.id === result.id);
-          if (finding) Object.assign(finding, { note: result.note, edit_tokens: result.edit_tokens });
+        const item = field === 'notes' ? state.doc : state.doc.findings.find(f => f.id === result.id);
+        if (item) {
+          // Другие поля на экране прежние, оставляем их токены.
+          item[field] = result[field];
+          item.edit_tokens = { ...item.edit_tokens, [field]: result.edit_tokens?.[field] };
         }
       }
       setSaveState(key, state.drafts.has(key) ? '' : 'Сохранено.');

@@ -52,8 +52,13 @@ def fold_lookalikes(text: str) -> str:
     return _MIXED_WORD.sub(fold, text)
 
 
+def strip_invisible(text: str) -> str:
+    """Только для проверок: исходный текст и позиции цитат остаются прежними."""
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf" and ch not in "\u034f\u115f\u1160\u3164\uffa0")
+
+
 def normalise(text: str) -> str:
-    return " ".join(fold_lookalikes(unicodedata.normalize("NFKC", text)).lower().replace("ё", "е").split())
+    return " ".join(fold_lookalikes(unicodedata.normalize("NFKC", strip_invisible(text))).lower().replace("ё", "е").split())
 
 
 def _stem(word: str) -> str:

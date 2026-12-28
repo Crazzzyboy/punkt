@@ -6,7 +6,7 @@ from langchain_core.messages import AIMessage
 from pydantic import ValidationError
 
 from punkt_v2.model_boundary import ModelBoundaryError, OpenDataRegistry, StubModel
-from punkt_v2.qa_graph import LIMIT_MODEL_DOWN, LIMIT_MODEL_FAILED, MAX_MODEL_ATTEMPTS, PROMPT_VERSION, build_qa_graph, has_content
+from punkt_v2.qa_graph import LIMIT_MODEL_DOWN, LIMIT_MODEL_FAILED, LIMIT_PARTIAL, MAX_MODEL_ATTEMPTS, PROMPT_VERSION, build_qa_graph, has_content
 from punkt_v2.qa_schemas import Answer, make_answer_schema
 
 QUESTION = "За сколько нужно предупредить о расторжении договора?"
@@ -77,7 +77,7 @@ def test_model_refusal_shows_fragments(document):
     "Смотрите пункт 9.9 договора.",  # номер пункта, которого нет в источнике
 ])
 def test_unverified_model_text_is_not_shown(document, text):
-    state = ask(document, StubModel([{"answer": text}]))
+    state = ask(document, StubModel([{"answer": text}] * 2))
     assert state["answer"]["mode"] == "extractive"
     assert text not in state["answer"]["answer"]
 
@@ -125,10 +125,10 @@ def test_answer_schema_accepts_only_found_fragments():
     # В JSON-схеме, которую увидит модель, ID фрагментов перечислены через enum.
     assert schema.model_json_schema()["properties"]["source_ids"]["items"]["enum"] == ["s1", "s2"]
     with pytest.raises(ValidationError):
-        schema.model_validate({"source_ids": ["s3"], "status": "answered", "answer": "текст"})
+        schema.model_validate({"source_ids": ["s3"], "status": "answered", "needs_calculation": False, "answer": "текст"})
     with pytest.raises(ValidationError):
-        schema.model_validate({"source_ids": ["s1"], "status": "answered", "answer": "текст", "quote": "x"})
-    assert list(schema.model_fields) == ["source_ids", "status", "answer"]
+        schema.model_validate({"source_ids": ["s1"], "status": "answered", "needs_calculation": False, "answer": "текст", "quote": "x"})
+    assert list(schema.model_fields) == ["source_ids", "status", "needs_calculation", "answer"]
 
 
 def test_mermaid_shows_real_branches():
@@ -137,7 +137,7 @@ def test_mermaid_shows_real_branches():
         assert edge in mermaid
 
 
-# --- Выдача без модели: темы вопроса, сроки выплаты, формулировка (задача 1.10) -----------
+# --- Выдача без модели: темы вопроса, сроки выплаты, формулировка -----------
 
 from punkt_v2.qa_graph import EXTRACT_HEADER, topic_spans  # noqa: E402
 
@@ -207,9 +207,7 @@ def test_heading_is_not_a_topic_source(labor):
     assert [s["clause"] for s in topic_spans("Какой режим работы?", spans, "employment")][0] == "4.1"
 
 
-# --- Блок money_unclear: только при спорной сумме, не при пустой графе формы (задача 2.2) ----
-
-from punkt_v2.qa_graph import money_conflict  # noqa: E402
+# --- Спорная и пустая сумма: модель спрашиваем всегда ----
 
 
 def with_spans(document: dict, replace: dict[str, str] | None = None, extra: list[tuple] = ()) -> dict:
@@ -224,57 +222,25 @@ def with_spans(document: dict, replace: dict[str, str] | None = None, extra: lis
 BLANK_SALARY = {"3.1": "Работнику устанавливается должностной оклад в размере ____ рублей."}
 
 
-def test_money_conflict_only_for_real_amounts(labor):
-    assert not money_conflict(labor["spans"], "employment")  # одна сумма
-    # Пустая графа формы: правила ставят unclear, но выбирать не из чего.
-    assert not money_conflict(with_spans(labor, BLANK_SALARY)["spans"], "employment")
-    two = with_spans(labor, extra=[("7.1", "Должностной оклад 95 000 рублей в месяц.", "ok")])
-    assert money_conflict(two["spans"], "employment")
-    ocr = with_spans(labor, {"3.1": "Должностной оклад 9О 000 рублей в месяц."})
-    ocr["spans"][3]["quality"] = "needs_review"
-    assert money_conflict(ocr["spans"], "employment")
-
-
 def test_blank_form_salary_does_not_block_model(labor):
     model = StubModel()
     state = ask(with_spans(labor, BLANK_SALARY), model, question="Когда мне будут платить зарплату?")
     assert state["model_blocked"] is None and len(model.calls) == 1 and state["answer"]["mode"] == "llm"
 
 
-def test_conflicting_salary_still_blocks_model(labor):
-    model = StubModel()
+def test_two_salaries_are_shown_to_the_model_and_named_by_it(labor):
     document = with_spans(labor, extra=[("7.1", "Должностной оклад 95 000 рублей в месяц.", "ok")])
-    state = ask(document, model, question="Когда мне будут платить зарплату?")
-    assert state["model_blocked"] == "money_unclear" and model.calls == []
-    # Вопрос о сроках: показан пункт о сроках, а не одна из спорных сумм.
-    assert cited(state)[0] == "3.2"
-    # Вопрос о сумме: правила показывают обе суммы и ни одну не выбирают.
-    state = ask(document, model, question="Какая у меня зарплата?")
-    assert model.calls == [] and {"3.1", "7.1"} <= set(cited(state))
+    both = "В договоре указано по-разному: 90 000 рублей в месяц и 95 000 рублей в месяц."
+    model = StubModel([{"answer": both, "source_ids": ["s1", "s2"], "status": "partial"}])
+    state = build_qa_graph(model, retriever=in_order("3.1", "7.1")).invoke({"question": "Какая у меня зарплата?", "document": document})
+    assert state["model_blocked"] is None and state["answer"]["answer"] == both and set(cited(state)) == {"3.1", "7.1"}
+    # Спорит оклад, а спросили о датах: модель отвечает о датах.
+    state = ask(document, StubModel(), question="Когда мне будут платить зарплату?")
+    assert state["answer"]["mode"] == "llm" and cited(state) == ["3.2"]
+    # Без модели правила показывают обе суммы и ни одну не выбирают.
+    state = ask(document, None, question="Какая у меня зарплата?")
+    assert {"3.1", "7.1"} <= set(cited(state))
     assert state["answer"]["answer"].startswith("Оклад: требует проверки, в пунктах договора указаны разные суммы.")
-
-
-BONUS = ("3.3", "Премия выплачивается ежеквартально и не гарантируется.", "ok")
-
-
-def test_disputed_salary_does_not_close_the_bonus_question(labor):
-    document = with_spans(labor, extra=[("7.1", "Должностной оклад 95 000 рублей в месяц.", "ok"), BONUS])
-    only_bonus = lambda question, spans, limit, document: Retrieved(  # noqa: E731
-        [s for s in spans if s["clause"] in ("3.3", "7.1")], "e5")
-
-    def answer(text, question="Гарантирована ли мне премия?", ids=("s1", "s2")):
-        model = StubModel([{"answer": text, "source_ids": list(ids)}])
-        return build_qa_graph(model, retriever=only_bonus).invoke({"question": question, "document": document}), model
-    state, _ = answer("Нет, премия не гарантируется.")
-    assert state["model_blocked"] is None and state["answer"]["mode"] == "llm"
-    # Одну из спорных сумм оклада ответ о премии назвать не может.
-    state, _ = answer("Премия не гарантируется, а оклад составляет 95 000 рублей в месяц.")
-    assert state["answer"]["mode"] == "extractive" and "95 000" not in state["answer"]["answer"].split("п. ")[0]
-    # Вопрос об обеих суммах по-прежнему закрыт.
-    for question in ("Какой оклад и премия?", "Сколько я буду получать с премией?", "Какой у меня оклад?"):
-        state, model = answer("Премия не гарантируется.", question)
-        assert state["model_blocked"] == "money_unclear" and model.calls == []
-    assert "Премия" not in state["answer"]["answer"]  # спросили только об окладе
 
 
 def test_payment_terms_question_without_model_gets_fragments(labor):
@@ -292,11 +258,38 @@ def test_payment_topic_in_template_wording(labor, text):
     assert [s["clause"] for s in topic_spans("Когда платят зарплату?", document["spans"], "employment")] == ["3.2"]
 
 
-# --- Подтверждённый текст скана, запись чисел в verify, тема оклада (задача 36) -------------
+# --- Подтверждённый текст скана, запись чисел в verify, тема оклада -------------
 
 import hashlib  # noqa: E402
 
-from punkt_v2.qa_graph import model_text_supported  # noqa: E402
+from condition_text import condition_text_supported  # noqa: E402
+
+
+def one_clause(document, contract, *answers, question="Что в договоре?", **reply):
+    """Настоящий граф, договор из одного пункта 3.1; answers: ответы модели по порядку, последний повторяется."""
+    document = {**document, "spans": [{**document["spans"][0], "id": "one", "clause": "3.1", "text": f"3.1. {contract}", "original_text": contract}]}
+    model = StubModel([{"answer": a, **reply} for a in (*answers, answers[-1])])
+    return build_qa_graph(model, retriever=in_order("3.1")).invoke({"question": question, "document": document}) | {"calls": len(model.calls)}
+
+
+def test_a_number_from_the_question_never_passes_as_the_answer(document):
+    contract, question = "Штраф за опоздание составляет 5 000 рублей.", "Штраф за опоздание 10 000 рублей?"
+    agreed = one_clause(document, contract, "Да, штраф 10 000 рублей.", question=question)
+    assert agreed["answer"]["mode"] == "extractive" and agreed["calls"] == 2 and "Да, штраф" not in agreed["answer"]["answer"]
+    corrected = one_clause(document, contract, "Штраф 5 000 рублей, а не 10 000 рублей.", question=question)
+    assert corrected["answer"]["mode"] == "llm" and corrected["calls"] == 1  # второго вызова нет, терять ответ негде
+
+
+def test_a_doubtful_refusal_does_not_repeat_the_number_of_the_question(document):
+    question, contract = "Поставщик обязан отгрузить товар покупателю за 15 дней?", "Поставщик обязан отгрузить товар покупателю за 5 дней."
+    state = one_clause(document, contract, "Поставщик обязан отгрузить товар покупателю за 15 дней.", question=question, status="not_found")
+    assert "doubt" not in state["answer"] and "15 дней" not in state["answer"]["answer"]
+    state = one_clause(document, contract, "Поставщик обязан отгрузить товар покупателю за 5 дней.", question=question, status="not_found")
+    assert state["answer"]["doubt"]
+
+
+def test_an_empty_answer_is_rejected(document):
+    assert one_clause(document, "Оплата в течение 5 дней.", " ")["answer"]["mode"] == "extractive"
 from punkt_v2.number_check import one_writing  # noqa: E402
 from punkt_v2.retrieval import Retrieved  # noqa: E402
 
@@ -334,18 +327,10 @@ def test_partly_confirmed_or_changed_text_still_blocks(labor):
     assert model.calls == []
 
 
-def test_confirmed_salary_reaches_model_but_conflict_still_blocks(labor):
-    assert money_conflict(scan(labor)["spans"], "employment")  # не подтверждён: сумма под вопросом
-    confirmed = scan(labor, "all")
-    assert not money_conflict(confirmed["spans"], "employment")
+def test_confirmed_salary_reaches_the_model(labor):
     model = StubModel()
-    state = ask(confirmed, model, question="Какая у меня зарплата?")
+    state = ask(scan(labor, "all"), model, question="Какая у меня зарплата?")
     assert state["model_blocked"] is None and len(model.calls) == 1
-    # Две разные суммы в подтверждённом тексте: модель по-прежнему не выбирает одну из них.
-    two = scan(with_spans(labor, extra=[("7.1", "Должностной оклад 95 000 рублей в месяц.", "ok")]), "all")
-    assert money_conflict(two["spans"], "employment")
-    state = ask(two, model, question="Какая у меня зарплата?")
-    assert state["model_blocked"] == "money_unclear" and len(model.calls) == 1
 
 
 @pytest.mark.parametrize("answer, support", [
@@ -358,8 +343,9 @@ def test_confirmed_salary_reaches_model_but_conflict_still_blocks(labor):
     ("Отпуск 28 календарных дней.", "Длительность отпуска: 28 (Двадцать восемь) календарных дней."),
     ("Договор составлен в двух экземплярах.", "Договор составлен в 2 экземплярах."),
 ])
-def test_same_number_in_other_writing_passes_verify(answer, support):
-    assert model_text_supported(answer, support)
+def test_same_number_in_other_writing_passes(document, answer, support):
+    assert condition_text_supported(answer, support)
+    assert one_clause(document, support, answer)["answer"]["mode"] == "llm"
 
 
 @pytest.mark.parametrize("answer, support", [
@@ -375,8 +361,9 @@ def test_same_number_in_other_writing_passes_verify(answer, support):
     # Цитата в кавычках сверяется дословно, приведение записи её не касается.
     ("В договоре: «за 1 месяц до дня увольнения».", "За месяц до дня увольнения."),
 ])
-def test_other_number_is_still_rejected(answer, support):
-    assert not model_text_supported(answer, support)
+def test_other_number_is_still_rejected(document, answer, support):
+    assert not condition_text_supported(answer, support)
+    assert one_clause(document, support, answer)["answer"]["mode"] == "extractive"
 
 
 def test_one_writing_keeps_compound_and_pronoun_one():
@@ -390,7 +377,7 @@ def test_verify_in_graph_accepts_other_writing_only_for_same_number(labor):
     only_notice = lambda question, spans, limit, document: Retrieved(  # noqa: E731
         [s for s in spans if s["clause"] == "9.2"], "e5")
     for text, mode in (("Предупредить нужно за 2 недели.", "llm"), ("Предупредить нужно за три недели.", "extractive")):
-        state = build_qa_graph(StubModel([{"answer": text}]), retriever=only_notice).invoke(
+        state = build_qa_graph(StubModel([{"answer": text}] * 2), retriever=only_notice).invoke(
             {"question": QUESTION, "document": labor})
         assert state["answer"]["mode"] == mode
 
@@ -421,7 +408,7 @@ def test_source_marks_do_not_reach_the_user(document):
     assert state["answer"]["mode"] == "llm"
     assert state["answer"]["answer"] == "Согласно договору, предупредить нужно за две недели."
     # Голую пометку не вырезать, не сломав фразу: показываем сами фрагменты.
-    bare = ask(document, StubModel([{"answer": "Предупредить нужно за две недели, как указано в s1."}]))
+    bare = ask(document, StubModel([{"answer": "Предупредить нужно за две недели, как указано в s1."}] * 2))
     assert bare["answer"]["mode"] == "extractive" and "s1" not in bare["answer"]["answer"]
 
 
@@ -458,7 +445,6 @@ def test_refusal_shows_only_places_with_conditions(document):
 # --- После аудита 25.12.2026: отказ проверки, число из вопроса, короткий договор, повтор --------------------
 
 from punkt_v2.model_boundary import accept_structured_reply, retry_note  # noqa: E402
-from punkt_v2.number_check import without_denied  # noqa: E402
 from punkt_v2.qa_graph import WHOLE_CONTRACT_CHARS  # noqa: E402
 
 
@@ -472,7 +458,7 @@ def in_order(*clauses):
 
 def test_rejected_answer_shows_the_cited_clauses_first(labor):
     order = [s["clause"] for s in labor["spans"]]
-    model = StubModel([{"answer": "Срок 99 лет.", "source_ids": ["s6", "s2"]}])
+    model = StubModel([{"answer": "Срок 99 лет.", "source_ids": ["s6", "s2"]}] * 2)
     state = build_qa_graph(model, retriever=in_order(*order)).invoke({"question": "Что в договоре?", "document": labor})
     assert state["answer"]["mode"] == "extractive"
     assert cited(state) == [order[5], order[1], order[0], order[2]]
@@ -482,28 +468,45 @@ FINE = "4.4. За каждое опоздание более чем на 15 ми
 ASKED = "Правда ли, что за опоздание меня оштрафуют на 10 000 рублей?"
 
 
-def fined(document, text, question=ASKED, extra=()):
-    document = with_spans(document, extra=[("4.4", FINE, "ok"), *extra])
-    return build_qa_graph(StubModel([{"answer": text}]), retriever=in_order("4.4")).invoke(
-        {"question": question, "document": document})["answer"]["mode"]
+def fined(document, *texts):
+    """Ответ человеку и сколько раз спросили модель, если она отвечала этими текстами."""
+    model = StubModel([{"answer": text} for text in texts])
+    answer = build_qa_graph(model, retriever=in_order("4.4")).invoke(
+        {"question": ASKED, "document": with_spans(document, extra=[("4.4", FINE, "ok")])})["answer"]
+    return answer, model
 
 
-def test_number_from_the_question_may_only_be_denied(document):
-    right = "Нет. За опоздание более чем на 15 минут штраф 5 000 рублей, а не 10 000 рублей."
-    assert fined(document, right) == "llm"
-    for wrong in ("Да, 10 000 рублей.", "Штраф 10 000 рублей.", "Штраф 10 000 рублей, а не 5 000 рублей.",
-                  "Штраф 5 000 рублей, а не 20 000 рублей.",           # такого числа в вопросе нет
-                  "Штраф есть, а не 10 000 рублей.", "Опоздание 15 минут, а не 10 000 рублей.",
-                  "Штраф 6 000 рублей, а не 10 000 рублей.", "Не 5 000 рублей, а 10 000 рублей."):
-        assert fined(document, wrong) == "extractive", wrong
-    # Эта сумма стоит в другом пункте, на который модель не сослалась: отрицать её нельзя.
-    assert fined(document, right, extra=[("7.7", "7.7. Повторное опоздание: штраф 10 000 рублей.", "ok")]) == "extractive"
+def test_an_answer_that_does_not_match_the_clause_is_returned_once(document):
+    right = "Нет. За опоздание более чем на 15 минут штраф 5 000 рублей."
+    answer, model = fined(document, "Штраф 6 000 рублей.", right)
+    assert answer["answer"] == right and answer["mode"] == "llm" and len(model.calls) == 2
+    assert "«6 000 рублей» нет" in model.calls[1].replace("6000", "6 000") and "Штраф 6 000 рублей." in model.calls[1]
+    assert LIMIT_MODEL_FAILED not in answer["limitations"]
+    # Второй раз не сошлось: показаны пункты, третьего вызова нет.
+    answer, model = fined(document, "Штраф 6 000 рублей.", "Штраф 7 000 рублей.", right)
+    assert answer["mode"] == "extractive" and len(model.calls) == 2 and answer["limitations"].count(LIMIT_MODEL_FAILED) == 1
 
 
-def test_denied_date_in_another_clause_is_not_cut():
-    text, question = "Договор действует до 30 июня 2027 года, а не 14 дней.", "Договор на 14 дней?"
-    assert without_denied(text, question, "до 30 июня 2027 г.") == text  # дата и срок разного вида
-    assert without_denied("Отпуск 28 дней, а не 14 дней.", question, "Отпуск 28 календарных дней.") == "Отпуск 28 дней."
+def test_a_number_from_the_question_is_asked_about_once(document):
+    """«Да, 10 000 рублей» и «нет, не 10 000 рублей» код не различает: он просит сверить, а решает модель."""
+    denied = "Нет, не 10 000 рублей: штраф 5 000 рублей за опоздание более чем на 15 минут."
+    answer, model = fined(document, "Да, 10 000 рублей.", denied)
+    assert answer["answer"] == denied and "взято из вопроса" in model.calls[1]
+
+
+def test_a_partial_answer_that_was_corrected_leaves_no_note(document):
+    model = StubModel([{"answer": "Штраф 6 000 рублей.", "status": "partial"}, {"answer": "Штраф 5 000 рублей."}])
+    answer = build_qa_graph(model, retriever=in_order("4.4")).invoke(
+        {"question": ASKED, "document": with_spans(document, extra=[("4.4", FINE, "ok")])})["answer"]
+    assert answer["mode"] == "llm" and LIMIT_PARTIAL not in answer["limitations"]
+
+
+def test_a_reply_out_of_schema_during_the_correction_is_asked_again(document):
+    error = ModelBoundaryError("model_schema_invalid", retryable=True)
+    model = StubModel([{"answer": "Штраф 6 000 рублей."}, error, {"answer": "Штраф 5 000 рублей."}])
+    answer = build_qa_graph(model, retriever=in_order("4.4")).invoke(
+        {"question": ASKED, "document": with_spans(document, extra=[("4.4", FINE, "ok")])})["answer"]
+    assert answer["answer"] == "Штраф 5 000 рублей." and len(model.calls) == 3 and "Штраф 6 000" in model.calls[2]
 
 
 def test_short_contract_goes_to_the_model_whole(labor):

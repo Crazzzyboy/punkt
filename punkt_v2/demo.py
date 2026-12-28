@@ -14,26 +14,32 @@ import hashlib
 import json
 import secrets
 import shutil
+import sqlite3
 import threading
 from collections.abc import Awaitable, Callable
+from contextlib import closing
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 from fastapi import Request
 
 from app.observability import event
+from app.storage import DATABASE_NAME
 
 from .documents import ACTIVE_STATUSES
 from .fields import CHECK_VERSION as FIELDS_CHECK_VERSION
 from .fields import PROMPT_VERSION as FIELDS_PROMPT_VERSION
 from .jobs import JobBusy, ModelStep
+from .more_risks import KEY as MORE_KEY
 from .risks import CHECK_VERSION as RISKS_CHECK_VERSION
 from .risks import PROMPT_VERSION as RISKS_PROMPT_VERSION
-from .runtime import Runtime
 from .segment import SEGMENT_VERSION
 from .settings import Demo
+
+if TYPE_CHECKING:
+    from .runtime import Runtime
 
 PROXY_HEADER = "x-punkt-demo-key"  # его ставит только прокси (deploy/Caddyfile), после проверки пароля
 SAVED_NAME = "demo_samples.json"
@@ -62,6 +68,37 @@ SAMPLES = (
 )
 
 Add = Callable[[Sample, bytes], Awaitable[dict]]  # загрузить файл и поставить разбор в очередь
+
+
+DEMO_ID = 0x50444D4F  # Метка в заголовке SQLite, не зависит от кэша разбора.
+
+
+def check_data_dir(folder: Path, demo: bool) -> None:
+    """Под замком каталога, до восстановления документов и очистки."""
+    path = folder / DATABASE_NAME
+    documents = folder / "documents"
+    if not path.exists():
+        if not demo:
+            return
+        if documents.exists() and any(documents.iterdir()):
+            raise RuntimeError("В папке уже есть документы. Задайте отдельный PUNKT_V2_DATA_DIR для демо.")
+    else:
+        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            tag = db.execute("PRAGMA application_id").fetchone()[0]
+            is_demo = tag == DEMO_ID
+            if not tag and db.execute("PRAGMA user_version").fetchone()[0] == 1:
+                # Только демо загружало весь набор с признаком synthetic.
+                names = {file["name"] for row in db.execute("SELECT payload FROM documents")
+                         if (doc := json.loads(row[0])).get("synthetic") is True for file in doc["files"]}
+                is_demo = bool(SAMPLES) and all(s.title + Path(s.file).suffix in names for s in SAMPLES)
+            if demo and not is_demo:
+                raise RuntimeError("Это не база демо. Задайте отдельный PUNKT_V2_DATA_DIR для демо.")
+            if not demo and is_demo:
+                raise RuntimeError("Это база демо. Задайте другой PUNKT_V2_DATA_DIR для личных договоров.")
+            if not demo or tag:
+                return
+    with closing(sqlite3.connect(path)) as db:
+        db.execute(f"PRAGMA application_id = {DEMO_ID}")
 
 
 def refuse(demo: Demo, request: Request) -> tuple[str, str] | None:
@@ -105,7 +142,7 @@ def _changed(doc: dict, sample: Sample) -> bool:
 def _original(doc: dict, sample: Sample) -> dict:
     """Учебный договор без следов посетителя: остаются файл, текст и результат разбора."""
     doc = {key: deepcopy(value) for key, value in doc.items()
-           if key not in ("_chat_draft", "_model_decisions", "review_history")}
+           if key not in ("_chat_draft", "_model_decisions", "review_history", MORE_KEY)}
     doc.update(title=sample.title, profile=sample.profile, party=sample.party, notes="", questions=[], messages=[])
     for finding in doc["findings"]:
         finding.update(status="open", note="")

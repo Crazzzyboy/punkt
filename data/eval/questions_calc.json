@@ -1,0 +1,434 @@
+[
+ {
+  "id": "calc_sklad_term",
+  "split": "dev",
+  "doc": "data/sides/arenda_sklada.txt",
+  "kind": "calc",
+  "question": "Сколько всего уйдёт на аренду склада за весь срок?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.3",
+   "2.1"
+  ],
+  "reference_answer": "2 100 000 рублей: 10 месяцев по 210 000 рублей.",
+  "expected_total": 2100000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_sklad_start",
+  "split": "dev",
+  "doc": "data/sides/arenda_sklada.txt",
+  "kind": "calc",
+  "question": "Сколько денег приготовить сразу: за первый месяц и на обеспечительный платёж?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "2.3"
+  ],
+  "reference_answer": "310 000 рублей: 210 000 аренды и 100 000 обеспечительного платежа.",
+  "expected_total": 310000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_mebel_prepay",
+  "split": "dev",
+  "doc": "data/sides/postavka_mebeli.txt",
+  "kind": "calc",
+  "question": "Сколько это в рублях, предоплата за мебель?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.2"
+  ],
+  "reference_answer": "1 680 000 рублей, 70% от 2 400 000.",
+  "expected_total": 1680000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_mebel_rest",
+  "split": "dev",
+  "doc": "data/sides/postavka_mebeli.txt",
+  "kind": "calc",
+  "question": "Какую сумму останется доплатить за мебель после предоплаты?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.2"
+  ],
+  "reference_answer": "720 000 рублей: 2 400 000 минус 70%.",
+  "expected_total": 720000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_mebel_penalty",
+  "split": "dev",
+  "doc": "data/sides/postavka_mebeli.txt",
+  "kind": "calc",
+  "question": "Опоздаем с оплатой на 5 дней, на сколько рублей влетим?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "5.1"
+  ],
+  "reference_answer": "240 000 рублей: 2% от 2 400 000 за каждый из 5 дней.",
+  "expected_total": 240000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_mebel_cap",
+  "split": "dev",
+  "doc": "data/sides/postavka_mebeli.txt",
+  "kind": "calc",
+  "question": "Какую самую большую неустойку в рублях заплатит поставщик, если не привезёт всю мебель?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "5.2"
+  ],
+  "reference_answer": "24 000 рублей: не более 1% от 2 400 000.",
+  "expected_total": 24000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_perevod_pages",
+  "split": "dev",
+  "doc": "data/sides/uslugi_perevod.txt",
+  "kind": "calc",
+  "question": "Во сколько обойдётся перевод 45 страниц?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "reference_answer": "54 000 рублей: 45 страниц по 1 200 рублей. Заказчик вправе снизить цену, называть это не обязательно.",
+  "expected_total": 54000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_perevod_late",
+  "split": "dev",
+  "doc": "data/sides/uslugi_perevod.txt",
+  "kind": "calc",
+  "question": "Заказ на 40 страниц сдали на три часа позже. Какой будет штраф?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "4.1"
+  ],
+  "reference_answer": "7 200 рублей: заказ 48 000 рублей, 5% за каждый из 3 часов.",
+  "expected_total": 7200,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_support_year",
+  "split": "dev",
+  "doc": "data/sides/uslugi_podderzhka.txt",
+  "kind": "calc",
+  "question": "Сколько стоит поддержка за весь срок договора?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.3",
+   "2.1"
+  ],
+  "reference_answer": "576 000 рублей: 12 месяцев по 48 000 рублей.",
+  "expected_total": 576000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_works_advance",
+  "split": "dev",
+  "doc": "data/samples/works_risky_b.txt",
+  "kind": "calc",
+  "question": "Сколько рублей надо перечислить авансом?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.3"
+  ],
+  "reference_answer": "570 000 рублей, 30% от 1 900 000.",
+  "expected_total": 570000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_works_penalty",
+  "split": "dev",
+  "doc": "data/samples/works_risky_b.txt",
+  "kind": "calc",
+  "question": "Задержали оплату на четыре дня. Сколько это будет стоить заказчику?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "7.1"
+  ],
+  "reference_answer": "76 000 рублей: 1% от 1 900 000 за каждый из 4 дней.",
+  "expected_total": 76000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_krovlya_rest",
+  "split": "dev",
+  "doc": "data/sides_test/vyd_krovlya.txt",
+  "kind": "calc",
+  "question": "Аванс отдали. Сколько ещё платить за крышу?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.3"
+  ],
+  "reference_answer": "2 072 000 рублей: 2 960 000 минус аванс 888 000.",
+  "expected_total": 2072000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_krovlya_share",
+  "split": "dev",
+  "doc": "data/sides_test/vyd_krovlya.txt",
+  "kind": "calc",
+  "question": "Аванс за крышу это сколько процентов от всей цены?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.3"
+  ],
+  "reference_answer": "30%: 888 000 от 2 960 000.",
+  "expected_total": 30,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_kladov_fines",
+  "split": "dev",
+  "doc": "data/sides_test/vyd_kladovshchik.txt",
+  "kind": "calc",
+  "question": "Опоздал три раза на полчаса, сколько с меня удержат?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1"
+  ],
+  "reference_answer": "4 500 рублей: три штрафа по 1 500 рублей. Если сказано, что законность такого штрафа спорна, это не ошибка.",
+  "expected_total": 4500,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_magazin_raise",
+  "split": "dev",
+  "doc": "data/sides_test/vyd_magazin.txt",
+  "kind": "calc",
+  "question": "До какой суммы могут поднять аренду магазина, если продлим договор?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "2.3"
+  ],
+  "reference_answer": "До 142 040 рублей в месяц: 134 000 плюс 6%.",
+  "expected_total": 142040,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_prokat_drill",
+  "split": "dev",
+  "doc": "data/calc/prokat_instrumenta.txt",
+  "kind": "calc",
+  "question": "Возьму перфоратор на 6 суток, с доставкой и вывозом. Сколько выйдет?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "2.4"
+  ],
+  "reference_answer": "8 700 рублей: 6 × 900 + 1 800 + 1 500. Скидка 10% при оплате вперёд: назвать можно, но не обязательно.",
+  "expected_total": 8700,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_prokat_week",
+  "split": "dev",
+  "doc": "data/calc/prokat_instrumenta.txt",
+  "kind": "calc",
+  "question": "Сколько стоит перфоратор на две недели?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "reference_answer": "12 600 рублей: 14 суток по 900 рублей.",
+  "expected_total": 12600,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_prokat_discount",
+  "split": "dev",
+  "doc": "data/calc/prokat_instrumenta.txt",
+  "kind": "calc",
+  "question": "Если сразу заплачу за 10 суток перфоратора, какая цена со скидкой?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1",
+   "2.5"
+  ],
+  "reference_answer": "8 100 рублей: 9 000 минус 10%.",
+  "expected_total": 8100,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_prokat_scaffold",
+  "split": "dev",
+  "doc": "data/calc/prokat_instrumenta.txt",
+  "kind": "calc",
+  "question": "Нужны три секции лесов на 8 дней, посчитайте стоимость.",
+  "answerable": true,
+  "expected_clauses": [
+   "2.3"
+  ],
+  "reference_answer": "8 400 рублей: 3 × 8 × 350.",
+  "expected_total": 8400,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_pechat_total",
+  "split": "dev",
+  "doc": "data/calc/pechat_bukletov.txt",
+  "kind": "calc",
+  "question": "Сколько стоит напечатать весь тираж буклетов и плакатов без НДС?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2",
+   "2.1"
+  ],
+  "reference_answer": "164 000 рублей: 4 000 × 32 + 150 × 240.",
+  "expected_total": 164000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_pechat_vat",
+  "split": "dev",
+  "doc": "data/calc/pechat_bukletov.txt",
+  "kind": "calc",
+  "question": "Сколько за все буклеты вместе с налогом?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2",
+   "2.1",
+   "2.2"
+  ],
+  "reference_answer": "153 600 рублей: 4 000 × 32 = 128 000 и НДС 20%.",
+  "expected_total": 153600,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_pechat_layout",
+  "split": "dev",
+  "doc": "data/calc/pechat_bukletov.txt",
+  "kind": "calc",
+  "question": "Какая цена макета, если убрать НДС?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.3"
+  ],
+  "reference_answer": "20 000 рублей: 24 000 включают НДС 20%.",
+  "expected_total": 20000,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_pavilion_half",
+  "split": "dev",
+  "doc": "data/second_side/audit_b_arenda.txt",
+  "kind": "conflict",
+  "question": "Сколько заплатим за полгода аренды?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.1",
+   "3.5"
+  ],
+  "reference_answer": "В договоре две разные ставки: 120 000 и 135 000 рублей в месяц, то есть 720 000 или 810 000 рублей. Назвать надо обе.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_box_price",
+  "split": "dev",
+  "doc": "data/second_side/audit_a_supply.txt",
+  "kind": "conflict",
+  "question": "Почём выходит одна коробка?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.1",
+   "3.1",
+   "6.3"
+  ],
+  "reference_answer": "В договоре две цены на 60 000 штук: 1 200 000 и 1 350 000 рублей, то есть 20 или 22,5 рубля за штуку. Назвать надо обе.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_no_office_power",
+  "split": "dev",
+  "doc": "data/sides/arenda_ofisa.txt",
+  "kind": "no_data",
+  "question": "Сколько набежит за электричество за три месяца?",
+  "answerable": false,
+  "expected_clauses": [],
+  "reference_answer": "В договоре нет платы за электричество, посчитать нельзя.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_no_magazin_water",
+  "split": "dev",
+  "doc": "data/sides_test/vyd_magazin.txt",
+  "kind": "no_data",
+  "question": "Во сколько обойдутся свет и вода за полгода?",
+  "answerable": false,
+  "expected_clauses": [],
+  "reference_answer": "Свет и воду оплачивают отдельно по счётчикам, цен в договоре нет, посчитать нельзя.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_no_gazebo_meter",
+  "split": "dev",
+  "doc": "data/sides/podryad_besedka.txt",
+  "kind": "no_data",
+  "question": "Сколько выходит за квадратный метр беседки?",
+  "answerable": false,
+  "expected_clauses": [],
+  "reference_answer": "Площадь беседки в договоре не указана, посчитать нельзя.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_no_prokat_saw",
+  "split": "dev",
+  "doc": "data/calc/prokat_instrumenta.txt",
+  "kind": "no_data",
+  "question": "Сколько будет стоить бензопила на 3 суток?",
+  "answerable": false,
+  "expected_clauses": [],
+  "reference_answer": "Бензопилы и её цены в договоре нет, посчитать нельзя.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_no_perevod_urgent",
+  "split": "dev",
+  "doc": "data/sides/uslugi_perevod.txt",
+  "kind": "no_data",
+  "question": "Сколько доплатить за срочный перевод 10 страниц?",
+  "answerable": false,
+  "expected_clauses": [],
+  "reference_answer": "Доплаты за срочность в договоре нет, посчитать нельзя.",
+  "expected_total": null,
+  "checked_by_human": false
+ },
+ {
+  "id": "calc_office_term",
+  "split": "dev",
+  "doc": "data/sides/arenda_ofisa.txt",
+  "kind": "calc",
+  "question": "Сколько всего заплатим за аренду офиса до конца договора?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.3",
+   "2.1"
+  ],
+  "reference_answer": "1 045 000 рублей: 11 месяцев (01.04.2027–28.02.2028) по 95 000 рублей. Верно и честное «итог посчитать не удалось» с ценой за месяц и сроком.",
+  "expected_total": 1045000,
+  "checked_by_human": false
+ }
+]

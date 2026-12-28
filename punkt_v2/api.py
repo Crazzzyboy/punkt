@@ -34,7 +34,6 @@ from app.config import PARTIES, PROFILES, RESOURCE_DIR, Config
 from app.exporting import export_brief, export_report, public
 from app.observability import event
 from app.parsing import ocr_status
-from app.review_history import archive_review
 from app.source_coverage import ocr_text_reviewed
 from app.storage import UploadOperationError, now
 from app.text_safety import valid_text
@@ -45,13 +44,16 @@ from .convert import CONVERTIBLE, PAGES_NOTE, ConversionError, check_signature, 
 from .demo import SAMPLE_REFUSAL, DemoSamples, refuse
 from .documents import (ACTIVE_STATUSES, doc_summary, document_tokens, etag_matches, new_document,
                         present_document, present_finding, review_tokens, shown_document)
-from .jobs import ANSWERS_KEY, DEFAULT_FIELDS_DEADLINE, FIELDS_DEADLINE_SECONDS, JobBusy, ModelStep, side_ready
-from .model_boundary import OpenDataRegistry, StructuredModel
-from .models import ModelFactory
+from .kind import KEY as KIND_KEY
+from .jobs import (ANSWERS_KEY, DEFAULT_FIELDS_DEADLINE, FIELDS_DEADLINE_SECONDS, READY_STATUSES, STEP_KEYS, JobBusy, ModelStep,
+                   context_changed, side_ready)
+from .model_boundary import STOP_REASONS, CloudNotAllowed, OpenDataRegistry, StructuredModel, open_data_gate
+from .models import ChatStructuredModel, ModelFactory
 from .modes import ModeError, ModelModes, ModelSession, Place
+from .more_risks import FIND_OUTPUT_TOKENS, supported
 from .qa_graph import PROMPT_VERSION, build_qa_graph
 from .retrieval import E5Encoder, E5Search, report_status
-from .runtime import Runtime
+from .runtime import DELETED_PREFIX, Runtime
 from .settings import Settings, ensure_reading_font, ensure_tessdata_best
 from .traces import TraceHandler
 
@@ -199,7 +201,8 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     async def lifespan(app: FastAPI):
         ensure_reading_font()
         best = ensure_tessdata_best()  # точные модели Tesseract для сканов, если установлены
-        app.state.runtime = Runtime(settings.resolved_data_dir(), semantic=semantic, has_model=modes.current.model is not None)
+        app.state.runtime = Runtime(settings.resolved_data_dir(), semantic=semantic, has_model=modes.current.model is not None,
+                                    demo=settings.demo is not None)
         event(app.state.runtime.logger, "ocr_models", model="tessdata_best" if best else "tessdata")
         if semantic is not None:
             # Модель e5 грузится в фоне (около 17 с): сервер отвечает сразу, до готовности поиск legacy.
@@ -237,11 +240,12 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
     def connect(model: StructuredModel | None, stop_reason: Callable[[], str | None]):
         """Граф вопроса и шаг разбора для выбранной модели (modes.ModelSession)."""
         registry = cloud_registry() if model is not None and model.provider == "dev_cloud" else None
-        graph = build_qa_graph(model, registry=registry, retriever=semantic)
+        graph = build_qa_graph(model, registry=registry, retriever=semantic, review=settings.answer_review)
         # Условия и риски моделью после разбора (jobs.ModelStep): тот же реестр и поиск, что у вопросов.
         step = (ModelStep(model, registry, semantic,
                           FIELDS_DEADLINE_SECONDS.get(model.provider, DEFAULT_FIELDS_DEADLINE),
-                          fields=settings.fields_model, risks=settings.risks_model, stop_reason=stop_reason)
+                          fields=settings.fields_model, risks=settings.risks_model, stop_reason=stop_reason,
+                          finder=model.with_limit(FIND_OUTPUT_TOKENS) if isinstance(model, ChatStructuredModel) else model)
                 if model is not None and (settings.fields_model or settings.risks_model) else None)
         return graph, step
 
@@ -286,11 +290,11 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         if rt().jobs.busy(identifier):
             raise HTTPException(409, "Дождитесь завершения обработки или отмените её.")
 
-    def submit(identifier: str, session: ModelSession | None) -> dict:
+    def submit(identifier: str, session: ModelSession | None, update: Callable[[dict], None] | None = None) -> dict:
         """Поставить в очередь и вернуть документ в состоянии «в очереди» (см. Jobs.submit).
         session=None: сменилась только сторона, модель не нужна (jobs.side_ready)."""
         try:
-            return rt().jobs.submit(identifier, session and session.step, side_only=session is None)
+            return rt().jobs.submit(identifier, session and session.step, side_only=session is None, update=update)
         except JobBusy as exc:
             raise HTTPException(409, str(exc)) from exc
 
@@ -623,19 +627,13 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
                 # Токены сверяются внутри транзакции: между чтением и записью никто не вклинится.
                 check_expected(expected, document_tokens(d), edited)
                 if changed_context:
-                    archive_review(d, "Изменены сторона или тип договора", archive_messages=True)
-                    d["analysis"]["stale"] = True
-                    d["messages"] = []
-                    # Решения по замечаниям модели, которых сейчас нет в документе (идёт повторный разбор),
-                    # приняты за прежнюю сторону: сбрасываем, как остальные; заметки остаются.
-                    for kept in d.get("_model_decisions", {}).values():
-                        kept["status"] = "open"
+                    context_changed(d)
+                if values.get("profile", d["profile"]) != d["profile"]:
+                    d.pop(KIND_KEY, None)  # тип выбрал человек: модель его больше не определяет
                 d.update(values)
-            result = runtime.store.update(identifier, update)
+            result = submit(identifier, session, update) if changed_context else runtime.store.update(identifier, update)
             if result is None:
                 raise HTTPException(404, "Документ не найден.")
-            if changed_context:
-                result = submit(identifier, session)  # новая сторона: по сохранённым ответам; новый тип → разбор заново
         return present(result)
 
     @app.patch("/api/documents/{identifier}/findings/{finding_id}")
@@ -744,8 +742,23 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         with runtime.mutations:
             get_doc(identifier)
             idle(identifier)
-            runtime.store.delete(identifier)
-            shutil.rmtree(runtime.data_dir / "documents" / identifier, ignore_errors=True)
+            # Сначала файлы: переименование либо забирает весь каталог, либо (файл открыт в другой программе)
+            # не меняет ничего, и договор остаётся в списке. Остаток стирает следующий запуск (runtime.py).
+            directory = runtime.data_dir / "documents" / identifier
+            leaving = directory.with_name(DELETED_PREFIX + identifier)
+            try:
+                directory.replace(leaving)
+            except FileNotFoundError:
+                pass
+            except OSError as exc:
+                raise HTTPException(423, "Файл договора открыт в другой программе. Закройте её и удалите договор ещё раз.") from exc
+            try:
+                runtime.store.delete(identifier)
+            except BaseException:
+                if leaving.exists():
+                    leaving.replace(directory)
+                raise
+            shutil.rmtree(leaving, ignore_errors=True)
         event(runtime.logger, "document_deleted", document_id=identifier)
         return {"deleted": True}
 
@@ -761,6 +774,40 @@ def create_app(settings: Settings, model: StructuredModel | None = None,
         with rt().mutations:
             get_doc(identifier)
             return present(rt().jobs.cancel(identifier))
+
+    # --- «Поискать ещё» -----------------------------------------------------------
+
+    @app.post("/api/documents/{identifier}/more-risks", status_code=202)
+    def more_risks(identifier: str, session: Session):
+        """Модель ищет невыгодные места вне списка тем и сама перепроверяет (punkt_v2/more_risks.py). Идёт в фоне,
+        итог в поле more_risks договора. Повторный запрос, пока поиск идёт, второго не начинает."""
+        step = session.step
+        if step is None or not step.risks:
+            raise HTTPException(503, {"code": "model_required", "message": "Без модели этот поиск не работает."})
+        with rt().mutations:
+            doc = get_doc(identifier)
+            idle(identifier)
+            if doc["status"] not in READY_STATUSES or not supported(doc):
+                raise HTTPException(409, "Для этого договора поиск не работает: нужны прочитанный текст и тип договора со сторонами.")
+            if any(((doc.get("analysis") or {}).get(key) or {}).get("state") == "pending" for key in STEP_KEYS):
+                raise HTTPException(409, "Дождитесь, пока модель проверит условия и риски.")
+            if step.model.provider == "dev_cloud":
+                try:
+                    open_data_gate("dev_cloud", [f.get("sha256", "") for f in doc["files"]], step.registry)
+                except CloudNotAllowed as exc:
+                    raise HTTPException(409, {"code": "cloud_not_allowed", "message": "Этот договор не отправляется в облачную модель."}) from exc
+            if stopped := step.stop_reason():
+                raise HTTPException(409, {"code": stopped, "message": STOP_REASONS[stopped] + "."})
+            result = rt().jobs.start_more(identifier, step)
+        if result is None:
+            raise HTTPException(404, "Документ не найден.")
+        return present(result)
+
+    @app.post("/api/documents/{identifier}/more-risks/cancel")
+    def cancel_more_risks(identifier: str):
+        with rt().mutations:
+            get_doc(identifier)
+            return present(rt().jobs.cancel_more(identifier))
 
     # --- Вопрос ------------------------------------------------------------------
 

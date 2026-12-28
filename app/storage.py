@@ -61,7 +61,7 @@ class Store:
         finally:
             db.close()
 
-    def queue_run(self, identifier: str, run_id: str) -> None:
+    def queue_run(self, identifier: str, run_id: str, update: Callable[[dict], None] | None = None) -> None:
         """Commit the document and its run together, or leave both unchanged."""
         with self.lock, self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -69,6 +69,8 @@ class Store:
             if row is None:
                 raise ValueError("Документ не найден.")
             value = json.loads(row["payload"])
+            if update is not None:
+                update(value)
             value.update(status="queued", stage="В очереди", progress={"done": 0, "total": 1},
                          run_id=run_id, error_code=None, updated_at=now())
             db.execute("UPDATE documents SET updated_at=?,payload=? WHERE id=?",

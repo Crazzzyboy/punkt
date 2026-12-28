@@ -26,7 +26,7 @@ MISSING_MESSAGE = ("Для файлов ODT, RTF, DOC и Pages нужен LibreO
 # Оговорка к файлу Pages: libetonyek теряет стартовые номера списков («3.» становится «1.»).
 PAGES_NOTE = ("Файл Pages: автоматическая нумерация пунктов при конвертации может теряться. "
               "Для точных номеров загрузите PDF-экспорт из Pages (Файл → Экспортировать → PDF).")
-# Документ Pages 2013+ — ZIP с этим файлом внутри (формат IWA).
+# Документ Pages 2013+ это ZIP с этим файлом внутри (формат IWA).
 PAGES_MARKER = "Index/Document.iwa"
 ODT_MIMETYPE = b"application/vnd.oasis.opendocument.text"
 OLE_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")

@@ -6,6 +6,9 @@
 parse_file, spawn), его можно остановить. Условия и замечания сначала строят
 правила app/analysis.py (analyse_document, llm=None), и документ сразу готов.
 
+Если тип не назван ни в договоре, ни человеком, до правил его одним коротким вызовом определяет модель (kind.py):
+условия и замечания сразу строятся для верного типа. Не ответила за KIND_DEADLINE_SECONDS: тип по словам, как без модели.
+
 Шаги модели идут после этого в своём потоке (punkt-v2-fields), если модель настроена:
 условия (punkt_v2/fields.py, PUNKT_V2_FIELDS_MODEL), затем риски по темам
 (punkt_v2/risks.py, PUNKT_V2_RISKS_MODEL). Почему не внутри разбора: на ноутбуке с
@@ -15,11 +18,15 @@ Ollama вызовы занимают минуты, а результат пра�
 только если документ остался тем же запуском (run_id, текст, тип, сторона); новый
 разбор или удаление его отбрасывают. Срок шага: FIELDS_DEADLINE_SECONDS, проверяется
 перед каждой группой; до чего не дошло, остаётся от правил. Решения пользователя по
-замечаниям модели (status, note) хранятся до шага рисков в _model_decisions по id.
+замечаниям модели хранятся до шага рисков в _model_decisions вместе с источниками.
 
 Смена стороны модель не вызывает: в запросах стороны нет. Проверенные ответы по темам рисков лежат в документе
 (risks.ANSWERS_KEY), условия от стороны не зависят. Разбор с side_only=True заново прогоняет правила и применяет
 сторону кодом. Нет подходящих ответов (старый договор, другой тип, шаг модели не дошёл до конца): полный разбор.
+
+«Поискать ещё» (more_risks.py) идёт отдельно: своя очередь и свой поток (punkt-v2-more), запуск и остановка со страницы.
+Состояние и итог лежат в документе под more_risks.KEY, разбор и темы рисков его не ждут. Новый полный разбор
+останавливает поиск и стирает прежний итог, смена стороны не трогает: ответ уже есть за обе.
 
 Отмена: threading.Event на документ. Его проверяют parse_file (каждые 0,1 с,
 процесс чтения при отмене завершается), шаги анализа и каждая запись в базу.
@@ -32,21 +39,25 @@ import threading
 import time
 import uuid
 from collections.abc import Callable
+from contextlib import suppress
 from copy import deepcopy
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Literal
 
 from app.analysis import analyse_document
 from app.observability import event
 from app.parsing import _MIMES, ParseCancelled, ParseError, parse_file
-from app.source_coverage import confirmed_view, source_reading_state
+from app.review_history import archive_review
+from app.source_coverage import confirmed_view, ocr_unconfirmed, source_reading_state
 from app.storage import RunCancelled, RunConflict, Store, now
 
 from .documents import ACTIVE_STATUSES
 from .fields import PROMPT_VERSION as FIELDS_PROMPT_VERSION
 from .fields import extract_conditions, to_document_fields
 from .model_boundary import STOP_REASONS, CloudNotAllowed, OpenDataRegistry, StructuredModel, open_data_gate
+from . import kind, more_risks
 from .risks import PROFILES as RISK_PROFILES
 from .risks import PROMPT_VERSION as RISKS_PROMPT_VERSION
 from .risks import ANSWERS_KEY, RisksResult, answers_to_save, extract_risks, saved_result, to_document_findings
@@ -89,8 +100,8 @@ ERROR_MESSAGES = {
 }
 NO_MODEL_WARNING = "Модель в v2 пока не подключена: условия и замечания найдены правилами, ответы строятся извлечением."
 RULES_WARNING = "Условия и замечания найдены правилами, без модели."
-_FIELDS_SENTENCE = {"pending": "Ключевые условия уточняет модель; то, что она не подтвердила, показано по правилам.",
-                    "done": "Ключевые условия уточнила модель; то, что она не подтвердила, показано по правилам."}
+_FIELDS_SENTENCE = {"pending": "Ключевые условия уточняет модель; то, что не прошло проверку, показано по правилам.",
+                    "done": "Ключевые условия уточнила модель; то, что не прошло проверку, показано по правилам."}
 _RISKS_SENTENCE = {"pending": "Риски по списку тем проверяет модель; замечания правил остаются.",
                    "done": "Риски по списку тем проверила модель; замечания правил остаются."}
 
@@ -113,12 +124,64 @@ READY_STATUSES = {"ready", "partial"}
 FIELDS_DEADLINE_SECONDS = {"dev_cloud": 180.0, "ollama": 900.0}
 DEFAULT_FIELDS_DEADLINE = 300.0
 STEP_KEYS = ("fields_model", "risks_model")
+# Сколько разбор ждёт, пока модель назовёт тип договора. Дольше держать очередь незачем: тип можно выбрать самому.
+KIND_DEADLINE_SECONDS = {"dev_cloud": 45.0, "ollama": 180.0}
+DEFAULT_KIND_DEADLINE = 60.0
+# Предел для «Поискать ещё»: человек запускает поиск сам и может остановить, предел нужен на случай зависшей модели.
+MORE_DEADLINE_SECONDS = {"dev_cloud": 600.0, "ollama": 5400.0}
+DEFAULT_MORE_DEADLINE = 1800.0
+MORE_FAILED = "Модель не ответила. Попробуйте ещё раз."
+MORE_TIMEOUT = "Поиск шёл слишком долго и остановлен."
+MORE_RESTARTED = "Пункт перезапустили, поиск прервался."
+
+
+def _archive_removed(doc: dict, removed: list[dict]) -> None:
+    # Сброс в archive_review касается только копий исчезнувших замечаний.
+    if not removed:
+        return
+    review = {key: doc.get(key) for key in ("profile", "party", "source_revision")}
+    review["run_id"] = removed[0].get("run_id", doc["analysis"].get("run_id"))
+    review["findings"] = [dict(f) for f in removed]
+    archive_review(review, "Замечание или его опора изменились при повторном разборе")
+    if history := review.get("review_history"):
+        doc.setdefault("review_history", []).extend(history)
+
+
+def archive_missing_decisions(doc: dict, findings: list[dict]) -> None:
+    # До завершения шага рисков отсутствие замечания временное.
+    current = {f["id"]: f for f in findings if f.get("found_by") == "model"}
+    removed = []
+    decisions = doc.get("_model_decisions", {})
+    for fid, old in list(decisions.items()):
+        if fid in current and set(old.get("source_ids", [])).intersection(current[fid]["source_ids"]):
+            continue
+        if not old.get("archived"):
+            removed.append({"id": fid, "rule_id": fid, "title": fid, "source_ids": [], "legal_refs": [], **old})
+            old["archived"] = True  # скрытая для другой стороны заметка может вернуться
+        if fid in current:
+            del decisions[fid]
+    _archive_removed(doc, removed)
+
+
+def context_changed(doc: dict) -> None:
+    """Тип или сторона стали другими: ответы и решения уходят в историю, замечания ждут нового разбора."""
+    if doc["analysis"].get("risks_model", {}).get("state") == "pending":
+        archive_missing_decisions(doc, doc["findings"])
+    archive_review(doc, "Изменены сторона или тип договора", archive_messages=True)
+    doc["analysis"]["stale"] = True
+    doc["messages"] = []
+    # Решения по замечаниям модели, которых сейчас нет в документе (идёт повторный разбор),
+    # приняты за прежнюю сторону: сбрасываем, как остальные; заметки остаются.
+    for kept in doc.get("_model_decisions", {}).values():
+        kept["status"] = "open"
 
 
 def finish_model_step(doc: dict, key: str, summary: dict) -> None:
     """Итог шага модели (key: fields_model или risks_model) в analysis документа;
     предупреждение о модели пересчитывается по состояниям обоих шагов."""
     analysis = doc["analysis"]
+    if key == "risks_model":
+        archive_missing_decisions(doc, doc["findings"])
     analysis[key] = summary
     warning = model_warning(*((analysis.get(k) or {}).get("state") for k in STEP_KEYS))
     # Непроверенные темы рисков видны и в выгрузках (простой интерфейс берёт их из risks_model.unchecked).
@@ -170,6 +233,20 @@ class ModelStep:
     fields: bool = True
     risks: bool = True
     stop_reason: Callable[[], str | None] = lambda: None
+    finder: StructuredModel | None = None  # та же модель с длинным ответом, для «Поискать ещё»
+
+
+def cloud_allows(step: ModelStep, doc: dict) -> bool:
+    """Можно ли отдать договор этой модели: своей любой, облаку по реестру открытых данных."""
+    if step.model.provider != "dev_cloud":
+        return True
+    try:
+        if step.registry is None:
+            raise CloudNotAllowed("open_data_registry_missing")
+        open_data_gate("dev_cloud", [f.get("sha256", "") for f in doc["files"]], step.registry)
+    except CloudNotAllowed:
+        return False
+    return True
 
 
 class JobBusy(Exception):
@@ -192,26 +269,33 @@ class Jobs:
         # Условия и риски моделью: своя очередь (документ, run_id) и свой поток, разбор их не ждёт.
         self.fields_queue: queue.Queue = queue.Queue()  # (документ, run_id, шаг модели)
         self.fields_worker = threading.Thread(target=self._fields_loop, daemon=True, name="punkt-v2-fields")
+        # «Поискать ещё»: (документ, метка поиска, шаг модели, флаг отмены); флаг идущего поиска по документу.
+        self.more_queue: queue.Queue = queue.Queue()
+        self.more_flags: dict[str, threading.Event] = {}
+        self.more_worker = threading.Thread(target=self._more_loop, daemon=True, name="punkt-v2-more")
 
     def start(self) -> None:
         self._recover_model_steps()
         self.worker.start()
         self.fields_worker.start()
+        self.more_worker.start()
 
     def stop(self) -> None:
         self.stopping.set()
         with self.lock:
-            for flag in self.events.values():
+            for flag in (*self.events.values(), *self.more_flags.values()):
                 flag.set()
         self.worker.join(timeout=5)
         # Идущий вызов модели не прервать: ждём недолго, запись после остановки не случится (stopping).
         self.fields_worker.join(timeout=5)
+        self.more_worker.join(timeout=5)
 
     def busy(self, identifier: str) -> bool:
         with self.lock:
             return identifier in self.events
 
-    def submit(self, identifier: str, step: ModelStep | None | Literal["default"] = "default", side_only: bool = False) -> dict:
+    def submit(self, identifier: str, step: ModelStep | None | Literal["default"] = "default", side_only: bool = False,
+               update: Callable[[dict], None] | None = None) -> dict:
         """Поставить документ в очередь. Запись в базу и место в очереди: под одним замком.
         step: модель, выбранная в момент запроса; с ней разбор дойдёт до конца.
         side_only: сменилась только сторона, ответы модели берутся сохранённые (проверьте side_ready).
@@ -225,8 +309,17 @@ class Jobs:
                 raise JobBusy("Обработка уже идёт.")
             if self.queue.full():
                 raise JobBusy("Очередь заполнена. Дождитесь завершения текущих документов.")
+
+            def prepare(d):
+                if not side_only and more_risks.running(d):
+                    d[more_risks.KEY]["job"].update(state="cancelled")
+                if update is not None:
+                    update(d)
+
             run_id = uuid.uuid4().hex
-            self.store.queue_run(identifier, run_id)
+            self.store.queue_run(identifier, run_id, prepare)
+            if not side_only and (flag := self.more_flags.get(identifier)):
+                flag.set()
             cancel = threading.Event()
             self.events[identifier] = cancel
             self.queue.put_nowait((identifier, run_id, cancel, self.step if step == "default" else step, side_only))
@@ -244,11 +337,11 @@ class Jobs:
                 status="cancelling", stage="Останавливаем обработку.", error_code=None))
 
     def wait_idle(self, timeout: float = 60) -> bool:
-        """Для тестов: дождаться, пока опустеют очередь разбора и очередь условий моделью."""
+        """Для тестов: дождаться, пока опустеют очередь разбора, шагов модели и «Поискать ещё»."""
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             with self.lock:
-                if not self.events and not self.fields_queue.unfinished_tasks:
+                if not self.events and not self.fields_queue.unfinished_tasks and not self.more_queue.unfinished_tasks:
                     return True
             time.sleep(0.05)
         return False
@@ -377,9 +470,17 @@ class Jobs:
                               error_code=type(exc).__name__)
                 if cancelled():
                     raise RunCancelled("run_cancelled")
+            guess, profile = None, doc["profile"]
+            if not side_only and kind.unknown(doc):
+                owned_update(lambda d: d.update(status="analyzing", stage="Определяем тип договора"))
+                guess = self._ask_kind(step, doc, trace, cancelled)
+                if cancelled():
+                    raise RunCancelled("run_cancelled")
+                profile = guess["profile"] if guess["by"] == "model" else profile
+            party = kind.side_for(profile, doc["party"]) if guess and guess["by"] == "model" else doc["party"]
             owned_update(lambda d: d.update(status="analyzing", stage="Извлекаем условия"))
             with trace.span("jobs.analyze", span_count=len(doc["spans"])):
-                result = analyse_document(confirmed_view(doc["spans"]), profile=doc["profile"], party=doc["party"], legal_pack=None,
+                result = analyse_document(confirmed_view(doc["spans"]), profile=profile, party=party, legal_pack=None,
                                           llm=None, progress=progress, cancelled=cancelled)
             if cancelled():
                 raise RunCancelled("run_cancelled")
@@ -399,31 +500,60 @@ class Jobs:
             warning = model_warning(*((plans.get(k) or {}).get("state") for k in STEP_KEYS)) if plans or self.has_model or step \
                 else NO_MODEL_WARNING
             analysis.update(model=None, provider=None, model_available=False, requested_mode="rules", run_id=run_id,
-                            duration_ms=round((time.monotonic() - start) * 1000), party=doc["party"],
+                            duration_ms=round((time.monotonic() - start) * 1000), party=party,
                             profile=result.get("profile", doc["profile"]), source_revision=doc["source_revision"],
                             source_reading_complete=reading["complete"],
                             warnings=list(dict.fromkeys([*analysis.get("warnings", []), *reading["warnings"],
                                                          warning])))
+            if guess:
+                guess["profile"] = result["profile"]
+            if (guess or doc.get(kind.KEY) or {}).get("by") == "model":
+                analysis["profile_by"] = "model"  # страница говорит об этом в окне «О разборе»
             # Без модели разбор всегда «с ограничениями»: смысл правилами не проверить.
             status = "partial"
 
             def finish(d):
                 if any(d.get(key) != doc.get(key) for key in ("source_revision", "profile", "party")):
                     raise ValueError("analysis_context_changed")
+                if guess:
+                    if d["profile"] not in ("auto", result["profile"]):  # прежний разбор был для другого типа
+                        context_changed(d)
+                    d[kind.KEY], d["party"] = guess, party
                 # Решения и заметки пользователя по тем же замечаниям сохраняются при повторном разборе.
                 previous = {f["id"]: f for f in d.get("findings", [])}
-                # Замечания модели появятся позже (шаг рисков): их решения хранятся до него по id.
-                d["_model_decisions"] = {**d.get("_model_decisions", {}), **{
-                    i: {"status": f.get("status", "open"), "note": f.get("note", "")}
-                    for i, f in previous.items() if f.get("found_by") == "model"}}
+                decisions = d.setdefault("_model_decisions", {})
+                for old in decisions.values():
+                    old.setdefault("source_ids", [])  # старый кэш без опоры не переносим
+                stale = d["analysis"].get("stale")
+                remaining = {f["id"] for f in result.get("findings", [])}
+                removed = []
+                for fid, f in previous.items():
+                    if f.get("found_by") != "model":
+                        if fid not in remaining and not stale:
+                            removed.append(f)
+                        continue
+                    if not f.get("note") and f.get("status", "open") == "open":
+                        decisions.pop(fid, None)
+                        continue
+                    old = decisions.get(fid, {})
+                    # При цепочке А, А+Б, Б сверяем с пунктами, которые видел человек.
+                    if not old.get("source_ids") or any(f.get(k) != old.get(k) for k in ("status", "note")):
+                        decisions[fid] = {k: f[k] for k in ("title", "status", "note", "source_ids", "legal_refs") if k in f}
+                        decisions[fid]["run_id"] = d["analysis"].get("run_id")
+                    if stale:
+                        decisions[fid]["archived"] = True
+                _archive_removed(d, removed)
                 for finding in result.get("findings", []):
                     old = previous.get(finding["id"], {})
                     finding.update(status=old.get("status", "open"), note=old.get("note", ""))
                 if saved is None:
                     d.pop(ANSWERS_KEY, None)  # ответы прежнего разбора; новые запишет шаг рисков
+                    d.pop(more_risks.KEY, None)  # и найденное кнопкой «Поискать ещё»: человек запустит заново
                 else:
                     result["fields"] = d["fields"]  # условия от стороны не зависят
                     result["findings"] = to_document_findings(result["findings"], saved, d["_model_decisions"])
+                if plans.get("risks_model", {}).get("state") != "pending":
+                    archive_missing_decisions(d, result["findings"])
                 for key in ("profile", "fields", "findings", "suggestions", "coverage", "analysis"):
                     d[key] = deepcopy(result[key])
                 d.update(status=status, stage="Готово с ограничениями", progress={"done": 1, "total": 1},
@@ -465,6 +595,29 @@ class Jobs:
             if status == "cancelled":
                 self._complete_cancellation(identifier, run_id)
 
+    def _ask_kind(self, step: ModelStep | None, doc: dict, trace: Trace, cancelled: Callable[[], bool]) -> dict:
+        """Спросить модель о типе договора. Нельзя или не вышло: {"by": "words"}, тип остаётся за кодом."""
+        text = kind.contract_text(more_risks.readable(doc))
+        refused = ("model_steps_disabled" if step is None else "ocr_needs_review" if not text
+                   else "cloud_not_allowed" if not cloud_allows(step, doc) else step.stop_reason())
+        if refused:
+            with trace.span("jobs.kind", fallback=refused):
+                return {"by": "words"}
+        asker = more_risks.Asker(more_risks.MoreResult(), partial(trace.span, provider=step.model.provider, model=step.model.name,
+                                                                  prompt_version=kind.PROMPT_VERSION), attempts=1)
+        replies: queue.Queue = queue.Queue()
+        # Начатый вызов не прервать. Он идёт в своём потоке, чтобы кнопка «Остановить» и срок действовали сразу.
+        threading.Thread(target=lambda: replies.put(asker.ask(step.model, *kind.kind_request(text), "jobs.kind")[0]),
+                         daemon=True, name="punkt-v2-kind").start()
+        deadline = time.monotonic() + KIND_DEADLINE_SECONDS.get(step.model.provider, DEFAULT_KIND_DEADLINE)
+        while time.monotonic() < deadline and not cancelled():
+            with suppress(queue.Empty):
+                reply = replies.get(timeout=0.1)
+                if reply is None:
+                    break
+                return {"by": "model", "profile": kind.profile_of(reply)}
+        return {"by": "words"}
+
     # --- Условия и риски моделью ------------------------------------------------------
 
     def _model_plan(self, step: ModelStep | None, doc: dict, profile: str, trace: Trace) -> dict:
@@ -479,12 +632,9 @@ class Jobs:
             with trace.span("jobs.model_gate", fallback="model_steps_disabled" if self.has_model else "no_model"):
                 return {}
         keys = [k for k, on in (("fields_model", step.fields), ("risks_model", step.risks)) if on]
-        try:
-            if step.model.provider == "dev_cloud":
-                if step.registry is None:
-                    raise CloudNotAllowed("open_data_registry_missing")
-                open_data_gate("dev_cloud", [f.get("sha256", "") for f in doc["files"]], step.registry)
-        except CloudNotAllowed:
+        if doc["spans"] and all(map(ocr_unconfirmed, doc["spans"])):
+            return {k: {"state": "skipped", "reason": "ocr_needs_review"} for k in keys}
+        if not cloud_allows(step, doc):
             with trace.span("jobs.model_gate", provider=step.model.provider, fallback="cloud_not_allowed"):
                 return {k: {"state": "skipped", "reason": "cloud_not_allowed"} for k in keys}
         versions = {"fields_model": FIELDS_PROMPT_VERSION, "risks_model": RISKS_PROMPT_VERSION}
@@ -509,6 +659,8 @@ class Jobs:
                 if ((doc.get("analysis") or {}).get(key) or {}).get("state") == "pending":
                     self.store.update(doc["id"], lambda d, key=key: finish_model_step(
                         d, key, {**d["analysis"][key], "state": "interrupted", "reason": "server_restarted"}))
+            if more_risks.job_of(doc).get("state") == "pending":
+                self.store.update(doc["id"], lambda d: d[more_risks.KEY]["job"].update(state="interrupted", message=MORE_RESTARTED))
 
     def _fields_loop(self) -> None:
         while not self.stopping.is_set():
@@ -522,8 +674,23 @@ class Jobs:
                 self._run_step(step, identifier, run_id, "risks_model", self._risks_work)
             except Exception:  # noqa: BLE001. Поток один: сбой записи не должен его убить
                 event(self.logger, "fields_storage_error", run_id=run_id, document_id=identifier)
+                # После сбоя первого шага второй уже не запустится. Пробуем отдельную транзакцию.
+                with suppress(Exception):
+                    self._interrupt_steps(identifier, run_id, STEP_KEYS, "storage_error")
             finally:
                 self.fields_queue.task_done()
+
+    def _interrupt_steps(self, identifier: str, run_id: str, keys: tuple[str, ...], reason: str) -> None:
+        def mark(d: dict) -> None:
+            if d.get("run_id") != run_id:
+                raise RunConflict("run_context_changed")
+            for key in keys:
+                step = (d.get("analysis") or {}).get(key) or {}
+                if step.get("state") == "pending":
+                    finish_model_step(d, key, {**step, "state": "interrupted", "reason": reason})
+
+        with self.lock, suppress(RunConflict):
+            self.store.update(identifier, mark)
 
     def _run_step(self, step: ModelStep, identifier: str, run_id: str, key: str, work) -> None:
         """Один шаг модели для документа, уже готового с правилами. Пишет только в свой запуск.
@@ -532,10 +699,19 @@ class Jobs:
         для analysis[key] и функцию, меняющую документ (None: менять нечего).
         """
         doc = self.store.get(identifier)
+        if doc is None:
+            return
+
+        def spans_signature(d: dict) -> tuple:
+            # Подтверждение скана не меняет source_revision.
+            return tuple((s.get("id"), s.get("revision"), s.get("quality"), s.get("_ocr_review")) for s in d.get("spans", []))
+
+        initial_spans = spans_signature(doc)
 
         def same_run(d: dict | None) -> bool:
             return (d is not None and d.get("run_id") == run_id and d.get("status") in READY_STATUSES
-                    and all(d.get(k) == doc.get(k) for k in ("source_revision", "profile", "party")))
+                    and all(d.get(k) == doc.get(k) for k in ("source_revision", "profile", "party"))
+                    and spans_signature(d) == initial_spans)
 
         if not same_run(doc) or ((doc.get("analysis") or {}).get(key) or {}).get("state") != "pending":
             return
@@ -563,6 +739,8 @@ class Jobs:
         else:
             if stopped in ("server_stopping", "document_changed"):
                 trace.end("ok", fallback=stopped)  # результат уже никому не нужен: не пишем
+                if stopped == "document_changed":
+                    self._interrupt_steps(identifier, run_id, (key,), stopped)
                 return
             summary.update(done)
             if stopped in STOP_REASONS:
@@ -585,7 +763,7 @@ class Jobs:
             try:
                 self.store.update(identifier, apply)
             except RunConflict:
-                return  # документ изменился за время вызова модели: новый разбор сделает своё
+                self._interrupt_steps(identifier, run_id, (key,), "document_changed")
 
     def _fields_work(self, step: ModelStep, doc: dict, span, stop):
         """Условия моделью (fields.py): поля документа из правил и ответа модели."""
@@ -632,6 +810,108 @@ class Jobs:
         trace = {"llm_count": shown, "rules_count": len(rules), "input_tokens": result.input_tokens,
                  "output_tokens": result.output_tokens}
         return stopped, done, change, trace
+
+    # --- «Поискать ещё» (more_risks.py) ------------------------------------------------
+
+    def start_more(self, identifier: str, step: ModelStep) -> dict | None:
+        """Начать поиск. Уже идёт: договор возвращается как есть. Прежний итог остаётся, пока нет нового."""
+        with self.lock:
+            if identifier in self.events:
+                raise JobBusy("Дождитесь окончания разбора.")
+            doc = self.store.get(identifier)
+            if doc is None or more_risks.running(doc):
+                return doc
+            token, cancel = uuid.uuid4().hex, threading.Event()
+
+            def begin(d: dict) -> None:
+                d[more_risks.KEY] = {**more_risks.cache_of(d), "job": more_risks.new_job(d, token, step.model)}
+            doc = self.store.update(identifier, begin)
+            self.more_flags[identifier] = cancel
+            self.more_queue.put((identifier, token, step, cancel))
+            return doc
+
+    def cancel_more(self, identifier: str) -> dict | None:
+        """Остановить поиск. На странице он остановлен сразу; начатый вызов модели закончится, следующих не будет."""
+        with self.lock:
+            if flag := self.more_flags.get(identifier):
+                flag.set()
+            doc = self.store.get(identifier)
+            if not more_risks.running(doc):
+                return doc
+            return self.store.update(identifier, lambda d: d[more_risks.KEY]["job"].update(state="cancelled"))
+
+    def _more_loop(self) -> None:
+        while not self.stopping.is_set():
+            try:
+                identifier, token, step, cancel = self.more_queue.get(timeout=0.25)
+            except queue.Empty:
+                continue
+            try:
+                self._run_more(identifier, token, step, cancel)
+            except Exception:  # noqa: BLE001. Поток один: сбой записи не должен его убить
+                event(self.logger, "more_storage_error", document_id=identifier)
+            finally:
+                with self.lock:
+                    if self.more_flags.get(identifier) is cancel:
+                        self.more_flags.pop(identifier)
+                self.more_queue.task_done()
+
+    def _run_more(self, identifier: str, token: str, step: ModelStep, cancel: threading.Event) -> None:
+        """Один поиск. Пишет только в свой запуск: отменённый, прежнего разбора или удалённого договора не записывается."""
+        doc = self.store.get(identifier)
+        if not more_risks.running(doc, token):
+            return
+        job, started = more_risks.job_of(doc), time.monotonic()
+        deadline = started + MORE_DEADLINE_SECONDS.get(step.model.provider, DEFAULT_MORE_DEADLINE)
+
+        def write(result: dict | None = None, **changes) -> None:
+            def apply(d: dict) -> None:
+                if not more_risks.running(d, token):
+                    raise RunConflict("run_context_changed")
+                d[more_risks.KEY]["job"].update(changes)
+                if result is not None:
+                    d[more_risks.KEY]["result"] = result
+            with self.lock:
+                if not self.stopping.is_set():
+                    self.store.update(identifier, apply)
+
+        def stop() -> str | None:
+            if self.stopping.is_set():
+                return "server_stopping"
+            if cancel.is_set() or not more_risks.running(self.store.get(identifier), token):
+                return "cancelled"
+            return step.stop_reason() or ("timeout" if time.monotonic() >= deadline else None)
+
+        trace = Trace(self.logger, "jobs.more_risks", document_id=identifier, provider=step.model.provider, model=step.model.name,
+                      prompt_version=job["prompt_version"])
+        try:
+            result = more_risks.search(doc, step.model, finder=step.finder, registry=step.registry, span=trace.span, stop=stop,
+                                       progress=lambda stage, done, total: write(stage=stage, done=done, total=total))
+            reason = result.stopped or next(iter(result.errors), None)
+            counts = {"calls": result.calls, "input_tokens": result.input_tokens, "output_tokens": result.output_tokens}
+            previous = more_risks.saved_result(doc)
+            keep = previous and not previous["unread"] and not previous["unverified"] and (result.unread or result.unverified)
+            if (result.nothing_read or keep) and result.stopped not in ("server_stopping", "cancelled"):
+                stopped = result.stopped in STOP_REASONS
+                trace.end("error", error_code=reason, **counts)
+                write(state="interrupted" if stopped else "failed", message=STOP_REASONS[result.stopped] + ", поиск остановлен." if stopped
+                      else MORE_TIMEOUT if result.stopped == "timeout" else MORE_FAILED)
+                return
+            trace.end("ok", fallback=result.stopped, candidate_count=result.found, llm_count=len(result.items), **counts)
+            if result.stopped in ("server_stopping", "cancelled"):
+                return
+            message = (STOP_REASONS[result.stopped] + ", поиск остановлен." if result.stopped in STOP_REASONS
+                       else MORE_TIMEOUT if result.stopped == "timeout" else "")
+            write({**more_risks.to_save(result, job), **counts, "duration_ms": round((time.monotonic() - started) * 1000)},
+                  state="done", message=message)
+        except RunConflict:
+            trace.end("ok", fallback="cancelled")  # остановили, разобрали заново или удалили: результат не нужен
+        except Exception as exc:  # noqa: BLE001. Сбой поиска: договор и замечания остаются как были
+            code = getattr(exc, "code", None) or type(exc).__name__
+            trace.end("error", error_code=code)
+            event(self.logger, "more_risks_failed", document_id=identifier, error_code=code)
+            with suppress(RunConflict):
+                write(state="failed", message=MORE_FAILED)
 
     def _complete_cancellation(self, identifier: str, run_id: str) -> None:
         with self.lock:

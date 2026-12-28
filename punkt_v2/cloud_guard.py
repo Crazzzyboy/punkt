@@ -211,8 +211,17 @@ class GuardedTransport(httpx.BaseTransport):
     def worst_case_rub(self, body: bytes) -> float:
         """Больше вызов стоить не должен: токен на каждый байт (короче токена не бывает, а цифры модель
         и читает по одной) и ответ на весь лимит. Обычный русский текст выходит в несколько раз дешевле."""
-        return (len(body) * self.price.input_rub + self.max_output_tokens * self.price.output_rub) \
+        return (len(body) * self.price.input_rub + self._output_limit(body) * self.price.output_rub) \
             / 1e6 * ESTIMATE_MARGIN
+
+    def _output_limit(self, body: bytes) -> int:
+        """Предел ответа из самого запроса: у поиска «Ещё стоит прочитать» он больше обычного (models.with_limit)."""
+        try:
+            asked = json.loads(body)
+            limits = [asked.get(key) for key in ("max_completion_tokens", "max_tokens")]
+        except (ValueError, AttributeError):
+            return self.max_output_tokens
+        return max([self.max_output_tokens, *(n for n in limits if isinstance(n, int))])
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         if self.permit.revoked:

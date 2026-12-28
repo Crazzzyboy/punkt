@@ -260,7 +260,7 @@ def test_model_name_matches_the_server():
 def test_button_names_in_texts_are_real():
     """Кнопку переименовали: старое имя не должно остаться в подсказках."""
     names = {p.stem for p in BUTTONS.glob("*.cmd")}
-    texts = [BUTTONS / "служебное" / "helper.py", ROOT / "README.md", BUTTONS / "Что попробовать.md", *BUTTONS.glob("*.cmd")]
+    texts = [BUTTONS / "служебное" / "helper.py", ROOT / "README.md", ROOT / "docs" / "SETUP.md", BUTTONS / "Что попробовать.md", *BUTTONS.glob("*.cmd")]
     for path in texts:
         text = path.read_text(encoding="utf-8").replace("^", "")
         for name in re.findall(r"[«`]([0-4] [А-Я][^»`]*\))[»`]", text):

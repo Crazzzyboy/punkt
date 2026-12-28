@@ -1001,7 +1001,7 @@ def _swapped_word(word: str) -> bool:
             return True
         if _ROMAN_PART.fullmatch(part):
             continue
-        if digits:  # «3a» (строчные двойники рядом с цифрой) — подмена, «DEMO-01» — код
+        if digits:  # «3a» (строчные двойники рядом с цифрой): подмена, «DEMO-01»: код
             if part.islower() and set(part) <= _LOOKALIKE:
                 return True
             continue

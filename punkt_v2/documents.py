@@ -8,14 +8,15 @@ from __future__ import annotations
 import hashlib
 import json
 
-from app.analysis import _INJECTION, describe_edit_changes, missing_key_fields, missing_key_text
-from app.brief import build_brief
+from app.analysis import OCR_WARNING, _INJECTION, describe_edit_changes, missing_key_fields, missing_key_text
+from app.brief import build_brief, visible_findings
 from app.exporting import public
 from app.review_history import legal_snapshot_hash
 from app.risk_help import risk_help
-from app.source_coverage import ocr_text_reviewed, present_source_coverage
+from app.source_coverage import ocr_text_reviewed, ocr_unconfirmed, present_source_coverage
 from app.storage import now
 
+from . import more_risks
 from .risks import counterparty_question, rule_for_other_side, shown_title
 from .source_marks import clean_saved
 
@@ -101,12 +102,28 @@ def shown_document(doc: dict) -> dict:
     видит сторона, у которой это право (risks.rule_for_other_side). «Не все ключевые условия найдены» правила
     пишут до модели: после неё список берётся из тех же полей, что «Главное в договоре», а если всё
     нашлось, замечания нет. Запись, её id, решение и заметка остаются прежними.
+    more_risks: блок «Ещё стоит прочитать» для выбранной стороны, если поиск запускали (more_risks.view).
     """
     doc = clean_saved(doc)
+    reviewed = {s["id"] for s in doc.get("spans", []) if ocr_text_reviewed(s)}
+    unsure = {s["id"] for s in doc.get("spans", []) if ocr_unconfirmed(s)}
+    analysis = doc.get("analysis", {})
+    warnings = analysis.get("warnings", [])
+    if unsure or (reviewed and OCR_WARNING in warnings):
+        note = ("Модель не проверила неподтверждённые фрагменты скана. Сверьте текст с оригиналом и повторите разбор."
+                if unsure else "Текст скана подтверждён. Повторите разбор, чтобы учесть его в условиях и рисках.")
+        doc["analysis"] = {**analysis, "warnings": [w for w in warnings if w != OCR_WARNING] + [note]}
+    if unsure:
+        # В старых разборах неподтверждённую сумму могли сохранить как расхождение.
+        doc["fields"] = [{**f, "other_sums": [i for i in f["other_sums"] if i not in unsure]} if f.get("other_sums") else f
+                         for f in doc["fields"]]
     profile = doc.get("profile", "")
     missing = missing_key_fields(doc.get("fields", []), profile)
     findings = []
     for finding in doc.get("findings", []):
+        if (finding.get("rule_id") == "ocr_review" and set(finding.get("source_ids", [])) <= reviewed
+                and not finding.get("note") and finding.get("status", "open") == "open"):
+            continue
         if finding.get("rule_id") == "missing_key_term":
             if not missing:
                 continue
@@ -116,7 +133,8 @@ def shown_document(doc: dict) -> dict:
         findings.append({**finding, "title": shown_title(finding, profile), "question": counterparty_question(finding, profile, missing)})
     history = [{**review, "findings": [{**f, "title": shown_title(f, review.get("profile", ""))} for f in review.get("findings", [])]}
                for review in doc.get("review_history", [])]
-    return {**doc, "findings": findings, **({"review_history": history} if history else {})}
+    more = more_risks.view(doc, visible_findings(findings))
+    return {**doc, "findings": findings, **({"review_history": history} if history else {}), **({"more_risks": more} if more else {})}
 
 
 def present_document(doc: dict) -> dict:
@@ -133,10 +151,7 @@ def present_document(doc: dict) -> dict:
     result["brief"] = build_brief(doc)
     result["chat_draft"] = public(doc.get("_chat_draft", {}))
     result["edit_tokens"] = document_tokens(doc)
-    # Замечание «Нужно подтвердить распознанный текст» не показываем, когда человек подтвердил все его фрагменты.
-    reviewed = {s["id"] for s in doc.get("spans", []) if ocr_text_reviewed(s)}
-    result["findings"] = [present_finding(f, doc) for f in doc.get("findings", [])
-                          if not (f.get("rule_id") == "ocr_review" and set(f.get("source_ids", [])) <= reviewed)]
+    result["findings"] = [present_finding(f, doc) for f in doc.get("findings", [])]
     result["suggestions"] = [_present_suggestion(s, doc) for s in doc.get("suggestions", [])]
     result["sol_report"] = None
     result["sol_messages"] = []

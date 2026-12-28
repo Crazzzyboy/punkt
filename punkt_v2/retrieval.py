@@ -41,7 +41,7 @@ RETRIEVERS: tuple[str, ...] = ("legacy", "e5")
 E5_MODEL = "intfloat/multilingual-e5-small"
 # Те же веса в других форматах (ещё около 1,8 ГБ): серверу они не нужны и не скачиваются.
 E5_SKIP = ["onnx/*", "openvino/*", "pytorch_model.bin"]
-# e5 обучали на парах «запрос — отрывок» с этими метками в начале текста. Модель
+# e5 обучали на парах «запрос, отрывок» с этими метками в начале текста. Модель
 # кодирует вопрос и фрагмент по-разному, и без меток качество поиска падает.
 QUERY_PREFIX = "query: "
 PASSAGE_PREFIX = "passage: "
@@ -203,7 +203,7 @@ class E5Encoder:
                 "model": self.name, "revision": self.revision, "load_seconds": self.load_seconds}
 
     def encode(self, texts: list[str], prompt: str):
-        """Векторы текстов. normalize_embeddings: длина каждого вектора 1, тогда
+        """Векторы текстов. Длина каждого вектора 1, тогда
         скалярное произведение векторов равно косинусу угла между ними, и сравнение
         вопроса со всеми фрагментами сводится к одному умножению матрицы на вектор."""
         with self._encode_lock:
@@ -217,7 +217,7 @@ class E5Encoder:
 def index_text(span: dict) -> str:
     """Текст фрагмента для индекса: заголовок раздела и начало родительского пункта
     (поле context из segment.py) плюс сам текст. Контекст только помогает найти
-    фрагмент; цитатой остаётся span["text"]. Как в опыте (E5_CONTEXT=True).
+    фрагмент; цитатой остаётся span["text"].
     Латинские двойники в русских словах заменены: e5 не знает слова «аpенда» с латинской p."""
     context = span.get("context") or ""
     return fold_lookalikes(f"{context}\n{span['text']}" if context else span["text"])

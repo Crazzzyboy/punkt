@@ -189,6 +189,15 @@ class ChatStructuredModel:
     def last_usage(self) -> dict[str, int]:
         return getattr(self._usage, "value", {})
 
+    def with_limit(self, max_tokens: int) -> ChatStructuredModel:
+        """Та же модель с другим пределом ответа: сеть, замок, проверки и учёт расходов общие."""
+        wrapped = isinstance(self.chat, _Chat)
+        chat = (self.chat.chat if wrapped else self.chat).model_copy(
+            update={"num_predict" if self.provider == "ollama" else "max_tokens": max_tokens})
+        return ChatStructuredModel(_Chat(chat) if wrapped else chat, provider=self.provider, name=self.name, method=self.method,
+                                   retries=self.retries, backoff=self.backoff, sleep=self.sleep, before_call=self.before_call,
+                                   lock=self.lock, health=self._health)
+
     def answer(self, schema: type[BaseModel], system: str, prompt: str) -> BaseModel:
         if self.before_call:
             self.before_call()

@@ -154,7 +154,7 @@ def outcome(row: dict) -> str:
 def load_references(ids: set[str]) -> dict[str, dict]:
     """Эталонные ответы: 60 старых вопросов из answers_v2.json, у новых типов и закрытого набора эталон лежит в самом вопросе."""
     references = {a["id"]: a for a in json.loads(ANSWERS.read_text(encoding="utf-8"))}
-    for name in ("questions_types", "holdout_questions"):
+    for name in ("questions_types", "holdout_questions", "holdout_2_questions"):
         if ids - references.keys():
             references |= {q["id"]: q for q in types_sets.load(name, "all")}
     if missing := ids - references.keys():

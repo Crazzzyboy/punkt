@@ -14,10 +14,11 @@ from app.source_coverage import confirmed_view
 from punkt_v2 import risks
 from punkt_v2.api import create_app
 from punkt_v2.number_check import numbers_disagree
-from punkt_v2.qa_graph import model_text_supported, other_end_dates
+from punkt_v2.qa_graph import other_end_dates
 from punkt_v2.risks import ANSWERS_KEY, TOPIC, check_answer, for_side, penalty_loser, side_names
 from punkt_v2.settings import Settings, ensure_reading_font
 
+from condition_text import condition_text_supported
 from test_documents_api import upload, wait
 
 
@@ -26,8 +27,8 @@ from test_documents_api import upload, wait
 @pytest.mark.parametrize("dash", ["-", " - ", "–", "/", " -"])
 def test_dates_joined_without_spaces(dash):
     clause = f"Срок аренды: 01.02.2027{dash}31.12.2027."
-    assert model_text_supported("Аренда с 1 февраля по 31 декабря 2027 года.", clause)
-    assert not model_text_supported("Аренда с 1 февраля по 30 декабря 2027 года.", clause)
+    assert condition_text_supported("Аренда с 1 февраля по 31 декабря 2027 года.", clause)
+    assert not condition_text_supported("Аренда с 1 февраля по 30 декабря 2027 года.", clause)
 
 
 # --- 2. «Другая дата окончания» только о том же окончании ---
@@ -95,7 +96,7 @@ def test_a_word_formula_is_reported_as_not_read(tmp_path, formula):
     ("В договоре три разных срока: 24 месяца и 12 месяцев.", "Гарантия 24 месяца.\nГарантийный срок 12 месяцев.", False),
 ])
 def test_count_of_places(answer, clause, ok):
-    assert model_text_supported(answer, clause) is ok
+    assert condition_text_supported(answer, clause) is ok
 
 
 # --- 6. «10 дней» и «10 рабочих дней» расходятся; 12. «За каждый день» не срок в один день ---
@@ -106,9 +107,9 @@ def test_kind_of_days_is_a_disagreement():
 
 
 def test_every_day_of_delay_is_not_a_term():
-    assert not model_text_supported("Оплатить нужно в течение 1 дня.", "Пеня 0,1% за каждый день просрочки.")
-    assert not model_text_supported("Гарантия 1 год.", "Плата индексируется раз в год.")
-    assert model_text_supported("Пеня 0,1% за каждый день просрочки.", "Пеня 0,1% за каждый день просрочки.")
+    assert not condition_text_supported("Оплатить нужно в течение 1 дня.", "Пеня 0,1% за каждый день просрочки.")
+    assert not condition_text_supported("Гарантия 1 год.", "Плата индексируется раз в год.")
+    assert condition_text_supported("Пеня 0,1% за каждый день просрочки.", "Пеня 0,1% за каждый день просрочки.")
 
 
 # --- 8. Скан, который человек проверил ---

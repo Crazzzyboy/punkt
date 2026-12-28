@@ -16,6 +16,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+from pydantic import ConfigDict, create_model
 
 from punkt_v2.cloud_guard import (CHUNK_BYTES, ESTIMATE_MARGIN, CloudPermit, CloudStopped, GuardedTransport, Spending,
                                   call_cost)
@@ -62,12 +63,15 @@ def spending(tmp_path):
 
 def test_request_and_cost_of_the_measured_model_are_the_same(spending):
     """qwen3.5-9b в облаке: запрос байт в байт тот, которым сделан замер 23–24.12.2026, негодный ответ и расход прежние."""
+    # Схема того замера: без поля needs_calculation, которое появилось 27.12.2026.
+    schema = create_model("ContractAnswer", __config__=ConfigDict(extra="forbid"),
+                          **{k: (f.annotation, f) for k, f in SCHEMA.model_fields.items() if k != "needs_calculation"})
     server = Server(completion({"tool_calls": [tool_call({**GOOD, "source_ids": ["s9"]})]}, "tool_calls"))
     model = make_cloud_model("aitunnel", "qwen3.5-9b", key="k", transport=httpx.MockTransport(server),
                              guard=lambda t: GuardedTransport(t, permit=CloudPermit(), spending=spending, price=PRICE,
                                                               model="qwen3.5-9b", max_output_tokens=2048))
     with pytest.raises(ModelBoundaryError, match="model_schema_invalid"):
-        model.answer(SCHEMA, "система", "вопрос")
+        model.answer(schema, "система", "вопрос")
     assert len(server.requests) == 1 and hashlib.sha256(server.requests[0].content).hexdigest() == (
         "11cd5ba63c3462a9bf571fe466a2a20bf7e12a88e565475e3cc5347085f6da69"), server.bodies
     assert rows(spending) == [("estimated", 4185)]

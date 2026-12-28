@@ -5,13 +5,16 @@
 """
 from __future__ import annotations
 
+import shutil
 import sqlite3
 import threading
+from contextlib import suppress
 from pathlib import Path
 
 from app.observability import make_logger
 from app.storage import DATABASE_NAME, Store
 
+from .demo import check_data_dir
 from .jobs import Jobs
 from .locking import DataDirectoryLock
 from .retrieval import E5Search
@@ -40,19 +43,30 @@ def damaged_database(data_dir: Path) -> str | None:
         "переименуйте файл и запустите Пункт снова: загруженные договоры останутся в папке documents рядом.")
 
 
+DELETED_PREFIX = ".deleted-"  # каталог удалённого договора, пока его файлы стирают (api.py: delete_document)
+
+
 class Runtime:
     def __init__(self, data_dir: Path, *, queue_size: int = 24, semantic: E5Search | None = None,
-                 has_model: bool = False):
+                 has_model: bool = False, demo: bool = False):
         self.data_dir = data_dir
         # Замок первым: второй сервер на тот же каталог не должен тронуть базу.
         self.directory_lock = DataDirectoryLock(data_dir)
         self.logger = None
         try:
+            check_data_dir(data_dir, demo)
             for name in ("documents", "logs", "tmp"):
                 (data_dir / name).mkdir(exist_ok=True)
             # Хранилище app/storage.py (SQLite, документ целиком в JSON, короткие
             # транзакции BEGIN IMMEDIATE). На Windows работает без изменений.
             self.store = Store(data_dir)
+            for folder in list((data_dir / "documents").glob(DELETED_PREFIX + "*")):
+                identifier = folder.name.removeprefix(DELETED_PREFIX)
+                if self.store.get(identifier) is None:  # договор удалён, а файлы стереть не дали
+                    shutil.rmtree(folder, ignore_errors=True)
+                else:  # остановились между переименованием и удалением записи: договор ещё в списке
+                    with suppress(OSError):
+                        folder.replace(folder.with_name(identifier))
             self.logger = make_logger(data_dir / "logs")
             # Разборы, прерванные прошлой остановкой, получают статус «прервано».
             self.store.recover()

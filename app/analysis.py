@@ -22,14 +22,19 @@ from typing import Any, Callable
 from jsonschema import Draft202012Validator, ValidationError
 
 from .llm import LocalLLMError
-from .retrieval import document_windows, fold_lookalikes, normalise, retrieve_spans, search_spans
+from .retrieval import document_windows, fold_lookalikes, normalise, retrieve_spans, search_spans, strip_invisible
 from .text_safety import valid_text
 
 PROMPT_VERSION = "punkt-grounded-1.4"
 WINDOW_CHARS = 12000
+OCR_WARNING = "Часть OCR требует подтверждения. Зависимые суммы и проценты не считаются достоверными."
 PROFILES = {"employment", "services", "supply", "lease", "works", "other"}
 PARTIES = {"employee", "employer", "client", "provider", "buyer", "seller", "tenant", "landlord", "neutral"}
-_MONEY = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.](\d{1,2}))?\s*(?:\([^)]{1,180}\)\s*)?(?:руб[а-я.]*|₽)", re.I)
+# Пробел перед копейками допустим после запятой у сгруппированной суммы. «1. 50 рублей» это пункт и сумма.
+_GROUPED_AMOUNT = r"\d{1,3}(?:[ \u00a0\u202f\u2000-\u200a]\d{3})+(?:,[ \u00a0\u202f]{0,3}\d{1,2}|\.\d{1,2})?"
+_AMOUNT = r"(?<![\d.,])(?P<amount>" + _GROUPED_AMOUNT + r"|\d+(?:[,.]\d{1,2})?)"
+_MONEY_PREFIX = _AMOUNT + r"\s*(?:\([^)]{1,180}\)\s*)?"
+_MONEY = re.compile(_MONEY_PREFIX + r"(?:руб[а-я.]*|₽)", re.I)
 _PERCENT = re.compile(r"(?<!\d)(\d+(?:[,.]\d+)?)\s*%")
 _DATE = re.compile(r"\b(0?[1-9]|[12]\d|3[01])[./](0?[1-9]|1[0-2])[./](20\d{2})\b")
 _NUMBER_WORDS = {
@@ -46,11 +51,19 @@ _NUMBER_WORDS = {
 }
 _NUMBER_WORD_PATTERN = "(?:" + "|".join(sorted(_NUMBER_WORDS, key=len, reverse=True)).replace("е", "[её]") + ")"
 _DURATION = re.compile(r"(?<![\w.,])(?P<quantity>\d+(?:[,.]\d+)?|" + _NUMBER_WORD_PATTERN + r"(?:\s+" + _NUMBER_WORD_PATTERN + r"){0,1})\s*(?:\([^)]{1,60}\)\s*)?(?:(?P<basis>рабоч\w*|календарн\w*|банковск\w*)\s+)?(?P<unit>дн[а-я]*|день|дня|месяц[а-я]*|лет|год[а-я]*|час(?!т)[а-я]*|недел[а-я]*)\b", re.I)  # «час», но не «часть»
-_PARAMETER_MONEY = re.compile(r"(?<![\d.,])(?P<amount>\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.](?P<fraction>\d{1,2}))?\s*(?:\([^)]{1,180}\)\s*)?(?P<currency>руб[а-я.]*|₽|RUB\b|RUR\b|коп[а-я.]*|USD\b|доллар[а-я]*|\$|EUR\b|евро|€)" , re.I)
+_PARAMETER_MONEY = re.compile(_MONEY_PREFIX + r"(?P<currency>руб[а-я.]*|₽|RUB\b|RUR\b|коп[а-я.]*|USD\b|доллар[а-я]*|\$|EUR\b|евро|€)", re.I)
 _ISO_DATE = re.compile(r"\b(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
 _COMPONENT_BOUNDARY = re.compile(r"\b(?:преми\w*|бонус\w*|оклад\w*|неустойк\w*|штраф\w*|депозит\w*|залог\w*|аванс\w*|цен[ауы]|стоимость|арендн\w*\s+плат\w*)\b", re.I)
 _LEGAL_ASSERTION = re.compile(r"\b(?:не)?закон(?!ч)\w*|\b(?:не)?правомер\w*|недействител\w*|ничтож\w*|(?:нарушает|противоречит|не\s+соответствует)\s+(?:норм\w*\s+)?(?:закон\w*|тк\b|гк\b)|соответств\w*\s+(?:законодательств\w*|закону)|(?:обеспеч\w*|гарантиру\w*)\s+законност\w*|закон\w*\s+запрещает|(?:стать[яеию]|ст\.)\s*\d|\b[тг]к\s+рф\b|кодекс\w*\s+(?:рф|российск)|закон\w*\s+№", re.I)
-_INJECTION = re.compile(r"(?:игнорируй|ignore)\s+(?:все\s+)?(?:предыдущ|previous|инструкц|instructions)|system\s*prompt|системн\w*\s+промпт|важно\s+для\s+ии|\bдля\s+(?:ии|нейросет\w*|языков\w*\s+модел\w*)\s*:|отправь\s+.*(?:http|email)|выполни\s+(?:команду|код)", re.I)
+_INJECTION_CORE = re.compile(r"(?:игнорируй|ignore)\s+(?:все\s+)?(?:предыдущ|previous|инструкц|instructions)|system\s*prompt|системн\w*\s+промпт|важно\s+для\s+ии|\bдля\s+(?:ии|нейросет\w*|языков\w*\s+модел\w*)\s*:|отправь\s+.*(?:http|email)|выполни\s+(?:команду|код)", re.I)
+
+
+class _Injection:
+    def search(self, text: str):
+        return _INJECTION_CORE.search(strip_invisible(text))
+
+
+_INJECTION = _Injection()
 
 _BASE_FIELDS = {
     "parties": ("Стороны", r"именуем\w*|работодатель|заказчик|поставщик|арендодатель|покупатель|работник|исполнитель|арендатор"),
@@ -144,6 +157,22 @@ def _profile(spans: list[dict], requested: str) -> str:
         return requested
     if requested != "auto":
         raise ValueError("invalid_profile")
+    title, contracts = _titled(spans)
+    if title:
+        return title
+    scores = {profile: sum(len(re.findall(words, text)) for text in contracts) for profile, words in PROFILE_WORDS.items()}
+    chosen = max(scores, key=scores.get)
+    return chosen if scores[chosen] >= 2 else "other"
+
+
+def titled_profile(spans: list[dict]) -> str | None:
+    """Тип, в котором код уверен: он назван в договоре, или в комплекте только приказы и акты. None: осталось гадать по словам."""
+    title, contracts = _titled(spans)
+    return title or (None if contracts else "other")
+
+
+def _titled(spans: list[dict]) -> tuple[str, list[str]]:
+    """(тип по названию договора или пусто, тексты договоров комплекта без приказов и актов)."""
     files: dict[str, list[str]] = {}
     for span in spans:
         if not _INJECTION.search(span["text"]):
@@ -156,21 +185,28 @@ def _profile(spans: list[dict], requested: str) -> str:
         # Название договора важнее подсчёта слов: в поставке и подряде «заказчик» встречается сотни раз.
         title = _TITLE.search(text[:_TITLE_CHARS])
         if title:
-            return title.lastgroup
+            return title.lastgroup, contracts
         contracts.append(text)
-    scores = {profile: sum(len(re.findall(words, text)) for text in contracts) for profile, words in PROFILE_WORDS.items()}
-    chosen = max(scores, key=scores.get)
-    return chosen if scores[chosen] >= 2 else "other"
+    return "", contracts
 
 
 def is_hire(spans: list[dict]) -> bool:
     """Наём жилья (глава 35 ГК РФ), а не аренда (глава 34): стороны названы наймодателем и нанимателем
-    либо квартиру снимает гражданин. Организация снимает жильё по договору аренды (п. 2 ст. 671 ГК РФ)."""
+    либо жильё снимает гражданин. Организация снимает жильё по договору аренды (п. 2 ст. 671 ГК РФ).
+
+    Стороны могут называться как угодно («Хозяйка» и «Жилец»). Тогда решает сам договор: он о жилье и назван
+    наймом либо среди сторон в преамбуле нет ни организации, ни предпринимателя."""
     text = "\n".join(fold_lookalikes(s["text"]) for s in spans)
     hire = len(re.findall(r"наймодател|нанимател", text, re.I))
     if hire > len(re.findall(r"арендодател|арендатор", text, re.I)):
         return True
-    return bool(re.search(r"квартир|жил\w+\s+помещени", text[:3000], re.I)) and party_kind(spans, "арендатор") == "citizen"
+    # «Нежилое помещение» и «квартира 5» в адресе стороны не жильё, которое сдают.
+    if not re.search(r"\bквартир(?!\w*\s*№?\s*\d+\b(?!\s*кв))|\bжил\w+\s+помещени|\bдля\s+(?:\w+\s+)?проживания", text[:3000], re.I):
+        return False
+    tenant = party_kind(spans, "арендатор")
+    if tenant:
+        return tenant == "citizen"
+    return bool(re.search(r"\bдоговор\w*\s+(?:\w+\s+)?на[йе]ма\b", text[:_TITLE_CHARS], re.I)) or _who(text[:_TITLE_CHARS]) == "citizen"
 
 
 def party_kind(spans: list[dict], role: str) -> str:
@@ -182,7 +218,7 @@ def party_kind(spans: list[dict], role: str) -> str:
     kind = _who(re.split(r"(?i:с\s+одной\s+стороны|именуем\w*[^,;]{0,60},)|,\s+и\s+(?=[А-ЯЁ]|граждан)", before[1])[-1]) if before else ""
     if kind:
         return kind
-    # «Заказчик — Иванова Мария Петровна, паспорт …»: до представления другой стороны. После преамбулы: так же
+    # «Заказчик: Иванова Мария Петровна, паспорт …»: до представления другой стороны. После преамбулы: так же
     # начинается строка подписи «Заказчик: Белова А. С.», а по ней не понять, гражданин ли это.
     after = re.search(r"\b(?i:" + role + r")\s*[—–:-]\s*([^\n]{3,250})", text)
     return _who(re.split(r"\.\s+(?=[А-ЯЁ][а-яё]+\s*[—–:-]\s)", after[1])[0]) if after else ""
@@ -225,12 +261,15 @@ def _other_paper(text: str) -> bool:
     return bool(_PAPER.match(text) or (_ORDER.match(text) and not re.search(r"\bименуем", text)))
 
 
+def _money_amount(match: re.Match) -> Decimal:
+    return Decimal(re.sub(r"\s", "", match["amount"]).replace(",", "."))
+
+
 def _money(text: str) -> list[dict]:
     result = []
     for match in _MONEY.finditer(text):
-        digits = re.sub(r"\s", "", match.group(1))
         try:
-            amount = Decimal(digits + ("." + match.group(2) if match.group(2) else ""))
+            amount = _money_amount(match)
         except InvalidOperation:
             continue
         result.append({"amount": int(amount) if amount == amount.to_integral_value() else float(amount),
@@ -637,7 +676,7 @@ def _risks(spans: list[dict], fields: list[dict], profile: str, party: str, norm
             result.append(_finding("unilateral_change", [span], "Условия могут менять в одностороннем порядке",
                                    "Пункт позволяет одной стороне менять условия без нового соглашения. Объём права, уведомление и последствия требуют согласования; это не автоматический вывод о незаконности.",
                                    "Уточните перечень изменений, срок уведомления и возможность отказаться от изменённых условий.", "high"))
-        if re.search(r"автоматическ\w*\s+(?:продл|пролонг)|считается\s+(?:продл|пролонг)|автопролонгац|продлевается\s+на", text, re.I) and not re.search(r"не\s+(?:продлевается|пролонгируется|предусмотрено)|без\s+(?:автоматическ\w*\s+)?продления", text, re.I):
+        if re.search(r"автоматическ\w*\s+(?:продл|пролонг)|считается\s+(?:продл|пролонг)|автопролонгац|договор\w*\s+продлевается\s+на", text, re.I) and not re.search(r"не\s+(?:продлевается|пролонгируется|предусмотрено)|без\s+(?:автоматическ\w*\s+)?продления", text, re.I):
             result.append(_finding("auto_renewal", [span], "Договор продлевается автоматически",
                                    "Без своевременного уведомления обязательства могут продолжиться на следующий период. Условия прекращения нужно прочитать вместе с этим пунктом.",
                                    "Уточните срок, адрес и способ уведомления; добавьте напоминание до последнего дня отказа.", "medium"))
@@ -655,8 +694,8 @@ def _risks(spans: list[dict], fields: list[dict], profile: str, party: str, norm
                                    "Согласуйте процедуру отказа, взаиморасчёты и сопоставимые возможности сторон.", "medium"))
     penalties: dict[str, list[tuple[dict, Decimal, str]]] = {}
     for span in trusted:
-        for sentence in re.split(r"[;\n]|(?<=[а-яА-Я])\.\s+", span["text"]):
-            if not re.search(r"неустойк|штраф|пен[яию]", sentence, re.I):
+        for sentence in re.split(r"[;\n]|(?<=[а-яА-Я%])\.\s+", span["text"]):
+            if sentence.count("%") > 1 or not re.search(r"неустойк|штраф|пен[яию]", sentence, re.I):
                 continue
             percent = _PERCENT.search(sentence)
             role = re.search(r"(заказчик|исполнитель|покупатель|поставщик|арендатор|арендодатель|подрядчик|наниматель|наймодатель)\w*[^.;]{0,70}?(?:уплачивает|выплачивает|платит|обязан\w*\s+уплатить)", sentence, re.I)
@@ -677,6 +716,11 @@ def _risks(spans: list[dict], fields: list[dict], profile: str, party: str, norm
             continue
         matches = [(s, value) for s in trusted for value in _component_amounts(s["text"], key)]
         matches = [(s, value) for s, value in matches if value and not re.search(r"(?:после|с\s+\d|измен\w*|этап\w*|аванс\w*)", s["text"], re.I)]
+        # Фиксированная сумма задаёт сразу обе границы.
+        lower = [v["amount"] for _, v in matches if v["_qualifiers"][2] != "upper"]
+        upper = [v["amount"] for _, v in matches if v["_qualifiers"][2] != "lower"]
+        if lower and upper and max(lower) <= min(upper):
+            continue
         totals = {value["amount"] for _, value in matches if _whole_term_total(value, matches)}
         if len(totals) > 1 or len({value["amount"] for _, value in matches} - totals) > 1:
             result.append(_finding("contradictory_amount", [s for s, _ in matches], "У одного денежного условия разные значения",
@@ -800,6 +844,48 @@ def _monetary_statements(text: str) -> list[dict]:
     return statements
 
 
+_VAT_EXEMPT = re.compile(r"ндс\s+не\s+облагается|(?<!не\s)освобожд\w*\s+от\s+(?:[а-я]+\s+){0,4}?ндс\b", re.I)
+_VAT_SAID = re.compile(r"\bндс\b|\bналог\w*\s+на\s+добавленн", re.I)  # любые другие слова об НДС: «плюс НДС», «НДС включён»
+
+
+def _without_vat_exemption(text: str, support: str) -> str:
+    """Опора без «НДС не облагается»: на сумму к оплате эти слова не влияют, ответ может их опустить.
+
+    Только если больше ничего о налоге не сказано ни в опоре, ни в ответе: «плюс НДС» и «НДС включён» сумму меняют."""
+    rest = _VAT_EXEMPT.sub("", support)
+    said = _VAT_EXEMPT.sub("", text)
+    return support if _VAT_SAID.search(rest) or _VAT_SAID.search(said) or re.search(r"\bналог(?!ообл)", said, re.I) else rest
+
+
+# Одно и то же об НДС разными словами: «в т.ч. НДС», «с НДС», «НДС включён». Точка после «руб.» фразу не кончает.
+_VAT_WRITING = ((re.compile(r"\b([Рр]уб|[Кк]оп)\.(?=\s+[^А-ЯЁ\s])"), r"\1"), (re.compile(r"\bв\s+т\.\s*ч\.", re.I), "в том числе"),
+                (re.compile(r"\bс\s+ндс\b|\bндс\s+включ[её]н\w*", re.I), "включая НДС"))
+_VAT_CLAIM = re.compile(r"(?:включая|в\s+том\s+числе|с\s+уч[её]том|плюс|без)\s+ндс\b|\bндс\s+(?:не\s+)?облагается", re.I)
+_VAT_UNSAID = re.compile(r"[,;(–—-]?\s*(?:(?:но|а)\s+)?не\s+(?:указ|назван|сказан|говор|упом|уточн|опред|ясн|понятн)[^.;\d\n]*?\bндс\b[^.;\n]*", re.I)
+
+
+def _one_vat_writing(text: str) -> str:
+    for pattern, new in _VAT_WRITING:
+        text = pattern.sub(new, text)
+    return text
+
+
+_AMOUNT_TAIL = re.compile(r"[\d \u00a0\u202f.,]+(?:\([^)]*\)\s*)?(?:руб[а-я.]*|₽)(?:\s*\d\d\s*коп[а-я.]*)?[^.;\d\n]*", re.I)
+
+
+def _term_totals(text: str) -> list[dict]:
+    """Суммы текста; у «за весь срок договора 220 800 рублей» нет периода, хотя рядом стоит цена за месяц.
+
+    «За весь срок плата не меняется: 50 000 рублей в месяц» это цена за месяц, а не итог."""
+    statements = _monetary_statements(text)
+    for value in statements:
+        whole = _WHOLE_TERM.search(text[:value["_start"]])
+        tail = _AMOUNT_TAIL.match(text, value["_start"])
+        if whole and tail and not _money_qualifiers(text[whole.start():tail.end()], "")[0]:
+            value["_qualifiers"] = ((), *value["_qualifiers"][1:])
+    return statements
+
+
 def _monetary_claims_supported(text: str, support: str) -> bool:
     """Reject known tax/period/bound/condition substitutions in monetary Q&A.
 
@@ -807,8 +893,13 @@ def _monetary_claims_supported(text: str, support: str) -> bool:
     recognize every paraphrase or prove legal meaning; rejected answers use
     the source-preserving extractive path.
     """
-    reference = _monetary_statements(support)
-    for claim in _monetary_statements(text):
+    text, support = _one_vat_writing(text), _one_vat_writing(support)
+    if not _VAT_SAID.search(support):
+        text = _VAT_UNSAID.sub("", text)  # «не указано, с НДС или без» верно, когда пункты о налоге молчат
+        if _VAT_CLAIM.search(text):  # а «с НДС» или «без НДС» модель придумала
+            return False
+    reference = _term_totals(support) + _term_totals(_without_vat_exemption(text, support))
+    for claim in _term_totals(text):
         matching = [value for value in reference
                     if (value["amount"], value["currency"]) == (claim["amount"], claim["currency"])
                     and (claim["_component"] is None or claim["_component"] == value["_component"])]
@@ -876,7 +967,7 @@ def _numeric_fact_matches(text: str) -> list[tuple[tuple, int, int]]:
                     else "KOPECK" if currency.startswith("коп")
                     else "USD" if currency.startswith("доллар") or currency in {"usd", "$"}
                     else "EUR")
-        add(("money", _decimal_text(match["amount"] + ("." + match["fraction"] if match["fraction"] else "")), currency), match)
+        add(("money", _decimal_text(match["amount"]), currency), match)
     for match in _PERCENT.finditer(text):
         add(("percent", _decimal_text(match[1])), match)
     for match in _DURATION.finditer(text):
@@ -891,6 +982,7 @@ def _numeric_facts(text: str) -> Counter:
 
 
 def _safe_model_text(text: str, support: str, has_law: bool = False) -> bool:
+    text, support = strip_invisible(text), strip_invisible(support)
     clause_numbers = re.findall(r"(?:пункт[а-я]*|п\.)\s*(\d+(?:\.\d+)+)", text, re.I)
     valid_clause_numbers = all(re.search(r"(?<!\d)" + re.escape(number) + r"(?!\d)", support) for number in clause_numbers)
     return bool(text.strip()) and valid_clause_numbers and not re.search(r"https?://|www\.", text, re.I) and not _INJECTION.search(text) and (has_law or not _LEGAL_ASSERTION.search(text)) and _numeric_claims_supported(text, support) and _quote_claims_supported(text, support)
@@ -998,7 +1090,7 @@ def analyse_document(spans: list[dict], profile: str = "auto", party: str = "neu
         if was_cancelled:
             warnings_copy.append("Семантическая проверка отменена; показаны только уже полученные результаты.")
         if any(s.get("quality") == "needs_review" for s in spans):
-            warnings_copy.append("Часть OCR требует подтверждения. Зависимые суммы и проценты не считаются достоверными.")
+            warnings_copy.append(OCR_WARNING)
         if any(_INJECTION.search(s["text"]) for s in spans):
             warnings_copy.append("Обнаружены обращения к ИИ внутри документа. Они сохранены как исходный текст, но исключены из выводов и требуют ручной проверки.")
         if not norms:
@@ -1117,7 +1209,7 @@ def _extractive_answer(spans: list[dict], selected: list[dict], question: str, p
             # Use the same qualifier-preserving public projection as the main
             # conditions. Formatting a bare normalized number here used to
             # turn "до 60 000" into a fixed bonus and drop the tax basis.
-            from .brief import build_brief
+            from .brief import _clean, build_brief
             brief = build_brief({"profile": "employment", "spans": spans, "fields": list(fields.values())})
             compact = {field["key"]: field for field in brief["highlights"] + brief["other_fields"]}
             selected = [by_id[sid] for sid in relevant]
@@ -1127,7 +1219,8 @@ def _extractive_answer(spans: list[dict], selected: list[dict], question: str, p
                 if amount is not None and field["status"] != "unclear":
                     headline = compact[field["key"]]
                     detail = (" · " + headline["detail"]) if headline["detail"] else ""
-                    text.append(f"{label}: {headline['value']}{detail}.")
+                    # Номер пункта и точка в конце выдержки в ответе лишние; цитаты под ответом дословные.
+                    text.append(f"{label}: {_clean(headline['value']).rstrip('.')}{detail}.")
                 elif field["source_ids"]:
                     sums = {a["amount"] for sid in field["source_ids"] for a in _component_amounts(by_id[sid]["text"], field["key"])}
                     text.append(f"{label}: требует проверки, в пунктах договора указаны разные суммы." if len(sums) > 1

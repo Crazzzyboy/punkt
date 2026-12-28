@@ -32,7 +32,7 @@ CLOUD_ENV = {"PUNKT_V2_PROVIDER": "dev_cloud", "PUNKT_V2_MODEL": "qwen3.5-9b", "
 LOCAL_ENV = {"PUNKT_V2_PROVIDER": "ollama", "PUNKT_V2_MODEL": "qwen3.5:9b"}
 NOT_INSTALLED = ("Не найдено окружение .venv в папке punkt. Пункт не установлен на этом компьютере.\n"
                  "Сначала нажмите кнопку «0 Установить Пункт (один раз)».")
-E5_MODEL = "intfloat/multilingual-e5-small"  # тот же, что в README, шаг «Поиск по смыслу (e5)»
+E5_MODEL = "intfloat/multilingual-e5-small"  # тот же, что в docs/SETUP.md, шаг «Поиск по смыслу (e5)»
 E5_SKIP = ["onnx/*", "openvino/*", "pytorch_model.bin"]  # как в punkt_v2/retrieval.py
 # Проверки интерфейса, тот же набор, что в package.json (test:ux).
 UI_TESTS = ("test-simple-ui.cjs",)
@@ -166,7 +166,7 @@ def serve(mode: str) -> None:
 
 
 def tests() -> None:
-    """То же, что README, «Тесты»: tests_v2 и tests, затем проверки интерфейса (package.json, test:ux)."""
+    """То же, что docs/SETUP.md, «Тесты»: tests_v2 и tests, затем проверки интерфейса (package.json, test:ux)."""
     if not PYTHON.is_file():
         stop_with_pause(NOT_INSTALLED)
     problems: list[str] = []
@@ -176,7 +176,7 @@ def tests() -> None:
     sys.path.insert(0, str(ROOT))
     from punkt_v2.settings import ensure_reading_font
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    ensure_reading_font(env)  # тестам чтения из tests нужен шрифт с кириллицей (README, «Тесты»)
+    ensure_reading_font(env)  # тестам чтения из tests нужен шрифт с кириллицей (docs/SETUP.md, «Тесты»)
     run = subprocess.run([str(PYTHON), "-m", "pytest", "tests_v2", "tests", "-q"], cwd=ROOT, capture_output=True,
                          text=True, encoding="utf-8", errors="replace", env=env)
     tail = run.stdout.strip().splitlines()[-1] if run.stdout.strip() else ""
@@ -233,7 +233,7 @@ def pip_install(*args: str) -> None:
 
 
 def install() -> None:
-    """Шаги 1–2 из README («Запуск для разработчика»); повторный запуск доустанавливает недостающее."""
+    """Шаги 1–2 из docs/SETUP.md («Windows»); повторный запуск доустанавливает недостающее."""
     if sys.version_info[:2] not in ((3, 12), (3, 13)):
         stop_with_pause(f"Нужен Python 3.12 или 3.13, а запущен {sys.version.split()[0]}.")
     print(f"Устанавливаю Пункт в папку {ROOT}\n")
@@ -245,7 +245,7 @@ def install() -> None:
             stop_with_pause("Окружение .venv не создалось (причина написана выше).")
     print("2/4. Ставлю пакеты, это несколько минут...")
     # requirements.lock рассчитан на установку с хэшами, но pytest на Windows нужен colorama, которого в нём нет,
-    # поэтому версии берутся из lock без хэшей (как в README).
+    # поэтому версии берутся из lock без хэшей (как в docs/SETUP.md).
     lock = (ROOT / "requirements.lock").read_text(encoding="utf-8").splitlines()
     pins = [line.split()[0] for line in lock if re.match(r"[A-Za-z0-9_.\-]+==", line)]
     if os.name == "nt":
@@ -274,7 +274,7 @@ def install() -> None:
     print("Пункт установлен. Теперь нажмите кнопку «1 Открыть Пункт (на этом компьютере)»"
           + (": локальная модель подключится сама." if ready else "."))
     if not shutil.which("tesseract"):
-        print("Сканы и фото без Tesseract не прочитаются, остальное работает. Как поставить: README, шаг про Tesseract.")
+        print("Сканы и фото без Tesseract не прочитаются, остальное работает. Как поставить: docs/SETUP.md, шаг про Tesseract.")
     if not (ROOT / ".env").is_file():
         print("Для кнопки 2 (модель в облаке) нужен ключ: скопируйте .env.example в .env и впишите AITUNNEL_KEY.")
     print("=" * 60)

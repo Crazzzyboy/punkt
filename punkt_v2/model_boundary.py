@@ -201,9 +201,8 @@ def accept_structured_reply(result: dict[str, Any], *,
 def told_limit(**limit: int) -> dict[str, Any]:
     """Предел поля (maxItems, maxLength), о котором модель знает из схемы, но за который ответ не бракуется.
 
-    Лишний фрагмент или длинное значение не ошибка: ID всё равно из Literal, текст сверяет код. А строгий
-    max_length отклонял весь ответ на группу условий, и повтор давал то же самое (замер 24.12.2026:
-    21 условие из 134 осталось без ответа модели). JSON-схема в запросе та же, что с max_length."""
+    Строгий max_length отклонял весь ответ на группу условий, и повтор не помогал. ID всё равно
+    из Literal, а текст сверяет код. JSON-схема в запросе та же, что с max_length."""
     return {"json_schema_extra": dict(limit)}
 
 
@@ -235,7 +234,9 @@ class StubModel:
         reply = self.replies.pop(0) if self.replies else {}
         if isinstance(reply, Exception):
             raise reply
+        if "source_ids" not in schema.model_fields:  # расчёт (calculator.py): ответ целиком из сценария
+            return schema.model_validate(reply)
         aliases = schema_source_aliases(schema)
-        values = {"source_ids": [aliases[0]], "status": "answered",
+        values = {"source_ids": [aliases[0]], "status": "answered", "needs_calculation": False,
                   "answer": "Ответ дан по найденному фрагменту договора.", **reply}
-        return schema.model_validate(values)
+        return schema.model_validate({k: v for k, v in values.items() if k in schema.model_fields or k in reply})

@@ -20,6 +20,7 @@ import subprocess
 import tempfile
 import time
 import zipfile
+from collections import Counter
 
 
 PARSER_LIMITS = {
@@ -38,6 +39,10 @@ PARSER_LIMITS = {
 _MIMES = {".pdf": "application/pdf", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".txt": "text/plain", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".tif": "image/tiff", ".tiff": "image/tiff"}
 _IMAGE_FORMATS = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".tif": "TIFF", ".tiff": "TIFF"}
 _CLAUSE = re.compile(r"^\s*(?:(\d{1,3}(?:\.\d{1,3}){1,6})[.)]?(?:\s|$)|(\d{1,3})[.)](?:\s|$))")
+_TOKEN = re.compile(r"[^\W_]+")
+_LAYER_MIN_WORDS = 20     # столько уверенно распознанных слов нужно, чтобы сверить с ними текст PDF
+_LAYER_MAX_MISSING = .05  # какой доли распознанных слов может не быть в тексте PDF (ошибки Tesseract)
+_LAYER_MAX_MISSING_NUMBERS = .1  # чисел на странице мало: одна ошибка на десять; при испорченной кодировке неверны почти все
 
 
 class ParseError(ValueError):
@@ -415,7 +420,7 @@ class _Parser:
                 continue
             key = tuple(item.get(k, "") for k in ("block_num", "par_num", "line_num"))
             groups.setdefault(key, []).append({"text": item["text"], "x0": left, "top": top, "x1": left + width, "bottom": top + height, "confidence": confidence})
-        lines = [_words_line(words) for words in groups.values()]
+        lines = [{**_words_line(words), "words": words} for words in groups.values()]
         lines.sort(key=lambda line: (line["top"], line["x0"]))
         return lines
 
@@ -441,7 +446,9 @@ class _Parser:
             temporary.unlink(missing_ok=True)
         return image
 
-    def _image_spans(self, image, method="ocr"):
+    def _image_spans(self, image, method="ocr", layer=()):
+        """Распознать страницу. layer: видимые слова PDF на ней (_visible_words); если распознанное с ними
+        сошлось, фрагменты не создаются и возвращается номер страницы: вызывающий берёт точный текст PDF."""
         image = self._orient(image)
         page = self.save_page(image)
         reason = None
@@ -451,6 +458,8 @@ class _Parser:
             if not self.limits.get("allow_empty_ocr") or exc.code not in {"ocr_unavailable", "ocr_timeout", "ocr_failed"}:
                 raise
             lines, reason = [], exc.code
+        if layer and _layer_matches(layer, lines):
+            return page
         self._lines_to_spans(lines, page, image.width, image.height, method)
         self.ocr_pages.append({"page": page, "status": "tesseract" if lines else "unresolved", "reason": reason or (None if lines else "no_text")})
         if not lines:
@@ -492,6 +501,7 @@ class _Parser:
                 text_document = pdfplumber.open(self.path)
             except Exception as exc:
                 raise ParseError("Не удалось прочитать текстовую структуру PDF", "invalid_pdf") from exc
+            layer_hidden = False
             with text_document:
                 if text_document.doc.encryption:
                     raise ParseError("Зашифрованный PDF не поддерживается. Загрузите незашифрованную копию", "encrypted_pdf")
@@ -505,7 +515,6 @@ class _Parser:
                     bitmap = page.render(scale=scale)
                     image = bitmap.to_pil().convert("RGB")
                     bitmap.close()
-                    page.close()
                     view = source_page
                     crop = source_page.cropbox
                     if crop and tuple(crop) != tuple(source_page.bbox):
@@ -518,13 +527,19 @@ class _Parser:
                     image_area = sum(max(0, min(float(img.get("x1", 0)), view.bbox[2]) - max(float(img.get("x0", 0)), view.bbox[0])) * max(0, min(float(img.get("bottom", 0)), view.bbox[3]) - max(float(img.get("top", 0)), view.bbox[1])) for img in view.images)
                     needs_ocr = character_count < 25 or image_area > view.width * view.height * .25
                     if needs_ocr:
-                        if character_count:
-                            self.warnings.append(f"Страница {index + 1}: смешанное содержимое, выполнено полностраничное OCR.")
-                        self._image_spans(image)
+                        # Картинка может быть сканом, а может быть фоном под обычным текстом: решает сверка с распознанным.
+                        noted = len(self.warnings)
+                        layer = [] if layer_hidden else _visible_words(page, scale, view, words, image)
+                        layer_hidden = layer_hidden or bool(words) and not layer  # длинный скан: не тратим время на каждую страницу
+                        page_no = self._image_spans(image, layer=layer)
+                        if character_count and not page_no:
+                            self.warnings.insert(noted, f"Страница {index + 1}: смешанное содержимое, выполнено полностраничное OCR.")
                     else:
                         page_no = self.save_page(image)
+                    if page_no:
                         lines = _pdf_word_lines(words)
                         self._lines_to_spans(lines, page_no, view.width, view.height, "pdf_text", (view.bbox[0], view.bbox[1]))
+                    page.close()
                     image.close()
                     source_page.close()
                     self.progress("Прочитано страниц", index + 1, count)
@@ -912,6 +927,50 @@ def _words_line(words):
     review = min(confidences, default=100) < 60 or sum(confidences) / max(len(confidences), 1) < 85
     review = review or any(word.get("confidence", 100) < 85 and (re.search(r"\d", word["text"]) or word["text"].lower() in {"не", "без"}) for word in words)
     return {"text": " ".join(word["text"] for word in words), "x0": min(word["x0"] for word in words), "top": min(word["top"] for word in words), "x1": max(word["x1"] for word in words), "bottom": max(word["bottom"] for word in words), "review": review}
+
+
+def _visible_words(page, scale, view, words, image):
+    """Слова текста PDF с рамками в пикселях снимка image. Пусто, если хоть одного слова на странице не видно.
+
+    Так отличается скан со скрытым распознанным слоем: его цифры никто не сверял, и он читается как
+    скан. page: страница pdfium, её текст после вызова скрыт. Сбой сверки чтение файла не роняет.
+    """
+    import pypdfium2.raw as pdfium_c
+    from PIL import ImageChops
+    try:
+        for item in page.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_TEXT]):
+            pdfium_c.FPDFTextObj_SetTextRenderMode(item.raw, pdfium_c.FPDF_TEXTRENDERMODE_INVISIBLE)
+        bitmap = page.render(scale=scale)
+        ink = ImageChops.difference(image, bitmap.to_pil().convert("RGB"))
+        bitmap.close()
+        left, top = view.bbox[:2]
+        placed = [{"text": word["text"], "x0": (word["x0"] - left) * scale, "top": (word["top"] - top) * scale,
+                   "x1": (word["x1"] - left) * scale, "bottom": (word["bottom"] - top) * scale} for word in words]
+        visible = all(ink.crop((math.floor(word["x0"]), math.floor(word["top"]), math.ceil(word["x1"]), math.ceil(word["bottom"]))).getbbox()
+                      for word in placed)
+        return placed if visible else []
+    except Exception:
+        return []
+
+
+def _layer_matches(layer, lines):
+    """Говорит ли распознанная страница то же, что текст PDF: вне его слов ничего не прочитано, а сами слова и числа те же."""
+    def count(texts):
+        return Counter(token for text in texts for token in _TOKEN.findall(text.lower().replace("ё", "е")))
+
+    def on_layer(word):
+        x, y = (word["x0"] + word["x1"]) / 2, (word["top"] + word["bottom"]) / 2
+        # Запас по ширине: Tesseract склеивает соседние слова, и середина склейки попадает в пробел.
+        return any(own["top"] <= y <= own["bottom"] and abs(x - (own["x0"] + own["x1"]) / 2) <= (own["x1"] - own["x0"] + own["bottom"] - own["top"]) / 2
+                   for own in layer)
+
+    if not all(on_layer(word) for line in lines for word in line["words"] if _TOKEN.search(word["text"])):
+        return False  # на картинке есть своя надпись
+    read = count(line["text"] for line in lines if not line["review"])
+    numbers = Counter({token: number for token, number in read.items() if token.isdigit()})
+    own = count(word["text"] for word in layer)
+    return (read.total() >= _LAYER_MIN_WORDS and (read - own).total() <= read.total() * _LAYER_MAX_MISSING
+            and (numbers - own).total() <= numbers.total() * _LAYER_MAX_MISSING_NUMBERS)
 
 
 def _pdf_word_lines(words):

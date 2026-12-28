@@ -215,7 +215,7 @@ def test_ids_stable_and_unique(parsed):
     assert raw == parsed(OHRANA)["spans"]                              # вход не изменён
 
 
-# --- Задача 1.10: потерянная автонумерация, граница страницы, колонтитулы -------------------
+# --- Потерянная автонумерация, граница страницы, колонтитулы -------------------
 
 def clauses(out):
     return [(s["clause"], s["clause_origin"]) for s in out]
@@ -350,7 +350,7 @@ def test_footnote_context_is_its_own_clause(parsed):
     assert notes and "2.4.5." in notes[0]["context"]
 
 
-# --- Задача 33: номера на скане, испорченные OCR ----------------------------------------
+# --- Номера на скане, испорченные OCR ----------------------------------------
 
 def ocr(texts: list[str]) -> list[tuple[str, str]]:
     """Нарезка коротких фрагментов скана: (номер, откуда номер) по порядку."""
@@ -431,7 +431,7 @@ def test_broken_numbers_are_fixed_only_on_scans():
         assert clauses(out)[:2] == [("4", "text"), ("4", "text")]
         assert not any(origin == "inferred" for _, origin in clauses(out))
 
-# --- Задача 44: скан в 300 dpi — номера и латиница в русской строке --------------------------
+# --- Скан в 300 dpi: номера и латиница в русской строке --------------------------
 
 @pytest.mark.parametrize("texts, expected", [
     # Точка пропала во втором числе: «3.42.» после 3.4.1 — это 3.4.2 (догадка), дальше нумерация цела.

@@ -20,7 +20,7 @@ from punkt_v2.qa_schemas import make_answer_schema
 from punkt_v2.settings import Settings, default_allowlist_path
 
 SCHEMA = make_answer_schema(["s1", "s2"])
-GOOD = {"source_ids": ["s1"], "status": "answered", "answer": "Предупредить нужно за две недели."}
+GOOD = {"source_ids": ["s1"], "status": "answered", "needs_calculation": False, "answer": "Предупредить нужно за две недели."}
 USAGE = {"prompt_tokens": 120, "completion_tokens": 30, "total_tokens": 150}
 
 
@@ -101,7 +101,7 @@ def test_bad_replies_become_boundary_codes(method, message, finish, code):
 
 
 def test_reply_outside_schema_is_retryable():
-    bad = {"source_ids": ["s9"], "status": "answered", "answer": "x"}  # s9 не из найденных фрагментов
+    bad = {"source_ids": ["s9"], "status": "answered", "needs_calculation": False, "answer": "x"}  # s9 не из найденных фрагментов
     model, _ = cloud(Server(completion({"tool_calls": [tool_call(bad)]}, "tool_calls")))
     with pytest.raises(ModelBoundaryError) as error:
         ask(model)

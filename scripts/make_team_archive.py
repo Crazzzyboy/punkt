@@ -35,7 +35,7 @@ TEMPLATES = "scripts/team_archive/"  # эти файлы ложатся в ко�
 MAX_MB = 50
 
 # Что взять. В fnmatch «*» захватывает и «/».
-KEEP = ("app/*", "punkt_v2/*", "tests/*", "tests_v2/*", "scripts/*", "запуск/*", "deploy/*", "docs/DEPLOY.md",
+KEEP = ("app/*", "punkt_v2/*", "tests/*", "tests_v2/*", "scripts/*", "запуск/*", "deploy/*", "docs/DEPLOY.md", "docs/SETUP.md",
         "docs/NEW_TYPES.md", "docs/THIRD_PARTY.md",  # первый читает тест норм, второй про лицензии
         "data/eval/*.json", "data/samples/*", "data/labor/*", "data/lease/*", "data/legal/*", "data/real/*", "data/sides/*", "data/second_side/*",
         "data/goszakupki/README.md", "data/goszakupki/interim/txt/*",
@@ -45,7 +45,7 @@ KEEP = ("app/*", "punkt_v2/*", "tests/*", "tests_v2/*", "scripts/*", "запус
         ".env.example", "LICENSE", "README.md", "package.json", "pyproject.toml",
         "requirements.lock", "requirements-v2.txt", "requirements-v2-e5.txt")
 DROP = ("data/eval/review/*", "data/eval/risks_sides_test.json", "data/sides_test/*",
-        "data/eval/holdout_*.json", "data/holdout_final/*", "scripts/check_holdout.py", "запуск/4 *",
+        "data/eval/holdout_*.json", "data/holdout_final/*", "scripts/check_holdout*.py", "запуск/4 *",
         "scripts/make_team_archive.py", "tests_v2/test_team_archive.py")  # сборщику нужен git
 FORBIDDEN = ("reports/*", "notebooks/*", "*meaning_key*", "*meaning_broken*", "*meaning_review.md", "*meaning_eval_*",
              "*meaning_judge*", "*CHECKPOINT*", "запуск/4*", "*.env", "*.sqlite*", "*cloud_allowlist*")
@@ -53,9 +53,9 @@ VERDICT = re.compile(r"(?i)судь\w*[^\n]{0,120}\d+\s*(?:из|/)\s*\d+")
 KEYS = re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,})|"
                   r"^[ \t]*[A-Z_]*(?:KEY|TOKEN|SECRET|PASSWORD)[ \t]*=[ \t]*[\"']?(?=[\w.-]*\d)[\w.-]{12,}[\"']?[ \t]*$", re.M)
 
-# README: эти разделы и строки целиком про отчёты, описание устройства и ноутбук (кнопка 4).
-README_CUT = ("## С чего читать устройство", "## Что лежит в репозитории", "## Оценка")
-README_LINES = ("`4 ", "Снимки экрана: ", "Устройство и решения по шагам: ")
+# README: эти разделы и строки целиком про отчёты и ноутбук (кнопка 4).
+README_CUT = ("## Качество",)
+README_LINES = ("`4 ",)
 README_NOTE = ("> Это копия для проверки, начните с [ПРОЧТИ_СНАЧАЛА.md](ПРОЧТИ_СНАЧАЛА.md). Отчётов об оценке, описания "
                "устройства и ноутбука-путеводителя здесь нет: если текст их упоминает, они в репозитории проекта.\n\n")
 LINK = re.compile(r"(!?)\[([^\]\n]*)\]\(([^)\s]+)\)")

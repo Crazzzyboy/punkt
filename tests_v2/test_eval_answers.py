@@ -141,7 +141,7 @@ def test_unanswerable_table_and_report_with_model(tmp_path):
 
 def test_quotes_and_model_draft_are_saved():
     """Судье нужен полный текст цитат, разбору ошибок ответ модели до проверки кодом."""
-    model = StubModel([{"answer": "Оклад 999 000 рублей."}, {}])
+    model = StubModel([{"answer": "Оклад 999 000 рублей."}] * 2 + [{}])
     rejected, shown = (r["runs"][0] for r in ea.evaluate(ITEMS[:2], REFERENCES, model, 1, load=load))
     assert rejected["mode"] == "extractive" and rejected["draft"]["answer"] == "Оклад 999 000 рублей."
     assert rejected["draft"]["quotes"][0]["clause"] == rejected["found_clauses"][0]

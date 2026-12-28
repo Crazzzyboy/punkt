@@ -282,6 +282,14 @@ def test_valid_llm_edit_keeps_original_facts_and_resolves_source_alias():
     assert edit["proposed"] == proposed and edit["status"] == "proposed"
 
 
+def test_only_the_contract_itself_renews():
+    def shown(text):
+        return "auto_renewal" in {f["rule_id"] for f in analyse_document([span(text)], profile="services")["findings"]}
+    assert shown("Договор продлевается на следующие два года, если Заказчик не заявит об отказе.")
+    assert not shown("Гарантийный срок продлевается на время, когда камерой нельзя было пользоваться.")
+    assert not shown("Срок доставки продлевается на праздничные дни.")
+
+
 def test_edit_has_one_bounded_grounding_repair_without_weakening_numeric_guard():
     source = span("Договор автоматически продлевается на один год, если сторона не уведомит об отказе за 30 дней.", "canonical")
     finding = next(f for f in analyse_document([source], profile="services")["findings"] if f["rule_id"] == "auto_renewal")

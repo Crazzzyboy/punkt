@@ -347,3 +347,190 @@ def test_vision_handoff_does_not_replace_digital_pdf_extraction(tmp_path):
     result = parse_file(path, "f", "d", tmp_path / "pages", allow_empty_ocr=True)
     assert result["ocr_pages"] == []
     assert result["spans"] and all(span["method"] == "pdf_text" for span in result["spans"])
+
+
+# --- Страница PDF с большой картинкой: текст файла или распознавание ---------------------------
+
+LAYER = ["1.1. Исполнитель оказывает услуги по перевозке груза.", "1.2. Заказчик принимает услуги по акту каждый месяц.",
+         "2.1. Цена услуг составляет 120 000 рублей в месяц.", "2.2. Оплата в течение 15 рабочих дней после акта.",
+         "3.1. Неустойка составляет 25 процентов от цены услуг.", "3.2. Договор действует до 31 декабря 2027 года."]
+needs_tesseract = pytest.mark.skipif(not ocr_status()["available"], reason="нужен локальный Tesseract rus+eng")
+
+
+def picture(text_lines=()):
+    """Фон страницы: бледный рисунок без букв или скан с текстом."""
+    image = Image.new("RGB", (1200, 1600), "white")
+    draw = ImageDraw.Draw(image)
+    if not text_lines:
+        draw.ellipse((200, 500, 1000, 1300), fill=(225, 228, 232))
+        draw.polygon([(150, 1400), (600, 700), (1050, 1400)], fill=(212, 216, 222))
+    for i, line in enumerate(text_lines):
+        draw.text((100, 180 + i * 80), line, font=ImageFont.truetype(_find_font(), 32), fill="black")
+    return image
+
+
+def pdf_with_picture(path, image, lines=(), pages=1, hidden=False, covered=False, last_image=None):
+    from reportlab.lib.utils import ImageReader
+    pdfmetrics.registerFont(TTFont("LayerFont", _find_font()))
+    pdf = canvas.Canvas(str(path), pagesize=(600, 800))
+    for number in range(pages):
+        if last_image and number == pages - 1:
+            image = last_image
+        if not covered:
+            pdf.drawImage(ImageReader(image), 0, 0, 600, 800)
+        for i, line in enumerate(lines):
+            text = pdf.beginText(50, 700 - i * 40)
+            text.setFont("LayerFont", 16)
+            text.setTextRenderMode(3 if hidden else 0)
+            text.textLine(line)
+            pdf.drawText(text)
+        if covered:
+            pdf.drawImage(ImageReader(image), 0, 0, 600, 800)
+        pdf.showPage()
+    pdf.save()
+
+
+@needs_tesseract
+def test_background_picture_without_text_keeps_the_pdf_text(tmp_path):
+    path, output = tmp_path / "blank.pdf", tmp_path / "pages"
+    pdf_with_picture(path, picture(), LAYER, pages=2)
+    result = parse_file(path, "f", "d", output)
+    assert_geometry(result, output)
+    assert {(s["method"], s["quality"]) for s in result["spans"]} == {("pdf_text", "normal")}
+    assert [s["text"] for s in result["spans"]] == LAYER * 2
+    assert result["ocr_pages"] == [] and result["warnings"] == [] and result["source_complete"]
+    price = next(s for s in result["spans"] if s["clause"] == "2.1")
+    with Image.open(output / "page-1.png") as image:
+        crop = image.crop(tuple(round(value * image.size[i % 2]) for i, value in enumerate(price["bbox"]))).convert("L")
+        assert crop.getextrema()[0] < 40, "рамка фрагмента лежит на его строке"
+
+
+@needs_tesseract
+@pytest.mark.parametrize("place", [(100, 1100), (850, 440), (700, 40)], ids=["on_drawing", "beside_a_line", "in_margin"])
+def test_text_inside_the_picture_is_never_lost(tmp_path, place):
+    """Текст PDF на второй странице верный, но на картинке есть ещё одна надпись."""
+    path = tmp_path / "insert.pdf"
+    image = picture()
+    ImageDraw.Draw(image).text(place, "Штраф 70 000", font=ImageFont.truetype(_find_font(), 32), fill="black")
+    pdf_with_picture(path, picture(), LAYER[:3] + [LAYER[4], LAYER[5], LAYER[0]], pages=2, last_image=image)
+    result = parse_file(path, "f", "d", tmp_path / "pages")
+    assert [{s["method"] for s in result["spans"] if s["page"] == page} for page in (1, 2)] == [{"pdf_text"}, {"ocr"}]
+    assert "70 000" in " ".join(s["text"] for s in result["spans"] if s["page"] == 2)
+    assert result["warnings"] == ["Страница 2: смешанное содержимое, выполнено полностраничное OCR."]
+
+
+@needs_tesseract
+def test_text_under_the_picture_is_not_taken(tmp_path):
+    """Старая строка закрыта картинкой, новая напечатана поверх: в файле есть обе, человек видит одну."""
+    from reportlab.lib.utils import ImageReader
+    path = tmp_path / "covered.pdf"
+    pdfmetrics.registerFont(TTFont("LayerFont", _find_font()))
+    pdf = canvas.Canvas(str(path), pagesize=(600, 800))
+    pdf.setFont("LayerFont", 16)
+    pdf.drawString(50, 400, "2.3. Предоплата составляет 90 000 рублей.")
+    pdf.drawImage(ImageReader(picture()), 0, 0, 600, 800)
+    pdf.setFont("LayerFont", 16)
+    for i, line in enumerate(LAYER):
+        pdf.drawString(50, 700 - i * 40, line)
+    pdf.showPage()
+    pdf.save()
+    text = " ".join(s["text"] for s in parse_file(path, "f", "d", tmp_path / "pages")["spans"])
+    assert "120 000" in text and "90 000" not in text
+
+
+@needs_tesseract
+@pytest.mark.parametrize("broken", ["letters", "digits"])
+def test_broken_pdf_text_is_not_taken(tmp_path, monkeypatch, broken):
+    """Символы на странице верные, а коды в файле нет: копирование даёт другие буквы или другие цифры."""
+    from reportlab.pdfbase import ttfonts
+    original = ttfonts.makeToUnicodeCMap
+
+    def shifted(name, subset):
+        hit = (lambda code: 0x410 <= code <= 0x44F) if broken == "letters" else (lambda code: 0x30 <= code <= 0x39)
+        return original(name, [0x30 + (code - 0x30 + 3) % 10 if broken == "digits" and hit(code) else code + 0x60 if hit(code) else code
+                               for code in subset])
+    monkeypatch.setattr(ttfonts, "makeToUnicodeCMap", shifted)
+    path = tmp_path / "broken.pdf"
+    words = ["Исполнитель обязуется оказывать услуги лично и в срок,", "а Заказчик обязуется принимать и оплачивать эти услуги."] * 4
+    pdf_with_picture(path, picture(), ["Цена услуг составляет 120 000 рублей в месяц."] + words)  # чисел меньше 5 % слов
+    import pdfplumber
+    with pdfplumber.open(path) as document:
+        assert "120 000 рублей" not in document.pages[0].extract_text()
+    result = parse_file(path, "f", "d", tmp_path / "pages")
+    assert {s["method"] for s in result["spans"]} == {"ocr"}
+    assert "120 000 рублей" in " ".join(s["text"] for s in result["spans"])
+
+
+@needs_tesseract
+@pytest.mark.parametrize("options", [{"hidden": True}, {"covered": True}, {"lines": ()}], ids=["hidden", "covered", "no_layer"])
+def test_scan_is_still_recognised_even_with_a_text_layer_under_it(tmp_path, options):
+    """Чужое распознавание, вшитое в скан, не берётся на веру: в нём могут быть неверные цифры."""
+    path = tmp_path / "scan.pdf"
+    wrong = [line.replace("120 000", "720 000") for line in LAYER]
+    pdf_with_picture(path, picture(LAYER), **{"lines": wrong, **options})
+    result = parse_file(path, "f", "d", tmp_path / "pages")
+    text = " ".join(s["text"] for s in result["spans"])
+    assert {s["method"] for s in result["spans"]} == {"ocr"}
+    assert "120 000" in text and "720 000" not in text
+
+
+def read_in_process(tmp_path, monkeypatch, path, recognised):
+    """Чтение PDF в этом же процессе с подставным Tesseract: сколько раз он запускался и как прочитана каждая страница."""
+    import app.parsing as parsing
+
+    class Connection:
+        def send(self, message):
+            pass
+    calls = []
+    parser = parsing._Parser(path, "f", "d", tmp_path, dict(PARSER_LIMITS), Connection())
+    monkeypatch.setattr(parser, "_orient", lambda image: image)
+    monkeypatch.setattr(parser, "_ocr", lambda image: calls.append(1) or recognised())
+    parser.pdf()
+    return len(calls), [{s["method"] for s in parser.spans if s["page"] == page} for page in range(1, len(parser.page_sizes) + 1)]
+
+
+def recognised_layer(lines=LAYER):
+    """Что вернул бы Tesseract для строк pdf_with_picture: снимок страницы вдвое крупнее её размера в пунктах."""
+    result = []
+    for i, line in enumerate(lines):
+        bottom, x, words = 200 + i * 80, 100, []
+        for word in line.split():
+            width = round(pdfmetrics.stringWidth(word, "LayerFont", 32))
+            words.append({"text": word, "x0": x, "top": bottom - 24, "x1": x + width, "bottom": bottom, "confidence": 95})
+            x += width + round(pdfmetrics.stringWidth(" ", "LayerFont", 32))
+        result.append({"text": line, "words": words, "x0": 100, "top": bottom - 24, "x1": x, "bottom": bottom, "review": False})
+    return result
+
+
+def test_every_page_is_recognised_once_whatever_is_chosen(tmp_path, monkeypatch):
+    path = tmp_path / "long.pdf"
+    pdf_with_picture(path, picture(), LAYER, pages=2)
+    assert read_in_process(tmp_path, monkeypatch, path, recognised_layer) == (2, [{"pdf_text"}] * 2)
+    assert read_in_process(tmp_path, monkeypatch, path, lambda: recognised_layer(LAYER + ["Ещё строка"])) == (2, [{"ocr"}] * 2)
+
+
+def test_too_few_recognised_words_prove_nothing(tmp_path, monkeypatch):
+    path = tmp_path / "short.pdf"
+    pdf_with_picture(path, picture(), LAYER[:2])
+    assert read_in_process(tmp_path, monkeypatch, path, lambda: recognised_layer(LAYER[:2])) == (1, [{"ocr"}])
+
+
+def test_a_long_scan_with_a_hidden_layer_is_checked_on_one_page_only(tmp_path, monkeypatch):
+    import app.parsing as parsing
+    path, checked = tmp_path / "scan.pdf", []
+    pdf_with_picture(path, picture(LAYER), LAYER, pages=3, hidden=True)
+    original = parsing._visible_words
+    monkeypatch.setattr(parsing, "_visible_words", lambda *args: checked.append(1) or original(*args))
+    assert read_in_process(tmp_path, monkeypatch, path, recognised_layer) == (3, [{"ocr"}] * 3)
+    assert len(checked) == 1
+
+
+def test_missing_tesseract_is_reported_as_before(tmp_path, monkeypatch):
+    path = tmp_path / "background.pdf"
+    pdf_with_picture(path, picture(), LAYER)
+
+    def unavailable():
+        raise ParseError("нет Tesseract", "ocr_unavailable")
+    with pytest.raises(ParseError) as error:
+        read_in_process(tmp_path, monkeypatch, path, unavailable)
+    assert error.value.code == "ocr_unavailable"

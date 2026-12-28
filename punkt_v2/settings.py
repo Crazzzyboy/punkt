@@ -132,6 +132,8 @@ class Settings:
     fields_model: bool = True
     # Риски и замечания моделью по темам punkt_v2/risks.py; PUNKT_V2_RISKS_MODEL=0 выключает.
     risks_model: bool = True
+    # Вторая проверка ответа на вопрос той же моделью (answer_review.py); PUNKT_V2_ANSWER_REVIEW=1 включает, вызовов вдвое больше.
+    answer_review: bool = False
     # Потолок расходов на облако, ₽, за всё время учёта в этом каталоге данных (PUNKT_V2_CLOUD_LIMIT_RUB).
     # 0: облако не вызывается.
     cloud_limit_rub: float = DEFAULT_CLOUD_LIMIT_RUB
@@ -180,7 +182,7 @@ class Settings:
             raise ValueError("Для dev_cloud задайте PUNKT_V2_MODEL (например, qwen3.5-9b).")
         method = env.get("PUNKT_V2_MODEL_METHOD") or None
         for flag, default in (("PUNKT_V2_FIELDS_MODEL", "1"), ("PUNKT_V2_RISKS_MODEL", "1"),
-                              ("PUNKT_V2_CLOUD_OPEN_DATA_ONLY", "0")):
+                              ("PUNKT_V2_CLOUD_OPEN_DATA_ONLY", "0"), ("PUNKT_V2_ANSWER_REVIEW", "0")):
             if env.get(flag, default) not in ("0", "1"):
                 raise ValueError(f"{flag} должен быть 0 или 1.")
         if method not in (None, "function_calling", "json_schema"):
@@ -205,6 +207,7 @@ class Settings:
             retriever=retriever_from_env(env),
             fields_model=env.get("PUNKT_V2_FIELDS_MODEL", "1") == "1",
             risks_model=env.get("PUNKT_V2_RISKS_MODEL", "1") == "1",
+            answer_review=env.get("PUNKT_V2_ANSWER_REVIEW", "0") == "1",
             cloud_limit_rub=_rubles("PUNKT_V2_CLOUD_LIMIT_RUB", env.get("PUNKT_V2_CLOUD_LIMIT_RUB")
                                     or str(DEFAULT_CLOUD_LIMIT_RUB)),
             cloud_price_rub=_own_price(env.get("PUNKT_V2_CLOUD_PRICE_RUB")),
@@ -213,7 +216,10 @@ class Settings:
         )
 
     def resolved_data_dir(self) -> Path:
-        return self.data_dir or default_data_dir()
+        if self.data_dir:
+            return self.data_dir
+        folder = default_data_dir()
+        return folder.with_name(folder.name + "-demo") if self.demo else folder
 
 
 def _demo(env: Mapping[str, str]) -> Demo | None:

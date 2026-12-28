@@ -37,6 +37,10 @@ def make_answer_schema(source_aliases: Sequence[str]) -> type[BaseModel]:
         status=(Literal["answered", "partial", "not_found"], Field(
             description="answered: ответ есть в фрагментах; partial: ответ неполный; "
                         "not_found: в фрагментах ответа нет (это честный отказ, не ошибка).")),
+        needs_calculation=(bool, Field(
+            description="true: спросили «сколько», «какая сумма», «какая доля», готовым это число в источниках не стоит, но его можно "
+                        "получить из двух или больше чисел источников и вопроса. Считает программа. "
+                        "false: ответ стоит в источнике готовым, спросили не о числе или чисел не хватает.")),
         answer=(str, Field(
             **told_limit(maxLength=2500),
             description="Ответ своими словами без цитат, ссылок и номеров пунктов: их покажет интерфейс.")),

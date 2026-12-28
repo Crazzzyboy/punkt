@@ -18,7 +18,7 @@ from app.config import PROFILES
 from app.retrieval import fold_lookalikes, normalise
 from punkt_v2 import fields, risks
 from punkt_v2.model_boundary import OPEN_DATA_DIRS
-from punkt_v2.retrieval import index_text, legacy_search
+from punkt_v2.retrieval import Retrieved, index_text, legacy_search
 from punkt_v2.type_topics import SECOND_GROUP, SECOND_IDS, SECOND_TOPICS, TYPE_TOPICS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,8 +38,8 @@ def profile(*texts):
 # --- Старые типы не изменились ------------------------------------------------------
 
 def test_old_types_keep_topics_descriptions_groups_and_prompt():
-    """Всё, что у трудовых и услуг уходит в модель, то же, что в последнем замере: риски risks-v2.0 (24.12.2026,
-    reports/prompt_exp_2026-12-25.md), условия fields-v2.2. Меняете намеренно: обновите хэш и перемерьте.
+    """Трудовые и услуги: risks-v2.1 (27.12.2026, изменена подсудность у услуг), условия fields-v2.2.
+    Меняете намеренно: обновите хэш и перемерьте.
     26.12.2026: у испытания сменился вопрос из кода (Topic.question), в запрос он не идёт: сохранённые ответы подошли все."""
     def digest(value):
         return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()[:16]
@@ -51,7 +51,7 @@ def test_old_types_keep_topics_descriptions_groups_and_prompt():
     groups = [risks.GROUPS["employment"][:-1], risks.GROUPS["services"][:-1], risks.PROMPT, risks.PROMPT_VERSION]
     conditions = [fields.DESCRIPTIONS, fields.GROUPS, fields.PROMPT, fields.PROMPT_VERSION,
                   {k: [fields.condition_label(k, p), fields.description(k, p)] for p in ("employment", "services") for k in fields.DESCRIPTIONS}]
-    assert (digest(topics), digest(groups), digest(conditions)) == ("ed2d4ebeabc002e3", "7197226e058415a4", "1a6a3262be176800")
+    assert (digest(topics), digest(groups), digest(conditions)) == ("6a102a4310fa5843", "27960931b16ffc11", "1a6a3262be176800")
 
 
 # --- Тип договора ---------------------------------------------------------------------
@@ -205,6 +205,41 @@ def test_penalty_and_deposit_words():
     draft = {"verdict": "risk", "severity": "medium", "why": "Платит только арендатор.", "question": ""}
     cited = spans("Арендатор уплачивает 0,1% за каждый день.")
     assert risks.check_risk(draft, cited, risks.TOPIC["lease", "penalty"]).shown
+
+
+@pytest.mark.parametrize("profile,first,second", [
+    ("services", "Заказчик", "Исполнитель"), ("lease", "Арендатор", "Арендодатель"), ("supply", "Покупатель", "Поставщик"),
+])
+def test_jurisdiction_gets_party_locations_only_as_context(profile, first, second):
+    head, court, details = spans(f"ООО «Лён» (г. Тула), именуемое «{first}», заключило договор.",
+                                 "Споры рассматривает Арбитражный суд Калужской области.",
+                                 f"{second}. Место нахождения: г. Калуга, ул. Лесная, д. 7.")
+
+    def ask(parts, verdict):
+        # Поиск не принёс адреса даже соседними абзацами.
+        reply = {"jurisdiction": {"source_ids": "first", "verdict": verdict}}
+        if verdict == "risk":
+            reply["jurisdiction"].update(worse_for=first.lower(), why="Суд в другом регионе.")
+        model = risks.StubRisksModel([reply] * len(risks.GROUPS[profile]))
+        result = risks.extract_risks({"spans": parts}, model, profile=profile, retriever=lambda *args: Retrieved([court], "legacy"))
+        return result, [json.loads(p.split("ДАННЫЕ:\n", 1)[1]) for p in model.prompts]
+
+    result, requests = ask([head, court, details], "risk")
+    assert result.shown[0]["source_ids"] == [court["id"]]
+    topic = next(t for request in requests for t in request["topics"] if t["id"] == "jurisdiction")
+    assert topic.pop("party_locations") == [head["text"], details["text"]]
+    assert "unclear" in topic["what"] and "no_risk" in topic["what"]
+    missing, without = ask([court], "unclear")
+    assert next(t for t in missing.topics if t["topic"] == "jurisdiction")["verdict"] == "unclear"
+    assert requests == without  # в том числе соседние темы группы, их кандидаты и тексты для цитат
+
+
+def test_jurisdiction_quotes_court_before_its_neighbours():
+    document = {"spans": spans("Заказчик: г. Тула.", "Споры рассматривает Арбитражный суд Калужской области.",
+                               "Исполнитель: г. Калуга.")}
+    reply = {"jurisdiction": {"source_ids": "first", "verdict": "risk", "worse_for": "заказчик", "why": "Суд в другом регионе."}}
+    result = risks.extract_risks(document, risks.StubRisksModel([reply]), profile="services")
+    assert result.shown[0]["source_ids"] == ["s2"]
 
 
 @pytest.mark.parametrize("texts,variant,party,label", [

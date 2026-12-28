@@ -36,7 +36,8 @@ from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from app.analysis import (_INJECTION, _LEGAL_ASSERTION, SYSTEM, _profile, _quote_claims_supported, folded, is_hire,
                           party_kind)
-from app.source_coverage import confirmed_view
+from app.retrieval import strip_invisible
+from app.source_coverage import confirmed_view, ocr_unconfirmed
 
 from .fields import SpanFactory, no_span
 from .legal_words import says_rule_breach
@@ -46,13 +47,13 @@ from .retrieval import Retriever, legacy_search
 from .source_marks import drop_marked_sentences
 from .type_topics import CHECK_TEXTS as TYPE_CHECK_TEXTS
 from .type_topics import CHECKED_ON as TYPES_CHECKED_ON
-from .type_topics import ACCEPTANCE_WORDS, CHANGE_WORDS, PROOF_WORDS, TYPE_GROUPS, TYPE_TOPICS, WHO_LOSES
+from .type_topics import ACCEPTANCE_WORDS, CHANGE_WORDS, JURISDICTION, JURISDICTION_QUERY, PROOF_WORDS, TYPE_GROUPS, TYPE_TOPICS, WHO_LOSES
 from .type_topics import MUST_SAY, RULED_OUT, SECOND_CHECKED_ON, SECOND_GROUP, SECOND_IDS, SECOND_TOPICS, TWINS
 from .type_topics import SHORT_LABELS as TYPE_SHORT_LABELS
 from .type_topics import SOURCES as TYPE_SOURCES
 
-PROMPT_VERSION = "risks-v2.0"  # v2.0: модель не знает выбранной стороны и называет, кому условие невыгодно
-CHECK_VERSION = 5        # правила показа замечаний: сменились, и сохранённый разбор демо устарел (demo.py)
+PROMPT_VERSION = "risks-v2.1"  # v2.1: для подсудности модель видит и адреса сторон
+CHECK_VERSION = 6        # правила показа замечаний: сменились, и сохранённый разбор демо устарел (demo.py)
 MAX_MODEL_ATTEMPTS = 2   # первый вызов + один повтор при ошибке схемы
 MAX_GROUP_CALLS = 8      # всего вызовов на группу тем: 2 на всю группу, затем половины и отдельные темы
 # Негодный ответ, который меньшая группа тем может исправить: короче схема и ответ. Сеть, тайм-аут
@@ -211,8 +212,7 @@ TOPICS: tuple[Topic, ...] = (
           "может дать и договор (ст. 310 ГК РФ).", SOURCES["gk_310"],
           "Какие условия другая сторона может изменить без согласования и как об этом сообщит?"),
     Topic("jurisdiction", "services", "Спор рассматривается в суде одной из сторон",
-          "Подсудность споров: в каком суде, по месту нахождения какой стороны; риск, если спор рассматривает суд по "
-          "месту нахождения одной из сторон или в определённом регионе: другой стороне придётся судиться далеко",
+          JURISDICTION["what"],
           r"подсудн|арбитражн\w*\s+суд|по\s+месту\s+нахождени|спор|претензи",
           "Подсудность по месту нахождения ответчика и по выбору истца (ст. 35 и 36 АПК РФ) стороны могут изменить "
           "соглашением до принятия арбитражным судом заявления к своему производству; исключительную подсудность "
@@ -441,12 +441,14 @@ def build_candidates(topics: Sequence[Topic], spans: list[dict], rules_findings:
                      retriever: Retriever) -> dict[str, list[dict]]:
     """Кандидаты на тему: поиск по описанию + фрагменты со словами темы (больше совпадений
     выше) + фрагменты замечаний правил этой темы. Фрагменты с инструкцией для ИИ не берутся.
-    Порядок внутри темы: по месту в договоре."""
-    clean = [s for s in spans if not _INJECTION.search(s["text"])]
+    Порядок внутри темы: по месту в договоре. У подсудности пункт о суде раньше соседних абзацев."""
+    clean = [s for s in spans if not ocr_unconfirmed(s) and not _INJECTION.search(s["text"])]
     position = {s["id"]: n for n, s in enumerate(clean)}
     result = {}
     for topic in topics:
-        found = [s["id"] for s in retriever(topic.what, clean, SEARCH_LIMIT, document).spans if s["id"] in position]
+        # Ищем сам пункт о суде. Адреса из описания проверки не нужны в запросе поиска.
+        query = JURISDICTION_QUERY if topic.id == "jurisdiction" else topic.what
+        found = [s["id"] for s in retriever(query, clean, SEARCH_LIMIT, document).spans if s["id"] in position]
         hits = sorted(((len(topic.pattern.findall(s["text"])), -position[s["id"]], s["id"]) for s in clean
                        if topic.pattern.search(s["text"])), reverse=True)
         by_words = [i for *_, i in hits[:KEYWORD_LIMIT]]
@@ -454,7 +456,22 @@ def build_candidates(topics: Sequence[Topic], spans: list[dict], rules_findings:
                     for i in f.get("source_ids", []) if i in position][:RULES_LIMIT]
         ids = dict.fromkeys(found + by_words + by_rules)
         result[topic.id] = sorted((clean[position[i]] for i in ids), key=lambda s: position[s["id"]])
+        if topic.id == "jurisdiction":
+            result[topic.id].sort(key=lambda s: s["id"] not in by_words)
     return result
+
+
+_PARTY_LOCATION = re.compile(
+    r"\b(?:именуем|адреса?\b|место\s*нахождения|место\s+жительства|зарегистрирован|проживающ|реквизит"
+    r"|(?:заказчик|исполнитель|поставщик|покупатель|арендатор|арендодатель|наниматель|наймодатель)\s*(?:[:—–-]|$))"
+    r"|(?:^|[,(])\s*(?:\d{6}[, ]+)?(?:г\.|город\s)", re.I)
+
+
+def party_locations(spans: Sequence[dict]) -> list[str]:
+    """Преамбула и реквизиты для подсудности. Только контекст, без ID для цитирования."""
+    texts = [s["text"][:SHOWN_CHARS] for s in spans if not ocr_unconfirmed(s) and not _INJECTION.search(s["text"])
+             and (_PARTY_LOCATION.search(s["text"]) or re.search(r"реквизит|адреса сторон", s.get("section") or "", re.I))]
+    return texts if len(texts) <= 8 else texts[:3] + texts[-5:]
 
 
 # --- Проверка кодом ------------------------------------------------------------
@@ -467,10 +484,14 @@ _PENALTY = re.compile(TOPIC["lease", "penalty"].keywords, re.I)
 
 
 def _payer_marks(words: Sequence[str]) -> tuple[re.Pattern, re.Pattern]:
-    """(сторона платит сама: «заказчик уплачивает»; косвенный след: «при просрочке заказчиком», «взыскать с заказчика»)."""
+    """(сторона платит сама: «заказчик уплачивает»; косвенный след: «при просрочке заказчиком», «взыскать с заказчика»).
+
+    «Заказчик получает пеню, которую платит исполнитель»: заказчик здесь не платит, поэтому между ним и глаголом
+    не должно быть слов о получении денег. Вторая сторона там быть может: «Подрядчик, а за просрочку оплаты Заказчик
+    уплачивает неустойку» платят обе."""
     def forms(soft: str, hard: str) -> str:
         return "|".join(w[:-1] + soft if w.endswith("ь") else w + hard for w in words)
-    return (re.compile(rf"\b(?:{'|'.join(words)})\b(?:(?!вправе|мо[жг]\w+|требова|обязать)[^.;]){{0,80}}?(?<!\bне\s)"
+    return (re.compile(rf"\b(?:{'|'.join(words)})\b(?:(?!вправе|мо[жг]\w+|требова|обязать|\b(?:получ(?:ает|ит)|взима|начисл|удержива|взыскива))[^.;]){{0,80}}?(?<!\bне\s)"
                        rf"(?:\b(?:уплачивает|выплачивает|платит|(?:у|вы|за)платить?)\b|\bнес[её]т\s+ответственность\s+в\s+(?:виде|форме|размере)\b)", re.I),
             re.compile(rf"\b(?:{forms('ем', 'ом')})\b|\bс\s+(?:{forms('я', 'а')})\b", re.I))
 
@@ -489,6 +510,8 @@ def penalty_loser(spans: Sequence[dict], profile: str) -> str | None:
     выше. None: ставки равны, у какой-то неустойки не сказано, кто её платит, или не понять: решает модель.
     Модель путала это чаще всего: «невыгодно исполнителю», когда платит заказчик."""
     sentences = [x for s in spans for x in re.split(r"(?<=[.;])\s+|\n", s["text"]) if _PENALTY.search(x)]
+    if any(x.count("%") > 1 for x in sentences):
+        return None  # Неясно, какой процент относится к неустойке.
     marks = [[any(mark.search(x) for x in sentences) for mark in side] for side in _PAYER_MARKS[profile]]
     if any(_PENALTY_SIZE.search(_PENALTY_LIMIT.sub("", x)) and not any(m.search(x) for side in _PAYER_MARKS[profile] for m in side)
            for x in sentences):
@@ -537,6 +560,8 @@ _CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")  # иероглифы: сбо
 # Где обычно начинается правовой вывод модели внутри фразы: «…, что противоречит закону».
 _LEGAL_TAIL = re.compile(r",?\s*(?:что|так\s+как|поскольку|это|и)?\s*(?:противоречит|нарушает|не\s+соответствует|"
                          r"превышает\s+(?:законн|установленн|допустим)|не\s+предусмотрен\w*\s+(?:закон|тк|гк))", re.I)
+# Обрубок: фраза оборвана на служебном слове или внутри кавычек и скобок («В данном случае условие не», «например, «»).
+_CUT_SHORT = re.compile(r"(?:\b(?:не|ни|и|а|но|или|что|как|если|который|в|во|на|с|со|к|по|для|от|из|о|об|при)|[«(„])$", re.I)
 _CLAUSE_REF = re.compile(r"(?:пункт[а-я]*|п\.)\s*(\d+(?:\.\d+)+)", re.I)
 
 
@@ -544,6 +569,7 @@ def safe_text(text: str, support: str, norm: str = "", about: re.Pattern | None 
     """Защиты текста модели (как app/analysis.py:_safe_model_text, но числа сверяет number_check.py):
     каждое число с единицей и номер пункта есть в опоре, без ссылок, инструкций, правовых
     утверждений, цитаты дословны. norm, about, request: см. numbers_supported."""
+    text, support = strip_invisible(text), strip_invisible(support)
     return (bool(text.strip()) and numbers_supported(text, support, norm, about, request)
             and all(re.search(r"(?<!\d)" + re.escape(n) + r"(?!\d)", support) for n in _CLAUSE_REF.findall(text))
             and not re.search(r"https?://|www\.", text, re.I) and not _INJECTION.search(text)
@@ -555,7 +581,7 @@ def clean_model_text(text: str, support: str, norm: str = "", about: re.Pattern 
     """Оставить только фразы, которые проходят защиты (safe_text).
 
     Фраза с правовым выводом («…, что противоречит ст. 72 ТК РФ») обрезается до начала
-    вывода, если остаток проходит защиты; иначе фраза выбрасывается; фраза с иероглифами
+    вывода, если остаток проходит защиты и не обрывается на полуслове; иначе фраза выбрасывается; фраза с иероглифами
     выбрасывается. Возвращает (текст, были ли правки). Пустой текст: показывать нечего.
     """
     kept, changed = [], False
@@ -573,7 +599,8 @@ def clean_model_text(text: str, support: str, norm: str = "", about: re.Pattern 
         changed = True
         tail = _LEGAL_TAIL.search(sentence)
         head = sentence[:tail.start()].rstrip(" ,;:") if tail else ""
-        if len(head) >= 20 and safe_text(head, support, norm, about, request):
+        whole = not _CUT_SHORT.search(head) and all(head.count(a) == head.count(b) for a, b in ("«»", "()"))
+        if len(head) >= 20 and whole and safe_text(head, support, norm, about, request):
             kept.append(head + ".")
     return " ".join(kept), changed
 
@@ -768,7 +795,7 @@ class RisksResult:
 
 
 def _ask_group(model: StructuredModel, candidates: dict[str, list[dict]], result: RisksResult,
-               trace: dict, attempts: int = MAX_MODEL_ATTEMPTS):
+               trace: dict, attempts: int = MAX_MODEL_ATTEMPTS, locations: Sequence[str] = ()):
     """Один вызов на часть группы (+ повтор при ошибке схемы, если attempts > 1). Как fields._ask_group.
     Предел вызовов на группу MAX_GROUP_CALLS считается по trace["attempt"]."""
     order = {}
@@ -786,6 +813,9 @@ def _ask_group(model: StructuredModel, candidates: dict[str, list[dict]], result
         "sources": [{"id": real_to_alias[s["id"]], "clause": s.get("clause") or "", "text": s["text"][:SHOWN_CHARS]}
                     for s in order.values()],
     }
+    for topic in payload["topics"]:
+        if topic["id"] == "jurisdiction" and locations:
+            topic["party_locations"] = locations
     prompt = PROMPT.format(sides=" и ".join(list(sides)[:2])) + json.dumps(payload, ensure_ascii=False)
     trace.setdefault("candidate_count", len(order))
     for key in ("attempt", "input_tokens", "output_tokens"):
@@ -827,7 +857,7 @@ def _ask_group(model: StructuredModel, candidates: dict[str, list[dict]], result
 
 
 def _ask_topics(model: StructuredModel, group: dict[str, list[dict]], result: RisksResult, trace: dict,
-                stop: Callable[[], str | None] | None) -> dict[str, tuple[dict | None, dict, str | None]]:
+                stop: Callable[[], str | None] | None, locations: Sequence[str] = ()) -> dict[str, tuple[dict | None, dict, str | None]]:
     """Ответы по темам группы: {тема: (черновик или None, aliases, причина, почему черновика нет)}.
 
     Негодный ответ на всю группу не бросает её темы: группа делится пополам, и половины
@@ -845,7 +875,7 @@ def _ask_topics(model: StructuredModel, group: dict[str, list[dict]], result: Ri
             continue
         # Повтор в том же составе только у целой группы: части после деления спрашиваем по разу.
         parsed, aliases, error = _ask_group(model, part, result, trace,
-                                            MAX_MODEL_ATTEMPTS if part is group else 1)
+                                            MAX_MODEL_ATTEMPTS if part is group else 1, locations)
         if parsed is not None:
             answers.update({t: (getattr(parsed, t).model_dump(), aliases, None) for t in part})
         elif error in SPLIT_ERRORS and len(part) > 1 and trace["attempt"] < MAX_GROUP_CALLS:
@@ -891,7 +921,7 @@ def extract_risks(document: dict, model: StructuredModel, *, retriever: Retrieve
             result.topics = result.answers = [_not_asked(t.id, "cloud_not_allowed") for t in topics]
             return result
     candidates = build_candidates(topics, spans, rules_findings or [], document, retriever or legacy_search)
-    penalised = penalty_loser([s for s in spans if not _INJECTION.search(s["text"])], profile)
+    penalised = penalty_loser([s for s in spans if not ocr_unconfirmed(s) and not _INJECTION.search(s["text"])], profile)
     result.candidate_clauses = {k: [s.get("clause") or "" for s in v] for k, v in candidates.items()}
     answered: dict[str, dict] = {}
     names = side_names(profile, result.variant)
@@ -907,7 +937,8 @@ def extract_risks(document: dict, model: StructuredModel, *, retriever: Retrieve
             continue
         result.groups += 1
         with span("risks.group", group=name, condition_count=len(group)) as trace:
-            answers = _ask_topics(model, group, result, trace, stop)
+            locations = party_locations(spans) if "jurisdiction" in group else []
+            answers = _ask_topics(model, group, result, trace, stop, locations)
             for t in group:
                 draft, aliases, reason = answers[t]
                 if draft is None:
@@ -929,7 +960,8 @@ def extract_risks(document: dict, model: StructuredModel, *, retriever: Retrieve
                                # Текст модели, отклонённый проверкой: только для оценки, в документ не идёт.
                                "rejected_why": draft["why"] if checked.reason and not checked.shown else ""}
             trace["llm_count"] = sum(answered[t]["shown"] for t in group)
-    result.answers = [answered.get(t.id) or _not_asked(t.id, "no_candidates") for t in topics]
+    missing = "ocr_needs_review" if spans and all(map(ocr_unconfirmed, spans)) else "no_candidates"
+    result.answers = [answered.get(t.id) or _not_asked(t.id, missing) for t in topics]
     result.topics = for_side(result.answers, result.topic_map, list(names), party)
     return result
 
@@ -952,14 +984,37 @@ def saved_result(document: dict, party: str) -> RisksResult | None:
     None, если сохранённого нет или оно не к этому разбору (другой тип, текст, версия запроса или проверок,
     другой список тем): тогда нужен новый разбор моделью."""
     saved, profile = document.get(ANSWERS_KEY) or {}, document.get("profile")
-    if profile not in SIDES or [saved.get(k) for k in ("prompt_version", "check_version", "profile", "source_revision")] != [
+    if not isinstance(saved, dict) or profile not in SIDES:
+        return None
+    if [saved.get(k) for k in ("prompt_version", "check_version", "profile", "source_revision")] != [
             PROMPT_VERSION, CHECK_VERSION, profile, document.get("source_revision")]:
+        return None
+
+    def valid_answer(a) -> bool:
+        if not isinstance(a, dict) or not isinstance(a.get("shown"), bool):
+            return False
+        if not all(isinstance(a.get(k), str) for k in ("topic", "why", "question")):
+            return False
+        if not all(isinstance(a.get(k), list) and all(isinstance(i, str) for i in a[k]) for k in ("source_ids", "clauses")):
+            return False
+        if "reason" not in a or (a["reason"] is not None and not isinstance(a["reason"], str)):
+            return False
+        if "verdict" not in a or a["verdict"] not in (None, "risk", "no_risk", "unclear"):
+            return False
+        if "severity" not in a or a["severity"] not in (None, "high", "medium", "low"):
+            return False
+        if a.get("bears", "") not in (*SIDES[profile], "both", ""):
+            return False
+        return not a["shown"] or (a["verdict"] == "risk" and bool(a["severity"] and a.get("bears")))
+
+    answers = saved.get("answers")
+    if not isinstance(answers, list) or not all(valid_answer(a) for a in answers):
         return None
     variant = variant_of(profile, folded(document["spans"]))
     topics = topics_for(profile, variant)
-    if variant != saved["variant"] or [a["topic"] for a in saved["answers"]] != [t.id for t in topics]:
+    if variant != saved.get("variant") or [a["topic"] for a in answers] != [t.id for t in topics]:
         return None
-    result = RisksResult(topics=[], profile=profile, variant=variant, answers=saved["answers"], topic_map={t.id: t for t in topics})
+    result = RisksResult(topics=[], profile=profile, variant=variant, answers=answers, topic_map={t.id: t for t in topics})
     result.topics = for_side(result.answers, result.topic_map, list(side_names(profile, variant)), party if party in SIDES[profile] else "neutral")
     return result
 
@@ -1019,7 +1074,7 @@ def to_document_findings(rules_findings: list[dict], result: RisksResult,
     legal_refs (ссылки опоры для DOCX), status, note; новые ключи: found_by, topic,
     legal_basis (текст опоры из кода), legal_source (URL сверки), why_replaced (пояснение
     из кода: объяснение модели не прошло проверку).
-    decisions: прежние {id: {status, note}} замечаний модели, переносятся по id.
+    decisions: решения по теме, при наличии источников нужен хотя бы один общий.
     Замечание правил той же темы с общей опорой получает superseded_by (простой
     интерфейс и отчёты его не повторяют, если по нему нет решения или заметки).
     """
@@ -1030,6 +1085,8 @@ def to_document_findings(rules_findings: list[dict], result: RisksResult,
         topic = result.topic_map[item["topic"]]
         fid = finding_id(topic.id)
         old = decisions.get(fid, {})
+        if "source_ids" in old and not set(old["source_ids"]).intersection(item["source_ids"]):
+            old = {}
         model.append({"id": fid, "rule_id": fid, "category": "legal", "severity": item["severity"],
                       "title": item["title"], "explanation": item["why"], "action": item["question"],
                       "source_ids": list(item["source_ids"]), "legal_refs": basis_refs(topic),

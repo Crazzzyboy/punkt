@@ -7,7 +7,7 @@
 `_safe_model_text(..., has_law=True)`: has_law отключает общую правовую проверку _LEGAL_ASSERTION,
 остальные защиты (числа, суммы, номера пунктов, ссылки, инструкции) остаются.
 
-Опора (support) — только процитированные фрагменты, не весь договор.
+Опора (support): только процитированные фрагменты, не весь договор.
 
 Пропускает:
 - правовое слово, которое есть в опоре в любом падеже: «законодательства» при
@@ -29,6 +29,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
+
+from app.retrieval import strip_invisible
 
 # Слово, которое считается правовым: всё на «закон…», коды и «кодекс», оценочные слова.
 # «Закончится», «закончат», «незаконченный» не о законе: дальше «ч».
@@ -75,12 +77,18 @@ def says_rule_breach(text: str) -> bool:
 
 
 def _norm(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", text).lower().replace("ё", "е").split())
+    return " ".join(unicodedata.normalize("NFKC", strip_invisible(text)).lower().replace("ё", "е").split())
 
 
 def _stem(word: str) -> str:
     result = _ENDING.sub("", word)
     return result if len(result) >= 3 else word
+
+
+# «ТК РФ» и «Трудовой кодекс Российской Федерации» одно и то же: опоре даём обе записи.
+_CODES = ((re.compile(r"\bтрудов\w+\s+кодекс\w*"), "тк"), (re.compile(r"\bгражданск\w+\s+кодекс\w*"), "гк"),
+          (re.compile(r"\bтк\b"), "трудов кодекс"), (re.compile(r"\bгк\b"), "гражданск кодекс"))
+_CODE_NAME = re.compile(r"([а-я]{4,}?)(?:[оыи]й|ого|ому|[ыи]м|ом)\s+кодекс")  # «Трудовым кодексом» → «трудов»
 
 
 def _legal_stems(text: str) -> set[str]:
@@ -99,4 +107,7 @@ def legal_words_supported(text: str, support: str) -> bool:
         return False
     if not set(_ARTICLE.findall(text)) <= set(_ARTICLE.findall(support)):
         return False
-    return _legal_stems(text) <= _legal_stems(support)
+    known = {word for code, words in _CODES if code.search(support) for word in words.split()}
+    if not set(_CODE_NAME.findall(text)) <= set(_CODE_NAME.findall(support)) | known:  # «ТК РФ» не подтвердит Гражданский кодекс
+        return False
+    return _legal_stems(text) <= _legal_stems(support) | known

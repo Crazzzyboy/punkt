@@ -41,6 +41,8 @@ FIELDS = {
     "retriever", "fallback", "embedded_count", "reused_count", "input_tokens", "output_tokens",
     # условия моделью (punkt_v2/fields.py): группа условий и счётчики, без текста
     "group", "condition_count", "llm_count", "rules_count",
+    # «Поискать ещё» (punkt_v2/more_risks.py): сколько раз спросили модель
+    "calls",
     # подготовка скана (punkt_v2/scan_prep.py): коды и числа, без текста
     "scan_prep", "scan_reason", "scan_dpi", "page_count", "sheet_found", "scan_seconds", "tessdata",
 }
@@ -122,10 +124,10 @@ class TraceHandler(BaseCallbackHandler):
             pass
 
     def on_llm_end(self, response, *, run_id, **kwargs):
-        """Токены вызова модели: прибавляются к открытому спану qa.ask_model.
+        """Токены вызова модели: прибавляются к открытому спану узла, который её зовёт.
 
-        Вызов модели идёт внутри узла ask_model (адаптер models.py), LangGraph
-        передаёт ему тот же колбэк. Граф последовательный: открыт один ask_model.
+        Вызов модели идёт внутри узлов ask_model, calculate и review (адаптер models.py), LangGraph
+        передаёт ему тот же колбэк. Граф последовательный: открыт один такой узел.
         Берём только счётчики usage_metadata, текст ответа не трогаем.
         """
         try:
@@ -138,7 +140,7 @@ class TraceHandler(BaseCallbackHandler):
             if not usage:
                 return
             with self._lock:
-                span = next((s for s in self._open.values() if s["name"] == "qa.ask_model"), None)
+                span = next((s for s in self._open.values() if s["name"] in ("qa.ask_model", "qa.calculate", "qa.review")), None)
                 if span is not None:
                     for key, value in usage.items():
                         span["extra"][key] = span["extra"].get(key, 0) + value
@@ -268,7 +270,7 @@ def render_tree(spans: list[dict]) -> str:
 
     def line(s: dict, depth: int) -> None:
         details = []
-        for key in ("attempt", "provider", "model", "input_tokens", "output_tokens", "retriever", "fallback", "mode", "error_code", "http_status",
+        for key in ("attempt", "calls", "provider", "model", "input_tokens", "output_tokens", "retriever", "fallback", "mode", "error_code", "http_status",
                     "blocked", "verified", "embedded_count", "reused_count",
                     "candidate_count", "permitted_count", "question_chars", "answer_chars", "file_count", "span_count"):
             if s.get(key) not in (None, ""):

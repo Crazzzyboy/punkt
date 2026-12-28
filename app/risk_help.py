@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from .source_coverage import ocr_unconfirmed
+
 
 _TEMPLATES: dict[str, tuple[str, str]] = {
     "conditional_bonus": (
@@ -41,7 +43,7 @@ _TEMPLATES: dict[str, tuple[str, str]] = {
         "как подтвердить его получение? На какой срок и на каких условиях договор продлевается?",
     ),
     "asymmetric_penalty": (
-        "Представьте: одна ставка применяется к сумме долга, другая — к стоимости всего обязательства. "
+        "Представьте: одна ставка применяется к сумме долга, другая к стоимости всего обязательства. "
         "Даже меньший процент может дать большую сумму. Сравнивать нагрузку можно только с учётом "
         "базы, периода начисления, вида нарушения и предела ответственности.",
         "Можно ли сопоставить ответственность сторон за сходные нарушения: ставку, базу расчёта, "
@@ -57,7 +59,7 @@ _TEMPLATES: dict[str, tuple[str, str]] = {
     "contradictory_dates": (
         "Представьте: одна сторона ждёт исполнения к более ранней дате, другая ориентируется на более позднюю. "
         "Может возникнуть спор о сроке. Проверьте, относятся ли даты к одному событию, разным этапам или редакциям.",
-        "Какая дата относится к окончанию договора, а какие — к отдельным этапам и обязательствам? "
+        "Какая дата относится к окончанию договора, а какие к отдельным этапам и обязательствам? "
         "Можно ли согласовать даты и убрать неоднозначность между этими пунктами?",
     ),
     "probation_review": (
@@ -124,7 +126,8 @@ def risk_help(finding: dict, document: dict) -> dict:
     all_sources_valid = bool(raw_ids) and len(ids) == len(set(sid for sid in raw_ids if isinstance(sid, str))) and all(isinstance(sid, str) and sid in source_map for sid in raw_ids)
     rule = finding.get("rule_id")
     template = _TEMPLATES.get(rule) if isinstance(rule, str) else None
-    if selected and any(s.get("quality") == "needs_review" for s in selected):
+    unsure = any(map(ocr_unconfirmed, selected))
+    if unsure:
         template = _TEMPLATES["ocr_review"]
         basis = "template"
         caveat = "Сначала подтвердите распознанный текст по оригиналу."
@@ -137,7 +140,7 @@ def risk_help(finding: dict, document: dict) -> dict:
         caveat = "Общий пример для обсуждения. Связь замечания с текстом требует проверки." if not all_sources_valid else "Общий пример для обсуждения; специальный сценарий для этого замечания не задан."
 
     example, question = template
-    if rule == "conditional_bonus" and document.get("party") == "employer" and basis == "template" and not any(s.get("quality") == "needs_review" for s in selected):
+    if rule == "conditional_bonus" and document.get("party") == "employer" and basis == "template" and not unsure:
         example = (
             "Представьте: работник воспринимает обозначенную премию как постоянную часть оплаты, "
             "а работодатель связывает выплату с условиями. Разные ожидания могут привести к спору. "

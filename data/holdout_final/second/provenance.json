@@ -1,0 +1,59 @@
+{
+ "created_at": "2026-12-27",
+ "synthetic": true,
+ "origin": "Написано ИИ для этого проекта. Людей, организаций, адресов и реквизитов таких нет.",
+ "files": [
+  {
+   "file": "data/holdout_final/second/ar_zal.txt",
+   "sha256": "3e6e3d8d3b4575739c45c4ebb2e7197b0b597afecb076c98909d2a113f0320b2"
+  },
+  {
+   "file": "data/holdout_final/second/naem_komnata.docx",
+   "sha256": "053db5a58fe0ff339dd7314d8178efe215a092039ddedb97891b9cfd48c1d77a"
+  },
+  {
+   "file": "data/holdout_final/second/podr_holod.txt",
+   "sha256": "141bd62b99b6a237f1dbfc260fd973028c42d7ae9e5caf6767cf729faf066d2c"
+  },
+  {
+   "file": "data/holdout_final/second/podr_kuhnya.txt",
+   "sha256": "4b004f7d756295679c61bc6d48cf5eaf77b1bd43ff046911a89672e8b4977af7"
+  },
+  {
+   "file": "data/holdout_final/second/post_kofe.txt",
+   "sha256": "e660c377e2c31cf8143b80b77645ae4c4234af82f91aad7e9f7d505e866a56e3"
+  },
+  {
+   "file": "data/holdout_final/second/post_velo.docx",
+   "sha256": "9c1ee8b8eb15bccf7ad6ba3e9b0fa1bdb09f8585bb6ab84ec2ef306310fcb21a"
+  },
+  {
+   "file": "data/holdout_final/second/td_keramist.docx",
+   "sha256": "343260b21fffb9efdde5be491aa08293f68c75666dc035778677bd3e55065e9b"
+  },
+  {
+   "file": "data/holdout_final/second/td_voditel.txt",
+   "sha256": "7c933bf22da14ae566b1ee2dec50c6a850ef26de6a0ec40076b0149ea312ab2a"
+  },
+  {
+   "file": "data/holdout_final/second/usl_avtoshkola.docx",
+   "sha256": "14eb130500e3766081a7738ed84ec5fd64f374764caa8e7f5911606cbe133438"
+  },
+  {
+   "file": "data/holdout_final/second/usl_kontakt_centr.txt",
+   "sha256": "2429253f5074734424ad41b671b4b9cedada8b3fa2a51f872ec7aef68acdd707"
+  },
+  {
+   "file": "data/holdout_final/second/passes.json",
+   "sha256": "10ebb36421d4ddced9707d6bbcb4ce6db2f6dc2b11d753794691257468806115"
+  },
+  {
+   "file": "data/eval/holdout_2_questions.json",
+   "sha256": "7916ade5fe8f7c7d68568d1e49d259f3e1d0f66778fa701b0c4a8967c0eef596"
+  },
+  {
+   "file": "data/eval/holdout_2_risks.json",
+   "sha256": "c55dd298c523bfb0e714c594fd083bf15ce1aaee697d893066df700e385f38bf"
+  }
+ ]
+}
