@@ -6,7 +6,7 @@
 #      на Windows lock без хэшей + colorama, см. docs/V2_DESIGN.md, раздел «Windows»;
 #   2) этот файл: pip install -r requirements-v2.txt
 #
-# Версии сверены 08.12.2026 по PyPI и Context7; курс (ДЗ 2, семинар 4) шёл на
+# Версии сверены 08.12.2026 по PyPI и документации; курс (ДЗ 2, семинар 4) шёл на
 # langgraph 1.1.6 / langchain-core 1.2.29 / langchain-openai 1.1.13, семинар 11
 # на langgraph 1.2.24 / langchain-openai 1.8.5. Используемые API (StateGraph,
 # add_conditional_edges, with_structured_output(include_raw=True)) в 1.x не менялись.
