@@ -17,6 +17,7 @@
 | `risks_sides_test.json` | закрытый набор «чья сторона»: 10 договоров из `data/sides_test`, 74 условия, каждое оценено для двух сторон (148 записей), и 60 ключевых условий. Размечал ИИ в два прохода, юрист не проверял | проверка `scripts/check_sides_test.py`; замеры 24.12 и 26.12 | открыт, 26.12 второй раз |
 | `risks_second_side.json` | темы второй стороны (`docs/V2_DESIGN.md`, раздел 35): риски за работодателя, исполнителя, арендодателя, поставщика и подрядчика по договорам `data/second_side`, `data/sides` и коротким своим; весь набор настроечный, слова проверки подбирали по нему | `scripts/eval_risks.py` | `reports/sides_eval_aitunnel_qwen3.5-9b_risks_second_side_audit_fix.*` |
 | `holdout_2_questions.json`, `holdout_2_risks.json` | 10 новых выдуманных договоров, 60 вопросов, 142 условия с указанием стороны, из них 58 вредных | [Описание](../holdout_final/second/README.md), проверка `scripts/check_holdout_2.py`, сравнение ответов `scripts/compare_answers.py` | Открыт 27.12. [Отчёт](../../reports/holdout_2_2026-12-27.md), [ответы](../../reports/holdout_2_answers.json), [риски](../../reports/holdout_2_risks.json) |
+| `holdout_3_questions.json`, `holdout_3_risks.json` | 10 обычных выдуманных договоров, 50 вопросов, 67 условий с указанием стороны, из них 34 вредных | [Описание](../holdout_final/third/README.md), проверка `scripts/check_holdout_3.py` | `reports/ordinary_2026-12-28.md` |
 | `holdout_risks.json`, `holdout_questions.json`, `holdout_fields.json` | прежний закрытый набор: 10 новых выдуманных договоров из `data/holdout_final`, 212 записей о рисках и 39 условий без темы, 60 вопросов, 112 условий. Размечал ИИ в два прохода, юрист не проверял | `scripts/final_eval.py run --parts holdout --open-test`, один раз; проверка `scripts/check_holdout.py` | открыт 26.12, повторно 27.12 для проверки ответов и «Поискать ещё» ([отчёт](../../reports/free_risks_2026-12-27.md)) |
 | `questions_types.json` | 30 вопросов по ним, по 10 на тип, 6 без ответа; эталонный ответ лежит в той же записи | `scripts/eval_answers.py --set types` | `reports/answers_eval_*_types_dev.md` |
 
@@ -65,10 +66,12 @@ python scripts/eval_sides.py --file data/eval/risks_sides_test.json --open-test 
 python scripts/final_eval.py plan                            # что войдёт и сколько стоит, без сети
 python scripts/final_eval.py balance                         # баланс AITunnel, бесплатно
 python scripts/final_eval.py probe --max-rub 25              # один вопрос модели и судье, около 0,4 ₽
-python scripts/final_eval.py run --max-rub 85 --open-test    # весь замер; 85 ₽ это верхняя оценка
+python scripts/final_eval.py run --max-rub 85 --open-test --tag review --run-dir .runtime/review    # весь замер; 85 ₽ это верхняя оценка
 ```
 
-- **Прервали:** запустите ту же команду. Готовые ответы лежат в `.runtime/final_eval/` и второй раз не оплачиваются.
+- **Метка `--tag`** попадает в имена отчётов. Без неё это `final`, и новый замер затрёт сохранённые отчёты.
+
+- **Прервали:** запустите ту же команду. Готовые ответы лежат в папке `--run-dir` (без неё в `.runtime/final_eval/`) и второй раз не оплачиваются.
 - **Потолок** общий на пробу, прогон и повторы. Он отдельный от потолка приложения. Если на часть по верхней оценке не хватает, она не начинается, и в сводке это видно.
 - **Баланс** читается до первого платного вопроса и после замера. В сводке стоят обе суммы: списанная по балансу и записанная в учёте.
 - **Сбой сети или облака** не считается ошибкой модели: такие записи стоят в столбце «не измерено» и в доли не входят. Обрезанный ответ и ответ не по схеме считаются ошибкой модели.

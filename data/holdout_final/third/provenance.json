@@ -1,0 +1,60 @@
+{
+ "created_at": "2026-12-28",
+ "frozen_at": "2026-12-28",
+ "synthetic": true,
+ "origin": "Написано ИИ для этого проекта. Людей, организаций, адресов и реквизитов таких нет.",
+ "files": [
+  {
+   "file": "data/holdout_final/third/ar_kabinet.txt",
+   "sha256": "4e9db5db892731c87e5feeee1c6d987f68afd8d3aab4671ca59a3794126546c9"
+  },
+  {
+   "file": "data/holdout_final/third/ar_kvartira.docx",
+   "sha256": "4c9a1f000b5938268ba7181a3873b76b7cb6f11dfca29178f014aa90e981c19e"
+  },
+  {
+   "file": "data/holdout_final/third/kp_avto.txt",
+   "sha256": "0a9a4684080ba5f3ff98270044d9603bd33d840bc1f1c09c80ef72f8ac8b7874"
+  },
+  {
+   "file": "data/holdout_final/third/podr_okna.docx",
+   "sha256": "c0984b348b288e028147d461c244f3c6670e82ba129c38d37f48b6d3e9d345eb"
+  },
+  {
+   "file": "data/holdout_final/third/podr_remont.txt",
+   "sha256": "b07c48fd527d343cbdd3b2e70c7cbd9b27446202feff04edc21fecdba76596d7"
+  },
+  {
+   "file": "data/holdout_final/third/README.md",
+   "sha256": "da7fcc1cd5dfa8fe2157f812816cfa8de7380054903e7908c5015dc43833abb6"
+  },
+  {
+   "file": "data/holdout_final/third/td_buhgalter.docx",
+   "sha256": "ebb1b8ca896cde8dda4206e7c661aebb3cd9062d15a4df6abbd090f3cd94fe32"
+  },
+  {
+   "file": "data/holdout_final/third/td_menedzher.txt",
+   "sha256": "37dd300540b059c1c23ea68fc626595b3666b8ea25b5ef9c9139b34299957156"
+  },
+  {
+   "file": "data/holdout_final/third/td_prodavec.docx",
+   "sha256": "9de539ff254f93eced11944bd492cc475adf7b8674cb456952fb3509d41b44d8"
+  },
+  {
+   "file": "data/holdout_final/third/usl_kursy.txt",
+   "sha256": "dd6ad300ba561b27a7eb324cd652342daf35c1574c5f84a8fb76c94d1529f57a"
+  },
+  {
+   "file": "data/holdout_final/third/usl_stomatologiya.docx",
+   "sha256": "01d7bcbaa6e79c3df672f26c15123a940d3f5d9172ffc971b7cdbeef8b7c6134"
+  },
+  {
+   "file": "data/eval/holdout_3_questions.json",
+   "sha256": "a3c50cdf80b9cbf88a952bf7b47d0d8bd94aa8cab84fe025bdd04cef0b3561d2"
+  },
+  {
+   "file": "data/eval/holdout_3_risks.json",
+   "sha256": "346624525867ef111ce9c6726a8f256af29b7bd05ea14dd32f64f8923a03e4d7"
+  }
+ ]
+}

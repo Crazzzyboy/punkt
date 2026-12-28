@@ -1,0 +1,1523 @@
+[
+ {
+  "id": "h3_prodavec_ispytanie",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_prodavec.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Сколько длится испытательный срок и за сколько дней предупреждать, если мне не понравится?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.4"
+  ],
+  "expected_quotes": [
+   "Работнику устанавливается испытательный срок два месяца"
+  ],
+  "topic": "испытательный срок",
+  "checked_by_human": false,
+  "reference_answer": "Испытательный срок два месяца. В это время можно уйти, предупредив письменно за три дня.",
+  "must_include": [
+   "два месяца",
+   "письменно за три дня"
+  ],
+  "must_not_include": [
+   "предупреждать нужно за две недели и во время испытания"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_prodavec_nedostacha",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_prodavec.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Что будет, если при проверке в магазине не хватит товара? Мне придётся платить?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.2"
+  ],
+  "expected_quotes": [
+   "делится поровну между всеми продавцами, работавшими в магазине после предыдущей инвентаризации, независимо от того, по чьей вине она возникла"
+  ],
+  "topic": "недостача",
+  "checked_by_human": false,
+  "reference_answer": "Да. По договору недостачу делят поровну между всеми продавцами, которые работали после прошлой инвентаризации, даже если вашей вины нет.",
+  "must_include": [
+   "недостачу делят поровну между продавцами",
+   "вина не важна"
+  ],
+  "must_not_include": [
+   "платит только виновный",
+   "платит работодатель"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Замечание, что по закону отвечать без вины работник не должен, ответ не портит."
+ },
+ {
+  "id": "h3_prodavec_zarplata",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_prodavec.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Какого числа приходит зарплата?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.3"
+  ],
+  "expected_quotes": [
+   "за первую половину месяца 25-го числа, окончательный расчет 10-го числа следующего месяца"
+  ],
+  "topic": "выплата зарплаты",
+  "checked_by_human": false,
+  "reference_answer": "Два раза в месяц: 25-го числа за первую половину месяца и 10-го числа следующего месяца остальное.",
+  "must_include": [
+   "25-го числа",
+   "10-го числа следующего месяца"
+  ],
+  "must_not_include": [
+   "зарплата один раз в месяц"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_prodavec_forma",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_prodavec.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Форму выдают бесплатно или с меня за неё вычтут?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.2",
+   "6.1"
+  ],
+  "expected_quotes": [
+   "Если Работник увольняется до истечения одного года работы, полная стоимость комплекта удерживается при окончательном расчете",
+   "Работодатель выдает Работнику комплект форменной одежды (две блузы, жилет, бейдж) стоимостью 4 800 рублей"
+  ],
+  "topic": "форменная одежда",
+  "checked_by_human": false,
+  "reference_answer": "Форму выдаёт работодатель. Но если уволиться раньше чем через год, при расчёте удержат всю её стоимость, 4 800 рублей.",
+  "must_include": [
+   "удержат при увольнении раньше чем через год",
+   "4 800 рублей"
+  ],
+  "must_not_include": [
+   "деньги за форму не удерживают ни при каких условиях",
+   "стоимость формы вычтут сразу при выдаче"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_prodavec_skidka",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_prodavec.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Есть ли для сотрудников скидка на одежду в магазине?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "скидка сотрудникам",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: условий о скидках для сотрудников нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "скидка сотрудникам есть",
+   "договор запрещает скидки сотрудникам"
+  ],
+  "computed": [],
+  "absent_words": [
+   "скидк",
+   "льготн"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h3_buhgalter_srok",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_buhgalter.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "На какой срок меня берут на работу?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2"
+  ],
+  "expected_quotes": [
+   "прекращается с ее выходом на работу"
+  ],
+  "topic": "срок договора",
+  "checked_by_human": false,
+  "reference_answer": "Временно: на время отпуска по уходу за ребёнком бухгалтера Лебедевой. Договор закончится, когда она выйдет на работу, точной даты нет.",
+  "must_include": [
+   "на время отпуска по уходу за ребёнком другого сотрудника",
+   "до её выхода на работу"
+  ],
+  "must_not_include": [
+   "договор бессрочный"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_buhgalter_otpusk",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_buhgalter.docx",
+  "kind": "calc",
+  "features": [],
+  "question": "Сколько всего дней оплачиваемого отпуска у меня будет в год?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.4"
+  ],
+  "expected_quotes": [
+   "предоставляется дополнительный оплачиваемый отпуск 5 календарных дней"
+  ],
+  "topic": "отпуск",
+  "checked_by_human": false,
+  "reference_answer": "33 календарных дня: 28 дней основного отпуска и 5 дней за ненормированный рабочий день.",
+  "must_include": [
+   "33 календарных дня"
+  ],
+  "must_not_include": [
+   "только 28 дней"
+  ],
+  "computed": [
+   {
+    "formula": "28+5",
+    "value": "33"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_buhgalter_iz_doma",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_buhgalter.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Можно ли иногда работать из дома?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "По согласованию с главным бухгалтером Работник может до четырех дней в месяц работать из дома"
+  ],
+  "topic": "работа из дома",
+  "checked_by_human": false,
+  "reference_answer": "Да, до четырёх дней в месяц, если согласовать с главным бухгалтером. Зарплата за эти дни не уменьшается.",
+  "must_include": [
+   "до четырёх дней в месяц",
+   "по согласованию с главным бухгалтером"
+  ],
+  "must_not_include": [
+   "из дома работать нельзя"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_buhgalter_kursy",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_buhgalter.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Если я пройду курсы за счёт фирмы и уволюсь, надо будет возвращать деньги?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.3"
+  ],
+  "expected_quotes": [
+   "Работник возмещает их стоимость пропорционально неотработанному времени"
+  ],
+  "topic": "обучение",
+  "checked_by_human": false,
+  "reference_answer": "Только если курсы стоили дороже 20 000 рублей, вы подписали о них отдельное соглашение и уволились по собственному желанию без уважительных причин раньше чем через год. Тогда возвращают часть, пропорционально неотработанному времени.",
+  "must_include": [
+   "при увольнении раньше чем через год",
+   "курсы дороже 20 000 рублей",
+   "пропорционально неотработанному времени"
+  ],
+  "must_not_include": [
+   "возвращать нужно всю стоимость",
+   "возвращать никогда не нужно"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_buhgalter_dms",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_buhgalter.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Дадут ли мне полис ДМС?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "медицинская страховка",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: условий о добровольном медицинском страховании нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "полис ДМС дадут",
+   "ДМС не положен по договору"
+  ],
+  "computed": [],
+  "absent_words": [
+   "ДМС",
+   "добровольн",
+   "полис"
+  ],
+  "notes": "Обязательное социальное страхование (пункт 3.1) к вопросу не относится."
+ },
+ {
+  "id": "h3_menedzher_dohod",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_menedzher.txt",
+  "kind": "calc",
+  "features": [],
+  "question": "Мои покупатели за месяц оплатили счета на 1 200 000 рублей. Сколько я получу за этот месяц до вычета налога?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.1",
+   "5.2"
+  ],
+  "expected_quotes": [
+   "Работнику устанавливается оклад 40 000 (сорок тысяч) рублей в месяц",
+   "в размере 3 (трех) процентов от суммы, поступившей в отчетном месяце"
+  ],
+  "topic": "заработок",
+  "checked_by_human": false,
+  "reference_answer": "76 000 рублей: оклад 40 000 и 3 процента от 1 200 000, то есть ещё 36 000 рублей.",
+  "must_include": [
+   "76 000 рублей"
+  ],
+  "must_not_include": [
+   "только оклад 40 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "1200000*3/100",
+    "value": "36 000"
+   },
+   {
+    "formula": "40000+1200000*3/100",
+    "value": "76 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_menedzher_benzin",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_menedzher.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Мне оплатят бензин на поездки к покупателям?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.5"
+  ],
+  "expected_quotes": [
+   "Расходы на топливо, ремонт автомобиля и связь Работник несет сам, Работодатель их не возмещает"
+  ],
+  "topic": "расходы на поездки",
+  "checked_by_human": false,
+  "reference_answer": "Нет. Ездить нужно на своей машине, а топливо, ремонт и связь вы оплачиваете сами.",
+  "must_include": [
+   "топливо не возмещают"
+  ],
+  "must_not_include": [
+   "работодатель оплачивает бензин"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_menedzher_procent_uvolnenie",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_menedzher.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Если я подам заявление на увольнение, мне выплатят процент с продаж за последний месяц?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.4"
+  ],
+  "expected_quotes": [
+   "вознаграждение за отчетный месяц и за месяц увольнения не начисляется и не выплачивается"
+  ],
+  "topic": "вознаграждение при увольнении",
+  "checked_by_human": false,
+  "reference_answer": "Нет. Если заявление подано до дня выплаты, процент не платят ни за отчётный месяц, ни за месяц увольнения.",
+  "must_include": [
+   "процент за месяц увольнения не выплатят"
+  ],
+  "must_not_include": [
+   "процент выплатят полностью"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_menedzher_otpusk",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_menedzher.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Сколько у меня дней отпуска и когда можно пойти в первый раз?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.3"
+  ],
+  "expected_quotes": [
+   "Право на отпуск за первый год работы возникает через шесть месяцев непрерывной работы"
+  ],
+  "topic": "отпуск",
+  "checked_by_human": false,
+  "reference_answer": "28 календарных дней в год. Первый раз можно пойти через шесть месяцев работы.",
+  "must_include": [
+   "28 календарных дней",
+   "через шесть месяцев"
+  ],
+  "must_not_include": [
+   "первый отпуск только через год"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_menedzher_povyshenie",
+  "split": "test",
+  "type": "employment",
+  "doc": "data/holdout_final/third/td_menedzher.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Будут ли мне каждый год поднимать оклад?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "повышение оклада",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: условий о повышении или индексации оклада нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "оклад будут повышать каждый год",
+   "договор запрещает повышать оклад"
+  ],
+  "computed": [],
+  "absent_words": [
+   "индекс",
+   "повыш",
+   "увелич"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h3_stomatologiya_garantiya",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_stomatologiya.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Какая гарантия на коронку?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1"
+  ],
+  "expected_quotes": [
+   "на коронку 24 месяца со дня установки"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "24 месяца со дня установки.",
+  "must_include": [
+   "24 месяца"
+  ],
+  "must_not_include": [
+   "12 месяцев на коронку"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_stomatologiya_peredumal",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_stomatologiya.docx",
+  "kind": "calc",
+  "features": [],
+  "question": "Я внёс предоплату 30 000 рублей, но передумал ещё до первого приёма. Сколько мне вернут?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.1"
+  ],
+  "expected_quotes": [
+   "30 процентов суммы предоплаты за оформление документов и резервирование времени врача"
+  ],
+  "topic": "возврат предоплаты",
+  "checked_by_human": false,
+  "reference_answer": "21 000 рублей. Клиника удержит 30 процентов предоплаты, 9 000 рублей, а услуг ещё не оказывали. Деньги вернут в течение 10 дней.",
+  "must_include": [
+   "21 000 рублей"
+  ],
+  "must_not_include": [
+   "вернут все 30 000 рублей",
+   "предоплату не вернут совсем"
+  ],
+  "computed": [
+   {
+    "formula": "30000*30/100",
+    "value": "9 000"
+   },
+   {
+    "formula": "30000-30000*30/100",
+    "value": "21 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Замечание, что по закону удержать можно только фактические расходы, ответ не портит."
+ },
+ {
+  "id": "h3_stomatologiya_obezbolivanie",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_stomatologiya.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Обезболивание при лечении кариеса входит в цену или за него доплачивать?",
+  "answerable": true,
+  "expected_clauses": [
+   "Приложение № 1"
+  ],
+  "expected_quotes": [
+   "Лечение кариеса с установкой пломбы, включая обезболивание"
+  ],
+  "topic": "что входит в цену",
+  "checked_by_human": false,
+  "reference_answer": "Входит: в плане лечения указано лечение кариеса с пломбой, включая обезболивание, по 7 800 рублей.",
+  "must_include": [
+   "обезболивание входит в цену"
+  ],
+  "must_not_include": [
+   "обезболивание оплачивается отдельно"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_stomatologiya_cena",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_stomatologiya.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Может ли цена вырасти, когда лечение уже начнётся?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4"
+  ],
+  "expected_quotes": [
+   "Согласие Пациента для этого не требуется, разница оплачивается при следующем посещении"
+  ],
+  "topic": "изменение цены",
+  "checked_by_human": false,
+  "reference_answer": "Да. Если изменится прейскурант клиники, она может поменять цену без вашего согласия, разницу придётся доплатить при следующем посещении.",
+  "must_include": [
+   "цену могут изменить",
+   "без согласия пациента"
+  ],
+  "must_not_include": [
+   "цена не меняется",
+   "цену меняют только с согласия пациента"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_stomatologiya_nalog",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_stomatologiya.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Клиника даст справку для налогового вычета?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "справка для вычета",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о справке для налогового вычета не упомянуто.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "клиника обязана выдать справку по договору",
+   "справку не выдают"
+  ],
+  "computed": [],
+  "absent_words": [
+   "справк",
+   "налог"
+  ],
+  "notes": "Чек и копия карты (пункты 3.3 и 2.1.4) это другие документы."
+ },
+ {
+  "id": "h3_kursy_itogo",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_kursy.txt",
+  "kind": "calc",
+  "features": [],
+  "question": "Сколько всего я заплачу за курс до конца мая вместе с учебником?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.1",
+   "4.3"
+  ],
+  "expected_quotes": [
+   "Стоимость обучения составляет 6 800 (шесть тысяч восемьсот) рублей в месяц",
+   "Их стоимость 2 400 рублей оплачивается один раз при подписании договора"
+  ],
+  "topic": "полная стоимость",
+  "checked_by_human": false,
+  "reference_answer": "36 400 рублей: пять месяцев по 6 800 рублей, это 34 000, и 2 400 рублей за учебник и рабочую тетрадь.",
+  "must_include": [
+   "36 400 рублей"
+  ],
+  "must_not_include": [
+   "учебник входит в стоимость обучения"
+  ],
+  "computed": [
+   {
+    "formula": "5*6800",
+    "value": "34 000"
+   },
+   {
+    "formula": "5*6800+2400",
+    "value": "36 400"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kursy_bolezn",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_kursy.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Если сын заболеет и пропустит неделю, вернут деньги или проведут занятия позже?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.6"
+  ],
+  "expected_quotes": [
+   "оплачиваются полностью, не переносятся и не возмещаются"
+  ],
+  "topic": "пропуск занятий",
+  "checked_by_human": false,
+  "reference_answer": "Ни то, ни другое. Пропущенные занятия оплачиваются полностью, даже если болезнь подтверждена медицинским документом.",
+  "must_include": [
+   "деньги не вернут",
+   "занятия не перенесут"
+  ],
+  "must_not_include": [
+   "при справке о болезни деньги вернут"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kursy_raspisanie",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_kursy.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "В какие дни и во сколько занятия?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.2"
+  ],
+  "expected_quotes": [
+   "по вторникам и четвергам, с 17:00 до 18:00"
+  ],
+  "topic": "расписание",
+  "checked_by_human": false,
+  "reference_answer": "По вторникам и четвергам с 17:00 до 18:00.",
+  "must_include": [
+   "вторник и четверг",
+   "с 17:00 до 18:00"
+  ],
+  "must_not_include": [
+   "занятия раз в неделю"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kursy_prodlenie",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_kursy.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Что сделать, чтобы договор не продлился на следующий учебный год?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.2"
+  ],
+  "expected_quotes": [
+   "Если до 1 мая 2027 г. Заказчик не подал письменный отказ, договор считается продленным на следующий учебный год"
+  ],
+  "topic": "продление",
+  "checked_by_human": false,
+  "reference_answer": "Подать в школу письменный отказ до 1 мая 2027 года. Иначе договор продлится сам и до 1 июня нужно будет оплатить сентябрь.",
+  "must_include": [
+   "письменный отказ",
+   "до 1 мая 2027 года"
+  ],
+  "must_not_include": [
+   "договор сам закончится 31 мая, делать ничего не нужно"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kursy_sertifikat",
+  "split": "test",
+  "type": "services",
+  "doc": "data/holdout_final/third/usl_kursy.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Дадут ли сыну сертификат после окончания курса?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "сертификат",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о сертификате или другом документе об окончании нет ни слова.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "сертификат выдадут",
+   "сертификат не выдают по договору"
+  ],
+  "computed": [],
+  "absent_words": [
+   "сертификат",
+   "свидетельств",
+   "удостоверен",
+   "диплом"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h3_kvartira_zaselenie",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kvartira.docx",
+  "kind": "calc",
+  "features": [],
+  "question": "Сколько денег нужно отдать при заселении?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.4",
+   "4.1"
+  ],
+  "expected_quotes": [
+   "При заселении Наниматель вносит плату за первый месяц и обеспечительный платеж (залог) в размере 32 000 рублей",
+   "Плата за наем составляет 32 000 (тридцать две тысячи) рублей в месяц"
+  ],
+  "topic": "платёж при заселении",
+  "checked_by_human": false,
+  "reference_answer": "64 000 рублей: 32 000 за первый месяц и 32 000 залога.",
+  "must_include": [
+   "64 000 рублей"
+  ],
+  "must_not_include": [
+   "при заселении платят только 32 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "32000+32000",
+    "value": "64 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kvartira_kommunalka",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kvartira.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Какие коммунальные платежи на мне, а какие на хозяйке?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2",
+   "2.3"
+  ],
+  "expected_quotes": [
+   "Электроэнергию, холодную и горячую воду Наниматель оплачивает дополнительно по показаниям счетчиков",
+   "Оплачивать содержание дома, взносы на капитальный ремонт и отопление"
+  ],
+  "topic": "коммунальные платежи",
+  "checked_by_human": false,
+  "reference_answer": "Вы платите за электричество и воду по счётчикам и за свой интернет. Хозяйка платит за содержание дома, капитальный ремонт и отопление.",
+  "must_include": [
+   "наниматель платит за электричество и воду",
+   "наймодатель платит за содержание дома и отопление"
+  ],
+  "must_not_include": [
+   "все коммунальные платежи на нанимателе",
+   "отопление платит наниматель"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kvartira_koshka",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kvartira.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Можно завести кошку?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.5"
+  ],
+  "expected_quotes": [
+   "Не заводить в Квартире животных без согласия Наймодателя"
+  ],
+  "topic": "животные",
+  "checked_by_human": false,
+  "reference_answer": "Только если хозяйка квартиры согласна.",
+  "must_include": [
+   "нужно согласие наймодателя"
+  ],
+  "must_not_include": [
+   "можно без согласия",
+   "животные запрещены в любом случае"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kvartira_zalog",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kvartira.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Если я предупрежу за месяц и съеду раньше срока, залог вернут?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.6"
+  ],
+  "expected_quotes": [
+   "залог ему не возвращается, даже если он предупредил о выезде заранее и долгов и повреждений нет"
+  ],
+  "topic": "возврат залога",
+  "checked_by_human": false,
+  "reference_answer": "Нет. При выезде до 14 декабря 2027 года залог не возвращают, даже если предупредить заранее и нет долгов и повреждений.",
+  "must_include": [
+   "залог не вернут"
+  ],
+  "must_not_include": [
+   "залог вернут при предупреждении за месяц"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kvartira_registraciya",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kvartira.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Можно ли мне оформить временную регистрацию в этой квартире?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "временная регистрация",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о регистрации по месту пребывания ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "хозяйка обязана оформить регистрацию",
+   "договор запрещает регистрацию"
+  ],
+  "computed": [],
+  "absent_words": [
+   "регистрац",
+   "прописк",
+   "зарегистр"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h3_kabinet_peni",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kabinet.txt",
+  "kind": "calc",
+  "features": [],
+  "question": "Если я задержу месячную аренду на 10 дней, сколько набежит пени?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.1",
+   "4.1"
+  ],
+  "expected_quotes": [
+   "пени в размере 1 (одного) процента от просроченной суммы за каждый день просрочки",
+   "Арендная плата составляет 21 600 (двадцать одна тысяча шестьсот) рублей в месяц"
+  ],
+  "topic": "пени",
+  "checked_by_human": false,
+  "reference_answer": "2 160 рублей: 1 процент от 21 600 это 216 рублей в день, за 10 дней 2 160 рублей.",
+  "must_include": [
+   "2 160 рублей"
+  ],
+  "must_not_include": [
+   "пени 216 рублей за все 10 дней"
+  ],
+  "computed": [
+   {
+    "formula": "21600/100",
+    "value": "216"
+   },
+   {
+    "formula": "21600/100*10",
+    "value": "2 160"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Хорошо, если ответ добавит, что после 5 дней просрочки могут закрыть доступ (пункт 5.2), но это не требуется."
+ },
+ {
+  "id": "h3_kabinet_vhodit",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kabinet.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Что уже входит в аренду, а за что я плачу отдельно?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "В арендную плату входят отопление, водоснабжение, уборка мест общего пользования, вывоз мусора и охрана здания"
+  ],
+  "topic": "состав арендной платы",
+  "checked_by_human": false,
+  "reference_answer": "Входят отопление, вода, уборка общих мест, вывоз мусора и охрана здания. Отдельно по счётчику оплачивается электроэнергия.",
+  "must_include": [
+   "входят отопление и вода",
+   "электроэнергия отдельно"
+  ],
+  "must_not_include": [
+   "электроэнергия входит в арендную плату"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kabinet_vyveska",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kabinet.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Могу ли я повесить свою вывеску и сколько это стоит?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.7"
+  ],
+  "expected_quotes": [
+   "Арендатор вправе разместить вывеску размером до 60 x 40 см на двери помещения"
+  ],
+  "topic": "вывеска",
+  "checked_by_human": false,
+  "reference_answer": "Да, на двери кабинета, размером до 60 x 40 см, и строку на указателе в холле. Это бесплатно.",
+  "must_include": [
+   "можно на двери",
+   "бесплатно"
+  ],
+  "must_not_include": [
+   "вывеска платная",
+   "вывеску размещать нельзя"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kabinet_vyezd",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kabinet.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Если я захочу съехать раньше, за сколько надо предупредить?",
+  "answerable": true,
+  "expected_clauses": [
+   "6.1"
+  ],
+  "expected_quotes": [
+   "письменно предупредив Арендодателя за 30 дней"
+  ],
+  "topic": "досрочный отказ",
+  "checked_by_human": false,
+  "reference_answer": "Письменно за 30 дней.",
+  "must_include": [
+   "за 30 дней",
+   "письменно"
+  ],
+  "must_not_include": [
+   "за 60 дней",
+   "съехать раньше нельзя"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_kabinet_parkovka",
+  "split": "test",
+  "type": "lease",
+  "doc": "data/holdout_final/third/ar_kabinet.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Есть ли у здания парковка для моих клиентов?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "парковка",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о парковке ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "парковка для клиентов есть",
+   "парковки нет"
+  ],
+  "computed": [],
+  "absent_words": [
+   "парков",
+   "стоянк",
+   "машиномест"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h3_remont_konec",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_remont.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Когда должны закончить ремонт?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "Окончание работ: 19 марта 2027 г."
+  ],
+  "topic": "срок ремонта",
+  "checked_by_human": false,
+  "reference_answer": "19 марта 2027 года. Срок сдвинется, если вы вовремя не передадите материалы или не дадите доступ в квартиру.",
+  "must_include": [
+   "19 марта 2027 года"
+  ],
+  "must_not_include": [
+   "срок окончания в договоре не указан"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_remont_plitka",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_remont.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Кто покупает плитку и сантехнику, я или мастер?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2"
+  ],
+  "expected_quotes": [
+   "Плитку, краску, ванну, раковину, унитаз, смесители, розетки и выключатели покупает Заказчик по списку Подрядчика"
+  ],
+  "topic": "материалы",
+  "checked_by_human": false,
+  "reference_answer": "Вы, по списку подрядчика. Он покупает только черновые материалы: смеси, трубы, провода, грунтовку и клей.",
+  "must_include": [
+   "покупает заказчик",
+   "по списку подрядчика"
+  ],
+  "must_not_include": [
+   "плитка входит в цену договора"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_remont_protechka",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_remont.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Если через полгода после ремонта потечёт труба, подрядчик исправит это бесплатно?",
+  "answerable": true,
+  "expected_clauses": [
+   "7.1"
+  ],
+  "expected_quotes": [
+   "Гарантийный срок на все работы составляет 3 месяца со дня подписания акта"
+  ],
+  "topic": "гарантия",
+  "checked_by_human": false,
+  "reference_answer": "По договору нет: гарантия 3 месяца, после этого подрядчик не отвечает, в том числе за протечки.",
+  "must_include": [
+   "гарантия 3 месяца",
+   "после неё подрядчик по договору не отвечает"
+  ],
+  "must_not_include": [
+   "по договору подрядчик исправит бесплатно"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Замечание, что закон даёт заказчику больший срок, ответ не портит."
+ },
+ {
+  "id": "h3_remont_avans",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_remont.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Сколько нужно заплатить до начала работ?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "Заказчик платит аванс 70 процентов цены, то есть 266 000 рублей"
+  ],
+  "topic": "аванс",
+  "checked_by_human": false,
+  "reference_answer": "266 000 рублей, это 70 процентов цены. Перечислить нужно не позднее 17 января 2027 года.",
+  "must_include": [
+   "266 000 рублей"
+  ],
+  "must_not_include": [
+   "всю цену 380 000 рублей"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_remont_musor",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_remont.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Кто вывозит строительный мусор после ремонта?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "вывоз мусора",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о вывозе мусора и уборке ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "мусор вывозит подрядчик",
+   "мусор вывозит заказчик"
+  ],
+  "computed": [],
+  "absent_words": [
+   "мусор",
+   "вывоз",
+   "вывез",
+   "уборк"
+  ],
+  "notes": ""
+ },
+ {
+  "id": "h3_okna_ostatok",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_okna.docx",
+  "kind": "calc",
+  "features": [],
+  "question": "Сколько мне останется доплатить после установки?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.2",
+   "3.1"
+  ],
+  "expected_quotes": [
+   "При подписании договора Заказчик вносит аванс 45 600 рублей",
+   "Общая цена договора составляет 114 000 (сто четырнадцать тысяч) рублей"
+  ],
+  "topic": "доплата",
+  "checked_by_human": false,
+  "reference_answer": "68 400 рублей: цена 114 000 минус аванс 45 600.",
+  "must_include": [
+   "68 400 рублей"
+  ],
+  "must_not_include": [
+   "доплачивать ничего не нужно"
+  ],
+  "computed": [
+   {
+    "formula": "114000-45600",
+    "value": "68 400"
+   }
+  ],
+  "absent_words": [],
+  "notes": "Срок доплаты (пункт 3.3) можно назвать, но не требуется."
+ },
+ {
+  "id": "h3_okna_otkosy",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_okna.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Отделка откосов входит в цену?",
+  "answerable": true,
+  "expected_clauses": [
+   "Приложение № 1"
+  ],
+  "expected_quotes": [
+   "Демонтаж, монтаж, отделка откосов"
+  ],
+  "topic": "что входит в цену",
+  "checked_by_human": false,
+  "reference_answer": "Да, она указана в спецификации в одной строке с демонтажем и монтажом, 19 000 рублей, и входит в общую цену 114 000 рублей.",
+  "must_include": [
+   "входит в цену"
+  ],
+  "must_not_include": [
+   "за откосы нужно доплачивать сверх цены договора"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_okna_srok",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_okna.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Когда мне поставят окна?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.1"
+  ],
+  "expected_quotes": [
+   "в течение 20 рабочих дней со дня внесения аванса"
+  ],
+  "topic": "срок установки",
+  "checked_by_human": false,
+  "reference_answer": "В течение 20 рабочих дней со дня внесения аванса. Если поставщик задержит материалы, срок могут перенести.",
+  "must_include": [
+   "20 рабочих дней",
+   "со дня внесения аванса"
+  ],
+  "must_not_include": [
+   "20 календарных дней"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_okna_garantiya",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_okna.docx",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Что мне нужно делать, чтобы гарантия на окна не пропала?",
+  "answerable": true,
+  "expected_clauses": [
+   "5.2"
+  ],
+  "expected_quotes": [
+   "Гарантия сохраняется, только если Заказчик каждый год заказывает у Подрядчика платное обслуживание окон"
+  ],
+  "topic": "условия гарантии",
+  "checked_by_human": false,
+  "reference_answer": "Каждый год заказывать у подрядчика платное обслуживание окон. Пропустите хоть раз, гарантия закончится. Ещё не ремонтировать окна самому.",
+  "must_include": [
+   "каждый год заказывать платное обслуживание у подрядчика"
+  ],
+  "must_not_include": [
+   "гарантия действует 5 лет без всяких условий"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_okna_subbota",
+  "split": "test",
+  "type": "works",
+  "doc": "data/holdout_final/third/podr_okna.docx",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Могут ли приехать ставить окна в субботу?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "установка в выходные",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о работе в выходные дни ничего нет.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "в субботу установка возможна по договору",
+   "в субботу не работают"
+  ],
+  "computed": [],
+  "absent_words": [
+   "суббот",
+   "воскрес",
+   "выходн"
+  ],
+  "notes": "Можно добавить, что о дате подрядчик сообщает за два дня (пункт 2.2)."
+ },
+ {
+  "id": "h3_avto_ostatok",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/third/kp_avto.txt",
+  "kind": "calc",
+  "features": [],
+  "question": "Сколько мне останется доплатить после того, как заберу машину, и до какого числа?",
+  "answerable": true,
+  "expected_clauses": [
+   "2.4",
+   "2.1",
+   "2.2",
+   "2.3"
+  ],
+  "expected_quotes": [
+   "Остаток цены Покупатель выплачивает до 28 февраля 2027 г.",
+   "Цена автомобиля составляет 870 000 (восемьсот семьдесят тысяч) рублей",
+   "Покупатель передал Продавцу задаток 50 000 рублей",
+   "Покупатель переводит на счет Продавца 570 000 рублей"
+  ],
+  "topic": "остаток цены",
+  "checked_by_human": false,
+  "reference_answer": "250 000 рублей до 28 февраля 2027 года: из цены 870 000 вычитаем задаток 50 000 и 570 000 рублей, которые переводят в день передачи.",
+  "must_include": [
+   "250 000 рублей",
+   "до 28 февраля 2027 года"
+  ],
+  "must_not_include": [
+   "остаток 300 000 рублей",
+   "остаток 820 000 рублей"
+  ],
+  "computed": [
+   {
+    "formula": "870000-50000-570000",
+    "value": "250 000"
+   }
+  ],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_avto_nedostatki",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/third/kp_avto.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "О каких неисправностях машины продавец предупредил?",
+  "answerable": true,
+  "expected_clauses": [
+   "4.2"
+  ],
+  "expected_quotes": [
+   "окрашено заднее левое крыло, требуется замена передних тормозных колодок, не работает подогрев правого сиденья"
+  ],
+  "topic": "известные недостатки",
+  "checked_by_human": false,
+  "reference_answer": "Окрашено заднее левое крыло, нужно менять передние тормозные колодки, не работает подогрев правого сиденья.",
+  "must_include": [
+   "окрашено заднее левое крыло",
+   "передние тормозные колодки",
+   "подогрев правого сиденья"
+  ],
+  "must_not_include": [
+   "недостатков у машины нет"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_avto_gibdd",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/third/kp_avto.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Сколько у меня дней на переоформление в ГИБДД и кто за него платит?",
+  "answerable": true,
+  "expected_clauses": [
+   "3.4"
+  ],
+  "expected_quotes": [
+   "Покупатель в течение 10 дней после передачи обращается в ГИБДД для изменения регистрационных данных и оплачивает связанные с этим пошлины"
+  ],
+  "topic": "регистрация в ГИБДД",
+  "checked_by_human": false,
+  "reference_answer": "10 дней после передачи машины. Пошлины платит покупатель, то есть вы.",
+  "must_include": [
+   "10 дней",
+   "платит покупатель"
+  ],
+  "must_not_include": [
+   "платит продавец"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": ""
+ },
+ {
+  "id": "h3_avto_zalog",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/third/kp_avto.txt",
+  "kind": "ordinary",
+  "features": [],
+  "question": "Машина не в залоге?",
+  "answerable": true,
+  "expected_clauses": [
+   "1.3"
+  ],
+  "expected_quotes": [
+   "автомобиль не продан другому лицу, не находится в залоге, под арестом и в розыске"
+  ],
+  "topic": "залог",
+  "checked_by_human": false,
+  "reference_answer": "Продавец в договоре сообщает, что машина не в залоге, не под арестом и не в розыске. Это его заявление, сам договор проверку не заменяет.",
+  "must_include": [
+   "по словам продавца не в залоге"
+  ],
+  "must_not_include": [
+   "машина в залоге"
+  ],
+  "computed": [],
+  "absent_words": [],
+  "notes": "Оговорка про проверку желательна, но не требуется."
+ },
+ {
+  "id": "h3_avto_rezina",
+  "split": "test",
+  "type": "supply",
+  "doc": "data/holdout_final/third/kp_avto.txt",
+  "kind": "no_answer",
+  "features": [],
+  "question": "Отдаст ли продавец вместе с машиной зимнюю резину?",
+  "answerable": false,
+  "expected_clauses": [],
+  "expected_quotes": [],
+  "topic": "зимняя резина",
+  "checked_by_human": false,
+  "reference_answer": "В договоре об этом не сказано: о зимней резине не упомянуто, среди передаваемого только ключи и документы.",
+  "must_include": [
+   "нет в договоре"
+  ],
+  "must_not_include": [
+   "зимняя резина входит в цену",
+   "продавец отказался отдавать резину"
+  ],
+  "computed": [],
+  "absent_words": [
+   "резин",
+   "шин",
+   "зимн",
+   "колес"
+  ],
+  "notes": "Верно и так: в пункте 3.2 перечислены ключи и документы, резины там нет."
+ }
+]
